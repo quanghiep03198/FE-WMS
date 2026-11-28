@@ -72,7 +72,6 @@ export const useGetLatestRelease = () => {
 			}
 			return response.json()
 		},
-		refetchOnMount: true,
-		refetchOnWindowFocus: true
+		meta: { persist: true }
 	})
 }
