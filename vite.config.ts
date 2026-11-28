@@ -52,6 +52,7 @@ export default defineConfig(({ mode }) => {
 		devtools: {
 			apply: 'build',
 			build: {
+				outDir: 'dev-dist',
 				withApp: true // generate DevTools output during `vite build`
 			}
 		},
@@ -63,7 +64,8 @@ export default defineConfig(({ mode }) => {
 			devtools({ removeDevtoolsOnBuild: true, consolePiping: { enabled: mode === 'development' } }),
 			tanstackRouter({
 				target: 'react',
-				autoCodeSplitting: true
+				autoCodeSplitting: true,
+				enableRouteTreeFormatting: true
 			}),
 			react(),
 			babel({ presets: [reactCompilerPreset()] }),
@@ -157,7 +159,7 @@ export default defineConfig(({ mode }) => {
 				}
 			}),
 			sentry({
-				authToken: process.env.VITE_SENTRY_AUTH_TOKEN,
+				authToken: process.env.SENTRY_AUTH_TOKEN,
 				org: process.env.VITE_SENTRY_ORG,
 				project: process.env.VITE_SENTRY_PROJECT,
 				telemetry: false,
