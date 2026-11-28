@@ -14,12 +14,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as authAuthorizationRouteImport } from './routes/(auth)/authorization'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as featuresLayoutRouteImport } from './routes/(features)/_layout'
-import { Route as publicIndexRouteImport } from './routes/(public)/index'
-import { Route as publicRfidAgentRouteImport } from './routes/(public)/rfid-agent'
-import { Route as publicRfidAgentDocumentationRouteImport } from './routes/(public)/rfid-agent-documentation'
 import { Route as featuresLayoutTruckloadDeliveryRouteImport } from './routes/(features)/_layout/truckload-delivery'
 import { Route as featuresPreferencesLayoutRouteImport } from './routes/(features)/preferences/_layout'
 
+const publicIndexLazyRouteImport = createFileRoute('/(public)/')()
+const publicRfidAgentLazyRouteImport = createFileRoute('/(public)/rfid-agent')()
+const publicRfidAgentDocumentationLazyRouteImport = createFileRoute(
+  '/(public)/rfid-agent-documentation',
+)()
 const featuresLayoutCargoWeightCheckLazyRouteImport = createFileRoute(
   '/(features)/_layout/cargo-weight-check',
 )()
@@ -111,22 +113,32 @@ const featuresLayoutRoute = featuresLayoutRouteImport.update({
   id: '/(features)/_layout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const publicIndexRoute = publicIndexRouteImport.update({
-  id: '/(public)/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const publicRfidAgentRoute = publicRfidAgentRouteImport.update({
-  id: '/(public)/rfid-agent',
-  path: '/rfid-agent',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const publicRfidAgentDocumentationRoute =
-  publicRfidAgentDocumentationRouteImport.update({
-    id: '/(public)/rfid-agent-documentation',
-    path: '/rfid-agent-documentation',
+const publicIndexLazyRoute = publicIndexLazyRouteImport
+  .update({
+    id: '/(public)/',
+    path: '/',
     getParentRoute: () => rootRouteImport,
   } as any)
+  .lazy(() => import('./routes/(public)/index.lazy').then((d) => d.Route))
+const publicRfidAgentLazyRoute = publicRfidAgentLazyRouteImport
+  .update({
+    id: '/(public)/rfid-agent',
+    path: '/rfid-agent',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+  .lazy(() => import('./routes/(public)/rfid-agent.lazy').then((d) => d.Route))
+const publicRfidAgentDocumentationLazyRoute =
+  publicRfidAgentDocumentationLazyRouteImport
+    .update({
+      id: '/(public)/rfid-agent-documentation',
+      path: '/rfid-agent-documentation',
+      getParentRoute: () => rootRouteImport,
+    } as any)
+    .lazy(() =>
+      import('./routes/(public)/rfid-agent-documentation.lazy').then(
+        (d) => d.Route,
+      ),
+    )
 const featuresLayoutCargoWeightCheckLazyRoute =
   featuresLayoutCargoWeightCheckLazyRouteImport
     .update({
@@ -416,9 +428,9 @@ const featuresLayoutwarehouseStorageLocationsWarehouseIdLazyRoute =
 export interface FileRoutesByFullPath {
   '/authorization': typeof authAuthorizationRoute
   '/login': typeof authLoginRoute
-  '/': typeof publicIndexRoute
-  '/rfid-agent': typeof publicRfidAgentRoute
-  '/rfid-agent-documentation': typeof publicRfidAgentDocumentationRoute
+  '/': typeof publicIndexLazyRoute
+  '/rfid-agent': typeof publicRfidAgentLazyRoute
+  '/rfid-agent-documentation': typeof publicRfidAgentDocumentationLazyRoute
   '/truckload-delivery': typeof featuresLayoutTruckloadDeliveryRoute
   '/preferences': typeof featuresPreferencesLayoutRouteWithChildren
   '/cargo-weight-check': typeof featuresLayoutCargoWeightCheckLazyRoute
@@ -448,9 +460,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/authorization': typeof authAuthorizationRoute
   '/login': typeof authLoginRoute
-  '/': typeof publicIndexRoute
-  '/rfid-agent': typeof publicRfidAgentRoute
-  '/rfid-agent-documentation': typeof publicRfidAgentDocumentationRoute
+  '/': typeof publicIndexLazyRoute
+  '/rfid-agent': typeof publicRfidAgentLazyRoute
+  '/rfid-agent-documentation': typeof publicRfidAgentDocumentationLazyRoute
   '/truckload-delivery': typeof featuresLayoutTruckloadDeliveryRoute
   '/preferences': typeof featuresPreferencesLayoutRouteWithChildren
   '/cargo-weight-check': typeof featuresLayoutCargoWeightCheckLazyRoute
@@ -482,9 +494,9 @@ export interface FileRoutesById {
   '/(auth)/authorization': typeof authAuthorizationRoute
   '/(auth)/login': typeof authLoginRoute
   '/(features)/_layout': typeof featuresLayoutRouteWithChildren
-  '/(public)/rfid-agent': typeof publicRfidAgentRoute
-  '/(public)/rfid-agent-documentation': typeof publicRfidAgentDocumentationRoute
-  '/(public)/': typeof publicIndexRoute
+  '/(public)/rfid-agent': typeof publicRfidAgentLazyRoute
+  '/(public)/rfid-agent-documentation': typeof publicRfidAgentDocumentationLazyRoute
+  '/(public)/': typeof publicIndexLazyRoute
   '/(features)/_layout/truckload-delivery': typeof featuresLayoutTruckloadDeliveryRoute
   '/(features)/preferences/_layout': typeof featuresPreferencesLayoutRouteWithChildren
   '/(features)/_layout/cargo-weight-check': typeof featuresLayoutCargoWeightCheckLazyRoute
@@ -615,9 +627,9 @@ export interface RootRouteChildren {
   authAuthorizationRoute: typeof authAuthorizationRoute
   authLoginRoute: typeof authLoginRoute
   featuresLayoutRoute: typeof featuresLayoutRouteWithChildren
-  publicRfidAgentRoute: typeof publicRfidAgentRoute
-  publicRfidAgentDocumentationRoute: typeof publicRfidAgentDocumentationRoute
-  publicIndexRoute: typeof publicIndexRoute
+  publicRfidAgentLazyRoute: typeof publicRfidAgentLazyRoute
+  publicRfidAgentDocumentationLazyRoute: typeof publicRfidAgentDocumentationLazyRoute
+  publicIndexLazyRoute: typeof publicIndexLazyRoute
   featuresPreferencesLayoutRoute: typeof featuresPreferencesLayoutRouteWithChildren
 }
 
@@ -648,21 +660,21 @@ declare module '@tanstack/react-router' {
       id: '/(public)/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof publicIndexRouteImport
+      preLoaderRoute: typeof publicIndexLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/rfid-agent': {
       id: '/(public)/rfid-agent'
       path: '/rfid-agent'
       fullPath: '/rfid-agent'
-      preLoaderRoute: typeof publicRfidAgentRouteImport
+      preLoaderRoute: typeof publicRfidAgentLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/rfid-agent-documentation': {
       id: '/(public)/rfid-agent-documentation'
       path: '/rfid-agent-documentation'
       fullPath: '/rfid-agent-documentation'
-      preLoaderRoute: typeof publicRfidAgentDocumentationRouteImport
+      preLoaderRoute: typeof publicRfidAgentDocumentationLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(features)/_layout/cargo-weight-check': {
@@ -936,9 +948,9 @@ const rootRouteChildren: RootRouteChildren = {
   authAuthorizationRoute: authAuthorizationRoute,
   authLoginRoute: authLoginRoute,
   featuresLayoutRoute: featuresLayoutRouteWithChildren,
-  publicRfidAgentRoute: publicRfidAgentRoute,
-  publicRfidAgentDocumentationRoute: publicRfidAgentDocumentationRoute,
-  publicIndexRoute: publicIndexRoute,
+  publicRfidAgentLazyRoute: publicRfidAgentLazyRoute,
+  publicRfidAgentDocumentationLazyRoute: publicRfidAgentDocumentationLazyRoute,
+  publicIndexLazyRoute: publicIndexLazyRoute,
   featuresPreferencesLayoutRoute: featuresPreferencesLayoutRouteWithChildren,
 }
 export const routeTree = rootRouteImport
