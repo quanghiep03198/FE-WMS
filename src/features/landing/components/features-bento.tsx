@@ -299,7 +299,7 @@ const DEFAULT_ITEMS: MagicBentoItem[] = [
 		rowSpan: 2
 	},
 	{ title: 'Integration', description: 'Link with i-MES & ERP', visual: 'integration' },
-	{ title: 'Multi-language', description: '4 languages supported', visual: 'i18n' }
+	{ title: 'Multi-language', description: 'Supports 4 languages', visual: 'i18n' }
 ]
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
