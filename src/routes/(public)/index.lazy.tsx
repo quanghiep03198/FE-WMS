@@ -1,10 +1,10 @@
 import env from '@common/utils/env'
-import { createFileRoute } from '@tanstack/react-router'
+import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import PageComposition from '../../features/landing/components/page-composition'
 import { PageProvider } from '../../features/landing/contexts/page-context'
 
-export const Route = createFileRoute('/(public)/')({
+export const Route = createLazyFileRoute('/(public)/')({
 	component: Page
 })
 

@@ -5,7 +5,7 @@ import { ErrorBoundaryFallback } from '@components/errors/error-boundary-fallbac
 import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { SidebarProvider } from '@components/ui/sidebar'
-import { createFileRoute } from '@tanstack/react-router'
+import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import FAQCommonQuestions from '../../features/rfid-agent/components/docs/faq-common-issues'
@@ -24,7 +24,7 @@ import RFIDAgentIntroduction from '../../features/rfid-agent/components/docs/rfi
 import RFIDAgentTroubleShooting from '../../features/rfid-agent/components/docs/rfid-agent-troubleshooting'
 import { PageProvider } from '../../features/rfid-agent/contexts/rfid-agent-docs'
 
-export const Route = createFileRoute('/(public)/rfid-agent-documentation')({
+export const Route = createLazyFileRoute('/(public)/rfid-agent-documentation')({
 	component: RouteComponent
 })
 

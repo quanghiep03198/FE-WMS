@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/react'
+import { feedbackIntegration } from '@sentry/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ButtonProps } from '../ui/button'
@@ -7,12 +7,12 @@ import { Icon } from '../ui/icon'
 
 export default function FeedbackFormTrigger({ children, ...props }: ButtonProps) {
 	const { t } = useTranslation()
-	const [feedback, setFeedback] = useState<ReturnType<typeof Sentry.feedbackIntegration>>()
+	const [feedback, setFeedback] = useState<ReturnType<typeof feedbackIntegration>>()
 	const buttonRef = useRef<HTMLButtonElement>(null)
 
 	// Read `getFeedback` on the client only, to avoid hydration errors during server rendering
 	useEffect(() => {
-		setFeedback(Sentry.feedbackIntegration())
+		setFeedback(feedbackIntegration())
 	}, [])
 
 	useEffect(() => {

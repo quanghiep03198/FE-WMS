@@ -1,6 +1,6 @@
 import { i18n } from '@i18n/index'
 // import AsyncStorage from '@react-native-async-storage/async-storage'
-import * as Sentry from '@sentry/react'
+import { captureException } from '@sentry/react'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 import { broadcastQueryClient } from '@tanstack/query-broadcast-client-experimental'
 import type { QueryKey } from '@tanstack/react-query'
@@ -76,7 +76,7 @@ broadcastQueryClient({
 	broadcastChannel: 'wms-client', // Optional: defaults to 'react-query'
 	options: { webWorkerSupport: true, type: 'localstorage' },
 	onBroadcastError: (error, event) => {
-		Sentry.captureException(error, {
+		captureException(error, {
 			tags: { broadcastEvent: event.type },
 			extra: { queryHash: event.queryHash, queryKey: event.queryKey }
 		})

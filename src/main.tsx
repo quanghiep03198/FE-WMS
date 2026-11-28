@@ -1,6 +1,12 @@
 import './styles/index.css'
 
-import * as Sentry from '@sentry/react'
+import {
+	browserTracingIntegration,
+	captureException,
+	init,
+	replayIntegration,
+	tanstackRouterBrowserTracingIntegration
+} from '@sentry/react'
 import { createRoot } from 'react-dom/client'
 import { scan } from 'react-scan'
 import App from './__app.tsx'
@@ -18,15 +24,15 @@ const isDevelopment = runtimeEnvironment === 'development'
 scan({ enabled: isDevelopment })
 
 // Sentry Initialization
-Sentry.init({
+init({
 	dsn: env('VITE_SENTRY_DSN'),
 	integrations: [
-		Sentry.tanstackRouterBrowserTracingIntegration(router, {}),
-		Sentry.browserTracingIntegration({ instrumentNavigation: false }),
-		Sentry.replayIntegration()
+		tanstackRouterBrowserTracingIntegration(router, {}),
+		browserTracingIntegration({ instrumentNavigation: false }),
+		replayIntegration()
 	],
 	beforeSend(event) {
-		if (event.exception) Sentry.captureException(event.exception)
+		if (event.exception) captureException(event.exception)
 		return event
 	},
 	enabled: isProduction,
@@ -41,7 +47,7 @@ const container = document.getElementById('root')!
 
 createRoot(container, {
 	onRecoverableError: (error) => {
-		Sentry.captureException(error)
+		captureException(error)
 	}
 }).render(<App />)
 

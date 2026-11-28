@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/react'
+import { ErrorBoundary, withProfiler } from '@sentry/react'
 import { QueryErrorResetBoundary } from '@tanstack/react-query'
 import React from 'react'
 import { I18nextProvider } from 'react-i18next'
@@ -14,7 +14,7 @@ const App: React.FC = () => {
 	return (
 		<QueryErrorResetBoundary>
 			{({ reset: resetQueryError }) => (
-				<Sentry.ErrorBoundary
+				<ErrorBoundary
 					showDialog={true}
 					fallback={({ error, resetError, ...props }) => (
 						<ErrorBoundaryFallback
@@ -38,10 +38,10 @@ const App: React.FC = () => {
 							</ThemeProvider>
 						</I18nextProvider>
 					</QueryClientProvider>
-				</Sentry.ErrorBoundary>
+				</ErrorBoundary>
 			)}
 		</QueryErrorResetBoundary>
 	)
 }
 
-export default Sentry.withProfiler(App)
+export default withProfiler(App)

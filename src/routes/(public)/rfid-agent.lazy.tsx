@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
 
 import env from '@common/utils/env'
@@ -9,7 +9,7 @@ import Hero from '../../features/rfid-agent/components/landing/hero-section'
 import Spotlight from '../../features/rfid-agent/components/landing/spotlight'
 import VisualBentoGrid from '../../features/rfid-agent/components/landing/visual-bento-grid'
 
-export const Route = createFileRoute('/(public)/rfid-agent')({
+export const Route = createLazyFileRoute('/(public)/rfid-agent')({
 	component: RouteComponent,
 	pendingComponent: () => <Loading withContent={false} />
 })
