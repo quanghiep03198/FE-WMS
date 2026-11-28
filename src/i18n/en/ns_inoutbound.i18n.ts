@@ -86,6 +86,7 @@ export default {
 		lab: 'Lab',
 		normal_export: 'Normal export',
 		normal_import: 'Normal import',
+		recall: 'Recall',
 		recycle: 'Recycling',
 		return_for_repair: 'Return for Repair',
 		ruin: 'Ruin',

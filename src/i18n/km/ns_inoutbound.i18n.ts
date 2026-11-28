@@ -72,6 +72,7 @@ export default {
 		lab: 'មន្ទីរពិសោធន៍',
 		normal_export: 'នាំចេញធម្មតា',
 		normal_import: 'នាំចូលធម្មតា',
+		recall: 'ហៅត្រឡប់',
 		recycle: 'កែច្នៃឡើងវិញ',
 		return_for_repair: 'ប្រគល់ត្រឡប់ដើម្បីជួសជុល',
 		ruin: 'ខូចខាត',

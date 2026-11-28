@@ -40,16 +40,16 @@ const InoutboundForm: React.FC = () => {
 		'setScannedEpc'
 	)
 	const { t, i18n } = useTranslation()
-	const [action, setAction] = useState<FinishedGoodsStockAction>(FinishedGoodsStockAction.IMPORT)
+	const [action, setAction] = useState<FinishedGoodsStockAction>(FinishedGoodsStockAction.STOCK_IN)
 	const isMobileScreen = useMediaQuery('(min-width: 320px) and (max-width: 1023px)')
 
 	const form = useForm<FormValues>({
 		resolver: zodResolver(
-			action === FinishedGoodsStockAction.IMPORT ? stockBalancesSchema : outboundSchema
+			action === FinishedGoodsStockAction.STOCK_IN ? stockBalancesSchema : outboundSchema
 		) as unknown as Resolver<FormValues>,
 		defaultValues: {
-			action: FinishedGoodsStockAction.IMPORT,
-			purpose: StockTransactionPurpose.NORMAL_IMPORT,
+			action: FinishedGoodsStockAction.STOCK_IN,
+			purpose: StockTransactionPurpose.STOCK_IN,
 			warehouse: '',
 			storage_location: '',
 			assembly_line: ''
@@ -96,9 +96,9 @@ const InoutboundForm: React.FC = () => {
 	useEffect(() => {
 		form.setValue(
 			'purpose',
-			action === FinishedGoodsStockAction.IMPORT
-				? StockTransactionPurpose.NORMAL_IMPORT
-				: StockTransactionPurpose.RECYCLE_EXPORT
+			action === FinishedGoodsStockAction.STOCK_IN
+				? StockTransactionPurpose.STOCK_IN
+				: StockTransactionPurpose.RECALL
 		)
 	}, [action])
 
@@ -155,7 +155,7 @@ const InoutboundForm: React.FC = () => {
 										<FormMessage />
 										<RadioGroup
 											className='grid grid-cols-2'
-											defaultValue={FinishedGoodsStockAction.IMPORT}
+											defaultValue={FinishedGoodsStockAction.STOCK_IN}
 											value={field.value}
 											onValueChange={(value) => {
 												field.onChange(value)
@@ -164,20 +164,20 @@ const InoutboundForm: React.FC = () => {
 											}}>
 											<FormItem>
 												<StyledFormLabel
-													aria-checked={field.value === FinishedGoodsStockAction.IMPORT}
-													htmlFor={FinishedGoodsStockAction.IMPORT}
+													aria-checked={field.value === FinishedGoodsStockAction.STOCK_IN}
+													htmlFor={FinishedGoodsStockAction.STOCK_IN}
 													role='checkbox'
 													tabIndex={0}>
 													<FormControl>
 														<RadioGroupItem
 															className='hidden'
-															id={FinishedGoodsStockAction.IMPORT}
-															value={FinishedGoodsStockAction.IMPORT}
+															id={FinishedGoodsStockAction.STOCK_IN}
+															value={FinishedGoodsStockAction.STOCK_IN}
 														/>
 													</FormControl>
 													{t('ns_inoutbound:action_types.stock_in')}
 													<CheckIcon
-														aria-checked={field.value === FinishedGoodsStockAction.IMPORT}
+														aria-checked={field.value === FinishedGoodsStockAction.STOCK_IN}
 														name='Check'
 														size={24}
 													/>
@@ -185,20 +185,20 @@ const InoutboundForm: React.FC = () => {
 											</FormItem>
 											<FormItem>
 												<StyledFormLabel
-													aria-checked={field.value == FinishedGoodsStockAction.EXPORT}
-													htmlFor={FinishedGoodsStockAction.EXPORT}
+													aria-checked={field.value == FinishedGoodsStockAction.STOCK_OUT}
+													htmlFor={FinishedGoodsStockAction.STOCK_OUT}
 													role='radio'
 													tabIndex={0}>
 													<FormControl>
 														<RadioGroupItem
 															className='sr-only'
-															id={FinishedGoodsStockAction.EXPORT}
-															value={FinishedGoodsStockAction.EXPORT}
+															id={FinishedGoodsStockAction.STOCK_OUT}
+															value={FinishedGoodsStockAction.STOCK_OUT}
 														/>
 													</FormControl>
 													{t('ns_inoutbound:action_types.stock_out')}
 													<CheckIcon
-														aria-checked={field.value === FinishedGoodsStockAction.EXPORT}
+														aria-checked={field.value === FinishedGoodsStockAction.STOCK_OUT}
 														name='Check'
 														size={24}
 													/>
@@ -212,7 +212,7 @@ const InoutboundForm: React.FC = () => {
 						<Div
 							className={cn(
 								'sm:col-span-full',
-								action === FinishedGoodsStockAction.IMPORT ? 'col-span-1' : 'col-span-full'
+								action === FinishedGoodsStockAction.STOCK_IN ? 'col-span-1' : 'col-span-full'
 							)}>
 							<FormField
 								name='purpose'
@@ -220,7 +220,7 @@ const InoutboundForm: React.FC = () => {
 									<FormItem>
 										<FormLabel>{t('ns_common:common_fields.actions')}</FormLabel>
 										<Div className='border-input bg-background aria-disabled:text-muted-foreground flex h-9 w-full items-center rounded-md border px-3 py-1 text-sm shadow-sm'>
-											{form.watch('purpose') === StockTransactionPurpose.NORMAL_IMPORT
+											{form.watch('purpose') === StockTransactionPurpose.STOCK_IN
 												? t('ns_inoutbound:inoutbound_actions.normal_import')
 												: t('ns_inoutbound:inoutbound_actions.recycle')}
 											<Input
@@ -236,7 +236,7 @@ const InoutboundForm: React.FC = () => {
 								)}
 							/>
 						</Div>
-						<Activity mode={action === FinishedGoodsStockAction.IMPORT ? 'visible' : 'hidden'}>
+						<Activity mode={action === FinishedGoodsStockAction.STOCK_IN ? 'visible' : 'hidden'}>
 							<Div className='col-span-1 sm:col-span-full'>
 								<SelectFieldControl
 									datalist={translatedAssemblyLines}

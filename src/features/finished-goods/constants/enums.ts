@@ -14,11 +14,11 @@ export enum ScanCapability {
 }
 
 export enum FinishedGoodsStockAction {
-	IMPORT = 'A',
-	EXPORT = 'B'
+	STOCK_IN = 'A',
+	STOCK_OUT = 'B'
 }
 
 export enum StockTransactionPurpose {
-	NORMAL_IMPORT = 'A',
-	RECYCLE_EXPORT = 'C'
+	STOCK_IN = 'A',
+	RECALL = 'C'
 }

@@ -73,6 +73,7 @@ export default {
 		lab: '实验室检验',
 		normal_export: '正常出庫',
 		normal_import: '正常入庫',
+		recall: '召回',
 		recycle: '翻箱',
 		return_for_repair: '返修',
 		ruin: 'C品销毁',

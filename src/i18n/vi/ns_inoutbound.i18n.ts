@@ -78,6 +78,7 @@ export default {
 		lab: 'Phòng thí nghiệm',
 		normal_export: 'Xuất kho bình thường',
 		normal_import: 'Nhập kho bình thường',
+		recall: 'Thu hồi',
 		recycle: 'Tái chế',
 		return_for_repair: 'Hàng trả về để sửa chữa',
 		ruin: 'Chặt bỏ',

@@ -118,8 +118,8 @@ export const useUpdateStockVariationMutation = () => {
 	const mutationMeta = useMutationMeta([StockTransactionQueryKey.STOCK_TRANSACTION, StockFlow.INBOUND])
 
 	const handler = {
-		[FinishedGoodsStockAction.IMPORT]: FinishedGoodsStockService.stockIn,
-		[FinishedGoodsStockAction.EXPORT]: FinishedGoodsStockService.recallFromStock
+		[FinishedGoodsStockAction.STOCK_IN]: FinishedGoodsStockService.stockIn,
+		[FinishedGoodsStockAction.STOCK_OUT]: FinishedGoodsStockService.recallFromStock
 	}
 
 	return useMutation({
