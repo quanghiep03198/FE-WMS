@@ -13,7 +13,8 @@
 	"plugins": [
 		"prettier-plugin-tailwindcss",
 		"prettier-plugin-organize-imports",
-		"prettier-plugin-tailwindcss-canonical-classes"
+		"prettier-plugin-tailwindcss-canonical-classes",
+		"@ianvs/prettier-plugin-sort-imports"
 	],
 	"tailwindStylesheet": "./src/styles/index.css",
 	"tailwindcssCanonicalStylesheet": "./src/styles/index.css"
