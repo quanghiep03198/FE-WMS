@@ -41,7 +41,7 @@
 		/* Types */
 		"types": ["vite-plugin-pwa", "vite-plugin-pwa/client", "vite-plugin-pwa/pwa-assets", "vitest/globals"]
 	},
-	"include": ["src", "tests"],
+	"include": ["src", "tests", ".agents/skills/shadcn/assets/showcase"],
 	"references": [
 		{
 			"path": "./tsconfig.node.json"

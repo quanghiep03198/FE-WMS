@@ -51,6 +51,6 @@ export default [
 			'no-barrel-files/no-barrel-files': 'warn'
 		},
 		languageOptions: { globals: globals.browser },
-		ignores: ['dist', 'node_modules', 'eslint.config.js']
+		ignores: ['dist', 'node_modules', '.agents', 'eslint.config.js']
 	}
 ]
