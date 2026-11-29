@@ -1,4 +1,3 @@
-import env from '@common/utils/env'
 import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
 import type { Table } from '@tanstack/react-table'
@@ -45,7 +44,7 @@ export const DataTableBody: React.FC<TableBodyProps> = ({
 		enabled: shouldEnableVirtualizer,
 		measureElement: undefined, // Disable auto measurement
 		initialRect: containerRef?.current?.getBoundingClientRect?.(),
-		debug: env<RuntimeEnvironment>('VITE_NODE_ENV') === 'development'
+		debug: import.meta.env.DEV
 	})
 
 	const { before, after } = useVirtualScrollPadding<HTMLDivElement, HTMLTableRowElement>(virtualizer)

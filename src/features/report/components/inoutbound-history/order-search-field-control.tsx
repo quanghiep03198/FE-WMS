@@ -4,12 +4,12 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { FormControl, FormField, FormItem } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import { CheckIcon } from '@radix-ui/react-icons'
 import { capitalize } from 'lodash-es'
+import { LoaderCircle, Search } from 'lucide-react'
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -90,7 +90,7 @@ export function OrderSearchFieldControl() {
 									<PopoverTrigger
 										className='focus-within:border-primary aria-invalid:border-destructive aria-invalid:focus-within:border-destructive relative flex h-10 w-full flex-1 items-center rounded-lg border px-3 py-1 transition-colors duration-200'
 										onClick={(e) => e.preventDefault()}>
-										<Icon className={cn('stroke-muted-foreground')} name='Search' size={20} />
+										<Search className={cn('stroke-muted-foreground')} size={20} />
 										<Input
 											aria-invalid={!!getFieldState('order').error}
 											autoComplete='off'
@@ -114,9 +114,9 @@ export function OrderSearchFieldControl() {
 											onKeyDown={handleKeyDown}
 										/>
 										{isLoading && (
-											<Icon
+											<LoaderCircle
 												className={cn('stroke-muted-foreground animate-spin')}
-												name='LoaderCircle'
+
 												size={18}
 											/>
 										)}

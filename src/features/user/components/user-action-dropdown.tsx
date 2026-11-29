@@ -7,10 +7,10 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import type { IUser } from '@features/auth/types'
 import type { CellContext } from '@tanstack/react-table'
 import { pick } from 'lodash-es'
+import { Ellipsis, LoaderCircle } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePageContext } from '../contexts'
@@ -28,7 +28,7 @@ const UserActionDropdown: React.FC<CellContext<IUser, unknown>> = ({ row }) => {
 		<>
 			<DropdownMenu open={open || isPending} onOpenChange={setOpen}>
 				<DropdownMenuTrigger className='text-muted-foreground hover:text-foreground transition-colors duration-200 ease-in-out'>
-					<Icon name='Ellipsis' />
+					<Ellipsis />
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align='start' side='left'>
 					<DropdownMenuGroup>
@@ -68,7 +68,7 @@ const UserActionDropdown: React.FC<CellContext<IUser, unknown>> = ({ row }) => {
 									deleted: !row.original.deleted
 								})
 							}}>
-							{isPending && <Icon className='animate-spin' name='LoaderCircle' />}
+							{isPending && <LoaderCircle className='animate-spin' />}
 							{!row.original.deleted ? t('ns_common:actions.deactivate') : t('ns_common:actions.activate')}
 						</DropdownMenuItem>
 					</DropdownMenuGroup>

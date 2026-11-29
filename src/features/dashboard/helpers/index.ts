@@ -1,7 +1,7 @@
 import formatIntlNumber from '@common/utils/format-intl-number'
-import type { IconProps } from '@components/ui/icon'
 import type { ResourceKeys } from 'i18next'
 import { isNil } from 'lodash-es'
+import { TrendingDown, TrendingUp, type LucideIcon } from 'lucide-react'
 
 /**
  * Gets detailed change description with quantity for i18n
@@ -75,8 +75,8 @@ export function getTrendDescription(percent: number | null): string {
  * @param percentageChange - The percentage change value
  * @returns Icon name for trending direction
  */
-export function getTrendingIcon(percentageChange: number | null): IconProps['name'] {
-	return isNil(percentageChange) || percentageChange < 0 ? 'TrendingDown' : 'TrendingUp'
+export function getTrendingIcon(percentageChange: number | null): LucideIcon {
+	return isNil(percentageChange) || percentageChange < 0 ? TrendingDown : TrendingUp
 }
 
 /**

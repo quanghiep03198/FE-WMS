@@ -1,8 +1,8 @@
 import { Div } from '@components/customs/div'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import useQueryParams from '@hooks/use-query-params'
+import { Search } from 'lucide-react'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -37,7 +37,7 @@ const SearchForm: React.FC = () => {
 				<Div className='flex items-center gap-x-2'>
 					<OrderSearchFieldControl />
 					<Button className='hidden' id='search-po-button' type='submit'>
-						<Icon name='Search' />
+						<Search />
 						{t('ns_common:actions.search')}
 					</Button>
 				</Div>

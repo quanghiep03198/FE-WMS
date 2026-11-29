@@ -1,7 +1,7 @@
 import type { ButtonProps } from '@components/ui/button'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useFullscreen } from 'ahooks'
+import { Fullscreen } from 'lucide-react'
 import React from 'react'
 
 const FullScreenToggler: React.FC<ButtonProps> = (props) => {
@@ -16,7 +16,7 @@ const FullScreenToggler: React.FC<ButtonProps> = (props) => {
 				enterFullscreen()
 			}}
 			{...props}>
-			<Icon name='Fullscreen' />
+			<Fullscreen />
 		</Button>
 	)
 }

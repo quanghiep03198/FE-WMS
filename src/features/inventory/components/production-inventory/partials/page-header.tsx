@@ -1,6 +1,6 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
+import { PackageSearch } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 const PageHeader: React.FC = () => {
@@ -9,7 +9,7 @@ const PageHeader: React.FC = () => {
 	return (
 		<Div className='flex flex-col items-center gap-y-2'>
 			<Div className='mb-2'>
-				<Icon name='PackageSearch' size={52} strokeWidth={1} />
+				<PackageSearch size={52} strokeWidth={1} />
 			</Div>
 			<Typography className='text-center capitalize' variant='h4'>
 				{t('ns_inoutbound:titles.production_inventory_summary')}

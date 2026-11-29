@@ -4,13 +4,13 @@ import { Div } from '@components/customs/div'
 import { NestedCell, NestedCellHead, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
 import { Badge } from '@components/ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@components/ui/dialog'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { IInboundHistory } from '@features/report/types'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { useResetState } from 'ahooks'
 import { format } from 'date-fns'
 import { capitalize, isNil, sortBy } from 'lodash-es'
+import { CircleCheckBig, LoaderCircle, SquareArrowOutUpRight, X } from 'lucide-react'
 import { Fragment, useId, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -96,7 +96,7 @@ const InboundHistoryTable: React.FC = () => {
 	if (isLoading)
 		return (
 			<Div className='text-muted-foreground grid h-20 w-full place-items-center text-center'>
-				<Icon className='animate-spin' name='LoaderCircle' />
+				<LoaderCircle className='animate-spin' />
 			</Div>
 		)
 
@@ -180,9 +180,9 @@ const InboundHistoryTable: React.FC = () => {
 														setSelectedRow(item)
 													}}>
 													{item.date}
-													<Icon
+													<SquareArrowOutUpRight
 														className='opacity-0 transition-opacity duration-200 group-hover/cell:opacity-100'
-														name='SquareArrowOutUpRight'
+
 														size={14}
 													/>
 												</label>
@@ -359,11 +359,17 @@ const InboundHistoryTable: React.FC = () => {
 														className='sticky left-0 z-10 w-fit'
 														style={{ boxShadow: '1px 0px hsl(var(--border))' }}>
 														<Badge variant='outline'>
-															<Icon
-																name={tx.voided ? 'X' : 'CircleCheckBig'}
-																size={14}
-																stroke={tx.voided ? 'var(--destructive)' : 'var(--success)'}
-															/>
+															{tx.voided ? (
+																<X
+																	size={14}
+																	stroke={tx.voided ? 'var(--destructive)' : 'var(--success)'}
+																/>
+															) : (
+																<CircleCheckBig
+																	size={14}
+																	stroke={tx.voided ? 'var(--destructive)' : 'var(--success)'}
+																/>
+															)}
 															{tx.voided
 																? t('ns_common:status.voided')
 																: t('ns_common:status.confirmed')}

@@ -2,6 +2,7 @@
 
 import { cn } from '@common/utils/cn'
 import { useUpdate } from 'ahooks'
+import { Columns2, Undo2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Tooltip } from '../../../customs/tooltip'
 import { buttonVariants } from '../../../ui/button'
@@ -14,7 +15,6 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger
 } from '../../../ui/dropdown-menu'
-import { Icon } from '../../../ui/icon'
 import { useTableContext } from '../context/table.context'
 
 export const TableViewOptions: React.FC = () => {
@@ -26,7 +26,7 @@ export const TableViewOptions: React.FC = () => {
 		<DropdownMenu>
 			<Tooltip message='Columns' triggerProps={{ asChild: true }}>
 				<DropdownMenuTrigger className={cn(buttonVariants({ variant: 'outline', size: 'icon' }))}>
-					<Icon name='Columns2' />
+					<Columns2 />
 				</DropdownMenuTrigger>
 			</Tooltip>
 			<DropdownMenuContent align='end' className='w-56'>
@@ -56,7 +56,7 @@ export const TableViewOptions: React.FC = () => {
 						table.resetColumnVisibility()
 						rerender()
 					}}>
-					<Icon name='Undo2' />
+					<Undo2 />
 					{t('ns_common:actions.reset')}
 				</DropdownMenuItem>
 			</DropdownMenuContent>

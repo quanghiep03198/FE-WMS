@@ -3,10 +3,10 @@ import { Typography } from '@components/customs/typography'
 import { InputFieldControl } from '@components/forms/input'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { useUpdateProfileMutation } from '@features/auth/hooks/use-profile-request'
 import { zodResolver } from '@hookform/resolvers/zod'
 import useAuth from '@hooks/use-auth'
+import { LoaderCircle } from 'lucide-react'
 import React from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -43,7 +43,7 @@ const ProfileForm: React.FC = () => {
 						<InputFieldControl label={t('ns_auth:profile.email')} name='email' />
 						<InputFieldControl disabled label={t('ns_auth:fields.employee_code')} name='employee_code' />
 						<Button disabled={isPending}>
-							{isPending && <Icon className='animate-spin' name='LoaderCircle' />}{' '}
+							{isPending && <LoaderCircle className='animate-spin' />}{' '}
 							{isError ? t('ns_common:actions.retry') : t('ns_auth:profile.save_changes')}
 						</Button>
 					</Div>

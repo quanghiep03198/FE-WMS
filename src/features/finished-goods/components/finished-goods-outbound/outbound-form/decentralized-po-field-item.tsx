@@ -4,9 +4,9 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { InputFieldControl } from '@components/forms/input'
 import { SelectFieldControl } from '@components/forms/select'
-import { Icon } from '@components/ui/icon'
 import { defaultAnimateLayoutChanges, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import { GripVertical, X } from 'lucide-react'
 import { use } from 'react'
 import type { UseFieldArrayRemove } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
@@ -52,7 +52,7 @@ const DroppableFieldItem: React.FC<{
 						e.stopPropagation()
 						onRemove(index)
 					}}>
-					<Icon name='GripVertical' size={14} />
+					<GripVertical size={14} />
 				</button>
 				<Div className='flex-1'>
 					<SelectFieldControl
@@ -83,7 +83,7 @@ const DroppableFieldItem: React.FC<{
 					className='text-muted-foreground hover:text-destructive inline-flex h-9 basis-4 items-center justify-center transition-colors duration-200'
 					type='button'
 					onClick={() => onRemove(index)}>
-					<Icon name='X' size={14} strokeWidth={3} />
+					<X size={14} strokeWidth={3} />
 				</button>
 			</Div>
 		</Div>

@@ -1,4 +1,5 @@
 import { cn } from '@common/utils/cn'
+import { AlignCenter, AlignJustify, AlignLeft, AlignRight, type LucideIcon } from 'lucide-react'
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Tooltip } from '../../../../customs/tooltip'
@@ -10,12 +11,10 @@ import {
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger
 } from '../../../../ui/dropdown-menu'
-import type { IconProps } from '../../../../ui/icon'
-import { Icon } from '../../../../ui/icon'
 import { useEditorContext } from '../../context/editor-context'
 
 type AlignmentOption = {
-	icon: IconProps['name']
+	icon: LucideIcon
 	value: 'left' | 'right' | 'center' | 'justify'
 	label: string
 }
@@ -26,22 +25,22 @@ export const AlignmentDropdownMenu: React.FC = () => {
 	const presetAlignments: Array<AlignmentOption> = useMemo(
 		() => [
 			{
-				icon: 'AlignLeft',
+				icon: AlignLeft,
 				value: 'left',
 				label: String(t('ns_common:editor.align_left'))
 			},
 			{
-				icon: 'AlignRight',
+				icon: AlignRight,
 				value: 'right',
 				label: String(t('ns_common:editor.align_right'))
 			},
 			{
-				icon: 'AlignCenter',
+				icon: AlignCenter,
 				value: 'center',
 				label: String(t('ns_common:editor.align_center'))
 			},
 			{
-				icon: 'AlignJustify',
+				icon: AlignJustify,
 				value: 'justify',
 				label: String(t('ns_common:editor.align_justify'))
 			}
@@ -52,28 +51,28 @@ export const AlignmentDropdownMenu: React.FC = () => {
 		switch (true) {
 			case editor.isActive({ textAlign: 'left' }):
 				return {
-					icon: 'AlignLeft',
+					icon: AlignLeft,
 					value: 'left'
 				}
 			case editor.isActive({ textAlign: 'right' }):
 				return {
-					icon: 'AlignRight',
+					icon: AlignRight,
 					value: 'right'
 				}
 			case editor.isActive({ textAlign: 'center' }):
 				return {
-					icon: 'AlignCenter',
+					icon: AlignCenter,
 					value: 'center'
 				}
 			case editor.isActive({ textAlign: 'justify' }):
 				return {
-					icon: 'AlignJustify',
+					icon: AlignJustify,
 					value: 'justify'
 				}
 
 			default:
 				return {
-					icon: 'AlignLeft',
+					icon: AlignLeft,
 					value: 'left'
 				}
 		}
@@ -100,7 +99,10 @@ export const AlignmentDropdownMenu: React.FC = () => {
 				<DropdownMenuTrigger
 					className={buttonVariants({ size: 'icon', className: 'aspect-square size-8!', variant: 'ghost' })}
 					type='button'>
-					<Icon name={alignmentState?.icon} />
+					{(() => {
+						const AlignmentIcon = alignmentState.icon
+						return <AlignmentIcon />
+					})()}
 				</DropdownMenuTrigger>
 			</Tooltip>
 			<DropdownMenuContent>
@@ -111,7 +113,7 @@ export const AlignmentDropdownMenu: React.FC = () => {
 						editor.commands.setTextAlign(value)
 						setAlignmentState(getCurrentAlignment())
 					}}>
-					{presetAlignments.map((option) => (
+					{presetAlignments.map(({ icon: AlignmentIcon, ...option }) => (
 						<Tooltip key={option.value} message={option.label}>
 							<DropdownMenuRadioItem
 								key={option.value}
@@ -119,7 +121,7 @@ export const AlignmentDropdownMenu: React.FC = () => {
 								className={cn('hover:bg-accent hover:text-accent-foreground p-2 [&>span]:hidden', {
 									'bg-secondary': alignmentState?.value === option.value
 								})}>
-								<Icon name={option.icon} size={16} />
+								<AlignmentIcon size={16} />
 							</DropdownMenuRadioItem>
 						</Tooltip>
 					))}

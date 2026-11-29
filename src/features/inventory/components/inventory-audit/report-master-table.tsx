@@ -17,7 +17,6 @@ import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { InventoryService } from '@features/inventory/services/inventory.service'
 import type { IMonthlyInventoryAudit } from '@features/inventory/types'
 import useQueryParams from '@hooks/use-query-params'
@@ -28,6 +27,7 @@ import { useResetState } from 'ahooks'
 import { format } from 'date-fns'
 import { saveAs } from 'file-saver'
 import { pick } from 'lodash-es'
+import { ChevronDown, ChevronRight, Download, ListCollapse, RefreshCcw } from 'lucide-react'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -76,7 +76,7 @@ export const InventoryReportMasterTable: React.FC = () => {
 						<button
 							className='text-muted-foreground hover:text-foreground absolute inset-0 flex h-full w-full items-center justify-center transition-colors duration-200'
 							onClick={() => resetExpanded()}>
-							<Icon name='ListCollapse' size={18} />
+							<ListCollapse size={18} />
 						</button>
 					</Tooltip>
 				),
@@ -88,7 +88,7 @@ export const InventoryReportMasterTable: React.FC = () => {
 					<button
 						className='absolute inset-0 flex h-full w-full items-center justify-center'
 						onClick={() => setExpanded({ [row.original.mo_no]: !row.getIsExpanded() })}>
-						<Icon name={row.getIsExpanded() ? 'ChevronDown' : 'ChevronRight'} />
+						{row.getIsExpanded() ? <ChevronDown /> : <ChevronRight />}
 					</button>
 				)
 			}),
@@ -331,7 +331,7 @@ const DataTableSlotRight = ({ downloadable }: { downloadable: boolean }) => {
 					size='icon'
 					variant='outline'
 					onClick={() => handleDownloadExcel()}>
-					<Icon name='Download' />
+					<Download />
 				</Button>
 			</Tooltip>
 			<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
@@ -344,7 +344,7 @@ const DataTableSlotRight = ({ downloadable }: { downloadable: boolean }) => {
 								query.queryKey.some((queryKey) => queryKey === InventoryAuditQueryKeys.INVENTORY_AUDIT)
 						})
 					}>
-					<Icon name='RefreshCcw' />
+					<RefreshCcw />
 				</Button>
 			</Tooltip>
 		</Fragment>

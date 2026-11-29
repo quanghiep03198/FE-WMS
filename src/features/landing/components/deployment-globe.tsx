@@ -1,7 +1,7 @@
 import { Typewriter } from '@components/customs/type-writter'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon } from '@components/ui/icon'
 import { useInViewport } from 'ahooks'
+import { Globe, MapPin } from 'lucide-react'
 import { useRef } from 'react'
 import { usePageContext } from '../contexts/page-context'
 
@@ -19,7 +19,7 @@ const DeploymentGlobe: React.FC = () => {
 			ref={ref}>
 			<div className='group border-primary/50 bg-background hover:border-primary absolute top-[5%] left-[calc(50%+0.5rem)] z-20 flex w-72 -translate-x-1/2 items-center gap-x-3 rounded-md border px-3 py-2 whitespace-nowrap shadow-2xl transition-colors duration-200 sm:top-0 sm:w-60 sm:gap-2 sm:px-2 sm:py-1'>
 				<div className='inline-flex flex-1 items-center gap-x-2'>
-					<Icon name='Globe' size={18} stroke='var(--muted-foreground)' strokeWidth={1} />
+					<Globe size={18} stroke='var(--muted-foreground)' strokeWidth={1} />
 					<Typewriter
 						className='font-jetbrains text-foreground align-middle text-xs leading-relaxed sm:text-[10px]'
 						playState={inViewport ? 'running' : 'paused'}
@@ -113,12 +113,10 @@ const DeploymentGlobe: React.FC = () => {
 				<HoverCardContent className='bg-background/50 backdrop-blur-sm'>
 					<ul className='space-y-2 text-sm'>
 						<li className='grid grid-cols-[1.5rem_auto] items-start gap-x-2'>
-							<Icon name='MapPin' size={20} /> 1166 Nguyen Binh Khiem, Dong Hai 2 Ward, Hai An District, Hai
-							Phong City
+							<MapPin size={20} /> 1166 Nguyen Binh Khiem, Dong Hai 2 Ward, Hai An District, Hai Phong City
 						</li>
 						<li className='grid grid-cols-[1.5rem_auto] items-start gap-x-2'>
-							<Icon name='MapPin' size={20} /> Nam Am Village, Tam Cuong Commune, Vinh Bao District, Hai Phong
-							City
+							<MapPin size={20} /> Nam Am Village, Tam Cuong Commune, Vinh Bao District, Hai Phong City
 						</li>
 					</ul>
 				</HoverCardContent>
@@ -135,7 +133,7 @@ const DeploymentGlobe: React.FC = () => {
 				<HoverCardContent className='bg-background/50 bg-opacity-50 backdrop-blur-sm'>
 					<ul className='space-y-2 text-sm'>
 						<li className='grid grid-cols-[1.5rem_auto] items-start gap-x-2'>
-							<Icon name='MapPin' size={20} /> KHRU factory, Phnomphenh, Cambodia
+							<MapPin size={20} /> KHRU factory, Phnomphenh, Cambodia
 						</li>
 					</ul>
 				</HoverCardContent>

@@ -1,10 +1,10 @@
 import { UserRole } from '@common/constants/enums'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import type { IStorageLocation } from '@features/warehouse/types'
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import type { Row } from '@tanstack/react-table'
+import { Lock, Pencil, Trash2 } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -29,7 +29,7 @@ const StorageRowActions: React.FC<WarehouseRowActionsProps> = (props) => {
 					mode='fallback'
 					fallbackComponent={
 						<DropdownMenuItem disabled className='flex items-center gap-x-3'>
-							<Icon name='Lock' />
+							<Lock />
 							{t('ns_common:actions.update')}
 						</DropdownMenuItem>
 					}>
@@ -38,7 +38,7 @@ const StorageRowActions: React.FC<WarehouseRowActionsProps> = (props) => {
 						onClick={() => {
 							if (props.onEdit && typeof props.onEdit === 'function') props.onEdit()
 						}}>
-						<Icon name='Pencil' />
+						<Pencil />
 						{t('ns_common:actions.update')}
 					</DropdownMenuItem>
 				</RoleBaseAccessControl>
@@ -47,7 +47,7 @@ const StorageRowActions: React.FC<WarehouseRowActionsProps> = (props) => {
 					mode='fallback'
 					fallbackComponent={
 						<DropdownMenuItem disabled className='flex items-center gap-x-3'>
-							<Icon name='Lock' />
+							<Lock />
 							{t('ns_common:actions.delete')}
 						</DropdownMenuItem>
 					}>
@@ -56,7 +56,7 @@ const StorageRowActions: React.FC<WarehouseRowActionsProps> = (props) => {
 						onClick={() => {
 							if (props.onDelete && typeof props.onDelete === 'function') props.onDelete()
 						}}>
-						<Icon name='Trash2' />
+						<Trash2 />
 						{t('ns_common:actions.delete')}
 					</DropdownMenuItem>
 				</RoleBaseAccessControl>

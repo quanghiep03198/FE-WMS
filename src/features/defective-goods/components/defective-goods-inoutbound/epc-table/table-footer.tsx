@@ -4,11 +4,11 @@ import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { useGetCanInoutboundEpcQuery } from '@features/defective-goods/hooks/use-defective-goods-request'
 import { useFilterQuery } from '@features/defective-goods/hooks/use-filter-query'
 import { omit } from 'lodash-es'
+import { FunnelX, LoaderCircle, RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import InoutboundStrategySelect from '../inoutbound-controller/inoutbound-strategy-select'
@@ -39,14 +39,14 @@ const DataTableFooter: React.FC<TableFooterProps> = ({ onResetColumnFilter }) =>
 			</Div>
 			<Separator className='mx-2 h-6 w-0.5 @6xl:hidden' />
 			<Button disabled={isLoading} variant='outline' onClick={() => refetch()}>
-				{isLoading ? <Icon className='animate-spin' name='LoaderCircle' /> : <Icon name='RefreshCcw' />}
+				{isLoading ? <LoaderCircle className='animate-spin' /> : <RefreshCcw />}
 				{t('ns_common:actions.reload')}
 			</Button>
 			<Button
 				disabled={Object.keys(omit(searchParams, ['action', 'take'])).length === 0}
 				variant='destructive'
 				onClick={handleClearFilters}>
-				<Icon name='FunnelX' /> {t('ns_common:actions.clear_filter')}
+				<FunnelX /> {t('ns_common:actions.clear_filter')}
 			</Button>
 			<Typography className='ml-auto text-right font-medium' role='cell'>
 				{`${t('ns_common:common_fields.total')}: ${formatIntlNumber(data?.totalDocs ?? 0)}`}

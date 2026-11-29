@@ -1,10 +1,10 @@
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { IPurchaseOrder } from '@features/order/types'
 import { sortBy } from 'lodash-es'
+import { LoaderCircle } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -72,7 +72,7 @@ const DataSection: React.FC = () => {
 	if (isLoading)
 		return (
 			<Div className='mx-auto flex h-80 max-w-4xl items-center justify-center gap-x-2'>
-				<Icon className='animate-spin' name='LoaderCircle' />
+				<LoaderCircle className='animate-spin' />
 				<Typography variant='small'>{t('ns_common:status.loading')}</Typography>
 			</Div>
 		)

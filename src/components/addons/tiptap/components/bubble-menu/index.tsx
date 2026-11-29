@@ -3,14 +3,13 @@ import { Tooltip } from '@components/customs/tooltip'
 import { InputFieldControl } from '@components/forms/input'
 import { Button, buttonVariants } from '@components/ui/button'
 import { Form } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
-import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
-
 import { zodResolver } from '@hookform/resolvers/zod'
+import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
 import type { Editor } from '@tiptap/react'
 import { BubbleMenu as TiptapBubbleMenu } from '@tiptap/react/menus'
+import { Copy, Globe, Pencil, Unlink } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -56,7 +55,7 @@ const BubbleMenu: React.FC<{ editor: Editor }> = ({ editor }) => {
 			shouldShow={(props) => props.editor.isActive('link')}
 			style={{ zIndex: 10, transitionDuration: '200ms' }}>
 			<Div className='flex items-center gap-x-2 px-2'>
-				<Icon className='text-muted-foreground basis-8' name='Globe' />
+				<Globe className='text-muted-foreground basis-8' />
 				<a
 					className='line-clamp-1 flex-1 text-xs'
 					href={editor.getAttributes('link').href}
@@ -72,7 +71,7 @@ const BubbleMenu: React.FC<{ editor: Editor }> = ({ editor }) => {
 						<PopoverTrigger
 							className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'h-8 w-8' })}
 							type='button'>
-							<Icon name='Pencil' />
+							<Pencil />
 						</PopoverTrigger>
 					</Tooltip>
 					<PopoverContent
@@ -104,7 +103,7 @@ const BubbleMenu: React.FC<{ editor: Editor }> = ({ editor }) => {
 						type='button'
 						variant='ghost'
 						onClick={handleCopyLinkToClipboard}>
-						<Icon name='Copy' />
+						<Copy />
 					</Button>
 				</Tooltip>
 				<Tooltip message='Unlink' triggerProps={{ asChild: true }}>
@@ -114,7 +113,7 @@ const BubbleMenu: React.FC<{ editor: Editor }> = ({ editor }) => {
 						type='button'
 						variant='ghost'
 						onClick={() => editor.commands.unsetLink()}>
-						<Icon name='Unlink' />
+						<Unlink />
 					</Button>
 				</Tooltip>
 			</Div>

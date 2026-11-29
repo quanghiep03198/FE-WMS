@@ -2,6 +2,7 @@ import { Combobox } from '@components/ui/combobox'
 import type { Column } from '@tanstack/react-table'
 import { useUpdate } from 'ahooks'
 import { pick } from 'lodash-es'
+import { Minus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { DateRange } from 'react-day-picker'
 import { useTranslation } from 'react-i18next'
@@ -10,7 +11,6 @@ import { DebouncedInput } from '../../../customs/debounced-input'
 import { Div } from '../../../customs/div'
 import { DropdownSelect } from '../../../customs/dropdown-select'
 import { DateRangePicker } from '../../../ui/date-range-picker'
-import { Icon } from '../../../ui/icon'
 import { DEFAULT_ESTIMATE_SIZE } from '../constants'
 import { useTableContext } from '../context/table.context'
 import MultiSelectColumnFilter from './multi-select-column-filter'
@@ -59,7 +59,7 @@ export function TableColumnFilter<TData, TValue>({ column }: ColumnFilterProps<T
 	if (!column.columnDef.enableColumnFilter)
 		return (
 			<Div className='text-muted-foreground/50 flex h-full items-center justify-center px-2 text-xs font-medium select-none'>
-				<Icon name='Minus' />
+				<Minus />
 			</Div>
 		)
 

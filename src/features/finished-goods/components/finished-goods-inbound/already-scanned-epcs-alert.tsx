@@ -13,7 +13,6 @@ import {
 } from '@components/ui/alert-dialog'
 import { Button } from '@components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@components/ui/dialog'
-import { Icon } from '@components/ui/icon'
 import type { DeleteScannedEpcsFormValues } from '@features/finished-goods/schemas/delete-epc.schema'
 import { useEffectOnce } from '@hooks/use-effect-once'
 import { useSocketContext } from '@stores/socket.store'
@@ -21,6 +20,7 @@ import { createColumnHelper } from '@tanstack/react-table'
 import { useMemoizedFn, useUpdateEffect } from 'ahooks'
 import { format } from 'date-fns'
 import { uniqBy } from 'lodash-es'
+import { Trash2 } from 'lucide-react'
 import React, { Fragment, useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePageContext } from '../../contexts/finished-goods-inbound/page-context'
@@ -111,7 +111,7 @@ const AlreadyScannedEpcsAlert: React.FC = () => {
 						className='hover:text-destructive w-full'
 						data-pending={isPending}
 						onClick={() => handleDeleteEpcs(row.original.epc)}>
-						<Icon name='Trash2' />
+						<Trash2 />
 					</GhostButton>
 				)
 			})
@@ -168,7 +168,7 @@ const AlreadyScannedEpcsAlert: React.FC = () => {
 						<Button
 							variant='destructive'
 							onClick={() => handleDeleteEpcs(duplicatedEpcs.map((item) => item.epc))}>
-							<Icon name='Trash2' />
+							<Trash2 />
 							{t('ns_common:actions.delete_all')}
 						</Button>
 					</DialogHeader>

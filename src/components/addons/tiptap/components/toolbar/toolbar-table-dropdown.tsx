@@ -16,8 +16,8 @@ import {
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
 import { Form } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { CirclePlus, Plus, Table, Trash2 } from 'lucide-react'
 import React from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -58,7 +58,7 @@ const TableDropdownMenu: React.FC = () => {
 				<DropdownMenuTrigger
 					className={buttonVariants({ size: 'icon', className: 'size-8', variant: 'ghost' })}
 					type='button'>
-					<Icon name='Table' />
+					<Table />
 				</DropdownMenuTrigger>
 			</Tooltip>
 			<DropdownMenuContent align='end'>
@@ -90,7 +90,7 @@ const TableDropdownMenu: React.FC = () => {
 											type='number'
 										/>
 										<Button className='gap-x-2' size='sm' type='submit'>
-											<Icon name='CirclePlus' /> {t('ns_common:editor.insert_table')}
+											<CirclePlus /> {t('ns_common:editor.insert_table')}
 										</Button>
 									</form>
 								</Form>
@@ -101,34 +101,34 @@ const TableDropdownMenu: React.FC = () => {
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
 					<DropdownMenuItem className='gap-x-2' onClick={() => editor.chain().focus().addRowBefore().run()}>
-						<Icon name='Plus' />
+						<Plus />
 						{t('ns_common:editor.insert_row_below')}
 					</DropdownMenuItem>
 					<DropdownMenuItem className='gap-x-2' onClick={() => editor.chain().focus().addRowBefore().run()}>
-						<Icon name='Plus' />
+						<Plus />
 						{t('ns_common:editor.insert_row_above')}
 					</DropdownMenuItem>
 					<DropdownMenuItem className='gap-x-2' onClick={() => editor.chain().focus().addColumnBefore().run()}>
-						<Icon name='Plus' />
+						<Plus />
 						{t('ns_common:editor.insert_column_left')}
 					</DropdownMenuItem>
 					<DropdownMenuItem className='gap-x-2' onClick={() => editor.chain().focus().addColumnAfter().run()}>
-						<Icon name='Plus' />
+						<Plus />
 						{t('ns_common:editor.insert_column_right')}
 					</DropdownMenuItem>
 				</DropdownMenuGroup>
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
 					<DropdownMenuItem className='gap-x-2' onClick={() => editor.chain().focus().deleteRow().run()}>
-						<Icon name='Trash2' />
+						<Trash2 />
 						{t('ns_common:editor.delete_row')}
 					</DropdownMenuItem>
 					<DropdownMenuItem className='gap-x-2' onClick={() => editor.chain().focus().deleteColumn().run()}>
-						<Icon name='Trash2' />
+						<Trash2 />
 						{t('ns_common:editor.delete_column')}
 					</DropdownMenuItem>
 					<DropdownMenuItem className='gap-x-2' onClick={() => editor.chain().focus().deleteTable().run()}>
-						<Icon name='Trash2' />
+						<Trash2 />
 						{t('ns_common:editor.delete_table')}
 					</DropdownMenuItem>
 				</DropdownMenuGroup>

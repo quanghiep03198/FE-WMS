@@ -4,7 +4,6 @@ import { DatePickerFieldControl } from '@components/forms/date-picker'
 import { GhostButton } from '@components/shared/ghost-button'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
@@ -15,6 +14,7 @@ import { PopoverClose } from '@radix-ui/react-popover'
 import { useDebounceEffect, useResetState, useSize } from 'ahooks'
 import { format, isAfter } from 'date-fns'
 import { isEmpty, isNil, pickBy } from 'lodash-es'
+import { ListFilter, Search, Undo2, X } from 'lucide-react'
 import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -94,7 +94,7 @@ const SearchBox: React.FC = () => {
 
 	return (
 		<Div className='flex h-full w-full items-center space-x-2' ref={ref}>
-			<Icon className='basis-6' name='Search' />
+			<Search className='basis-6' />
 			<Input
 				className='border-none px-0 shadow-none'
 				placeholder={t('ns_rfid:placeholders.search_epc')}
@@ -111,7 +111,7 @@ const SearchBox: React.FC = () => {
 					isFilterDirty ? 'animate-in fade-in-0' : 'animate-out fade-out-0 hidden'
 				)}
 				onClick={handleResetAllSearchTerms}>
-				<Icon name='X' />
+				<X />
 			</GhostButton>
 			<Separator
 				orientation='vertical'
@@ -123,7 +123,7 @@ const SearchBox: React.FC = () => {
 
 			<Popover>
 				<PopoverTrigger className='text-muted-foreground aria-expanded:text-active hover:text-foreground aria-expanded:hover:text-active aspect-square transition-colors duration-200'>
-					<Icon name='ListFilter' />
+					<ListFilter />
 				</PopoverTrigger>
 				<PopoverContent
 					align='end'
@@ -132,7 +132,7 @@ const SearchBox: React.FC = () => {
 					sideOffset={20}
 					style={{ width: size?.width ?? 0 + 16 }}>
 					<PopoverClose className='text-muted-foreground hover:text-foreground absolute top-4 right-4 transition-colors duration-200'>
-						<Icon name='X' />
+						<X />
 					</PopoverClose>
 					<FormProvider {...form}>
 						<form
@@ -165,7 +165,7 @@ const SearchBox: React.FC = () => {
 							</fieldset>
 							<fieldset className='flex items-center justify-end gap-x-2'>
 								<Button size='sm' type='submit'>
-									<Icon name='Search' />
+									<Search />
 									{t('ns_common:actions.search')}
 								</Button>
 								<Button
@@ -178,7 +178,7 @@ const SearchBox: React.FC = () => {
 										setSearchTerms(DEFAULT_SEARCH_TERMS)
 										setParams({ page: 1 })
 									}}>
-									<Icon name='Undo2' />
+									<Undo2 />
 									{t('ns_common:actions.reset')}
 								</Button>
 							</fieldset>

@@ -4,12 +4,12 @@ import { DebouncedInput } from '@components/customs/debounced-input'
 import { Div } from '@components/customs/div'
 import { PageDescription, PageHeader, PageSeparator, PageTitle, PageWrapper } from '@components/shared/page'
 import { Badge } from '@components/ui/badge'
-import { Icon } from '@components/ui/icon'
 import type { NavigationConfig } from '@configs/navigation.config'
 import { navigationConfig } from '@configs/navigation.config'
 import { createLazyFileRoute } from '@tanstack/react-router'
 import type { Table } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
+import { Search } from 'lucide-react'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -20,7 +20,7 @@ export const Route = createLazyFileRoute('/(features)/preferences/_layout/keybin
 })
 
 function KeybindingsPage() {
-	const { t } = useTranslation<'ns_common', undefined>('ns_common')
+	const { t } = useTranslation()
 
 	const navigationCommands = Object.values(navigationConfig)
 		.flat()
@@ -30,23 +30,23 @@ function KeybindingsPage() {
 			title: t(item.title, { defaultValue: item.title }),
 			keybinding: String(item.keybinding).split('.').join(' + ')
 		}))
-		.concat() as CommandList
+		.concat() as unknown as CommandList
 
 	const extendedCommands = [
 		{
-			title: t('actions.search', { defaultValue: null }),
+			title: t('ns_common:actions.search', { defaultValue: null }),
 			keybinding: 'ctrl + k'
 		},
 		{
-			title: t('actions.toggle_theme', { defaultValue: null }),
+			title: t('ns_common:actions.toggle_theme', { defaultValue: null }),
 			keybinding: 'ctrl + alt + t'
 		},
 		{
-			title: t('actions.toggle_sidebar', { defaultValue: null }),
+			title: t('ns_common:actions.toggle_sidebar', { defaultValue: null }),
 			keybinding: 'ctrl + b'
 		},
 		{
-			title: t('actions.logout', { defaultValue: null }),
+			title: t('ns_common:actions.logout', { defaultValue: null }),
 			keybinding: 'ctrl + q'
 		}
 	].map((item, index) => ({
@@ -109,7 +109,7 @@ function KeybindingsPage() {
 						override: true,
 						render: ({ table }: { table: Table<Pick<NavigationConfig, 'title' | 'keybinding'>> }) => (
 							<Div className='flex h-10 w-1/3 items-center gap-x-2 self-end overflow-hidden rounded-md border px-4 py-2'>
-								<Icon name='Search' />
+								<Search />
 								<DebouncedInput
 									className='p-0'
 									placeholder={t('ns_common:actions.search') + '...'}

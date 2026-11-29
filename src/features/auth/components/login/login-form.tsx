@@ -5,7 +5,6 @@ import { InputFieldControl } from '@components/forms/input'
 import { Button } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
 import { FormItem, FormLabel, Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Label } from '@components/ui/label'
 import { AuthQueryKeys } from '@features/auth/hooks/use-profile-request'
@@ -15,6 +14,7 @@ import useAuth from '@hooks/use-auth'
 import { useMutation } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useLocalStorageState } from 'ahooks'
+import { LoaderCircle, LogIn } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -147,11 +147,11 @@ const LoginForm: React.FC<LoginFormProps> = ({
 					</Button>
 				</Div>
 				<Button className='w-full gap-x-2' disabled={isPending} size='lg' type='submit'>
-					<Icon
-						aria-busy={isPending}
-						className='aria-busy:animate-spin'
-						name={isPending ? 'LoaderCircle' : 'LogIn'}
-					/>
+					{isPending ? (
+						<LoaderCircle aria-busy={isPending} className='aria-busy:animate-spin' />
+					) : (
+						<LogIn aria-busy={isPending} className='aria-busy:animate-spin' />
+					)}
 					{t('ns_common:actions.login')}
 				</Button>
 			</Form>

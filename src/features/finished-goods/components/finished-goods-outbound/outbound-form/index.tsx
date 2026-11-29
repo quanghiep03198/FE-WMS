@@ -1,9 +1,8 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon } from '@components/ui/icon'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@components/ui/tabs'
-
+import { Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import CentralizedPoOutboundForm from './centralized-po-form'
 import DecentralizedPoOutboundForm from './decentralized-po-form'
@@ -27,7 +26,7 @@ const OutboundForm: React.FC = () => {
 					</HoverCardTrigger>
 					<HoverCardContent align='start' className='w-64' sideOffset={8}>
 						<Div className='flex justify-between space-x-4'>
-							<Icon className='stroke-active min-w-5' name='Info' size={22} />
+							<Info className='stroke-active min-w-5' size={22} />
 							<Typography as='small' className='flex-1 text-pretty' variant='small'>
 								{t('ns_erp:descriptions.centralized_po')}
 							</Typography>
@@ -42,7 +41,7 @@ const OutboundForm: React.FC = () => {
 					</HoverCardTrigger>
 					<HoverCardContent align='end' className='w-64' sideOffset={8}>
 						<Div className='flex justify-between space-x-4'>
-							<Icon className='stroke-active min-w-5' name='Info' size={22} />
+							<Info className='stroke-active min-w-5' size={22} />
 							<Typography as='small' className='flex-1 text-pretty' variant='small'>
 								{t('ns_erp:descriptions.decentralized_po')}
 							</Typography>

@@ -5,9 +5,8 @@
 
 import { Div } from '@components/customs/div'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import type { LucideProps } from 'lucide-react'
-import { EllipsisIcon } from 'lucide-react'
+import { ChevronLeft, ChevronRight, EllipsisIcon } from 'lucide-react'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -241,7 +240,7 @@ const Pagination: React.FC<StorybookPaginationProps> = ({
 					onClick={() => onPageChange?.(currentPage - 1)}
 					onMouseEnter={() => hasPrevPage && handleNavButtonHover(currentPage - 1, 'prev')}
 					onMouseLeave={stopContinuousPrefetch}>
-					<Icon name='ChevronLeft' />
+					<ChevronLeft />
 					{t('ns_common:pagination.previous_page')}
 				</Button>
 				<Button
@@ -290,7 +289,7 @@ const Pagination: React.FC<StorybookPaginationProps> = ({
 					onMouseEnter={() => hasNextPage && handleNavButtonHover(nextPage, 'next')}
 					onMouseLeave={stopContinuousPrefetch}>
 					{t('ns_common:pagination.next_page')}
-					<Icon name='ChevronRight' />
+					<ChevronRight />
 				</Button>
 			</Div>
 		</div>

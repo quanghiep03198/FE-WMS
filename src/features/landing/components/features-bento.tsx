@@ -1,9 +1,8 @@
 import { cn } from '@common/utils/cn'
 import RealtimeCursors from '@components/motions/realtime-cursor'
-import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import useTheme from '@hooks/use-theme'
 import { format } from 'date-fns'
+import { Blocks, ChartColumn, Check, Files, ScanBarcode, Warehouse, Workflow, type LucideIcon } from 'lucide-react'
 import {
 	useEffect,
 	useLayoutEffect,
@@ -503,7 +502,7 @@ const AutomationVisual = () => (
 	<div className={FLOW_CLASS} style={vars({ '--n': STEPS.length })}>
 		<div className={FLOW_TRIGGER_CLASS}>
 			<span className={FLOW_GLYPH_CLASS}>
-				<Icon name='Workflow' />
+				<Workflow />
 			</span>
 			<span className={FLOW_COPY_CLASS}>
 				<span className={FLOW_NAME_CLASS}>Warehouse workflow</span>
@@ -522,7 +521,7 @@ const AutomationVisual = () => (
 						<span className={PENDING_CLASS} />
 						<span className={SPINNER_CLASS} />
 						<span className={DONE_CLASS}>
-							<Icon name='Check' size={11} strokeWidth={2.6} />
+							<Check size={11} strokeWidth={2.6} />
 						</span>
 					</span>
 					{step}
@@ -533,11 +532,11 @@ const AutomationVisual = () => (
 	</div>
 )
 
-const APPS: Array<{ icon: IconProps['name']; x: string; y: string }> = [
-	{ icon: 'ScanBarcode', x: '17%', y: '24%' },
-	{ icon: 'Files', x: '83%', y: '24%' },
-	{ icon: 'Warehouse', x: '17%', y: '78%' },
-	{ icon: 'ChartColumn', x: '83%', y: '78%' }
+const APPS: Array<{ icon: LucideIcon; x: string; y: string }> = [
+	{ icon: ScanBarcode, x: '17%', y: '24%' },
+	{ icon: Files, x: '83%', y: '24%' },
+	{ icon: Warehouse, x: '17%', y: '78%' },
+	{ icon: ChartColumn, x: '83%', y: '78%' }
 ]
 
 const IntegrationVisual = () => (
@@ -554,19 +553,19 @@ const IntegrationVisual = () => (
 				style={vars({ '--x': app.x, '--y': app.y, '--i': index })}
 			/>
 		))}
-		{APPS.map((app, index) => (
+		{APPS.map(({ icon: AppIcon, ...app }, index) => (
 			<span
 				className={HUB_NODE_CLASS}
 				key={app.x + app.y}
 				style={vars({ '--x': app.x, '--y': app.y, '--s': '32px', '--i': index + 1 })}>
-				<Icon name={app.icon} strokeWidth={1.5} />
+				<AppIcon strokeWidth={1.5} />
 			</span>
 		))}
 		<span
 			className={cn(HUB_NODE_CLASS, 'group')}
 			data-state='collapsed'
 			style={vars({ '--x': '50%', '--y': '51%', '--s': '44px', '--i': 0 })}>
-			<Icon name='Blocks' />
+			<Blocks />
 		</span>
 	</div>
 )

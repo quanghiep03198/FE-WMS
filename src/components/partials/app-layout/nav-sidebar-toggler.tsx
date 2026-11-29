@@ -1,7 +1,7 @@
 import { Tooltip } from '@components/customs/tooltip'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useSidebar } from '@components/ui/sidebar'
+import { Menu } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -15,7 +15,7 @@ const NavSidebarToggler: React.FC = () => {
 			message={`${t('ns_common:actions.toggle_sidebar')} (ctrl+b)`}
 			triggerProps={{ asChild: true }}>
 			<Button aria-label='Menu' size='icon' variant='ghost' onClick={toggleSidebar}>
-				<Icon name='Menu' />
+				<Menu />
 			</Button>
 		</Tooltip>
 	)

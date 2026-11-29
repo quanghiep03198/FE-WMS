@@ -3,16 +3,15 @@
 import { cn } from '@common/utils/cn'
 import { Tooltip } from '@components/customs/tooltip'
 import { FormControl, FormField, FormItem } from '@components/ui/form'
-import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import type { ResourceKey } from 'i18next'
+import { CircleCheckBig, Loader, Undo2, type LucideIcon } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { TruckloadDeliveryStatus } from '../constants'
 
-type DropdownOption = { label: string; value: TruckloadDeliveryStatus; icon: IconProps['name'] }
+type DropdownOption = { label: string; value: TruckloadDeliveryStatus; icon: LucideIcon }
 
 type StatusFieldControlProps = {
 	name: string
@@ -30,17 +29,17 @@ const StatusFieldControl: React.FC<StatusFieldControlProps> = ({ name, disabled 
 			{
 				label: String(t('ns_common:status.pending')),
 				value: TruckloadDeliveryStatus.PENDING,
-				icon: 'Loader'
+				icon: Loader
 			},
 			{
 				label: String(t('ns_common:status.confirmed')),
 				value: TruckloadDeliveryStatus.CONFIRMED,
-				icon: 'CircleCheckBig'
+				icon: CircleCheckBig
 			},
 			{
 				label: String(t('ns_common:status.request_change')),
 				value: TruckloadDeliveryStatus.REQUEST_CHANGE,
-				icon: 'Undo2'
+				icon: Undo2
 			}
 		],
 		[i18n.language]
@@ -85,11 +84,10 @@ const StatusFieldControl: React.FC<StatusFieldControlProps> = ({ name, disabled 
 							</Tooltip>
 							<SelectContent>
 								{Array.isArray(datalist) && datalist.length > 0 ? (
-									datalist.map((option) => (
+									datalist.map(({ icon: StatusIcon, ...option }) => (
 										<SelectItem key={option.value} value={String(option.value)}>
 											<span className='inline-flex items-center gap-x-2'>
-												<Icon
-													name={option.icon}
+												<StatusIcon
 													className={cn({
 														'stroke-muted-foreground': option.value === TruckloadDeliveryStatus.PENDING,
 														'stroke-success': option.value === TruckloadDeliveryStatus.CONFIRMED,

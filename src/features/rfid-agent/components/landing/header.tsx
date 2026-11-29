@@ -3,7 +3,6 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import {
 	NavigationMenu,
 	NavigationMenuContent,
@@ -16,6 +15,7 @@ import { Separator } from '@components/ui/separator'
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '@components/ui/sheet'
 import useMediaQuery from '@hooks/use-media-query'
 import { Link } from '@tanstack/react-router'
+import { ArrowLeft, Menu, Radio } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
@@ -85,7 +85,7 @@ export const Header: React.FC = () => {
 					<Link to='/'>
 						<NavigationMenuLink
 							className={navigationMenuTriggerStyle({ className: 'gap-x-2 sm:bg-transparent!' })}>
-							<Icon name='ArrowLeft' /> Go back
+							<ArrowLeft /> Go back
 						</NavigationMenuLink>
 					</Link>
 				</NavigationMenuItem>
@@ -102,7 +102,7 @@ export const Header: React.FC = () => {
 												className='from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-6 no-underline outline-none select-none focus:shadow-md'
 												href='/'>
 												{/* <Icons. className="h-6 w-6" /> */}
-												<Icon name='Radio' size={40} strokeWidth={1.5} />
+												<Radio size={40} strokeWidth={1.5} />
 												<div className='mt-4 mb-2 text-lg font-medium'>RFID Agent</div>
 												<p className='text-muted-foreground text-sm leading-tight'>
 													Connect your RFID reader to our web application with ease.
@@ -150,12 +150,12 @@ export const Header: React.FC = () => {
 					<Sheet>
 						<SheetTrigger
 							className={cn(buttonVariants({ variant: 'ghost', size: 'icon', className: 'ml-auto' }))}>
-							<Icon name='Menu' />
+							<Menu />
 						</SheetTrigger>
 						<SheetContent>
 							<SheetHeader>
 								<Link className='flex items-center gap-x-2' to='/rfid-agent'>
-									<Icon name='Radio' size={40} strokeWidth={1.5} />
+									<Radio size={40} strokeWidth={1.5} />
 									<span className='flex flex-col text-left font-bold'>
 										RFID Agent
 										<small className='text-muted-foreground font-normal'>v1.0.0</small>

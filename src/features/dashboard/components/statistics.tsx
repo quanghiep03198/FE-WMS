@@ -3,7 +3,6 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
-import { Icon } from '@components/ui/icon'
 import { Skeleton } from '@components/ui/skeleton'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
@@ -16,12 +15,15 @@ import {
 } from '../helpers'
 import { useGetStatisticsQuery } from '../hooks/use-statistic-request'
 
-const PercentageBadge: React.FC<{ percentage: number | null }> = ({ percentage }) => (
-	<Badge className='gap-x-2' variant='outline'>
-		<Icon name={getTrendingIcon(percentage)} size={12} style={{ color: getIconColor(percentage) }} />
-		{formatPercentageChange(percentage)}
-	</Badge>
-)
+const PercentageBadge: React.FC<{ percentage: number | null }> = ({ percentage }) => {
+	const TrendIcon = getTrendingIcon(percentage)
+	return (
+		<Badge className='gap-x-2' variant='outline'>
+			<TrendIcon size={12} style={{ color: getIconColor(percentage) }} />
+			{formatPercentageChange(percentage)}
+		</Badge>
+	)
+}
 
 const Statistics: React.FC = () => {
 	const { t } = useTranslation()
@@ -54,6 +56,10 @@ const Statistics: React.FC = () => {
 		)
 
 	if (!data) return null
+	const InboundTrendIcon = getTrendingIcon(data.inbound_percentage_change)
+	const OutboundTrendIcon = getTrendingIcon(data.outbound_percentage_change)
+	const InventoryTrendIcon = getTrendingIcon(data.inventory_percentage_change)
+	const TurnoverTrendIcon = getTrendingIcon(data.turnover_percentage_change)
 
 	return (
 		<Div className='grid h-full w-full grid-cols-2 gap-4 @6xl/statistics:grid-cols-4 [&_div[data-slot=card-description]]:capitalize!'>
@@ -69,8 +75,7 @@ const Statistics: React.FC = () => {
 				</CardHeader>
 				<CardFooter className='flex-col items-start gap-1.5 text-sm'>
 					<Typography className='line-clamp-1 flex gap-2 font-medium' variant='small'>
-						{t(...getAnalysisSentence(data?.inbound_percentage_change))}{' '}
-						<Icon name={getTrendingIcon(data?.inbound_percentage_change)} />
+						{t(...getAnalysisSentence(data?.inbound_percentage_change))} <InboundTrendIcon />
 					</Typography>
 					<Typography className='text-muted-foreground lowercase first-letter:uppercase' variant='small'>
 						{t(
@@ -95,8 +100,7 @@ const Statistics: React.FC = () => {
 				</CardHeader>
 				<CardFooter className='flex-col items-start gap-1.5 text-sm'>
 					<Typography className='line-clamp-1 flex gap-2 font-medium' variant='small'>
-						{t(...getAnalysisSentence(data?.outbound_percentage_change))}{' '}
-						<Icon name={getTrendingIcon(data?.outbound_percentage_change)} />
+						{t(...getAnalysisSentence(data?.outbound_percentage_change))} <OutboundTrendIcon />
 					</Typography>
 					<Typography className='text-muted-foreground lowercase first-letter:uppercase' variant='small'>
 						{t(
@@ -122,7 +126,7 @@ const Statistics: React.FC = () => {
 				<CardFooter className='flex-col items-start gap-1.5 text-sm'>
 					<Typography className='line-clamp-1 flex gap-2 font-medium' variant='small'>
 						{t(...getAnalysisSentence(data?.inventory_percentage_change))}
-						<Icon name={getTrendingIcon(data?.inventory_percentage_change)} />
+						<InventoryTrendIcon />
 					</Typography>
 					<Typography className='text-muted-foreground lowercase first-letter:uppercase' variant='small'>
 						{t(
@@ -148,7 +152,7 @@ const Statistics: React.FC = () => {
 				<CardFooter className='flex-col items-start gap-1.5 text-sm'>
 					<Typography className='line-clamp-1 flex gap-2 font-medium' variant='small'>
 						{t(...getAnalysisSentence(data?.turnover_percentage_change))}
-						<Icon name={getTrendingIcon(data?.turnover_percentage_change)} />
+						<TurnoverTrendIcon />
 					</Typography>
 					<Typography className='text-muted-foreground lowercase first-letter:uppercase' variant='small'>
 						{t(

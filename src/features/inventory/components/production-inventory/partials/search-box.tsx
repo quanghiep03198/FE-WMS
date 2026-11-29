@@ -2,12 +2,12 @@ import { Div } from '@components/customs/div'
 import { ComboboxFieldControl } from '@components/forms/combobox'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import useMediaQuery from '@hooks/use-media-query'
 import useQueryParams from '@hooks/use-query-params'
 import { capitalize, isEmpty, uniqBy } from 'lodash-es'
+import { RefreshCcw, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useForm, useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -91,8 +91,7 @@ const SearchBox: React.FC = () => {
 						// disabled={!form.watch('factory_shoes_style') || !form.watch('color_sn')}
 						size={isSmallScreen ? 'icon' : 'default'}
 						type='submit'>
-						<Icon name='Search' size={isSmallScreen ? 18 : 16} />{' '}
-						{!isSmallScreen && t('ns_common:actions.search')}
+						<Search size={isSmallScreen ? 18 : 16} /> {!isSmallScreen && t('ns_common:actions.search')}
 					</Button>
 					<Button
 						// disabled={!form.watch('factory_shoes_style') || !form.watch('color_sn')}
@@ -100,8 +99,7 @@ const SearchBox: React.FC = () => {
 						type='button'
 						variant='outline'
 						onClick={() => refetch()}>
-						<Icon name='RefreshCcw' size={isSmallScreen ? 18 : 16} />{' '}
-						{!isSmallScreen && t('ns_common:actions.reload')}
+						<RefreshCcw size={isSmallScreen ? 18 : 16} /> {!isSmallScreen && t('ns_common:actions.reload')}
 					</Button>
 				</Form>
 			</FormProvider>

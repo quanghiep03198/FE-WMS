@@ -8,7 +8,6 @@ import { SelectFieldControl } from '@components/forms/select'
 import { Button } from '@components/ui/button'
 import { FormControl, FormField, FormItem, FormLabel, FormMessage, Form as FormProvider } from '@components/ui/form'
 import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { useGetAssemblyLineQuery } from '@features/department/hooks/use-department-request'
@@ -20,6 +19,7 @@ import useMediaQuery from '@hooks/use-media-query'
 import { useMemoizedFn } from 'ahooks'
 import type { AxiosError } from 'axios'
 import { HttpStatusCode } from 'axios'
+import { Check, LoaderCircle, TriangleAlert, Undo, X } from 'lucide-react'
 import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Resolver } from 'react-hook-form'
@@ -121,9 +121,9 @@ const InoutboundForm: React.FC = () => {
 		<Fragment>
 			{createPortal(
 				<Alert data-state={isError && error?.status === HttpStatusCode.BadRequest ? 'open' : 'closed'}>
-					<Icon
+					<TriangleAlert
 						className='fill-destructive-foreground stroke-destructive'
-						name='TriangleAlert'
+
 						size={40}
 						strokeWidth={2}
 					/>
@@ -138,7 +138,7 @@ const InoutboundForm: React.FC = () => {
 						message={t('ns_common:actions.dismiss')}
 						triggerProps={{ asChild: true }}>
 						<AlertClose onClick={() => reset()}>
-							<Icon name='X' />
+							<X />
 						</AlertClose>
 					</Tooltip>
 				</Alert>,
@@ -274,11 +274,11 @@ const InoutboundForm: React.FC = () => {
 								disabled={selectedOrder === 'all' || isPending}
 								size={isMobileScreen ? 'lg' : 'default'}
 								type='submit'>
-								<Icon
-									aria-busy={isPending}
-									className='aria-busy:animate-spin'
-									name={isPending ? 'LoaderCircle' : 'Check'}
-								/>
+								{isPending ? (
+									<LoaderCircle aria-busy={isPending} className='aria-busy:animate-spin' />
+								) : (
+									<Check aria-busy={isPending} className='aria-busy:animate-spin' />
+								)}
 								{t('ns_common:actions.save')}
 							</Button>
 							<Button
@@ -287,7 +287,7 @@ const InoutboundForm: React.FC = () => {
 								type='reset'
 								variant='outline'
 								onClick={handleResetForm}>
-								<Icon name='Undo' /> {t('ns_common:actions.reset')}
+								<Undo /> {t('ns_common:actions.reset')}
 							</Button>
 						</Div>
 					</Form>

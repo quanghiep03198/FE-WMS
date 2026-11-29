@@ -1,7 +1,6 @@
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { SheetClose } from '@components/ui/sheet'
-
+import { LoaderCircle } from 'lucide-react'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { StockFlow } from '../../constants/enums'
@@ -25,7 +24,7 @@ const RestorationDataActions: React.FC<RestorationDataActionsProps> = ({ stockFl
 	return (
 		<Fragment>
 			<Button disabled={!selectedItems.length || isPending} size='lg' onClick={() => handleRestoreArchivedEpcs()}>
-				{isPending && <Icon className='animate-spin' name='LoaderCircle' />}
+				{isPending && <LoaderCircle className='animate-spin' />}
 				{isError ? t('ns_common:actions.retry') : t('ns_common:actions.restore')}
 			</Button>
 			<SheetClose asChild>

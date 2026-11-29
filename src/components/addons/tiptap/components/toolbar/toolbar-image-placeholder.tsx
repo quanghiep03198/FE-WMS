@@ -2,7 +2,7 @@ import { cn } from '@common/utils/cn'
 import '@components/addons/tiptap/index'
 import { Tooltip } from '@components/customs/tooltip'
 import { Button, type ButtonProps } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
+import { Image } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useEditorContext } from '../../context/editor-context'
@@ -24,7 +24,7 @@ const ImagePlaceholderToolbar: React.FC<ButtonProps> = ({ className, onClick, ch
 					onClick?.(e)
 				}}
 				{...props}>
-				{children ?? <Icon className='h-4 w-4' name='Image' />}
+				{children ?? <Image className='h-4 w-4' />}
 			</Button>
 		</Tooltip>
 	)

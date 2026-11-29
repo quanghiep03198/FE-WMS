@@ -12,7 +12,6 @@ import { Button } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
 import { Field } from '@components/ui/field'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { useGetManufacturingOrderQuery } from '@features/order/hooks/use-order-request'
 import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
@@ -22,6 +21,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useLocalStorageState, usePrevious, useResetState, useUpdateEffect } from 'ahooks'
 import { isEmpty, isNil } from 'lodash-es'
+import { Check, CircleFadingPlus, LoaderCircle, Lock, Sparkles, TriangleAlert, Undo2, X } from 'lucide-react'
 import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -309,7 +309,7 @@ const DefectiveGoodsForm: React.FC = () => {
 								onClick={() =>
 									toast.warning(t('ns_common:errors.403_notification'), { id: ACTION_RESTRICTED_TOAST_ID })
 								}>
-								<Icon name='Lock' /> {t('ns_common:actions.add')}
+								<Lock /> {t('ns_common:actions.add')}
 							</Button>
 						}>
 						{isNil(formAction) ? (
@@ -323,7 +323,7 @@ const DefectiveGoodsForm: React.FC = () => {
 										(useAvailableTemplate ? DefectDescriptionTemplate[i18n.language] : '')
 									setFormAction(CommonActions.CREATE)
 								}}>
-								<Icon name='CircleFadingPlus' size={18} />
+								<CircleFadingPlus size={18} />
 								{t('ns_common:actions.add')}
 							</Button>
 						) : (
@@ -334,7 +334,7 @@ const DefectiveGoodsForm: React.FC = () => {
 									type='button'
 									variant='destructive'
 									onClick={handleCancel}>
-									<Icon name='X' /> {t('ns_common:actions.cancel')}
+									<X /> {t('ns_common:actions.cancel')}
 								</Button>
 								<Button
 									disabled={isPending}
@@ -342,7 +342,7 @@ const DefectiveGoodsForm: React.FC = () => {
 									type='button'
 									variant='secondary'
 									onClick={() => handleResetForm()}>
-									<Icon name='Undo2' /> {t('ns_common:actions.reset')}
+									<Undo2 /> {t('ns_common:actions.reset')}
 								</Button>
 								<Button
 									disabled={isPending || !editorReady}
@@ -355,11 +355,11 @@ const DefectiveGoodsForm: React.FC = () => {
 												: 'animate-in fade-in-100 slide-in-from-left-2'
 										)
 									)}>
-									<Icon
-										aria-busy={isPending}
-										className='aria-busy:animate-spin'
-										name={isPending ? 'LoaderCircle' : 'Check'}
-									/>{' '}
+									{isPending ? (
+										<LoaderCircle aria-busy={isPending} className='aria-busy:animate-spin' />
+									) : (
+										<Check aria-busy={isPending} className='aria-busy:animate-spin' />
+									)}{' '}
 									{isError ? t('ns_common:actions.retry') : t('ns_common:actions.save')}
 								</Button>
 							</Div>
@@ -504,7 +504,7 @@ const DefectiveGoodsForm: React.FC = () => {
 								<Label
 									className='ml-auto inline-flex items-center justify-end gap-x-2'
 									htmlFor='toggle-use-desc-template'>
-									<Icon name='Sparkles' strokeWidth={1.5} />
+									<Sparkles strokeWidth={1.5} />
 									{t('ns_common:editor.use_available_template')}
 								</Label>
 								<Checkbox
@@ -517,7 +517,7 @@ const DefectiveGoodsForm: React.FC = () => {
 							<Suspense
 								fallback={
 									<Div className='flex justify-center items-center h-56'>
-										<Icon className='animate-spin' name='LoaderCircle' />
+										<LoaderCircle className='animate-spin' />
 									</Div>
 								}>
 								<Editor
@@ -532,7 +532,7 @@ const DefectiveGoodsForm: React.FC = () => {
 									className={cn(
 										'text-destructive inline-flex items-center gap-x-1 text-[0.8rem] font-medium'
 									)}>
-									<Icon name='TriangleAlert' />
+									<TriangleAlert />
 									{t(form.getErrors('defective_description').message)}
 								</Typography>
 							)}

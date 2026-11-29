@@ -6,13 +6,13 @@ import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import { buttonVariants } from '@components/ui/button'
 import { FormControl, FormField, FormItem } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Label } from '@components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
 import useMediaQuery from '@hooks/use-media-query'
 import { capitalize } from 'lodash-es'
+import { BadgeCheck, Check, RefreshCcw, Search, X } from 'lucide-react'
 import React, { useId, useMemo, useRef, useState } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -103,17 +103,13 @@ export function OrderSearchFieldControl() {
 														disabled={!field.value}
 														type='button'
 														onClick={() => setValue('po', '')}>
-														<Icon name='X' />
+														<X />
 													</GhostButton>
 												</Tooltip>
 												<Separator className='h-4 w-0.5' orientation='vertical' />
 												<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 													<GhostButton disabled={isLoading} onClick={() => refetch()}>
-														<Icon
-															aria-busy={isLoading}
-															className='aria-busy:animate-spin'
-															name='RefreshCcw'
-														/>
+														<RefreshCcw aria-busy={isLoading} className='aria-busy:animate-spin' />
 													</GhostButton>
 												</Tooltip>
 											</Div>
@@ -126,7 +122,7 @@ export function OrderSearchFieldControl() {
 														e.stopPropagation()
 														setOpen(false)
 													}}>
-													<Icon name='Search' />
+													<Search />
 													{t('ns_common:actions.search')}
 												</Label>
 											</Div>
@@ -145,10 +141,8 @@ export function OrderSearchFieldControl() {
 													key={item.value.po}
 													onClick={() => setValue('po', item.value.po)}>
 													{item.value.po}
-													{item.value.isCompleted && <Icon name='BadgeCheck' size={18} />}
-													{item.value.po === currentOrderValue && (
-														<Icon className='ml-auto' name='Check' />
-													)}
+													{item.value.isCompleted && <BadgeCheck size={18} />}
+													{item.value.po === currentOrderValue && <Check className='ml-auto' />}
 												</AutoCompleteItem>
 											)
 										})

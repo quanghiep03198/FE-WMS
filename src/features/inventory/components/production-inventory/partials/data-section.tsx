@@ -1,8 +1,8 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
 import useQueryParams from '@hooks/use-query-params'
 import { isEmpty } from 'lodash-es'
+import { LoaderCircle } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import SizeTable from '../../../../../components/shared/size-table'
@@ -30,7 +30,7 @@ const DataSection: React.FC = () => {
 	if (isLoading)
 		return (
 			<Div className='flex h-48 items-center justify-center gap-x-2'>
-				<Icon className='inline-block animate-spin' name='LoaderCircle' size={20} />
+				<LoaderCircle className='inline-block animate-spin' size={20} />
 				<Typography color='muted' variant='small'>
 					{t('ns_common:status.loading')}
 				</Typography>

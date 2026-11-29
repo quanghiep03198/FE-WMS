@@ -9,7 +9,6 @@ import { Json } from '@common/utils/json'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Button, buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { AppConfigs } from '@configs/app.config'
 import { AuthService } from '@features/auth/services/auth.service'
@@ -37,6 +36,18 @@ import {
 } from 'ahooks'
 import { HttpStatusCode } from 'axios'
 import { isEqualWith, uniqBy } from 'lodash-es'
+import {
+	Archive,
+	ArrowUpRight,
+	ChevronDown,
+	ChevronUp,
+	ClockFading,
+	Inbox,
+	LoaderCircle,
+	Plus,
+	RefreshCcw,
+	Upload
+} from 'lucide-react'
 import { Fragment, useLayoutEffect, useRef, useState, useTransition } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -251,7 +262,7 @@ const ScannedEpcList: React.FC = () => {
 						variant: 'ghost',
 						className: 'flex h-full w-full flex-col py-1 font-normal @xl/toolbar:flex-row'
 					})}>
-					<Icon name='ClockFading' size={18} />
+					<ClockFading size={18} />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
 						{t('ns_inoutbound:titles.current_stock_transaction')}
 					</Typography>
@@ -260,7 +271,7 @@ const ScannedEpcList: React.FC = () => {
 					className='flex h-full w-full flex-col flex-wrap py-2 font-normal @xl/toolbar:flex-row'
 					variant='ghost'
 					onClick={() => fetchServerEvent()}>
-					<Icon name='RefreshCcw' />
+					<RefreshCcw />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
 						{t('ns_common:actions.reload')}
 					</Typography>
@@ -272,7 +283,7 @@ const ScannedEpcList: React.FC = () => {
 						variant: 'ghost',
 						className: 'flex h-full w-full flex-col py-1 font-normal @xl/toolbar:flex-row'
 					})}>
-					<Icon name='Archive' size={18} />
+					<Archive size={18} />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
 						{t('ns_common:actions.archived')}
 					</Typography>
@@ -286,7 +297,7 @@ const ScannedEpcList: React.FC = () => {
 						variant: 'ghost',
 						className: 'flex h-full w-full flex-col py-1 font-normal @xl/toolbar:flex-row'
 					})}>
-					<Icon name='Upload' size={18} />
+					<Upload size={18} />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
 						{t('ns_common:actions.upload')}
 					</Typography>
@@ -299,7 +310,7 @@ const ScannedEpcList: React.FC = () => {
 						className:
 							'flex h-full w-full flex-col flex-wrap font-normal @xl/toolbar:flex-row @4xl/playground:hidden @7xl/layout-wrapper:hidden'
 					})}>
-					<Icon name='ArrowUpRight' size={18} />
+					<ArrowUpRight size={18} />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
 						{t('ns_common:actions.detail')}
 					</Typography>
@@ -349,10 +360,10 @@ const ScannedEpcList: React.FC = () => {
 								else setCurrentPage(currentPage + 1)
 							}}>
 							{isFetching ? (
-								<Icon className='animate-spin' name='LoaderCircle' />
+								<LoaderCircle className='animate-spin' />
 							) : (
 								<Fragment>
-									<Icon name='Plus' />
+									<Plus />
 									{t('ns_common:actions.load_more')}
 								</Fragment>
 							)}
@@ -369,7 +380,7 @@ const ScannedEpcList: React.FC = () => {
 						'aria-expanded:h-64 @4xl/playground:aria-expanded:h-(--outlet-wrapper-height)'
 					)}>
 					<Div className='inline-flex items-center gap-x-4'>
-						<Icon name='Inbox' size={32} stroke='var(--muted-foreground)' strokeWidth={1} />
+						<Inbox size={32} stroke='var(--muted-foreground)' strokeWidth={1} />
 						<Typography color='muted'> {t('ns_common:table.no_data')}</Typography>
 					</Div>
 				</Div>
@@ -383,7 +394,7 @@ const ScannedEpcList: React.FC = () => {
 					className='flex w-full @[1440px]/playground:flex @4xl/playground:hidden'
 					variant='secondary'
 					onClick={() => setIsExpanded(!isExpanded)}>
-					<Icon name={isExpanded ? 'ChevronUp' : 'ChevronDown'} />{' '}
+					{isExpanded ? <ChevronUp /> : <ChevronDown />}{' '}
 					{isExpanded ? t('ns_common:actions.fold') : t('ns_common:actions.unfold')}
 				</Button>
 				<Div className='[&>button[aria-haspopup=dialog]]:hidden'>

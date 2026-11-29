@@ -9,12 +9,12 @@ import {
 	ClockAlert,
 	FoldHorizontal,
 	History,
+	icons,
 	SmilePlus,
 	SquareArrowOutUpRight,
 	Trash2,
 	TriangleAlert,
-	UnfoldHorizontal,
-	icons
+	UnfoldHorizontal
 } from 'lucide-react'
 
 // Lucide v1 keeps these aliases as named exports, but excludes them from `icons`.

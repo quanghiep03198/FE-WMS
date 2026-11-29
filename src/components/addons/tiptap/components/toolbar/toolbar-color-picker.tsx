@@ -14,14 +14,13 @@ import {
 import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
 import { Button } from '@components/ui/button'
-import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
 import useTheme from '@hooks/use-theme'
 import { useDebounceFn } from 'ahooks'
 import type { ColorLike } from 'color'
 import Color from 'color'
+import { Eraser, Palette, Pipette, type LucideIcon } from 'lucide-react'
 import { Activity, useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PresetColors } from '../../constants'
@@ -29,11 +28,11 @@ import { useEditorContext } from '../../context/editor-context'
 
 type ColorPickerProps = {
 	label: string
-	icon: IconProps['name']
+	icon: LucideIcon
 	type: 'textStyle' | 'highlight'
 }
 
-const ToolbarColorPicker: React.FC<ColorPickerProps> = ({ label, icon, type }) => {
+const ToolbarColorPicker: React.FC<ColorPickerProps> = ({ label, icon: Icon, type }) => {
 	const { t } = useTranslation()
 	const { editor } = useEditorContext()
 	const { theme } = useTheme()
@@ -106,7 +105,7 @@ const ToolbarColorPicker: React.FC<ColorPickerProps> = ({ label, icon, type }) =
 					<PopoverTrigger
 						className='flex flex-col gap-1 items-center justify-center size-8 p-0.5 aspect-square'
 						type='button'>
-						<Icon name={icon} />
+						<Icon />
 						<span
 							style={{ backgroundColor: currentColor }}
 							className={cn('h-1.5 w-full self-center rounded-l-full rounded-r-full border-[0.5px]', {
@@ -163,11 +162,11 @@ const ToolbarColorPicker: React.FC<ColorPickerProps> = ({ label, icon, type }) =
 					<Div className='flex items-center justify-between p-1.5'>
 						{colorPaletteType === 'preset' ? (
 							<Button size='sm' variant='ghost' onClick={() => setColorPaletteType('custom')}>
-								<Icon name='Pipette' /> {t('ns_common:editor.custom_color')}
+								<Pipette /> {t('ns_common:editor.custom_color')}
 							</Button>
 						) : (
 							<Button size='sm' variant='ghost' onClick={() => setColorPaletteType('preset')}>
-								<Icon name='Palette' /> {t('ns_common:editor.preset_color')}
+								<Palette /> {t('ns_common:editor.preset_color')}
 							</Button>
 						)}
 						<Button
@@ -179,7 +178,7 @@ const ToolbarColorPicker: React.FC<ColorPickerProps> = ({ label, icon, type }) =
 								if (type === 'highlight') editor.commands.unsetHighlight()
 								if (type === 'textStyle') editor.commands.unsetColor()
 							}}>
-							<Icon name='Eraser' /> {t('ns_common:editor.unset_color')}
+							<Eraser /> {t('ns_common:editor.unset_color')}
 						</Button>
 					</Div>
 				</PopoverContent>

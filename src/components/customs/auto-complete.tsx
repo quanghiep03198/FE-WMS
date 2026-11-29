@@ -1,11 +1,10 @@
 import { cn } from '@common/utils/cn'
 import { CaretSortIcon, CheckIcon } from '@radix-ui/react-icons'
-
+import { LoaderCircle } from 'lucide-react'
 import React, { useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 import { v4 as uuidv4 } from 'uuid'
-import { Icon } from '../ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import { DebouncedInput } from './debounced-input'
 import { Div } from './div'
@@ -105,7 +104,7 @@ function AutoComplete<D extends object>(props: AutoCompleteProps<D>) {
 				onOpenAutoFocus={(e) => e.preventDefault()}>
 				{loading ? (
 					<Div className='flex items-center justify-center p-10 text-center'>
-						<Icon className='animate-spin' name='LoaderCircle' size={18} />
+						<LoaderCircle className='animate-spin' size={18} />
 					</Div>
 				) : filteredDatalist?.length > 0 ? (
 					filteredDatalist?.map((item) => {

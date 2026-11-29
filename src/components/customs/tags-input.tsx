@@ -2,9 +2,8 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
-
+import { X } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import tw from 'tailwind-styled-components'
 
@@ -200,7 +199,7 @@ export const TagsInput: React.FC<TagsInputProps> = ({
 								<Typography as='span' className='sr-only'>
 									Remove {item} option
 								</Typography>
-								<Icon name='X' size={14} />
+								<X size={14} />
 							</RemoveButton>
 						</Badge>
 					))}

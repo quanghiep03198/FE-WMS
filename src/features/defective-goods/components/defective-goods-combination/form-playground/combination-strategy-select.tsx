@@ -1,10 +1,10 @@
 import { Div } from '@components/customs/div'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { CombinationStrategy } from '@features/defective-goods/constants/enums'
 import { capitalize } from 'lodash-es'
+import { Keyboard, Router, Usb } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -24,19 +24,19 @@ const CombinationStrategySelect: React.FC<{ disabled: boolean }> = ({ disabled }
 				<Div role='radiogroup'>
 					<RadioGroupItem disabled={disabled} id='uhf-device-strategy' value={CombinationStrategy.UHF} />
 					<RadioGroupLabel aria-disabled={disabled} htmlFor='uhf-device-strategy'>
-						UHF <Icon name='Router' size={18} />
+						UHF <Router size={18} />
 					</RadioGroupLabel>
 				</Div>
 				<Div role='radiogroup'>
 					<RadioGroupItem id='usb-strategy' value={CombinationStrategy.USB} />
 					<RadioGroupLabel aria-disabled={disabled} htmlFor='usb-strategy'>
-						USB <Icon name='Usb' size={18} />
+						USB <Usb size={18} />
 					</RadioGroupLabel>
 				</Div>
 				<Div role='radiogroup'>
 					<RadioGroupItem id='manually-strategy' value={CombinationStrategy.MANUALLY} />
 					<RadioGroupLabel aria-disabled={disabled} htmlFor='manually-strategy'>
-						{t('ns_common:titles.manually')} <Icon name='Keyboard' size={18} />
+						{t('ns_common:titles.manually')} <Keyboard size={18} />
 					</RadioGroupLabel>
 				</Div>
 			</RadioGroup>
@@ -50,17 +50,17 @@ const CombinationStrategySelect: React.FC<{ disabled: boolean }> = ({ disabled }
 				<SelectContent>
 					<SelectItem value={CombinationStrategy.UHF}>
 						<Div className='flex items-center gap-x-2'>
-							<Icon name='Router' /> UHF
+							<Router /> UHF
 						</Div>
 					</SelectItem>
 					<SelectItem value={CombinationStrategy.USB}>
 						<Div className='flex items-center gap-x-2'>
-							<Icon name='Usb' /> USB
+							<Usb /> USB
 						</Div>
 					</SelectItem>
 					<SelectItem value={CombinationStrategy.MANUALLY}>
 						<Div className='flex items-center gap-x-2'>
-							<Icon name='Keyboard' />
+							<Keyboard />
 							{t('ns_common:titles.manually')}
 						</Div>
 					</SelectItem>

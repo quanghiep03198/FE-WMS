@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Link } from 'lucide-react'
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -9,7 +10,6 @@ import { Typography } from '../../../../customs/typography'
 import { InputFieldControl } from '../../../../forms/input'
 import { Button, buttonVariants } from '../../../../ui/button'
 import { Form } from '../../../../ui/form'
-import { Icon } from '../../../../ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '../../../../ui/popover'
 import { useEditorContext } from '../../context/editor-context'
 
@@ -45,7 +45,7 @@ export const LinkPopover: React.FC = () => {
 				<PopoverTrigger
 					className={buttonVariants({ size: 'icon', variant: 'ghost', className: 'aspect-square h-8 w-8' })}
 					type='button'>
-					<Icon name='Link' />
+					<Link />
 				</PopoverTrigger>
 			</Tooltip>
 			<PopoverContent className='w-80'>

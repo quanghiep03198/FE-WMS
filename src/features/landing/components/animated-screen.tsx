@@ -5,10 +5,25 @@ import AppLogo from '@components/shared/app-logo'
 import { Badge } from '@components/ui/badge'
 import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from '@components/ui/breadcrumb'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { HomeIcon } from '@radix-ui/react-icons'
 import { format } from 'date-fns'
+import {
+	Blocks,
+	ChartNetwork,
+	Container,
+	Files,
+	FileSearch,
+	Gauge,
+	Keyboard,
+	LayoutList,
+	Link,
+	Menu,
+	Settings,
+	TrendingDown,
+	TrendingUp,
+	Users
+} from 'lucide-react'
 import React from 'react'
 import { createPortal } from 'react-dom'
 
@@ -78,22 +93,22 @@ const AnimatedScreen: React.FC = () => {
 							<h4 data-slot='menu-label'>Main</h4>
 							<ul data-slot='menu'>
 								<li data-slot='menu-item'>
-									<Icon name='Gauge' /> Dashboard
+									<Gauge /> Dashboard
 								</li>
 								<li data-slot='menu-item'>
-									<Icon name='LayoutList' /> Common management
+									<LayoutList /> Common management
 								</li>
 								<li data-slot='menu-item'>
-									<Icon name='Blocks' /> RFID system
+									<Blocks /> RFID system
 								</li>
 								<li data-slot='menu-item'>
-									<Icon name='Files' /> Reports
+									<Files /> Reports
 								</li>
 								<li data-slot='menu-item'>
-									<Icon name='Container' /> Truckload delivery management
+									<Container /> Truckload delivery management
 								</li>
 								<li data-slot='menu-item'>
-									<Icon name='FileSearch' /> Seeking
+									<FileSearch /> Seeking
 								</li>
 							</ul>
 						</div>
@@ -102,7 +117,7 @@ const AnimatedScreen: React.FC = () => {
 							<h4 data-slot='menu-label'>Integration</h4>
 							<ul data-slot='menu'>
 								<li data-slot='menu-item'>
-									<Icon name='Link' /> i-MES system
+									<Link /> i-MES system
 								</li>
 							</ul>
 						</div>
@@ -111,10 +126,10 @@ const AnimatedScreen: React.FC = () => {
 							<h4 data-slot='menu-label'>Administration</h4>
 							<ul data-slot='menu'>
 								<li data-slot='menu-item'>
-									<Icon name='Users' /> Access management
+									<Users /> Access management
 								</li>
 								<li data-slot='menu-item'>
-									<Icon name='ChartNetwork' /> System monitoring
+									<ChartNetwork /> System monitoring
 								</li>
 							</ul>
 						</div>
@@ -123,10 +138,10 @@ const AnimatedScreen: React.FC = () => {
 							<h4 data-slot='menu-label'>Preference</h4>
 							<ul data-slot='menu'>
 								<li data-slot='menu-item'>
-									<Icon name='Keyboard' /> Keyboard shortcuts
+									<Keyboard /> Keyboard shortcuts
 								</li>
 								<li data-slot='menu-item'>
-									<Icon name='Settings' /> Settings
+									<Settings /> Settings
 								</li>
 							</ul>
 						</div>
@@ -135,7 +150,7 @@ const AnimatedScreen: React.FC = () => {
 				<header className='paused group-aria-current/cta:running z-0 col-start-2 mb-4 animate-[fly-down_0.7s_ease_forwards] p-4'>
 					<nav className='flex items-center gap-x-2 rounded-md border px-4 py-3'>
 						<button>
-							<Icon name='Menu' />
+							<Menu />
 						</button>
 						<Separator className='h-4 w-1' orientation='vertical' />
 						<Breadcrumb>
@@ -167,14 +182,14 @@ const AnimatedScreen: React.FC = () => {
 								</CardTitle>
 								<CardAction>
 									<Badge variant='outline'>
-										<Icon className='stroke-success' name='TrendingUp' /> +12%
+										<TrendingUp className='stroke-success' /> +12%
 									</Badge>
 								</CardAction>
 							</CardHeader>
 							<CardFooter className='flex-col items-start gap-1.5 text-sm'>
 								<Typography className='line-clamp-1 flex gap-2 font-medium' variant='small'>
 									Higher than last month
-									<Icon name='TrendingUp' />
+									<TrendingUp />
 								</Typography>
 								<Typography className='text-muted-foreground lowercase first-letter:uppercase' variant='small'>
 									Significantly increased by 612 (prs) compared to previous period
@@ -189,14 +204,14 @@ const AnimatedScreen: React.FC = () => {
 								</CardTitle>
 								<CardAction>
 									<Badge variant='outline'>
-										<Icon className='stroke-success' name='TrendingDown' /> +19%
+										<TrendingDown className='stroke-success' /> +19%
 									</Badge>
 								</CardAction>
 							</CardHeader>
 							<CardFooter className='flex-col items-start gap-1.5 text-sm'>
 								<Typography className='line-clamp-1 flex gap-2 font-medium' variant='small'>
 									Higher than last month
-									<Icon name='TrendingUp' />
+									<TrendingUp />
 								</Typography>
 								<Typography className='text-muted-foreground lowercase first-letter:uppercase' variant='small'>
 									Slightly decreased by 608 (prs) compared to previous period

@@ -13,7 +13,6 @@ import {
 	DialogTitle,
 	DialogTrigger
 } from '@components/ui/dialog'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import axiosInstance from '@configs/axios.config'
 import useAuth from '@hooks/use-auth'
@@ -21,6 +20,7 @@ import useMediaQuery from '@hooks/use-media-query'
 import { useMutation } from '@tanstack/react-query'
 import { useResetState } from 'ahooks'
 import { filesize } from 'filesize'
+import { CloudUpload, File, LoaderCircle, Upload, X } from 'lucide-react'
 import React, { useCallback, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -122,7 +122,7 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 						className: 'w-full'
 					})
 				)}>
-				<Icon name='Upload' size={18} />
+				<Upload size={18} />
 				{t('ns_common:actions.upload')}
 			</DialogTrigger>
 			<DialogContent className='max-w-xl'>
@@ -146,7 +146,7 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 						type='file'
 						onChange={handleFileChange}
 					/>
-					<Icon name='CloudUpload' size={40} stroke={'var(--active)'} strokeWidth={1} />
+					<CloudUpload size={40} stroke={'var(--active)'} strokeWidth={1} />
 					<Typography color='muted'>{t('ns_common:actions.csv_upload')}</Typography>
 				</DroppableArea>
 				{files.length > 0 && (
@@ -173,7 +173,11 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 					</Typography>
 				</Div>
 				<Button disabled={isPending || files.length === 0} size='lg' onClick={() => mutateAsync()}>
-					<Icon className={cn({ 'animate-spin': isPending })} name={isPending ? 'LoaderCircle' : 'Upload'} />{' '}
+					{isPending ? (
+						<LoaderCircle className={cn({ 'animate-spin': isPending })} />
+					) : (
+						<Upload className={cn({ 'animate-spin': isPending })} />
+					)}{' '}
 					Upload
 				</Button>
 			</DialogContent>
@@ -186,7 +190,7 @@ const FileItem: React.FC<{ file: File; disabled: boolean; onRemove: () => void }
 		<Div
 			aria-disabled={disabled}
 			className='group hover:bg-accent flex grow items-center gap-x-2 rounded px-3 py-1.5 transition-colors duration-200 aria-disabled:pointer-events-none aria-disabled:opacity-80'>
-			<Icon name='File' />
+			<File />
 			<Typography className='line-clamp-1 block flex-1' variant='small'>
 				{file.name}
 			</Typography>
@@ -197,7 +201,7 @@ const FileItem: React.FC<{ file: File; disabled: boolean; onRemove: () => void }
 				className='opacity-0 group-hover:opacity-100 hover:opacity-80'
 				disabled={disabled}
 				onClick={() => onRemove()}>
-				<Icon name='X' size={14} />
+				<X size={14} />
 			</button>
 		</Div>
 	)

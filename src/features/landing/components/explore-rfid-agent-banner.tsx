@@ -1,7 +1,7 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
 import { Link } from '@tanstack/react-router'
+import { ArrowRight } from 'lucide-react'
 import { useGetLatestRelease } from '../../rfid-agent/hooks/use-get-latest-release'
 
 export function ExploreRfidAgentBanner() {
@@ -18,7 +18,7 @@ export function ExploreRfidAgentBanner() {
 					<Link
 						className='text-success relative inline-flex items-center gap-x-1 text-base underline-offset-4 hover:underline'
 						to='/rfid-agent'>
-						Explore now <Icon className='translate-y-0.5' name='ArrowRight' size={14} strokeWidth={2} />
+						Explore now <ArrowRight className='translate-y-0.5' size={14} strokeWidth={2} />
 					</Link>
 				</Typography>
 			</Div>

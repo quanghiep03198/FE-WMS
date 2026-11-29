@@ -12,8 +12,8 @@ import {
 	getFacetedUniqueValues,
 	getFilteredRowModel,
 	getSortedRowModel,
-	type RowData,
-	useReactTable
+	useReactTable,
+	type RowData
 } from '@tanstack/react-table'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useMemoizedFn, useSize } from 'ahooks'

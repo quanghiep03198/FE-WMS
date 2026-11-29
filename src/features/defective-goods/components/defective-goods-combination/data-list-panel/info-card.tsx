@@ -9,7 +9,6 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Checkbox } from '@components/ui/checkbox'
 import { Collapsible, CollapsibleContent } from '@components/ui/collapsible'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import type { IDefectiveGoods } from '@features/defective-goods/types'
 import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
@@ -18,6 +17,7 @@ import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useUpdateEffect } from 'ahooks'
 import { formatRelative } from 'date-fns'
 import { capitalize, isNil, upperCase } from 'lodash-es'
+import { Copy, CopyCheck, Ellipsis, MousePointerClick, PencilLine, Trash2 } from 'lucide-react'
 import React, { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -90,7 +90,7 @@ const InfoCard: React.FC<{
 						<DropdownMenuTrigger
 							className='hover:bg-accent m-0! aspect-square size-6 place-content-center place-items-center rounded'
 							onClick={(e) => e.stopPropagation()}>
-							<Icon name='Ellipsis' />
+							<Ellipsis />
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align='start' side='left'>
 							<DropdownMenu>
@@ -100,7 +100,7 @@ const InfoCard: React.FC<{
 										e.stopPropagation()
 										event$.emit({ action: CommonActions.READ, payload: data.defective_description })
 									}}>
-									<Icon name='MousePointerClick' size={18} /> {t('ns_common:actions.detail')}
+									<MousePointerClick size={18} /> {t('ns_common:actions.detail')}
 								</DropdownMenuItem>
 								<RoleBaseAccessControl authorizedRoles={[UserRole.DG_WAREHOUSE_STAFF]} mode='invisible'>
 									<DropdownMenuItem
@@ -109,7 +109,7 @@ const InfoCard: React.FC<{
 											e.stopPropagation()
 											handleUpdate()
 										}}>
-										<Icon name='PencilLine' /> {t('ns_common:actions.update')}
+										<PencilLine /> {t('ns_common:actions.update')}
 									</DropdownMenuItem>
 									<DropdownMenuItem
 										className='text-destructive! hover:bg-destructive/20! gap-x-2'
@@ -117,7 +117,7 @@ const InfoCard: React.FC<{
 											e.stopPropagation()
 											event$.emit({ action: CommonActions.DELETE, payload: data._id! })
 										}}>
-										<Icon name='Trash2' /> {t('ns_common:actions.delete')}
+										<Trash2 /> {t('ns_common:actions.delete')}
 									</DropdownMenuItem>
 								</RoleBaseAccessControl>
 							</DropdownMenu>
@@ -151,7 +151,7 @@ const InfoCard: React.FC<{
 								e.stopPropagation()
 								copyToClipboard(data.epc)
 							}}>
-							<Icon name={isCoppied ? 'CopyCheck' : 'Copy'} />
+							{isCoppied ? <CopyCheck /> : <Copy />}
 						</button>
 					</Tooltip>
 				</CardTitle>

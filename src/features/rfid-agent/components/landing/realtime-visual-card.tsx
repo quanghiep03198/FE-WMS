@@ -1,6 +1,6 @@
 import { cn } from '@common/utils/cn'
 import RealtimeCursors from '@components/motions/realtime-cursor'
-import { Icon } from '@components/ui/icon'
+import { MousePointerClick } from 'lucide-react'
 import React from 'react'
 import { VisualCard } from './visual-card'
 
@@ -13,7 +13,7 @@ const RealtimeVisualCard: React.FC<RealtimeVisualProps> = () => {
 		<VisualCard.Wrapper className={cn('overflow-hidden')}>
 			<VisualCard.Header>
 				<VisualCard.Title>
-					<Icon name='MousePointerClick' /> Realtime
+					<MousePointerClick /> Realtime
 				</VisualCard.Title>
 				<VisualCard.Description>
 					<span className='text-foreground'>RFID Reader interaction</span>

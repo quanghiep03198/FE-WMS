@@ -2,7 +2,6 @@
 import { Button } from '@components/ui/button'
 import { Dialog, DialogContent } from '@components/ui/dialog'
 import { usePwaInstall } from '@hooks/use-pwa-install'
-
 import { useState } from 'react'
 
 const FEATURES = ['Realtime RFID tracking', 'Low latency sync', 'Fast', 'Cross platform']

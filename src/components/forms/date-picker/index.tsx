@@ -1,6 +1,7 @@
 import { cn } from '@common/utils/cn'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { format, isValid } from 'date-fns'
+import { Calendar as CalendarIcon } from 'lucide-react'
 import { Fragment } from 'react'
 import { isDateRange } from 'react-day-picker'
 import type { FieldValues } from 'react-hook-form'
@@ -13,7 +14,6 @@ import { Button } from '../../ui/button'
 import type { CalendarProps } from '../../ui/calendar'
 import { Calendar } from '../../ui/calendar'
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '../../ui/form'
-import { Icon } from '../../ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover'
 
 export type DatePickerFieldControlProps<T extends FieldValues> = BaseFieldControl<T> & {
@@ -70,7 +70,7 @@ export function DatePickerFieldControl<T extends FieldValues>(props: DatePickerF
 												!!getFieldState(name).error && 'border-destructive',
 												triggerProps?.className
 											)}>
-											<Icon name='Calendar' />
+											<CalendarIcon />
 											<span className='first-letter:uppercase'>
 												{_isDateRange && isDateRange(field.value) && field.value.from && field.value.to ? (
 													<Fragment>

@@ -1,9 +1,9 @@
 import { Div } from '@components/customs/div'
-import { Icon } from '@components/ui/icon'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { CombinationStrategy } from '@features/defective-goods/constants/enums'
 import { useFilterQuery } from '@features/defective-goods/hooks/use-filter-query'
 import { capitalize } from 'lodash-es'
+import { Keyboard, Router } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useInoutboundMethod } from '../../../hooks/use-select-inoutbound-method'
@@ -34,12 +34,12 @@ const InoutboundStrategySelect: React.FC = () => {
 			<SelectContent>
 				<SelectItem value='rfid'>
 					<Div className='flex items-center gap-x-2'>
-						<Icon name='Router' /> RFID
+						<Router /> RFID
 					</Div>
 				</SelectItem>
 				<SelectItem value={CombinationStrategy.MANUALLY}>
 					<Div className='flex items-center gap-x-2'>
-						<Icon name='Keyboard' /> {t('ns_common:titles.manually')}
+						<Keyboard /> {t('ns_common:titles.manually')}
 					</Div>
 				</SelectItem>
 			</SelectContent>

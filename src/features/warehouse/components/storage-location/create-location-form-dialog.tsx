@@ -16,13 +16,13 @@ import {
 } from '@components/ui/dialog'
 import { FieldGroup } from '@components/ui/field'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { useCreateStorageMutation } from '@features/warehouse/hooks/use-warehouse-storage-request'
 import type { IWarehouse } from '@features/warehouse/types'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useKeyPress } from 'ahooks'
 import { capitalize } from 'lodash-es'
+import { Info, ListPlus, LoaderCircle, X } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -138,7 +138,7 @@ const CreateLocationFormDialog: React.FC<{ data: IWarehouse }> = ({ data: wareho
 												<TableCell>
 													<Tooltip message={'Ctrl+L'} triggerProps={{ asChild: true }}>
 														<Button size='xs' variant='ghost' onClick={() => remove(index)}>
-															<Icon name='X' size={14} /> {t('ns_common:actions.delete')}
+															<X size={14} /> {t('ns_common:actions.delete')}
 														</Button>
 													</Tooltip>
 												</TableCell>
@@ -151,7 +151,7 @@ const CreateLocationFormDialog: React.FC<{ data: IWarehouse }> = ({ data: wareho
 										<TableHead align='left' className='border-none' colSpan={2}>
 											<Tooltip message={'Ctrl+D'} triggerProps={{ asChild: true }}>
 												<Button type='button' variant='ghost' onClick={() => append({ name: '' })}>
-													<Icon name='ListPlus' />
+													<ListPlus />
 													{t('ns_common:table.add_row')}
 												</Button>
 											</Tooltip>
@@ -167,7 +167,7 @@ const CreateLocationFormDialog: React.FC<{ data: IWarehouse }> = ({ data: wareho
 							</Table>
 						</FieldGroup>
 						<Alert>
-							<Icon name='Info' size={18} />
+							<Info size={18} />
 							<AlertTitle>{t('ns_common:titles.attention')}</AlertTitle>
 							<AlertDescription>{t('ns_warehouse:form.storage_location_note')}</AlertDescription>
 						</Alert>
@@ -179,7 +179,7 @@ const CreateLocationFormDialog: React.FC<{ data: IWarehouse }> = ({ data: wareho
 								</Button>
 							</DialogClose>
 							<Button disabled={isPending} type='submit'>
-								{isPending && <Icon className='animate-spin' name='LoaderCircle' />}
+								{isPending && <LoaderCircle className='animate-spin' />}
 								{t('ns_common:actions.submit')}
 							</Button>
 						</DialogFooter>

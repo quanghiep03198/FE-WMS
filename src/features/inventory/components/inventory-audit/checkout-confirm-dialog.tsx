@@ -11,9 +11,9 @@ import {
 	AlertDialogTrigger
 } from '@components/ui/alert-dialog'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useCheckoutInventoryAuditMutation } from '@features/inventory/hooks/use-inventory-audit-request'
 import { Lock, LockOpen } from 'lucide'
+import { TriangleAlert } from 'lucide-react'
 import { MorphIcon } from 'morphicons/react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
@@ -42,7 +42,7 @@ const CheckoutInventoryAuditConfirmDialog: React.FC<{ isClosed: boolean; isPlace
 			<AlertDialogContent>
 				<AlertDialogHeader className='grid grid-cols-[auto_1fr] gap-x-6'>
 					<AlertDialogMedia className='bg-destructive/20 col-start-1 row-span-2 size-12 rounded-full'>
-						<Icon name='TriangleAlert' size={20} stroke='var(--destructive)' strokeWidth={1.5} />
+						<TriangleAlert size={20} stroke='var(--destructive)' strokeWidth={1.5} />
 					</AlertDialogMedia>
 					<AlertDialogTitle className='col-start-2'>
 						{t('ns_inoutbound:titles.close_monthly_inventory')}

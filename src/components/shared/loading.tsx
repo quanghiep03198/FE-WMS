@@ -1,3 +1,4 @@
+import '@styles/nprogress.css'
 import AppLogo from '@components/shared/app-logo'
 import GridBackground from '@components/shared/grid-background'
 import { useEventListener } from 'ahooks'

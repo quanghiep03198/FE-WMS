@@ -1,14 +1,13 @@
-import { Slot } from '@radix-ui/react-slot'
-import * as React from 'react'
-import type { ControllerProps, FieldPath, FieldValues } from 'react-hook-form'
-import { Controller, FormProvider, useFormContext } from 'react-hook-form'
-
 import { cn } from '@common/utils/cn'
 import { Json } from '@common/utils/json'
 import { Label } from '@components/ui/label'
+import { Slot } from '@radix-ui/react-slot'
 import { type ResourceKey } from 'i18next'
+import { TriangleAlert } from 'lucide-react'
+import * as React from 'react'
+import type { ControllerProps, FieldPath, FieldValues } from 'react-hook-form'
+import { Controller, FormProvider, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Icon } from './icon'
 
 const Form = FormProvider
 
@@ -129,7 +128,7 @@ const FormMessage: React.FC<React.ComponentProps<'p'>> = ({ className, children,
 			className={cn('text-destructive inline-flex items-center gap-x-1 text-[0.8rem] font-medium', className)}
 			id={formMessageId}
 			{...props}>
-			<Icon name='TriangleAlert' />
+			<TriangleAlert />
 			{message}
 		</p>
 	)

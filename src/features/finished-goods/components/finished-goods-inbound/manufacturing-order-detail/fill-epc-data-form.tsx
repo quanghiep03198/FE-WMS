@@ -19,7 +19,6 @@ import {
 	DialogTitle
 } from '@components/ui/dialog'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
 import { useUpsertEpcsMatchMutation } from '@features/finished-goods/hooks/use-finished-goods-mo-request'
@@ -30,6 +29,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { useResetState } from 'ahooks'
+import { TriangleAlert } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -174,7 +174,7 @@ const FillEpcDataFormDialog: React.FC<any> = () => {
 						<Div className='col-span-full space-y-4'>
 							<Div className='flex flex-col space-y-1.5 leading-none'>
 								<Typography className='text-warning inline-flex items-center gap-x-2 font-semibold'>
-									<Icon name='TriangleAlert' /> {t('ns_common:titles.caution')}
+									<TriangleAlert /> {t('ns_common:titles.caution')}
 								</Typography>
 								<Typography className='text-pretty' variant='small'>
 									{t('ns_inoutbound:notification.exchange_order_caution')}

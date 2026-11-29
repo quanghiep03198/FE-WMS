@@ -2,9 +2,9 @@
 
 import { Div } from '@components/customs/div'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { matchQuery, useQueryClient } from '@tanstack/react-query'
 import { type Table } from '@tanstack/react-table'
+import { RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePageQueryParams } from '../hooks/use-page-query-params'
@@ -32,7 +32,7 @@ const TruckloadDeliveryTableToolbar: React.FC<{ table: Table<ITruckloadDelivery>
 							matchQuery({ queryKey: [TruckloadDeliveryQueryKeys.TRUCKLOAD_DELIVERY, searchParams] }, query)
 					})
 				}>
-				<Icon name='RefreshCcw' /> {t('ns_common:actions.reload')}
+				<RefreshCcw /> {t('ns_common:actions.reload')}
 			</Button>
 			<TableViewOptions table={table} />
 			<DownloadExcelButton />

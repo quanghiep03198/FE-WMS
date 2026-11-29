@@ -15,7 +15,6 @@ import {
 	DialogTitle
 } from '@components/ui/dialog'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
 import { useOrderDetailContext } from '@features/finished-goods/contexts/finished-goods-inbound/order-detail-context'
@@ -30,6 +29,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { useResetState } from 'ahooks'
 import { debounce, uniqBy } from 'lodash-es'
+import { LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -129,7 +129,7 @@ const ExchangeOrderFormDialog: React.FC = () => {
 						<Div className='col-span-full space-y-4'>
 							<Div className='space-y-1.5 leading-none'>
 								<Typography className='inline-flex items-center gap-x-2 font-semibold' color='destructive'>
-									<Icon name='TriangleAlert' /> {t('ns_common:titles.caution')}
+									<TriangleAlert /> {t('ns_common:titles.caution')}
 								</Typography>
 								<Typography className='text-sm'>
 									{t('ns_inoutbound:notification.exchange_order_caution')}
@@ -152,7 +152,7 @@ const ExchangeOrderFormDialog: React.FC = () => {
 								</Button>
 							</DialogClose>
 							<Button disabled={!isConfirmed || isPending} type='submit'>
-								{isPending && <Icon className='animate-[spin_1.5s_linear_infinite]' name='LoaderCircle' />}
+								{isPending && <LoaderCircle className='animate-[spin_1.5s_linear_infinite]' />}
 								{isPending ? t('ns_common:status.processing') : t('ns_common:actions.confirm')}
 							</Button>
 						</DialogFooter>

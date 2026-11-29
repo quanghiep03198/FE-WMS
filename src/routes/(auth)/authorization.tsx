@@ -1,8 +1,8 @@
 import { Div } from '@components/customs/div'
-import { Icon } from '@components/ui/icon'
 import { AuthService } from '@features/auth/services/auth.service'
 import { UserService } from '@features/user/services/user.service'
-import { Navigate, createFileRoute, useRouter, type ErrorComponentProps } from '@tanstack/react-router'
+import { createFileRoute, Navigate, useRouter, type ErrorComponentProps } from '@tanstack/react-router'
+import { LoaderCircle } from 'lucide-react'
 import { object, string, type infer as Infer } from 'zod'
 
 const authorizationSearchSchema = object({
@@ -44,7 +44,7 @@ function AuthorizationError({ reset }: ErrorComponentProps) {
 function Loading() {
 	return (
 		<Div className='flex h-screen items-center justify-center gap-x-2'>
-			<Icon className='animate-spin' name='LoaderCircle' /> Authorizing ...
+			<LoaderCircle className='animate-spin' /> Authorizing ...
 		</Div>
 	)
 }

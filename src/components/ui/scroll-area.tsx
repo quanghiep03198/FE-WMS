@@ -1,7 +1,6 @@
+import { cn } from '@common/utils/cn'
 import * as ScrollAreaPrimitive from '@radix-ui/react-scroll-area'
 import * as React from 'react'
-
-import { cn } from '@common/utils/cn'
 
 const ScrollArea: React.FC<React.ComponentProps<typeof ScrollAreaPrimitive.Root>> = ({
 	className,

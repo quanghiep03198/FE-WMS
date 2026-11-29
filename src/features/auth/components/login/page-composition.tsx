@@ -5,9 +5,9 @@ import { Typography } from '@components/customs/typography'
 import { LanguageSelect } from '@components/shared/language-selector'
 import ThemeToggle from '@components/shared/theme-toggle'
 import { buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Link } from '@tanstack/react-router'
+import { ArrowLeft, Globe } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 import LoginForm from './login-form'
@@ -28,7 +28,7 @@ const HomeNavigator: React.FC = () => {
 		<Div className='fixed! top-2 left-2 z-10'>
 			<Tooltip contentProps={{ side: 'right' }} message='Home'>
 				<Link className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }))} to='/'>
-					<Icon name='ArrowLeft' />
+					<ArrowLeft />
 				</Link>
 			</Tooltip>
 		</Div>
@@ -58,7 +58,7 @@ const LanguageSelector: React.FC = () => {
 	return (
 		<Div className='flex w-full items-center justify-center gap-x-2'>
 			<Label className='inline-flex items-center gap-x-2'>
-				<Icon name='Globe' strokeWidth={1} />
+				<Globe strokeWidth={1} />
 				{t('ns_common:settings.language')}
 			</Label>
 			<Div className='basis-32'>

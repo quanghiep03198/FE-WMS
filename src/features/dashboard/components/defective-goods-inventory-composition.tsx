@@ -1,7 +1,6 @@
 import { Div } from '@components/customs/div'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
 import { ChartContainer, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
-import { Icon } from '@components/ui/icon'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { Skeleton } from '@components/ui/skeleton'
 import { useAnimatedChartValues } from '@hooks/use-animated-chart-values'
@@ -10,6 +9,7 @@ import { defineChart } from '@tanstack/charts'
 import { focusGroupAngle, pie, polar, radialArc } from '@tanstack/charts/polar'
 import { tooltip } from '@tanstack/charts/tooltip'
 import { capitalize } from 'lodash-es'
+import { ChartPie } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DefectiveCategory } from '../../defective-goods/constants/enums'
@@ -159,7 +159,7 @@ const DefectiveGoodsInventoryOverview: React.FC = () => {
 					<Skeleton className='mx-auto size-64 m-6 self-center aspect-square rounded-full' />
 				) : isEmpty ? (
 					<Div className='bg-muted text-muted-foreground mx-auto flex h-full w-full items-center justify-center gap-2 rounded-lg'>
-						<Icon name='ChartPie' size={32} strokeWidth={1} />
+						<ChartPie size={32} strokeWidth={1} />
 						{t('ns_common:table.no_data')}
 					</Div>
 				) : (

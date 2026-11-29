@@ -3,11 +3,11 @@
 import { cn } from '@common/utils/cn'
 import { useMemoizedFn } from 'ahooks'
 import { pick } from 'lodash-es'
+import { FoldHorizontal, FunnelX, PinOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Div } from '../../../customs/div'
 import { Tooltip } from '../../../customs/tooltip'
 import { Button } from '../../../ui/button'
-import { Icon } from '../../../ui/icon'
 import { ROW_ACTIONS_COLUMN_ID, ROW_EXPANSION_COLUMN_ID, ROW_SELECTION_COLUMN_ID } from '../constants'
 import { useTableContext } from '../context/table.context'
 import type { ToolbarProps } from '../types'
@@ -56,7 +56,7 @@ const TableToolbar: React.FC<ToolbarProps> = (props) => {
 							table.resetColumnPinning()
 							event$.emit(pick(table.getState(), ['columnPinning']))
 						}}>
-						<Icon name='PinOff' />
+						<PinOff />
 					</Button>
 				</Tooltip>
 				<Tooltip message={t('ns_common:actions.clear_filter')} triggerProps={{ asChild: true }}>
@@ -65,7 +65,7 @@ const TableToolbar: React.FC<ToolbarProps> = (props) => {
 						size='icon'
 						variant='destructive'
 						onClick={() => resetAllFilters()}>
-						<Icon name='FunnelX' />
+						<FunnelX />
 					</Button>
 				</Tooltip>
 				{SlotRight && <SlotRight table={table} />}
@@ -81,7 +81,7 @@ const TableToolbar: React.FC<ToolbarProps> = (props) => {
 					table.options.enableColumnResizing) && (
 					<Tooltip message={t('ns_common:table.reset_size')} triggerProps={{ asChild: true }}>
 						<Button size='icon' variant='outline' onClick={() => table.resetColumnSizing()}>
-							<Icon name='FoldHorizontal' size={18} />
+							<FoldHorizontal size={18} />
 						</Button>
 					</Tooltip>
 				)}

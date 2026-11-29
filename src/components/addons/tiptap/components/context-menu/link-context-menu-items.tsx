@@ -1,7 +1,7 @@
 import { ContextMenuItem, ContextMenuSeparator } from '@components/ui/context-menu'
-import { Icon } from '@components/ui/icon'
 import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
 import type { Editor } from '@tiptap/react'
+import { Copy, SquareArrowUpRight, Unlink } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -29,15 +29,15 @@ const LinkContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
 				onClick={() => {
 					if (link && url().safeParse(link).success) window.open(link, '_blank')
 				}}>
-				<Icon name='SquareArrowUpRight' />
+				<SquareArrowUpRight />
 				Mở liên kết trong tab mới
 			</ContextMenuItem>
 			<ContextMenuItem className='gap-x-2' onClick={handleCopyLinkToClipboard}>
-				<Icon name='Copy' />
+				<Copy />
 				Sao chép URL liên kết
 			</ContextMenuItem>
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.unsetLink()}>
-				<Icon name='Unlink' />
+				<Unlink />
 				Xóa liên kết
 			</ContextMenuItem>
 		</Fragment>

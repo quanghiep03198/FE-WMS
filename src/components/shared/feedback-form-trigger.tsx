@@ -1,9 +1,9 @@
 import { feedbackIntegration } from '@sentry/react'
+import { ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ButtonProps } from '../ui/button'
 import { Button } from '../ui/button'
-import { Icon } from '../ui/icon'
 
 export default function FeedbackFormTrigger({ children, ...props }: ButtonProps) {
 	const { t } = useTranslation()
@@ -30,7 +30,7 @@ export default function FeedbackFormTrigger({ children, ...props }: ButtonProps)
 			) : (
 				<>
 					{t('ns_common:actions.report_bug')}
-					<Icon name='ArrowRight' size={12} />
+					<ArrowRight size={12} />
 				</>
 			)}
 		</Button>

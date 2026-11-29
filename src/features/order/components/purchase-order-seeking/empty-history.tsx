@@ -1,7 +1,7 @@
 import { Button } from '@components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@components/ui/empty'
-import { Icon } from '@components/ui/icon'
 import useQueryParams from '@hooks/use-query-params'
+import { Undo2 } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import PlaceHolderItems from '../../../../components/shared/placeholder-items'
@@ -21,7 +21,7 @@ const EmptySearchResult: React.FC = () => {
 			</EmptyHeader>
 			<EmptyContent>
 				<Button size='sm' variant='outline' onClick={() => removeParam('po')}>
-					<Icon name='Undo2' />
+					<Undo2 />
 					{t('ns_common:actions.retry')}
 				</Button>
 			</EmptyContent>

@@ -1,10 +1,10 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { useRouter } from '@tanstack/react-router'
 import { HttpStatusCode } from 'axios'
+import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 export default function NotFoundPage() {
@@ -25,7 +25,7 @@ export default function NotFoundPage() {
 					{t('ns_common:errors.404_message')}
 				</Typography>
 				<Button className='p-0' variant='link' onClick={() => router.history.back()}>
-					<Icon name='ArrowLeft' />
+					<ArrowLeft />
 					{t('ns_common:actions.back')}
 				</Button>
 			</Div>

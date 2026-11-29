@@ -9,12 +9,22 @@ import { Button, buttonVariants } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
 import { Field, FieldLegend, FieldSet } from '@components/ui/field'
 import { Form as FormProvider } from '@components/ui/form'
-import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { PopoverClose } from '@radix-ui/react-popover'
 import { isNil, omit, omitBy } from 'lodash-es'
+import {
+	BadgeCheck,
+	CalendarCheck,
+	CalendarPlus,
+	Container,
+	Funnel,
+	Lock,
+	NotepadText,
+	Truck,
+	X,
+	type LucideIcon
+} from 'lucide-react'
 import React, { useEffect, useId, useMemo } from 'react'
 import type { Resolver } from 'react-hook-form'
 import { useForm, useFormContext } from 'react-hook-form'
@@ -25,10 +35,10 @@ import type { PageQueryParams } from '../hooks/use-page-query-params'
 import { useBuildQueryParams, usePageQueryParams } from '../hooks/use-page-query-params'
 import { useStoreFilterParams } from '../hooks/use-store-filter-params'
 import {
+	truckloadDeliveryFilterSchema,
 	type FilterColumn,
 	type FilterOperator,
-	type TruckloadDeliveryFilterFormValues,
-	truckloadDeliveryFilterSchema
+	type TruckloadDeliveryFilterFormValues
 } from '../schemas'
 import StatusFieldControl from './status-field-control'
 
@@ -36,7 +46,7 @@ type FieldItemProps = {
 	index: number
 	name: FilterColumn
 	label: string
-	icon: IconProps['name']
+	icon: LucideIcon
 	type: 'text' | 'date' | 'select'
 }
 
@@ -53,61 +63,61 @@ const GlobalFilter: React.FC = () => {
 	const fields: Omit<FieldItemProps, 'index'>[] = useMemo(
 		() => [
 			{
-				icon: 'BadgeCheck',
+				icon: BadgeCheck,
 				name: 'approval_status',
 				label: t('ns_erp:fields.status_approve'),
 				type: 'select'
 			},
 			{
-				icon: 'Truck',
+				icon: Truck,
 				name: 'license_plate',
 				label: t('ns_erp:fields.license_plate'),
 				type: 'text'
 			},
 			{
-				icon: 'Container',
+				icon: Container,
 				name: 'container_number',
 				label: t('ns_erp:fields.container_number'),
 				type: 'text'
 			},
 			{
-				icon: 'Lock',
+				icon: Lock,
 				name: 'seal_number',
 				label: t('ns_erp:fields.seal_number'),
 				type: 'text'
 			},
 			{
-				icon: 'NotepadText',
+				icon: NotepadText,
 				name: 'po',
 				label: t('ns_erp:fields.po'),
 				type: 'text'
 			},
 			{
-				icon: 'CalendarPlus',
+				icon: CalendarPlus,
 				name: 'created_at',
 				label: t('ns_common:common_fields.created_at'),
 				type: 'date'
 			},
 			{
-				icon: 'CalendarCheck',
+				icon: CalendarCheck,
 				name: 'factory_entrance_time',
 				label: t('ns_erp:fields.factory_entrance_time'),
 				type: 'date'
 			},
 			{
-				icon: 'CalendarCheck',
+				icon: CalendarCheck,
 				name: 'container_sealing_time',
 				label: t('ns_erp:fields.container_sealing_time'),
 				type: 'date'
 			},
 			{
-				icon: 'CalendarCheck',
+				icon: CalendarCheck,
 				name: 'factory_departure_time',
 				label: t('ns_erp:fields.factory_departure_time'),
 				type: 'date'
 			},
 			{
-				icon: 'CalendarCheck',
+				icon: CalendarCheck,
 				name: 'actual_departure_time',
 				label: t('ns_erp:fields.actual_departure_time'),
 				type: 'date'
@@ -148,12 +158,12 @@ const GlobalFilter: React.FC = () => {
 		<Popover>
 			<PopoverTrigger asChild>
 				<Div className={buttonVariants({ variant: 'outline', className: 'cursor-pointer' })}>
-					<Icon name='Funnel' />
+					<Funnel />
 					{t('ns_common:table.filter')}
 					<Badge>{appliedFilters.length}</Badge>
 					{appliedFilters.length > 0 && (
 						<GhostButton className='aspect-square size-6 basis-6' onClick={handleClearFilters}>
-							<Icon name='X' />
+							<X />
 						</GhostButton>
 					)}
 				</Div>
@@ -188,7 +198,7 @@ const GlobalFilter: React.FC = () => {
 	)
 }
 
-const FormItem: React.FC<FieldItemProps> = ({ index, name, label, icon, type }) => {
+const FormItem: React.FC<FieldItemProps> = ({ index, name, label, icon: Icon, type }) => {
 	const { t, i18n } = useTranslation()
 	const { setValue, resetField, watch } = useFormContext<TruckloadDeliveryFilterFormValues>()
 	const currentColumnValue = watch(`where.${index}.column`)
@@ -226,7 +236,7 @@ const FormItem: React.FC<FieldItemProps> = ({ index, name, label, icon, type }) 
 						}
 					}}
 				/>
-				<Icon name={icon} stroke='var(--muted-foreground)' />
+				<Icon stroke='var(--muted-foreground)' />
 				<span className='line-clamp-1' title={label}>
 					{label}
 				</span>

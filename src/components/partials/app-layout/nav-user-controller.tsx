@@ -8,10 +8,10 @@ import {
 	DropdownMenuShortcut,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import { navigationConfig } from '@configs/navigation.config'
 import useAuth from '@hooks/use-auth'
 import { Link } from '@tanstack/react-router'
+import { LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { FileRouteTypes } from '../../../route-tree.gen'
 
@@ -32,21 +32,24 @@ const NavUserControl: React.FC = () => {
 				<DropdownMenuSeparator />
 				{navigationConfig.preferences
 					.filter((item) => item.url !== '/preferences/keybindings')
-					.map((item) => (
-						<DropdownMenuItem asChild key={item.title}>
-							<Link className='whitespace-nowrap' to={item.url as FileRouteTypes['to']}>
-								{item.icon && <Icon className='mr-2' name={item.icon} />}
-								{t(item.title as any)}
-								{item.keybinding && (
-									<DropdownMenuShortcut>{item.keybinding.split('.').join('+')}</DropdownMenuShortcut>
-								)}
-							</Link>
-						</DropdownMenuItem>
-					))}
+					.map((item) => {
+						const ItemIcon = item.icon
+						return (
+							<DropdownMenuItem asChild key={item.title}>
+								<Link className='whitespace-nowrap' to={item.url as FileRouteTypes['to']}>
+									{ItemIcon && <ItemIcon className='mr-2' />}
+									{t(item.title as any)}
+									{item.keybinding && (
+										<DropdownMenuShortcut>{item.keybinding.split('.').join('+')}</DropdownMenuShortcut>
+									)}
+								</Link>
+							</DropdownMenuItem>
+						)
+					})}
 
 				<DropdownMenuSeparator />
 				<DropdownMenuItem onClick={() => logout()}>
-					<Icon className='mr-2' name='LogOut' /> {t('ns_common:actions.logout')}
+					<LogOut className='mr-2' /> {t('ns_common:actions.logout')}
 					<DropdownMenuShortcut>{'ctrl+q'}</DropdownMenuShortcut>
 				</DropdownMenuItem>
 			</DropdownMenuContent>

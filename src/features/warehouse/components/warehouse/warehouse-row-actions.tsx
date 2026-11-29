@@ -1,13 +1,13 @@
 import { UserRole } from '@common/constants/enums'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import { getOneWarehouseQueryOptions } from '@features/warehouse/hooks/use-warehouse-request'
 import type { IWarehouse } from '@features/warehouse/types'
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import type { Row } from '@tanstack/react-table'
+import { Lock, Pencil, SquareDashedMousePointer, Trash2 } from 'lucide-react'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -35,7 +35,7 @@ const WarehouseRowActions: React.FC<WarehouseRowActionsProps> = ({ row, onEdit, 
 						params={{ warehouseId: row.original._id! }}
 						to='/storage-locations/$warehouseId'
 						onMouseEnter={() => queryClient.query(getOneWarehouseQueryOptions(row.original._id!))}>
-						<Icon name='SquareDashedMousePointer' />
+						<SquareDashedMousePointer />
 						{t('ns_common:actions.detail')}
 					</Link>
 				</DropdownMenuItem>
@@ -44,7 +44,7 @@ const WarehouseRowActions: React.FC<WarehouseRowActionsProps> = ({ row, onEdit, 
 					mode='fallback'
 					fallbackComponent={
 						<DropdownMenuItem disabled className='flex items-center gap-x-3'>
-							<Icon name='Lock' />
+							<Lock />
 							{t('ns_common:actions.update')}
 						</DropdownMenuItem>
 					}>
@@ -53,7 +53,7 @@ const WarehouseRowActions: React.FC<WarehouseRowActionsProps> = ({ row, onEdit, 
 						onClick={() => {
 							if (typeof onEdit === 'function') onEdit()
 						}}>
-						<Icon name='Pencil' />
+						<Pencil />
 						{t('ns_common:actions.update')}
 					</DropdownMenuItem>
 				</RoleBaseAccessControl>
@@ -62,7 +62,7 @@ const WarehouseRowActions: React.FC<WarehouseRowActionsProps> = ({ row, onEdit, 
 					mode='fallback'
 					fallbackComponent={
 						<DropdownMenuItem disabled className='flex items-center gap-x-3'>
-							<Icon name='Lock' />
+							<Lock />
 							{t('ns_common:actions.delete')}
 						</DropdownMenuItem>
 					}>
@@ -71,7 +71,7 @@ const WarehouseRowActions: React.FC<WarehouseRowActionsProps> = ({ row, onEdit, 
 						onClick={() => {
 							if (typeof onDelete === 'function') onDelete()
 						}}>
-						<Icon name='Trash2' />
+						<Trash2 />
 						{t('ns_common:actions.delete')}
 					</DropdownMenuItem>
 				</RoleBaseAccessControl>

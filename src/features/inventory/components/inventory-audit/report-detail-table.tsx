@@ -6,13 +6,13 @@ import { InputFieldControl } from '@components/forms/input'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { Button } from '@components/ui/button'
 import { Form } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import type { IMonthlyInventoryAudit } from '@features/inventory/types'
 import { zodResolver } from '@hookform/resolvers/zod'
 import useQueryParams from '@hooks/use-query-params'
 import { useIsFetching } from '@tanstack/react-query'
 import { useBoolean } from 'ahooks'
 import { format } from 'date-fns'
+import { Check, LoaderCircle, Pencil, TriangleAlert, X } from 'lucide-react'
 import React, { Fragment, useMemo, useRef } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -221,7 +221,7 @@ export const InventoryReportDetailTable: React.FC<InventoryReportDetailTableProp
 												className='inline-flex items-center gap-x-2 font-normal normal-case'
 												color='destructive'
 												variant='small'>
-												<Icon name='TriangleAlert' />
+												<TriangleAlert />
 												{t('ns_auth:notification.viewonly')}
 											</Typography>
 										}>
@@ -232,7 +232,7 @@ export const InventoryReportDetailTable: React.FC<InventoryReportDetailTableProp
 													type='button'
 													variant='secondary'
 													onClick={() => handleCancelUpdate()}>
-													<Icon name='X' />
+													<X />
 													<span>{t('ns_common:actions.cancel')}</span>
 												</Button>
 											) : (
@@ -241,16 +241,17 @@ export const InventoryReportDetailTable: React.FC<InventoryReportDetailTableProp
 													type='button'
 													variant='outline'
 													onClick={() => handleStartUpdate()}>
-													<Icon name='Pencil' />
+													<Pencil />
 													{t('ns_common:actions.update')}
 												</Button>
 											)}
 											{isEditing && (
 												<Button disabled={isLoading} size='sm' type='submit'>
-													<Icon
-														className={cn(isPending && 'animate-spin')}
-														name={isPending ? 'LoaderCircle' : 'Check'}
-													/>{' '}
+													{isPending ? (
+														<LoaderCircle className={cn(isPending && 'animate-spin')} />
+													) : (
+														<Check className={cn(isPending && 'animate-spin')} />
+													)}{' '}
 													{isPending
 														? t('ns_common:status.processing')
 														: isError

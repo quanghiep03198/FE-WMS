@@ -1,8 +1,3 @@
-import Image from '@tiptap/extension-image'
-import { mergeAttributes, type NodeViewProps, NodeViewWrapper, ReactNodeViewRenderer } from '@tiptap/react'
-import { AlignCenter, AlignLeft, AlignRight, Edit, ImageIcon, Maximize, MoreVertical, Trash } from 'lucide-react'
-import { Fragment, useEffect, useId, useRef, useState } from 'react'
-
 import { cn } from '@common/utils/cn'
 import { resolveImageUrl } from '@common/utils/image-url'
 import { Div } from '@components/customs/div'
@@ -18,15 +13,29 @@ import {
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
+import TiptapImageExtension from '@tiptap/extension-image'
+import { mergeAttributes, NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from '@tiptap/react'
+import {
+	AlignCenter,
+	AlignLeft,
+	AlignRight,
+	Edit,
+	Image,
+	ImageIcon,
+	LoaderCircle,
+	Maximize,
+	MoreVertical,
+	Trash
+} from 'lucide-react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useImageUpload } from '../hooks/use-image-upload'
 
-export const ImageExtension = Image.extend({
+export const ImageExtension = TiptapImageExtension.extend({
 	allowGapCursor: true,
 	name: 'figure',
 	addAttributes() {
@@ -415,10 +424,10 @@ function TiptapImage(props: NodeViewProps) {
 													className='hover:bg-accent flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed p-4'
 													htmlFor={uploadInputId}>
 													{isPending ? (
-														<Icon className='h-4 w-4 animate-spin' name='LoaderCircle' />
+														<LoaderCircle className='h-4 w-4 animate-spin' />
 													) : (
 														<Fragment>
-															<Icon name='Image' size={24} />
+															<Image size={24} />
 															<Typography variant='small'>
 																{t('ns_common:editor.click_to_upload')}
 															</Typography>

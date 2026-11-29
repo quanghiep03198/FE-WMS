@@ -1,6 +1,6 @@
+import { Funnel } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Tooltip } from '../../../customs/tooltip'
-import { Icon } from '../../../ui/icon'
 import { Toggle } from '../../../ui/toggle'
 import { useTableContext } from '../context/table.context'
 
@@ -17,7 +17,7 @@ const ColumnFilterToggle: React.FC = () => {
 				onPressedChange={(pressed) => {
 					setFilterOpen(pressed)
 				}}>
-				<Icon name='Funnel' />
+				<Funnel />
 			</Toggle>
 		</Tooltip>
 	)

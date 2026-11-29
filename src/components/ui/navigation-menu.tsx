@@ -1,9 +1,8 @@
+import { cn } from '@common/utils/cn'
 import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu'
 import { cva } from 'class-variance-authority'
+import { ChevronDown } from 'lucide-react'
 import * as React from 'react'
-import { Icon } from './icon'
-
-import { cn } from '@common/utils/cn'
 
 const NavigationMenu: React.FC<React.ComponentProps<typeof NavigationMenuPrimitive.Root>> = ({
 	className,
@@ -43,10 +42,10 @@ const NavigationMenuTrigger: React.FC<
 > = ({ className, children, triggerIconProps, ...props }) => (
 	<NavigationMenuPrimitive.Trigger className={cn(navigationMenuTriggerStyle(), 'group', className)} {...props}>
 		{children}{' '}
-		<Icon
+		<ChevronDown
 			aria-hidden='true'
 			className='relative ml-2 transition duration-300 group-data-[state=open]:rotate-180'
-			name='ChevronDown'
+
 			size={triggerIconProps?.size || 16}
 		/>
 	</NavigationMenuPrimitive.Trigger>

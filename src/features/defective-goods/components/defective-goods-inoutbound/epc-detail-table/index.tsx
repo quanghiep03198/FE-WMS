@@ -1,16 +1,15 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { NestedCell, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
-import { Icon } from '@components/ui/icon'
-import { Separator } from '@components/ui/separator'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
-
 import { FALLBACK_VALUE } from '@common/constants/constants'
 import { CommonActions } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import formatIntlNumber from '@common/utils/format-intl-number'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { NestedCell, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
+import { Separator } from '@components/ui/separator'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import axiosInstance from '@configs/axios.config'
 import { useMemoizedFn, useResetState, useThrottleFn, useUpdateEffect } from 'ahooks'
+import { Inbox } from 'lucide-react'
 import { useMemo, useRef } from 'react'
 import isEqual from 'react-fast-compare'
 import { useTranslation } from 'react-i18next'
@@ -138,7 +137,7 @@ const EpcDetailTable: React.FC = () => {
 									className='z-0 h-[calc(var(--detail-table-panel-height)-2*var(--bar-height)-2*var(--scrollbar-thickness))]'
 									colSpan={4}>
 									<Typography className='inline-flex items-center gap-x-2' color='muted'>
-										<Icon name='Inbox' size={32} strokeWidth={1} />
+										<Inbox size={32} strokeWidth={1} />
 										{t('ns_common:table.no_data')}
 									</Typography>
 								</TableCell>

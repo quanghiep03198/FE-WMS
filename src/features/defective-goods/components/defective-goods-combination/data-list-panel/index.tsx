@@ -2,13 +2,13 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import Pagination from '@components/customs/pagination'
 import { buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '@components/ui/sheet'
 import { useSearchDefectiveGoods } from '@features/defective-goods/hooks/use-search-defective-goods'
 import { type IDefectiveGoods } from '@features/defective-goods/types'
 import useQueryParams from '@hooks/use-query-params'
 import { useQueryClient } from '@tanstack/react-query'
 import { omit } from 'lodash-es'
+import { Clock } from 'lucide-react'
 import React, { Fragment, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ListPanelProvider } from '../../../contexts/list-panel-context'
@@ -139,7 +139,7 @@ export const DataListPanelSheetTrigger: React.FC<React.ComponentProps<'label'>> 
 				})
 			)}
 			{...props}>
-			<Icon name='Clock' /> {t('ns_inoutbound:titles.combination_history')}
+			<Clock /> {t('ns_inoutbound:titles.combination_history')}
 		</label>
 	)
 }

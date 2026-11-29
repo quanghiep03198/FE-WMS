@@ -1,14 +1,14 @@
 import {
-	type CommandProps,
 	mergeAttributes,
 	Node,
-	type NodeViewProps,
 	NodeViewWrapper,
-	ReactNodeViewRenderer
+	ReactNodeViewRenderer,
+	type CommandProps,
+	type NodeViewProps
 } from '@tiptap/react'
+import { LoaderCircle } from 'lucide-react'
 import { useState } from 'react'
 import { Div } from '../../../customs/div'
-import { Icon } from '../../../ui/icon'
 import { Input } from '../../../ui/input'
 import { useImageUpload } from '../hooks/use-image-upload'
 import { NODE_HANDLES_SELECTED_STYLE_CLASSNAME } from '../utils'
@@ -139,12 +139,12 @@ function ImagePlaceholderComponent(props: NodeViewProps) {
 
 	return (
 		<NodeViewWrapper className='w-full'>
-			{node.attrs.uploadId && <Icon className='animate-spin' name='LoaderCircle' />}
+			{node.attrs.uploadId && <LoaderCircle className='animate-spin' />}
 			{previewUrl && (
 				<Div className='relative'>
 					<img alt='Preview' className='mx-auto object-contain' src={previewUrl} />
 					<Div className='absolute inset-0 place-content-center place-items-center bg-neutral-950/50'>
-						<Icon className='animate-spin' name='LoaderCircle' />
+						<LoaderCircle className='animate-spin' />
 					</Div>
 					<Input
 						className='h-8 border-none text-center focus:border-none'

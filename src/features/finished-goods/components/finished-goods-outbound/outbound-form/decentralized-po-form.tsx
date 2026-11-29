@@ -9,7 +9,6 @@ import { Typography } from '@components/customs/typography'
 import { ComboboxFieldControl } from '@components/forms/combobox'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import {
 	closestCenter,
@@ -28,6 +27,7 @@ import { useSize } from 'ahooks'
 import type { AxiosError } from 'axios'
 import { HttpStatusCode } from 'axios'
 import { sortBy, sortedUniqBy } from 'lodash-es'
+import { CircleFadingPlus, Plus, TriangleAlert, X } from 'lucide-react'
 import React, { Fragment, use, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { FieldArrayWithId, UseFieldArrayAppend } from 'react-hook-form'
@@ -140,9 +140,9 @@ const DecentralizedPoOutboundForm: React.FC = () => {
 		<Fragment>
 			{createPortal(
 				<Alert data-state={isError && error?.status === HttpStatusCode.BadRequest ? 'open' : 'closed'}>
-					<Icon
+					<TriangleAlert
 						className='fill-destructive-foreground stroke-destructive'
-						name='TriangleAlert'
+
 						size={40}
 						strokeWidth={2}
 					/>
@@ -157,7 +157,7 @@ const DecentralizedPoOutboundForm: React.FC = () => {
 						message={t('ns_common:actions.dismiss')}
 						triggerProps={{ asChild: true }}>
 						<AlertClose onClick={() => reset()}>
-							<Icon name='X' />
+							<X />
 						</AlertClose>
 					</Tooltip>
 				</Alert>,
@@ -270,7 +270,7 @@ const ArrayFieldControl: React.FC<{
 					size='sm'
 					type='button'
 					onClick={handleAppendField}>
-					<Icon name='Plus' /> {t('ns_common:actions.add')}
+					<Plus /> {t('ns_common:actions.add')}
 				</Button>
 				{fields.length > 0 && (
 					<Button
@@ -280,7 +280,7 @@ const ArrayFieldControl: React.FC<{
 						onClick={() => {
 							reset({ ...getValues(), sizes: [] })
 						}}>
-						<Icon name='X' /> {t('ns_inoutbound:labels.delete_all')}
+						<X /> {t('ns_inoutbound:labels.delete_all')}
 					</Button>
 				)}
 			</Div>
@@ -293,7 +293,7 @@ const EmptyState: React.FC = () => {
 
 	return (
 		<Div className='animate-in fade-in-0 zoom-in-90 col-span-full flex flex-col items-center justify-center'>
-			<Icon className='mb-4' name='CircleFadingPlus' size={40} stroke='var(--muted-foreground)' strokeWidth={1} />
+			<CircleFadingPlus className='mb-4' size={40} stroke='var(--muted-foreground)' strokeWidth={1} />
 			<Typography className='mb-1 font-medium'>{t('ns_inoutbound:description.no_added_size')}</Typography>
 			<Typography className='col-span-full text-center' color='muted' variant='small'>
 				{t('ns_inoutbound:description.add_outbound_size')}

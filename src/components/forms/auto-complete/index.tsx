@@ -6,6 +6,7 @@ import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
 import { CaretSortIcon, CheckIcon } from '@radix-ui/react-icons'
 import { useVirtualizer } from '@tanstack/react-virtual'
+import { LoaderCircle } from 'lucide-react'
 import { useCallback, useId, useMemo, useRef, useState } from 'react'
 import type { FieldValues } from 'react-hook-form'
 import { useFormContext, useWatch } from 'react-hook-form'
@@ -15,7 +16,6 @@ import { Div } from '../../customs/div'
 import { Tooltip } from '../../customs/tooltip'
 import { Typography } from '../../customs/typography'
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '../../ui/form'
-import { Icon } from '../../ui/icon'
 import { Input } from '../../ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover'
 
@@ -197,7 +197,7 @@ export function AutoCompleteFieldControl<T extends FieldValues, D>(props: AutoCo
 									onOpenAutoFocus={(e) => e.preventDefault()}>
 									{loading ? (
 										<Div className='flex items-center justify-center p-10 text-center'>
-											<Icon className='animate-spin' name='LoaderCircle' size={18} />
+											<LoaderCircle className='animate-spin' size={18} />
 										</Div>
 									) : virtualItems?.length > 0 ? (
 										<Div style={{ height: virtualizer.getTotalSize() }}>

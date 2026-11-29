@@ -1,7 +1,7 @@
 import { cn } from '@common/utils/cn'
 import { Badge } from '@components/ui/badge'
-import { Icon } from '@components/ui/icon'
 import { useEventListener } from 'ahooks'
+import { Blocks, Check } from 'lucide-react'
 import React, { cloneElement, useRef, useState } from 'react'
 import { VisualCard } from './visual-card'
 
@@ -32,7 +32,7 @@ const MQTTVisualCard: React.FC<Props> = ({ className }) => {
 		<VisualCard.Wrapper className='h-full'>
 			<VisualCard.Header>
 				<VisualCard.Title>
-					<Icon name='Blocks' /> IoT Solution
+					<Blocks /> IoT Solution
 				</VisualCard.Title>
 				<VisualCard.Description>
 					<span className='text-foreground'>Eclipse Mosquitto Integration</span> <br />
@@ -82,19 +82,19 @@ const MQTTVisualCard: React.FC<Props> = ({ className }) => {
 			<VisualCard.Footer>
 				<ul className='flex flex-col gap-y-2 @2xl/visual-card:grid @2xl/visual-card:grid-cols-2 @2xl/visual-card:gap-x-4 [&_li]:inline-flex [&_li]:items-center [&_li]:gap-x-2'>
 					<li>
-						<Icon name='Check' />
+						<Check />
 						Lightweight and efficient
 					</li>
 					<li>
-						<Icon name='Check' />
+						<Check />
 						Supports multiple protocols
 					</li>
 					<li>
-						<Icon name='Check' />
+						<Check />
 						Multi-Platform and Embedded Support
 					</li>
 					<li>
-						<Icon name='Check' />
+						<Check />
 						Highly reliable messaging
 					</li>
 				</ul>

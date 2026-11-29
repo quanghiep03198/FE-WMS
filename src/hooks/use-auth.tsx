@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { isNil } from 'lodash-es'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 /**
  * @summary Custom hook that provides authentication-related functionality.
  */

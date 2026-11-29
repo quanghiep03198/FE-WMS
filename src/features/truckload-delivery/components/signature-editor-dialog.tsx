@@ -1,6 +1,5 @@
 import compressBase64 from '@common/libs/compress-base64'
 import { cn } from '@common/utils/cn'
-import env from '@common/utils/env'
 import { Div } from '@components/customs/div'
 import { SignatureCanvas, type SignatureCanvasInstance } from '@components/customs/signature'
 import { Typography } from '@components/customs/typography'
@@ -14,13 +13,13 @@ import {
 	DialogTitle
 } from '@components/ui/dialog'
 import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from '@components/ui/field'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { useEffectOnce } from '@hooks/use-effect-once'
 import { useReactiveRef } from '@hooks/use-reactive-ref'
 import { useWorkerFn } from '@hooks/use-worker-fn'
 import { format } from 'date-fns'
+import { LoaderCircle, TriangleAlert } from 'lucide-react'
 import React, { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -81,7 +80,7 @@ const SignatureEditorDialog: React.FC = () => {
 			height: 128,
 			max: 10, // Max 10KB
 			quality: 0.8,
-			debug: env<RuntimeEnvironment>('VITE_NODE_ENV') === 'development'
+			debug: import.meta.env.DEV
 		})
 
 		await mutateAsync({
@@ -198,7 +197,7 @@ const SignatureEditorDialog: React.FC = () => {
 								className='inline-flex items-center gap-x-2 font-medium'
 								color='destructive'
 								variant='small'>
-								<Icon name='TriangleAlert' />
+								<TriangleAlert />
 								{t('ns_validation:missing_signature')}
 							</Typography>
 						)}
@@ -209,7 +208,7 @@ const SignatureEditorDialog: React.FC = () => {
 						{t('ns_common:actions.reset')}
 					</Button>
 					<Button disabled={isPending} onClick={() => handleSignSignature()}>
-						{isPending && <Icon className='animate-spin' name='LoaderCircle' />}
+						{isPending && <LoaderCircle className='animate-spin' />}
 						{isError ? t('ns_common:actions.retry') : t('ns_common:actions.confirm')}
 					</Button>
 				</DialogFooter>
@@ -223,7 +222,7 @@ const DialogBody = tw.div`flex-1 space-y-6`
 const OptimizingLoader: React.FC = () => {
 	return (
 		<div className='bg-muted/50 animate-in fade-in-0 absolute inset-0 z-10 grid flex-col place-items-center gap-x-2 backdrop-blur duration-200'>
-			<Icon className='animate-spin' name='LoaderCircle' />
+			<LoaderCircle className='animate-spin' />
 		</div>
 	)
 }

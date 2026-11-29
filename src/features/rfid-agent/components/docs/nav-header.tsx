@@ -1,12 +1,11 @@
-import SearchDialog from './search-dialog'
-
 import { GithubIcon } from '@components/icons/github-icon'
 import { ThemeSwitcher } from '@components/shared/theme-switcher'
 import ThemeToggle from '@components/shared/theme-toggle'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useSidebar } from '@components/ui/sidebar'
 import useMediaQuery from '@hooks/use-media-query'
+import { ArrowUpRight, Menu } from 'lucide-react'
+import SearchDialog from './search-dialog'
 
 const GithubLinkButton: React.FC = () => {
 	const isSmallScreen = useMediaQuery('(min-width: 320px) and (max-width: 1023px)')
@@ -16,7 +15,7 @@ const GithubLinkButton: React.FC = () => {
 			{!isSmallScreen && (
 				<>
 					<span>Github</span>
-					<Icon name='ArrowUpRight' />
+					<ArrowUpRight />
 				</>
 			)}
 		</a>
@@ -32,7 +31,7 @@ const NavHeader: React.FC = () => {
 			<nav className='flex items-center gap-x-2'>
 				{!isLargeScreen && (
 					<Button size='icon' variant='ghost' onClick={() => toggleSidebar()}>
-						<Icon name='Menu' />
+						<Menu />
 					</Button>
 				)}
 				{isLargeScreen && <GithubLinkButton />}

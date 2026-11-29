@@ -2,16 +2,16 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import type { ButtonProps } from '@components/ui/button'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useBrowserTabStatus } from '@hooks/use-browser-tab-status'
 import { usePrevious } from 'ahooks'
+import { PlugZap, Unplug, type LucideIcon } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 
 interface TScanningButtonProps extends Pick<ButtonProps, 'children' | 'variant'> {
-	icon: React.ComponentProps<typeof Icon>['name']
+	icon: LucideIcon
 }
 
 const INACTIVE_TIME = 1000 * 60 * 15 // 15 minutes
@@ -29,9 +29,9 @@ const ConnectButton: React.FC = () => {
 
 	const scanningButtonProps = useMemo<Nullish<TScanningButtonProps>>(() => {
 		if (typeof scanningStatus === 'undefined' || scanningStatus === 'disconnected' || scanningStatus === 'connecting')
-			return { children: t('ns_common:actions.connect'), variant: 'default', icon: 'PlugZap' }
+			return { children: t('ns_common:actions.connect'), variant: 'default', icon: PlugZap }
 		if (scanningStatus === 'connected')
-			return { children: t('ns_common:actions.disconnect'), variant: 'destructive', icon: 'Unplug' }
+			return { children: t('ns_common:actions.disconnect'), variant: 'destructive', icon: Unplug }
 	}, [scanningStatus, i18n.language])
 
 	useBrowserTabStatus({
@@ -77,9 +77,11 @@ const ConnectButton: React.FC = () => {
 
 	if (!scanningButtonProps) return null
 
+	const ScanningIcon = scanningButtonProps.icon
+
 	return (
 		<Button disabled={!selectedDevice} variant={scanningButtonProps.variant} onClick={handleToggleScanning}>
-			<Icon name={scanningButtonProps.icon} />
+			<ScanningIcon />
 			{scanningButtonProps.children}
 		</Button>
 	)

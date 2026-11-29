@@ -7,10 +7,10 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import type { ColumnDefBase } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { isEmpty, isNil, omitBy, pick } from 'lodash-es'
+import { Ellipsis, PencilLine, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { GhostButton } from '../../../components/shared/ghost-button'
 import { usePageContext } from '../contexts/page-context'
@@ -38,7 +38,7 @@ const RowActions: ColumnDefBase<ITruckloadDelivery, any>['cell'] = ({ row }) => 
 			<DropdownMenu modal={false}>
 				<DropdownMenuTrigger asChild={true} className='disabled:cursor-not-allowed'>
 					<GhostButton>
-						<Icon className='inline-block!' name='Ellipsis' />
+						<Ellipsis className='inline-block!' />
 					</GhostButton>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align='end' className='w-40'>
@@ -67,7 +67,7 @@ const RowActions: ColumnDefBase<ITruckloadDelivery, any>['cell'] = ({ row }) => 
 									)
 								})
 							}}>
-							<Icon className='hidden lg:inline-block xl:inline-block' name='PencilLine' />
+							<PencilLine className='hidden lg:inline-block xl:inline-block' />
 							{t('ns_common:actions.update')}
 						</DropdownMenuItem>
 						<DropdownMenuItem
@@ -78,7 +78,7 @@ const RowActions: ColumnDefBase<ITruckloadDelivery, any>['cell'] = ({ row }) => 
 									payload: { dispatch_order: data.dispatch_order! }
 								})
 							}>
-							<Icon className='hidden lg:inline-block xl:inline-block' name='Trash2' />
+							<Trash2 className='hidden lg:inline-block xl:inline-block' />
 							{t('ns_common:actions.delete')}
 						</DropdownMenuItem>
 					</DropdownMenuGroup>

@@ -5,13 +5,13 @@ import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar'
-import { Icon } from '@components/ui/icon'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@components/ui/item'
 import { TableCell, TableRow } from '@components/ui/table'
 import useAuth from '@hooks/use-auth'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { format } from 'date-fns'
 import { isNil, pick } from 'lodash-es'
+import { X } from 'lucide-react'
 import React, { Fragment, useCallback } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -210,7 +210,7 @@ const TruckloadDeliveryDetailRow: React.FC<TruckloadDeliveryDetailRowProps> = ({
 								}
 								onRemove(index)
 							}}>
-							<Icon name='X' />
+							<X />
 						</GhostButton>
 					</RoleBaseAccessControl>
 				</Tooltip>

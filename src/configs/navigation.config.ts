@@ -1,12 +1,25 @@
 import { UserRole } from '@common/constants/enums'
 import env from '@common/utils/env'
-import type { IconProps } from '@components/ui/icon'
-import type { ResourceKeys } from 'i18next'
+import {
+	Blocks,
+	ChartNetwork,
+	CircleUserRound,
+	Container,
+	Files,
+	FileSearch,
+	Gauge,
+	Keyboard,
+	LayoutList,
+	Link,
+	Settings,
+	Users,
+	type LucideIcon
+} from 'lucide-react'
 import type { FileRouteTypes } from '../route-tree.gen'
 
 export type NavigationConfig = {
-	icon?: IconProps['name']
-	title: ResourceKeys['ns_common']
+	icon?: LucideIcon
+	title: string
 	url?: FileRouteTypes['to'] | `${'http' | 'https'}://${string}`
 	keybinding?: string
 	items?: Omit<NavigationConfig, 'icon'>[]
@@ -17,7 +30,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 	{
 		main: [
 			{
-				icon: 'Gauge',
+				icon: Gauge,
 				title: 'navigation.dashboard',
 				url: '/dashboard',
 				authorizedRoles: [
@@ -29,7 +42,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 				]
 			},
 			{
-				icon: 'LayoutList',
+				icon: LayoutList,
 				title: 'navigation.common_management',
 				items: [
 					{
@@ -50,7 +63,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 				]
 			},
 			{
-				icon: 'Blocks',
+				icon: Blocks,
 				title: 'navigation.rfid_system',
 				items: [
 					{
@@ -77,7 +90,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 			},
 			{
 				title: 'navigation.report_management',
-				icon: 'Files',
+				icon: Files,
 				items: [
 					{
 						title: 'navigation.daily_inbound_report',
@@ -163,7 +176,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 				]
 			},
 			{
-				icon: 'Container',
+				icon: Container,
 				title: 'navigation.truckload_delivery_management',
 				url: '/truckload-delivery',
 				authorizedRoles: [
@@ -177,7 +190,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 			},
 			{
 				title: 'navigation.seeking',
-				icon: 'FileSearch',
+				icon: FileSearch,
 				items: [
 					{
 						title: 'navigation.inoutbound_history',
@@ -221,7 +234,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 		],
 		integrations: [
 			{
-				icon: 'Link',
+				icon: Link,
 				title: 'navigation.mes_system',
 				url: env('VITE_MES_URL'),
 				authorizedRoles: '*'
@@ -229,7 +242,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 		],
 		administration: [
 			{
-				icon: 'Users',
+				icon: Users,
 				title: 'navigation.access_management',
 				url: '/access-management',
 				keybinding: 'ctrl.alt.u',
@@ -237,7 +250,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 			},
 
 			{
-				icon: 'ChartNetwork',
+				icon: ChartNetwork,
 				title: 'navigation.metrics',
 				url: env('VITE_GRAFANA_URL'),
 				authorizedRoles: [UserRole.ADMIN]
@@ -245,21 +258,21 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 		],
 		preferences: [
 			{
-				icon: 'CircleUserRound',
+				icon: CircleUserRound,
 				title: 'navigation.account',
 				url: '/preferences/account',
 				keybinding: 'ctrl.alt.a',
 				authorizedRoles: '*'
 			},
 			{
-				icon: 'Keyboard',
+				icon: Keyboard,
 				title: 'navigation.keyboard_shortcut',
 				url: '/preferences/keybindings',
 				keybinding: 'alt.shift.k',
 				authorizedRoles: '*'
 			},
 			{
-				icon: 'Settings',
+				icon: Settings,
 				title: 'navigation.settings',
 				url: '/preferences/appearance-settings',
 				keybinding: 'ctrl.alt.s',

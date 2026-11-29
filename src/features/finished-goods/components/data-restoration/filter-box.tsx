@@ -5,7 +5,6 @@ import { Typography } from '@components/customs/typography'
 import { AutoCompleteFieldControl } from '@components/forms/auto-complete'
 import { Button } from '@components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
@@ -13,6 +12,7 @@ import { Separator } from '@components/ui/separator'
 import { PopoverClose } from '@radix-ui/react-popover'
 import { useDebounceEffect, useResetState } from 'ahooks'
 import { capitalize, isEmpty } from 'lodash-es'
+import { ListFilter, Search, Undo, X } from 'lucide-react'
 import { Fragment, useMemo, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -248,9 +248,9 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 	return (
 		<Popover open={filterOpen} onOpenChange={setFilterOpen}>
 			<PopoverTrigger className='group bg-background relative flex h-10 items-center justify-between gap-x-3 rounded-md border px-3 py-1'>
-				<Icon
+				<Search
 					className='absolute top-1/2 left-3 -translate-y-1/2'
-					name='Search'
+
 					size={20}
 					stroke='var(--muted-foreground)'
 				/>
@@ -274,7 +274,7 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 									form.reset(defaultFormValues)
 									resetSearch()
 								}}>
-								<Icon name='X' />
+								<X />
 							</GhostButton>
 						</Tooltip>
 						<Separator orientation='vertical' />
@@ -284,7 +284,7 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 					<GhostButton
 						aria-expanded={filterOpen}
 						className={cn('aria-expanded:text-active aspect-square basis-5')}>
-						<Icon name='ListFilter' />
+						<ListFilter />
 					</GhostButton>
 				</Tooltip>
 			</PopoverTrigger>
@@ -295,7 +295,7 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 				onOpenAutoFocus={(e) => e.preventDefault()}
 				onWheel={(e) => e.stopPropagation()}>
 				<PopoverClose className='text-muted-foreground hover:text-foreground absolute top-3 right-3 transition-colors duration-200'>
-					<Icon name='X' />
+					<X />
 				</PopoverClose>
 				<Form {...form}>
 					<FilterForm className='space-y-1.5' onSubmit={form.handleSubmit(handleSearch)}>
@@ -414,11 +414,11 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 						<Div className='mt-6 flex items-center justify-end gap-x-2'>
 							<PopoverClose asChild>
 								<Button type='submit'>
-									<Icon name='Search' /> {t('ns_common:actions.search')}
+									<Search /> {t('ns_common:actions.search')}
 								</Button>
 							</PopoverClose>
 							<Button type='button' variant='secondary' onClick={() => handleReset()}>
-								<Icon name='Undo' />
+								<Undo />
 								{t('ns_common:actions.reset')}
 							</Button>
 						</Div>

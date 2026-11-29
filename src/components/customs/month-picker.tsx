@@ -4,7 +4,7 @@ import { CalendarIcon } from '@radix-ui/react-icons'
 import { format } from 'date-fns'
 import { chunk } from 'lodash-es'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import * as React from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ButtonProps } from '../ui/button'
 import { Button, buttonVariants } from '../ui/button'
@@ -75,9 +75,9 @@ const MonthCalendar: React.FC<MonthCalendarProps> = ({
 	onYearBackward,
 	onYearForward
 }) => {
-	const [year, setYear] = React.useState<number>(selectedMonth?.getFullYear() ?? new Date().getFullYear())
-	const [month, setMonth] = React.useState<number>(selectedMonth?.getMonth() ?? new Date().getMonth())
-	const [menuYear, setMenuYear] = React.useState<number>(year)
+	const [year, setYear] = useState<number>(selectedMonth?.getFullYear() ?? new Date().getFullYear())
+	const [month, setMonth] = useState<number>(selectedMonth?.getMonth() ?? new Date().getMonth())
+	const [menuYear, setMenuYear] = useState<number>(year)
 	const locale = useDateLocale()
 	const { i18n } = useTranslation()
 
@@ -87,7 +87,7 @@ const MonthCalendar: React.FC<MonthCalendarProps> = ({
 		return { year: d.getFullYear(), month: d.getMonth() }
 	})
 
-	const months: Month[][] = React.useMemo(
+	const months: Month[][] = useMemo(
 		() =>
 			chunk(
 				Array.from({ length: 12 }).map((_, index) => ({

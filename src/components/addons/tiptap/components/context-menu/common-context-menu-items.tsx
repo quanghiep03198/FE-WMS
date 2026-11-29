@@ -1,6 +1,6 @@
 import { ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from '@components/ui/context-menu'
-import { Icon } from '@components/ui/icon'
 import type { Editor } from '@tiptap/react'
+import { ClipboardPaste, ClipboardX, Copy, Scissors } from 'lucide-react'
 import { Fragment, useEffect, useState } from 'react'
 
 const getCopiedData = async () => {
@@ -28,14 +28,14 @@ const CommonContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
 				className='gap-x-2'
 				disabled={editor.view.state.selection.empty}
 				onClick={() => document.execCommand('copy')}>
-				<Icon name='Copy' /> Copy
+				<Copy /> Copy
 				<ContextMenuShortcut>⌘+c</ContextMenuShortcut>
 			</ContextMenuItem>
 			<ContextMenuItem
 				className='gap-x-2'
 				disabled={editor.view.state.selection.empty}
 				onClick={() => document.execCommand('cut')}>
-				<Icon name='Scissors' /> Cut
+				<Scissors /> Cut
 				<ContextMenuShortcut>⌘+x</ContextMenuShortcut>
 			</ContextMenuItem>
 			<ContextMenuSeparator />
@@ -46,7 +46,7 @@ const CommonContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
 					const coppiedData = await getCopiedData()
 					if (coppiedData) editor.commands.insertContentAt(editor.state.selection.anchor, coppiedData)
 				}}>
-				<Icon name='ClipboardPaste' />
+				<ClipboardPaste />
 				Dán
 				<ContextMenuShortcut>⌘+v</ContextMenuShortcut>
 			</ContextMenuItem>
@@ -57,7 +57,7 @@ const CommonContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
 					const copiedData = await navigator.clipboard.readText()
 					editor.commands.insertContentAt(editor.state.selection.anchor, copiedData)
 				}}>
-				<Icon name='ClipboardX' />
+				<ClipboardX />
 				Dán và không áp dụng định dạng
 				<ContextMenuShortcut>⌘+⇧+v</ContextMenuShortcut>
 			</ContextMenuItem>

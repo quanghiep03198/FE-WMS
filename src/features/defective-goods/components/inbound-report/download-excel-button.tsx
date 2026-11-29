@@ -1,20 +1,18 @@
+import { TRANSLATED_FACTORY } from '@common/constants/constants'
 import type { FactoryCode } from '@common/constants/enums'
 import env from '@common/utils/env'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
+import { DefectiveGoodsService } from '@features/defective-goods/services/defective-goods.service'
 import useMediaQuery from '@hooks/use-media-query'
 import useQueryParams from '@hooks/use-query-params'
 import { useQueryClient } from '@tanstack/react-query'
-import { pick } from 'lodash-es'
-import { useTranslation } from 'react-i18next'
-import { DefectiveGoodsQueryKey } from '../../hooks/use-defective-goods-request'
-
-import { TRANSLATED_FACTORY } from '@common/constants/constants'
-import { DefectiveGoodsService } from '@features/defective-goods/services/defective-goods.service'
 import { saveAs } from 'file-saver'
-import { toast } from 'sonner'
-
+import { pick } from 'lodash-es'
+import { Download } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import { DefectiveGoodsQueryKey } from '../../hooks/use-defective-goods-request'
 import type { IDefectiveGoodsInboundReport } from '../../types'
 
 const TOAST_ID = 'download_defective_goods_inbound_report'
@@ -61,7 +59,7 @@ const DownloadExcelButton: React.FC = () => {
 			size={isLargeScreen ? 'default' : 'icon'}
 			variant={isLargeScreen ? 'default' : 'outline'}
 			onClick={() => handleDownloadReport()}>
-			<Icon name='Download' />
+			<Download />
 			{isLargeScreen && t('ns_common:actions.download_excel')}
 		</Button>
 	)

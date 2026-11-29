@@ -2,11 +2,11 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import AppLogo from '@components/shared/app-logo'
 import { buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { Sheet, SheetContent, SheetTrigger } from '@components/ui/sheet'
 import { navigationConfig } from '@configs/navigation.config'
 import { Link } from '@tanstack/react-router'
+import { Menu as MenuIcon } from 'lucide-react'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -19,7 +19,7 @@ const NavDrawerSidebar: React.FC = () => {
 		<Sheet open={open} onOpenChange={setOpen}>
 			<SheetTrigger
 				className={cn(buttonVariants({ variant: 'ghost', size: 'icon', className: 'lg:hidden xl:hidden' }))}>
-				<Icon name='Menu' />
+				<MenuIcon />
 			</SheetTrigger>
 			<SheetContent className='w-full max-w-xs lg:hidden xl:hidden' side='left'>
 				<Div className='h-16 px-4'>
@@ -28,6 +28,7 @@ const NavDrawerSidebar: React.FC = () => {
 				{/* Navigation menu */}
 				<Menu>
 					{navigationConfig.main.map((item) => {
+						const ItemIcon = item.icon
 						return (
 							<MenuItem key={item.id} onClick={() => setOpen(!open)}>
 								<Link
@@ -37,13 +38,14 @@ const NavDrawerSidebar: React.FC = () => {
 										buttonVariants({ variant: 'ghost' }),
 										'w-full justify-start gap-x-2 text-base font-normal'
 									)}>
-									<Icon name={item.icon!} size={18} /> {t(item.title, { defaultValue: item.title })}
+									{ItemIcon && <ItemIcon size={18} />} {t(item.title, { defaultValue: item.title })}
 								</Link>
 							</MenuItem>
 						)
 					})}
 					<Separator className='my-4' />
 					{navigationConfig.preferences.map((item) => {
+						const ItemIcon = item.icon
 						return (
 							<MenuItem key={item.id} onClick={() => setOpen(!open)}>
 								<Link
@@ -53,7 +55,7 @@ const NavDrawerSidebar: React.FC = () => {
 										buttonVariants({ variant: 'ghost' }),
 										'w-full justify-start gap-x-2 text-base font-normal'
 									)}>
-									<Icon name={item.icon!} size={18} />
+									{ItemIcon && <ItemIcon size={18} />}
 									{t(item.title, { ns: 'ns_common', defaultValue: item.title })}
 								</Link>
 							</MenuItem>

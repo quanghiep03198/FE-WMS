@@ -5,7 +5,6 @@ import AppLogo from '@components/shared/app-logo'
 import { InstallPwaDialog } from '@components/shared/install-pwa-dialog'
 import { ThemeSwitcher } from '@components/shared/theme-switcher'
 import { Button, buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
 import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '@components/ui/sheet'
@@ -13,6 +12,7 @@ import useAuth from '@hooks/use-auth'
 import useMediaQuery from '@hooks/use-media-query'
 import { ArrowRightIcon } from '@radix-ui/react-icons'
 import { Link } from '@tanstack/react-router'
+import { ArrowRight, Blocks, Menu, SunMoon, User } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { navigationConfig, usePageContext } from '../contexts/page-context'
 
@@ -75,7 +75,7 @@ const NavHeaderActions: React.FC = () => {
 						variant: 'ghost',
 						className: 'gap-x-2'
 					})}>
-					<Icon name='Blocks' size={20} strokeWidth={1.5} />
+					<Blocks size={20} strokeWidth={1.5} />
 					Dashboard
 					<ArrowRightIcon />
 				</Link>
@@ -86,9 +86,9 @@ const NavHeaderActions: React.FC = () => {
 						variant: 'ghost',
 						className: 'gap-x-2'
 					})}>
-					<Icon name='User' size={18} />
+					<User size={18} />
 					Log in
-					<Icon name='ArrowRight' size={12} />
+					<ArrowRight size={12} />
 				</Link>
 			)}
 		</Div>
@@ -108,7 +108,7 @@ const NavHeaderDrawerMenu: React.FC = () => {
 		<Sheet open={open} onOpenChange={setOpen}>
 			<SheetTrigger asChild>
 				<Button className='hidden sm:inline-flex md:inline-flex' size='icon' variant='ghost'>
-					<Icon name='Menu' />
+					<Menu />
 				</Button>
 			</SheetTrigger>
 			<SheetContent className='max-w-full' side='top'>
@@ -135,7 +135,7 @@ const NavHeaderDrawerMenu: React.FC = () => {
 					<Separator />
 					<Div className='flex items-center gap-x-6'>
 						<Label className='inline-flex items-center gap-x-2'>
-							<Icon className='size-4' name='SunMoon' />
+							<SunMoon className='size-4' />
 							Theme
 						</Label>
 						<ThemeSwitcher />

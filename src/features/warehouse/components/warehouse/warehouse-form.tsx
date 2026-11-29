@@ -13,10 +13,10 @@ import tw from 'tailwind-styled-components'
 import { useCreateOrUpdateWarehouseMutation } from '../../hooks/use-warehouse-request'
 import type { CreateWarehouseFormValue, UpdateWarehouseFormValue } from '../../schemas/warehouse.schema'
 import {
-	type CreateWarehouseFormSchema,
-	type UpdateWarehouseFormSchema,
 	createWarehouseFormSchema,
-	updateWarehouseFormSchema
+	updateWarehouseFormSchema,
+	type CreateWarehouseFormSchema,
+	type UpdateWarehouseFormSchema
 } from '../../schemas/warehouse.schema'
 
 const WarehouseFormDialog: React.FC = () => {

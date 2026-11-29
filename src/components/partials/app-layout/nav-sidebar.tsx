@@ -2,7 +2,6 @@ import { UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import AppLogo from '@components/shared/app-logo'
 import { Collapsible, CollapsibleContent } from '@components/ui/collapsible'
-import { Icon } from '@components/ui/icon'
 import {
 	Sidebar,
 	SidebarContent,
@@ -24,6 +23,7 @@ import useAuth from '@hooks/use-auth'
 import useMediaQuery from '@hooks/use-media-query'
 import { CollapsibleTrigger } from '@radix-ui/react-collapsible'
 import { Link, useRouterState } from '@tanstack/react-router'
+import { ChevronRight, Lock } from 'lucide-react'
 import React, { Fragment, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -54,6 +54,7 @@ const NavSidebar: React.FC = () => {
 					<div className='scroll-fade max-h-[40vh] scrollbar-none! overflow-x-hidden overflow-y-auto'>
 						<SidebarMenu aria-label='Main menu' role='menu'>
 							{navigationConfig.main.map((item, index) => {
+								const ItemIcon = item.icon
 								if (!Array.isArray(item.items))
 									return (
 										<SidebarMenuLink
@@ -83,16 +84,11 @@ const NavSidebar: React.FC = () => {
 													if (isMobile) return
 													setOpen(true)
 												}}>
-												{item.icon && (
-													<Icon className='size-4.5!' name={item.icon} size={18} strokeWidth={2} />
-												)}
+												{ItemIcon && <ItemIcon className='size-4.5!' size={18} strokeWidth={2} />}
 												<SidebarMenuTitle data-indice={index + 1}>
 													{t(item.title, { ns: 'ns_common', defaultValue: item.title })}
 												</SidebarMenuTitle>
-												<Icon
-													className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90'
-													name='ChevronRight'
-												/>
+												<ChevronRight className='ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90' />
 											</SidebarMenuButton>
 										</CollapsibleTrigger>
 										<CollapsibleContent className='data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down w-full scrollbar-none! overflow-auto transition-none'>
@@ -156,6 +152,7 @@ const NavSidebar: React.FC = () => {
 }
 
 const SidebarMenuLink: React.FC<NavLinkProps> = ({ indice, url, title, icon, viewTransition, authorizedRoles }) => {
+	const ItemIcon = icon
 	const { t } = useTranslation('ns_common')
 	const isMobile = useMediaQuery('(min-width: 320px) and (max-width: 1365px)')
 	const { open, openMobile, setOpenMobile } = useSidebar()
@@ -198,9 +195,9 @@ const SidebarMenuLink: React.FC<NavLinkProps> = ({ indice, url, title, icon, vie
 					activeProps={{
 						className: 'text-primary hover:text-primary bg-primary/10 '
 					}}>
-					<Icon className='size-4.5!' name={icon!} size={18} />
+					{ItemIcon && <ItemIcon className='size-4.5!' size={18} />}
 					<SidebarMenuTitle data-indice={indice}>{t(title, { defaultValue: title })}</SidebarMenuTitle>
-					{!isLinkActive && <Icon className='stroke-muted-foreground ml-auto size-3.5!' name='Lock' size={14} />}
+					{!isLinkActive && <Lock className='stroke-muted-foreground ml-auto size-3.5!' size={14} />}
 				</Link>
 			</SidebarMenuButton>
 		</SidebarMenuItem>
@@ -259,9 +256,9 @@ const SidebarMenuSubLink: React.FC<Omit<NavLinkProps, 'icon'>> = ({
 				</Link>
 			</SidebarMenuSubButton>
 			{!isAccessible && (
-				<Icon
+				<Lock
 					className='stroke-muted-foreground absolute top-1/2 right-0 translate-x-3.5 -translate-y-1/2'
-					name='Lock'
+
 					size={14}
 				/>
 			)}

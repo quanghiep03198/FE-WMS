@@ -6,10 +6,10 @@ import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@components/ui/accordion'
 import { Avatar, AvatarImage } from '@components/ui/avatar'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { useInViewport } from 'ahooks'
 import { format } from 'date-fns'
+import { AtSign, Camera, CheckCheck, ChevronDown, Ellipsis, Mic, Paperclip, Plus, Send, SmilePlus } from 'lucide-react'
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import { usePageContext } from '../contexts/page-context'
 
@@ -114,7 +114,7 @@ const FAQsSection: React.FunctionComponent = () => {
 					<Typography className='py-2 text-center' variant='small'>
 						Thread in <strong className='font-medium'>#FAQs</strong>
 					</Typography>
-					<Icon className='stroke-muted-foreground ml-auto' name='Ellipsis' />
+					<Ellipsis className='stroke-muted-foreground ml-auto' />
 				</Div>
 				<Div
 					className='scroll-fade flex h-80 max-h-80 flex-1 scrollbar-none flex-col gap-y-4 overflow-y-auto p-4 *:select-none'
@@ -136,7 +136,7 @@ const FAQsSection: React.FunctionComponent = () => {
 									className='col-start-1 row-start-2 inline-flex items-center justify-end gap-x-2 text-xs'
 									color='muted'
 									variant='small'>
-									{format(new Date(), 'p')} <Icon name='CheckCheck' />
+									{format(new Date(), 'p')} <CheckCheck />
 								</Typography>
 							</Div>
 							<Div
@@ -170,20 +170,20 @@ const FAQsSection: React.FunctionComponent = () => {
 							<Div
 								className='bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground inline-flex size-8 cursor-pointer items-center justify-center rounded-full duration-200'
 								role='button'>
-								<Icon name='Plus' size={20} />
+								<Plus size={20} />
 							</Div>
-							<Icon data-slot='icon-button' name='SmilePlus' size={18} />
-							<Icon data-slot='icon-button' name='AtSign' size={18} />
-							<Icon data-slot='icon-button' name='Paperclip' size={18} />
+							<SmilePlus data-slot='icon-button' size={18} />
+							<AtSign data-slot='icon-button' size={18} />
+							<Paperclip data-slot='icon-button' size={18} />
 							<Separator className='h-4' orientation='vertical' />
-							<Icon data-slot='icon-button' name='Camera' size={18} />
-							<Icon data-slot='icon-button' name='Mic' size={18} />
+							<Camera data-slot='icon-button' size={18} />
+							<Mic data-slot='icon-button' size={18} />
 							<Div
 								className='bg-success text-success-foreground hover:bg-success/80 ml-auto inline-flex h-8 items-center gap-x-2 rounded-md p-2 duration-200'
 								role='button'>
-								<Icon name='Send' size={18} />
+								<Send size={18} />
 								<Separator className='h-4' orientation='vertical' />
-								<Icon name='ChevronDown' size={18} />
+								<ChevronDown size={18} />
 							</Div>
 						</Div>
 					</Div>

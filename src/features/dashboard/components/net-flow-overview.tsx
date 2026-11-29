@@ -3,7 +3,6 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
 import { ChartContainer, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
-import { Icon } from '@components/ui/icon'
 import { Skeleton } from '@components/ui/skeleton'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { defineChart, lineY } from '@tanstack/charts'
@@ -14,6 +13,7 @@ import { tooltip } from '@tanstack/charts/tooltip'
 import { curveMonotoneX } from 'd3-shape'
 import { format } from 'date-fns'
 import { capitalize } from 'lodash-es'
+import { ChartSpline } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getTrendingIcon, getTrendingPercentageChange } from '../helpers'
@@ -105,7 +105,7 @@ const NetFlowOverview: React.FC = () => {
 					<Skeleton className='w-full place-content-center place-items-center @xs:h-72 @xl:h-80' />
 				) : isEmpty ? (
 					<Div className='bg-muted text-muted-foreground flex h-full min-h-80 w-full flex-1 items-center justify-center gap-x-2 rounded-lg text-base'>
-						<Icon name='ChartSpline' size={32} strokeWidth={1} />
+						<ChartSpline size={32} strokeWidth={1} />
 						{t('ns_common:table.no_data')}
 					</Div>
 				) : (
@@ -129,7 +129,10 @@ const NetFlowOverview: React.FC = () => {
 						<Div className='space-y-1 *:text-sm'>
 							<Typography className='flex items-center gap-2 leading-loose font-medium'>
 								{t(...getTrendingPercentageChange(percentageChange))}
-								<Icon name={getTrendingIcon(percentageChange)} />
+								{(() => {
+									const TrendIcon = getTrendingIcon(percentageChange)
+									return <TrendIcon />
+								})()}
 							</Typography>
 							<Typography
 								className='text-muted-foreground flex items-center gap-2 leading-none capitalize'

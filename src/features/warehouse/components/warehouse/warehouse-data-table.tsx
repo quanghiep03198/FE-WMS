@@ -12,17 +12,18 @@ import ConfirmDialog from '@components/customs/confirm-dialog'
 import { Tooltip } from '@components/customs/tooltip'
 import UserHoverCard from '@components/shared/user-hover-card'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useWarehousePageContext } from '@features/warehouse/contexts/warehouse-page-context'
 import type { IWarehouse } from '@features/warehouse/types'
 import type { Row, Table } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
 import { useResetState } from 'ahooks'
 import { format, isValid } from 'date-fns'
+import { RefreshCcw, Trash2 } from 'lucide-react'
 import { Fragment, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDeleteWarehouseMutation, useGetWarehouseQuery } from '../../hooks/use-warehouse-request'
 import WarehouseRowActions from './warehouse-row-actions'
+
 // #endregion
 
 // #region React Component
@@ -234,13 +235,13 @@ const WarehouseDataTable: React.FC = () => {
 										size='icon'
 										variant='destructive'
 										onClick={() => setConfirmDialogOpen(!confirmDialogOpen)}>
-										<Icon name='Trash2' />
+										<Trash2 />
 									</Button>
 								</Tooltip>
 							)}
 							<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 								<Button size='icon' variant='outline' onClick={() => refetch()}>
-									<Icon name='RefreshCcw' />
+									<RefreshCcw />
 								</Button>
 							</Tooltip>
 						</Fragment>

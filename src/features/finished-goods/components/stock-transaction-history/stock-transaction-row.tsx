@@ -1,10 +1,10 @@
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Typography } from '@components/customs/typography'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon, type IconProps } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { Link } from '@tanstack/react-router'
 import { format } from 'date-fns'
+import { Clock, Ellipsis, LogIn, LogOut, type LucideIcon } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StockFlow } from '../../constants/enums'
@@ -19,10 +19,10 @@ type StockTransactionRowProps<T extends StockFlow> = {
 	// virtualItem: VirtualItem
 }
 
-const BADGE_PROPS: Map<StockTransactionType, { icon: IconProps['name']; color: string }> = new Map([
-	['stock_in', { icon: 'LogIn', color: 'var(--active)' }],
-	['recall', { icon: 'LogOut', color: 'var(--destructive)' }],
-	['stock_out', { icon: 'LogOut', color: 'var(--active)' }]
+const BADGE_PROPS: Map<StockTransactionType, { icon: LucideIcon; color: string }> = new Map([
+	['stock_in', { icon: LogIn, color: 'var(--active)' }],
+	['recall', { icon: LogOut, color: 'var(--destructive)' }],
+	['stock_out', { icon: LogOut, color: 'var(--active)' }]
 ])
 
 const TX_DIRECTION_COEFFICIENT: Map<StockTransactionType, number> = new Map([
@@ -74,6 +74,9 @@ const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ da
 
 	const directionCoefficient = TX_DIRECTION_COEFFICIENT.get(data.tx_type) ?? 1
 
+	const badgeProps = BADGE_PROPS.get(data.tx_type)!
+	const TransactionIcon = badgeProps.icon
+
 	return (
 		<TableRow
 			aria-disabled={data.voided || !data.reversible}
@@ -89,14 +92,14 @@ const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ da
 					className='inline-flex items-center gap-2 hover:underline underline-offset-2'
 					search={{ type: stockFlow, order: stockFlow === StockFlow.OUTBOUND ? data.po : data.mo_no }}
 					to='/inoutbound-history'>
-					<Icon name={BADGE_PROPS.get(data.tx_type)!.icon} stroke={BADGE_PROPS.get(data.tx_type)!.color} />
+					<TransactionIcon stroke={badgeProps.color} />
 					{stockFlow === StockFlow.OUTBOUND ? data.po : data.mo_no}
 				</Link>
 			</TableCell>
 			<TableCell align='left'>{formatIntlNumber(data.qty * directionCoefficient)} </TableCell>
 			<TableCell align='left'>
 				<Typography className='inline-flex items-center gap-2' variant='small'>
-					<Icon name='Clock' stroke='var(--muted-foreground)' />
+					<Clock stroke='var(--muted-foreground)' />
 					{format(new Date(data.tx_at), 'HH:mm:ss')}
 				</Typography>
 			</TableCell>
@@ -112,7 +115,7 @@ const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ da
 					<HoverCard closeDelay={100} openDelay={100}>
 						<HoverCardTrigger asChild>
 							<GhostButton>
-								<Icon name='Ellipsis' />
+								<Ellipsis />
 							</GhostButton>
 						</HoverCardTrigger>
 						<HoverCardContent
@@ -181,7 +184,7 @@ const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ da
 						</HoverCardContent>
 					</HoverCard>
 				) : (
-					<Icon className='stroke-muted-foreground' name='Ellipsis' />
+					<Ellipsis className='stroke-muted-foreground' />
 				)}
 			</TableCell>
 		</TableRow>

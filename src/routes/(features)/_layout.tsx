@@ -1,7 +1,7 @@
 import Loading from '@components/shared/loading'
 import NetworkDetector from '@components/shared/network-detector'
 import { SidebarProvider } from '@components/ui/sidebar'
-import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import tw from 'tailwind-styled-components'

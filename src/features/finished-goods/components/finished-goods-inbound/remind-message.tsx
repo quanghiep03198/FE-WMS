@@ -1,6 +1,6 @@
 import { Div } from '@components/customs/div'
 import { Typewriter } from '@components/customs/type-writter'
-import { Icon } from '@components/ui/icon'
+import { BotMessageSquare } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -9,9 +9,9 @@ const RemindMessage: React.FC = () => {
 
 	return (
 		<Div className='flex justify-center items-center self-center'>
-			<Icon
+			<BotMessageSquare
 				className='animate-in zoom-in-0 slide-in-from-bottom-2 xxl:block mr-2 hidden duration-500'
-				name='BotMessageSquare'
+
 				size={24}
 			/>
 			&quot;

@@ -6,10 +6,20 @@ import { Typography } from '@components/customs/typography'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { Badge } from '@components/ui/badge'
 import { Checkbox } from '@components/ui/checkbox'
-import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import type { CellContext, ColumnDefBase } from '@tanstack/react-table'
 import { format } from 'date-fns'
+import {
+	Cctv,
+	CircleCheckBig,
+	CircleDotDashed,
+	ClockAlert,
+	Container,
+	Loader,
+	LogOut,
+	Truck,
+	Undo2,
+	type LucideIcon
+} from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { TruckloadDeliveryStatus } from '../constants'
@@ -24,16 +34,16 @@ export const DispatchOrderStatusBadge: ColumnDefBase<ITruckloadDelivery, Trucklo
 
 	const value = getValue() as TruckloadDeliveryStatus
 
-	const statusIconVariants: Record<TruckloadDeliveryStatus, IconProps['name']> = {
-		[TruckloadDeliveryStatus.PENDING]: 'Loader',
-		[TruckloadDeliveryStatus.CONFIRMED]: 'CircleCheckBig',
-		[TruckloadDeliveryStatus.REQUEST_CHANGE]: 'Undo2'
+	const statusIconVariants: Record<TruckloadDeliveryStatus, LucideIcon> = {
+		[TruckloadDeliveryStatus.PENDING]: Loader,
+		[TruckloadDeliveryStatus.CONFIRMED]: CircleCheckBig,
+		[TruckloadDeliveryStatus.REQUEST_CHANGE]: Undo2
 	}
+	const StatusIcon = statusIconVariants[value] ?? CircleDotDashed
 
 	return (
 		<Badge className='rounded-l-full rounded-r-full' variant='outline'>
-			<Icon
-				name={statusIconVariants[value] ?? 'CircleDotDashed'}
+			<StatusIcon
 				size={14}
 				className={cn({
 					'stroke-muted-foreground': value === TruckloadDeliveryStatus.PENDING,
@@ -54,7 +64,7 @@ export const LicensePlateColumnCell: React.FC<CellContext<ITruckloadDelivery, st
 	if (!value)
 		return (
 			<Typography className='flex items-center gap-x-2' color='muted' variant='small'>
-				<Icon className='stroke-muted-foreground self-center' name='Truck' />
+				<Truck className='stroke-muted-foreground self-center' />
 				{t('ns_common:titles.unknown')}
 			</Typography>
 		)
@@ -70,7 +80,7 @@ export const LicensePlateColumnCell: React.FC<CellContext<ITruckloadDelivery, st
 					className='col-start-2 inline-grid grid-cols-[auto_1fr] gap-x-2 font-normal @5xl:hidden'
 					color='muted'
 					variant='small'>
-					<Icon name='Container' />
+					<Container />
 					{row.original.container_number}
 				</Typography>
 			)}
@@ -94,13 +104,13 @@ export const DepartureTimeCell: React.FC<CellContext<ITruckloadDelivery, Date> &
 					className={cn('inline-flex items-center gap-x-2', props.className)}
 					color={value ? 'default' : 'muted'}
 					variant='small'>
-					<Icon name={value ? 'LogOut' : 'ClockAlert'} />
+					{value ? <LogOut /> : <ClockAlert />}
 					{value ? format(new Date(value), 'yyyy-MM-dd HH:mm') : t('ns_common:titles.unknown')}
 				</Typography>
 
 				{props.row.original.actual_departure_time && (
 					<Typography className='inline-flex items-center gap-x-2' color='muted' variant='small'>
-						<Icon name='Cctv' />
+						<Cctv />
 						{format(new Date(props.row.original.actual_departure_time), 'yyyy-MM-dd HH:mm')}
 					</Typography>
 				)}
@@ -159,7 +169,7 @@ export const DateTimeCell: React.FC<
 
 	return (
 		<Typography className={cn('flex items-center gap-x-2', className)} color='muted' variant='small' {...props}>
-			<Icon name='ClockAlert' stroke='var(--muted-foreground)' />
+			<ClockAlert stroke='var(--muted-foreground)' />
 			{t('ns_common:titles.unknown')}
 		</Typography>
 	)

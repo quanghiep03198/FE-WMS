@@ -1,6 +1,5 @@
 import type { AutoCompleteFieldControlProps } from '@components/forms/auto-complete'
 import { AutoCompleteFieldControl } from '@components/forms/auto-complete'
-
 import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import { pick } from 'lodash-es'
 import React, { useMemo } from 'react'

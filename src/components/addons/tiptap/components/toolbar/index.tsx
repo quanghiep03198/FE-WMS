@@ -4,9 +4,24 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { useEditorState } from '@tiptap/react'
+import {
+	Baseline,
+	Bold,
+	Code,
+	Highlighter,
+	Italic,
+	List,
+	ListOrdered,
+	ListTodo,
+	PencilLine,
+	Quote,
+	Redo2,
+	Strikethrough,
+	Underline,
+	Undo2
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useEditorContext } from '../../context/editor-context'
 import { AlignmentDropdownMenu } from './toolbar-alignment-dropdown'
@@ -51,7 +66,7 @@ const Toolbar: React.FC = () => {
 					type='button'
 					variant='ghost'
 					onClick={() => editor.chain().focus().undo().run()}>
-					<Icon name='Undo2' />
+					<Undo2 />
 				</Button>
 			</Tooltip>
 			{/* Redo */}
@@ -62,7 +77,7 @@ const Toolbar: React.FC = () => {
 					type='button'
 					variant='ghost'
 					onClick={() => editor.chain().focus().redo().run()}>
-					<Icon name='Redo2' />
+					<Redo2 />
 				</Button>
 			</Tooltip>
 
@@ -87,7 +102,7 @@ const Toolbar: React.FC = () => {
 					type='button'
 					variant='ghost'
 					onClick={() => editor.chain().focus().toggleBold().run()}>
-					<Icon name='Bold' />
+					<Bold />
 				</Button>
 			</Tooltip>
 
@@ -101,7 +116,7 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isItalic
 					})}
 					onClick={() => editor.chain().focus().toggleItalic().run()}>
-					<Icon name='Italic' />
+					<Italic />
 				</Button>
 			</Tooltip>
 
@@ -115,7 +130,7 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isBlockquote
 					})}
 					onClick={() => editor.chain().focus().toggleBlockquote().run()}>
-					<Icon name='Quote' size={14} />
+					<Quote size={14} />
 				</Button>
 			</Tooltip>
 
@@ -129,7 +144,7 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isUnderline
 					})}
 					onClick={() => editor.commands.toggleUnderline()}>
-					<Icon name='Underline' />
+					<Underline />
 				</Button>
 			</Tooltip>
 
@@ -143,7 +158,7 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isCodeBlock
 					})}
 					onClick={() => editor.commands.toggleCodeBlock()}>
-					<Icon name='Code' />
+					<Code />
 				</Button>
 			</Tooltip>
 
@@ -157,15 +172,15 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isStrike
 					})}
 					onClick={() => editor.chain().focus().toggleStrike().run()}>
-					<Icon className='h-4 w-4' name='Strikethrough' />
+					<Strikethrough className='h-4 w-4' />
 				</Button>
 			</Tooltip>
 
 			<Separator className='h-6 w-0.5 min-w-0.5 mx-1' orientation='vertical' />
 
 			{/* Text color and highlight */}
-			<ToolbarColorPicker icon='Baseline' label={t('ns_common:editor.text_color')} type='textStyle' />
-			<ToolbarColorPicker icon='Highlighter' label={t('ns_common:editor.highlight')} type='highlight' />
+			<ToolbarColorPicker icon={Baseline} label={t('ns_common:editor.text_color')} type='textStyle' />
+			<ToolbarColorPicker icon={Highlighter} label={t('ns_common:editor.highlight')} type='highlight' />
 
 			<Separator className='h-6 w-0.5 min-w-0.5 mx-1' orientation='vertical' />
 
@@ -179,7 +194,7 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isOrderedList
 					})}
 					onClick={() => editor.chain().focus().toggleOrderedList().run()}>
-					<Icon name='ListOrdered' size={20} />
+					<ListOrdered size={20} />
 				</Button>
 			</Tooltip>
 
@@ -193,7 +208,7 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isBulletList
 					})}
 					onClick={() => editor.chain().focus().toggleBulletList().run()}>
-					<Icon name='List' size={18} />
+					<List size={18} />
 				</Button>
 			</Tooltip>
 			{/* Toggle task list */}
@@ -206,7 +221,7 @@ const Toolbar: React.FC = () => {
 						'bg-accent text-accent-foreground': editorState.isTaskList
 					})}
 					onClick={() => editor.chain().focus().toggleTaskList().run()}>
-					<Icon name='ListTodo' size={18} />
+					<ListTodo size={18} />
 				</Button>
 			</Tooltip>
 
@@ -218,7 +233,7 @@ const Toolbar: React.FC = () => {
 					type='button'
 					variant='ghost'
 					onClick={() => editor.commands.setHorizontalRule()}>
-					<Icon name='PencilLine' />
+					<PencilLine />
 				</Button>
 			</Tooltip>
 			<LinkPopover />

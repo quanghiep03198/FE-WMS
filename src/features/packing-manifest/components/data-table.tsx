@@ -5,11 +5,11 @@ import TableCellText from '@components/addons/tanstack-table/components/table-ce
 import EllipsisList from '@components/customs/ellipsis-list'
 import { Badge } from '@components/ui/badge'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import type { usePackingManifestList } from '@features/packing-manifest/hooks/use-packing-manifest-list'
 import type { PackingManifestRow } from '@features/packing-manifest/types'
 import { createColumnHelper } from '@tanstack/react-table'
+import { RefreshCcw } from 'lucide-react'
 import React, { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -246,7 +246,7 @@ const ReportMasterTable: React.FC<{ list: ReturnType<typeof usePackingManifestLi
 						return (
 							<Fragment>
 								<Button size='icon' variant='outline' onClick={() => list.refetch()}>
-									<Icon name='RefreshCcw' />
+									<RefreshCcw />
 								</Button>
 							</Fragment>
 						)

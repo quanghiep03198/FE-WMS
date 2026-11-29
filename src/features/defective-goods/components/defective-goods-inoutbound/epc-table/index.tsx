@@ -1,7 +1,6 @@
 import TableCellText from '@components/addons/tanstack-table/components/table-cell-text'
 import { fuzzyFilter } from '@components/addons/tanstack-table/utils/fuzzy-filter.util'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableRow } from '@components/ui/table'
 import { TRANSLATED_DEFECTIVE_CATEGORY } from '@features/defective-goods/constants/enums'
 import { useDefectiveCategoryList } from '@features/defective-goods/hooks/use-defective-category-list'
@@ -24,6 +23,7 @@ import { useVirtualizer } from '@tanstack/react-virtual'
 import { useMemoizedFn } from 'ahooks'
 import { format, isValid } from 'date-fns'
 import { capitalize } from 'lodash-es'
+import { LoaderCircle } from 'lucide-react'
 import React, { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -345,7 +345,7 @@ const EpcTable: React.FC = () => {
 								<TableRow>
 									<TableCell align='center' className='py-2 text-center sticky left-0' colSpan={totalColumns}>
 										<div className='flex items-center justify-center'>
-											<Icon className='animate-spin' name='LoaderCircle' />
+											<LoaderCircle className='animate-spin' />
 										</div>
 									</TableCell>
 								</TableRow>

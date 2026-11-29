@@ -16,11 +16,11 @@ import {
 } from '@components/ui/dialog'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@components/ui/empty'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useUpdateEffect } from 'ahooks'
+import { BotMessageSquare, Check, CircleFadingPlus, ListPlus, ListX, LoaderCircle, Plus, X } from 'lucide-react'
 import { Fragment, useRef, useState } from 'react'
-import { type Resolver, useFieldArray, useForm } from 'react-hook-form'
+import { useFieldArray, useForm, type Resolver } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
@@ -144,7 +144,7 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 																className='h-9 place-self-center self-center py-2'
 																type='button'
 																onClick={() => remove(index)}>
-																<Icon name='X' />
+																<X />
 															</GhostButton>
 														</TableCell>
 													</TableRow>
@@ -159,22 +159,20 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 														onClick={() =>
 															append({ po: '', outbound_qty: 0, max_outbound_qty: Infinity })
 														}>
-														<Icon name='ListPlus' size={20} strokeWidth={1.5} />{' '}
-														{t('ns_common:table.add_row')}
+														<ListPlus size={20} strokeWidth={1.5} /> {t('ns_common:table.add_row')}
 													</Button>
 													<Button
 														size='sm'
 														type='button'
 														variant='outline'
 														onClick={() => remove(fields.map((_, idx) => idx))}>
-														<Icon name='ListX' size={20} strokeWidth={1.5} />{' '}
-														{t('ns_inoutbound:labels.delete_all')}
+														<ListX size={20} strokeWidth={1.5} /> {t('ns_inoutbound:labels.delete_all')}
 													</Button>
 												</ButtonGroup>
 												<Div className='col-span-full inline-flex items-center'>
-													<Icon
+													<BotMessageSquare
 														className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500'
-														name='BotMessageSquare'
+
 														size={24}
 													/>
 													&quot;
@@ -194,12 +192,7 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 								<Empty className='border border-dashed'>
 									<EmptyHeader className='w-full max-w-md'>
 										<EmptyMedia className='place-items place-content-center' variant='default'>
-											<Icon
-												name='CircleFadingPlus'
-												size={48}
-												stroke='var(--muted-foreground)'
-												strokeWidth={1}
-											/>
+											<CircleFadingPlus size={48} stroke='var(--muted-foreground)' strokeWidth={1} />
 										</EmptyMedia>
 										<EmptyTitle>{t('ns_inoutbound:description.no_dispatch_order_item_added')}</EmptyTitle>
 										<EmptyDescription className='w-full'>
@@ -213,7 +206,7 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 											type='button'
 											variant='outline'
 											onClick={() => append({ po: '', outbound_qty: 0, max_outbound_qty: Infinity })}>
-											<Icon name='Plus' /> {t('ns_common:actions.add')}
+											<Plus /> {t('ns_common:actions.add')}
 										</Button>
 									</EmptyContent>
 								</Empty>
@@ -221,11 +214,11 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 							{fields.length > 0 && (
 								<DialogFooter>
 									<Button disabled={isPending} type='submit'>
-										<Icon
-											aria-busy={isPending}
-											className='aria-busy:animate-spin'
-											name={isPending ? 'LoaderCircle' : 'Check'}
-										/>
+										{isPending ? (
+											<LoaderCircle aria-busy={isPending} className='aria-busy:animate-spin' />
+										) : (
+											<Check aria-busy={isPending} className='aria-busy:animate-spin' />
+										)}
 										{isError ? t('ns_common:actions.retry') : t('ns_common:actions.save')}
 									</Button>
 									<DialogClose
@@ -237,7 +230,7 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 												outbound_purchase_orders: []
 											})
 										}>
-										<Icon name='X' />
+										<X />
 										{t('ns_common:actions.cancel')}
 									</DialogClose>
 								</DialogFooter>

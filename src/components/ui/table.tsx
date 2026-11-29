@@ -1,6 +1,5 @@
-import * as React from 'react'
-
 import { cn } from '@common/utils/cn'
+import * as React from 'react'
 
 const Table: React.FC<React.ComponentProps<'table'>> = ({ className, ...props }) => (
 	<table

@@ -1,11 +1,11 @@
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
 import { TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { Header, HeaderGroup } from '@tanstack/react-table'
 import { flexRender } from '@tanstack/react-table'
 import { useUpdate } from 'ahooks'
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import type { TableRowData } from '.'
 import { getCanSticky } from '../../../utils/get-can-sticky'
@@ -58,14 +58,14 @@ function TableCellHead<T extends TableRowData>({ header }: TableCellHeadProps<T>
 	const sortingState = getIsSorted()
 
 	const rerender = useUpdate()
-	const currentSortingState: React.ComponentProps<typeof Icon>['name'] = useMemo(() => {
+	const SortingIcon = useMemo(() => {
 		switch (sortingState) {
 			case 'asc':
-				return 'ArrowUp'
+				return ArrowUp
 			case 'desc':
-				return 'ArrowDown'
+				return ArrowDown
 			default:
-				return 'ArrowUpDown'
+				return ArrowUpDown
 		}
 	}, [sortingState])
 
@@ -95,9 +95,7 @@ function TableCellHead<T extends TableRowData>({ header }: TableCellHeadProps<T>
 				} as React.CSSProperties
 			}
 			onClick={handleToggleSorting}>
-			{columnDef.enableSorting && (
-				<Icon className='max-w-(--icon-size) min-w-(--icon-size)' name={currentSortingState} size={14} />
-			)}
+			{columnDef.enableSorting && <SortingIcon className='max-w-(--icon-size) min-w-(--icon-size)' size={14} />}
 			<Typography as='small' className='line-clamp-1 text-left text-inherit' variant='small'>
 				{flexRender(columnDef.header, header.getContext())}
 			</Typography>

@@ -8,7 +8,6 @@ import EllipsisList from '@components/customs/ellipsis-list'
 import { Tooltip } from '@components/customs/tooltip'
 import { Badge } from '@components/ui/badge'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import type { IInboundReport } from '@features/report/types'
 import useMediaQuery from '@hooks/use-media-query'
 import useQueryParams from '@hooks/use-query-params'
@@ -16,6 +15,7 @@ import type { Table, Table as TTable } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { isNil } from 'lodash-es'
+import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import AutoRefreshToggle from '../../../../components/shared/auto-refresh-toggle'
@@ -53,7 +53,7 @@ const InboundReportMasterTable: React.FC = () => {
 						<button
 							className='text-muted-foreground hover:text-foreground absolute inset-0 flex h-full w-full items-center justify-center transition-colors duration-200'
 							onClick={() => table.toggleAllRowsExpanded(false)}>
-							<Icon name='ListCollapse' size={18} />
+							<ListCollapse size={18} />
 						</button>
 					</Tooltip>
 				),
@@ -67,7 +67,7 @@ const InboundReportMasterTable: React.FC = () => {
 							table.toggleAllRowsExpanded(false)
 							row.toggleExpanded(!row.getIsExpanded())
 						}}>
-						<Icon name={row.getIsExpanded() ? 'ChevronDown' : 'ChevronRight'} />
+						{row.getIsExpanded() ? <ChevronDown /> : <ChevronRight />}
 					</button>
 				)
 			}),
@@ -229,7 +229,7 @@ const InboundReportMasterTable: React.FC = () => {
 						{!isLargeScreen && <DownloadExcelDropdown />}
 						<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 							<Button size='icon' variant='outline' onClick={() => refetch()}>
-								<Icon name='RefreshCcw' />
+								<RefreshCcw />
 							</Button>
 						</Tooltip>
 					</Fragment>

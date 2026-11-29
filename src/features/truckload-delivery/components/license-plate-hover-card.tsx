@@ -1,6 +1,6 @@
 import { cn } from '@common/utils/cn'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon } from '@components/ui/icon'
+import { Truck } from 'lucide-react'
 import { url } from 'zod'
 
 const LicensePlateHoverCard: React.FC<{
@@ -16,7 +16,7 @@ const LicensePlateHoverCard: React.FC<{
 				className={cn(
 					'inline-grid cursor-default grid-cols-[auto_1fr] items-center gap-x-2 p-0! hover:underline hover:underline-offset-2 aria-disabled:hover:no-underline @5xl:grid-cols-1'
 				)}>
-				<Icon className='@5xl:hidden' name='Truck' />
+				<Truck className='@5xl:hidden' />
 				{licensePlate}
 			</HoverCardTrigger>
 			<HoverCardContent align='start' className='max-w-60' hidden={disabled}>

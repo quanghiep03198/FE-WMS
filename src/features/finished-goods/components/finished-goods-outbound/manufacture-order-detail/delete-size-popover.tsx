@@ -4,7 +4,6 @@ import { MultiSelectFieldControl } from '@components/forms/multi-select'
 import { Button, buttonVariants } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
 import { FormControl, FormField, FormItem, FormLabel, Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import { useGetScanningEpcs } from '@features/finished-goods/hooks/use-finished-goods-epc-request'
@@ -12,6 +11,7 @@ import { deleteScannedEpcsSchema } from '@features/finished-goods/schemas/delete
 import { zodResolver } from '@hookform/resolvers/zod'
 import { PopoverClose } from '@radix-ui/react-popover'
 import { useQueryClient } from '@tanstack/react-query'
+import { Trash2 } from 'lucide-react'
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -67,7 +67,7 @@ const DeleteSizePopover: React.FC<DeleteSizePopoverProps> = ({ data }) => {
 						]
 					})
 				}>
-				<Icon className='stroke-destructive' name='Trash2' />
+				<Trash2 className='stroke-destructive' />
 			</PopoverTrigger>
 			<PopoverContent align='start' className='w-96' side='bottom'>
 				<FormProvider {...form}>

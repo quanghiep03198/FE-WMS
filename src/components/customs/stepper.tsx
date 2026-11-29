@@ -1,7 +1,7 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
 import type { TFunction } from 'i18next'
+import { Check } from 'lucide-react'
 import React, { createContext, use, useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -168,7 +168,7 @@ const Steps: React.FC<TStepsProps> = ({ enableChangeStep }) => {
 							{step.status === 'completed' ? (
 								<StepTrigger>
 									<StepIndicator className='border-success bg-success group-hover:bg-success/80 duration-200'>
-										<Icon aria-hidden='true' className='text-success-foreground' name='Check' size={20} />
+										<Check aria-hidden='true' className='text-success-foreground' size={20} />
 									</StepIndicator>
 									<Div>
 										<Typography className='font-medium' color='success'>

@@ -1,4 +1,3 @@
-import env from '@common/utils/env'
 import { Json } from '@common/utils/json'
 import { useGetAgentIPv4 } from '@features/ip/hooks/use-ipv4-request'
 import { createStoreSelector } from '@hooks/use-store-selector'
@@ -227,7 +226,7 @@ export const ReaderPlaygroundProvider: React.FC<React.PropsWithChildren> = ({ ch
 				break
 			}
 			default: {
-				if (env<RuntimeEnvironment>('VITE_NODE_ENV') === 'development') {
+				if (import.meta.env.DEV) {
 					console.warn('[MQTT] Unknown topic:', topic, rawMessage)
 				}
 				break

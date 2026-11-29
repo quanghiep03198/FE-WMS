@@ -1,7 +1,7 @@
 import { Div } from '@components/customs/div'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { IOutboundReport } from '@features/report/types'
+import { Inbox } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import ReportDetailFooter from './report-detail-footer'
 import { ReportDetailRow } from './report-detail-row'
@@ -35,7 +35,7 @@ const OutboundReportDetailTable: React.FC<Pick<IOutboundReport, 'detail' | 'over
 						<TableRow>
 							<TableCell align='center' className='text-muted-foreground border-b! p-20' colSpan={4}>
 								<Div className='inline-flex items-center justify-center gap-x-2'>
-									<Icon name='Inbox' size={24} strokeWidth={1} />
+									<Inbox size={24} strokeWidth={1} />
 									{t('ns_common:table.no_data')}
 								</Div>
 							</TableCell>

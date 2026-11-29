@@ -2,13 +2,13 @@ import formatIntlNumber from '@common/utils/format-intl-number'
 import { ROW_EXPANSION_COLUMN_ID } from '@components/addons/tanstack-table/constants'
 import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
-import { Icon } from '@components/ui/icon'
 import { TableCell, TableFooter, TableRow } from '@components/ui/table'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import type { IOutboundEstimation } from '@features/inventory/types'
 import type { Row } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
+import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import DataTable from '../data-table'
@@ -33,7 +33,7 @@ export const OutboundEstimationTable: React.FC<OutboundEstimationTableProps> = (
 						<button
 							className='text-muted-foreground hover:text-foreground absolute inset-0 flex h-full w-full items-center justify-center transition-colors duration-200'
 							onClick={() => table.toggleAllRowsExpanded(false)}>
-							<Icon name='ListCollapse' size={18} />
+							<ListCollapse size={18} />
 						</button>
 					</Tooltip>
 				),
@@ -44,7 +44,7 @@ export const OutboundEstimationTable: React.FC<OutboundEstimationTableProps> = (
 							table.toggleAllRowsExpanded(false)
 							row.toggleExpanded(!row.getIsExpanded())
 						}}>
-						<Icon name={row.getIsExpanded() ? 'ChevronDown' : 'ChevronRight'} />
+						{row.getIsExpanded() ? <ChevronDown /> : <ChevronRight />}
 					</button>
 				)
 			}),
@@ -64,7 +64,7 @@ export const OutboundEstimationTable: React.FC<OutboundEstimationTableProps> = (
 						format(new Date(value), 'yyyy-MM-dd')
 					) : (
 						<Div className='place-items-center'>
-							<Icon className='stroke-muted-foreground' name='CalendarOff' />
+							<CalendarOff className='stroke-muted-foreground' />
 						</Div>
 					)
 				},
@@ -81,7 +81,7 @@ export const OutboundEstimationTable: React.FC<OutboundEstimationTableProps> = (
 						format(new Date(value), 'yyyy-MM-dd')
 					) : (
 						<Div className='place-items-center'>
-							<Icon className='stroke-muted-foreground' name='CalendarOff' />
+							<CalendarOff className='stroke-muted-foreground' />
 						</Div>
 					)
 				},

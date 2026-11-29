@@ -1,8 +1,7 @@
 import { cn } from '@common/utils/cn'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import type { LucideProps } from 'lucide-react'
-import { EllipsisIcon } from 'lucide-react'
+import { ChevronLeft, ChevronRight, EllipsisIcon } from 'lucide-react'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -145,7 +144,7 @@ const Pagination: React.FC<PaginationProps> = ({
 				size='sm'
 				variant='ghost'
 				onClick={() => onPageChange(currentPage - 1)}>
-				<Icon name='ChevronLeft' />
+				<ChevronLeft />
 				{t('ns_common:pagination.previous_page')}
 			</Button>
 			<Button
@@ -189,7 +188,7 @@ const Pagination: React.FC<PaginationProps> = ({
 				variant='ghost'
 				onClick={() => onPageChange(currentPage + 1)}>
 				{t('ns_common:pagination.next_page')}
-				<Icon name='ChevronRight' />
+				<ChevronRight />
 			</Button>
 		</Div>
 	)

@@ -13,13 +13,13 @@ import {
 	DialogTrigger
 } from '@components/ui/dialog'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Separator } from '@components/ui/separator'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { type OrderItem } from '@features/finished-goods/types'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { useResetState } from 'ahooks'
+import { ArrowLeftRight, ArrowUpRight, Inbox, Info } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
@@ -140,7 +140,7 @@ const OrderDetailTable: React.FC = () => {
 							})
 						)}>
 						{t('ns_common:actions.detail')}
-						<Icon name='ArrowUpRight' />
+						<ArrowUpRight />
 					</DialogTrigger>
 				</HoverCardTrigger>
 				<HoverCardContent align='start' className='w-radix-hover-card text-pretty' side='top' sideOffset={8}>
@@ -310,7 +310,7 @@ const OrderDetailTable: React.FC = () => {
 						{(!Array.isArray(filteredScannedOrders) || filteredScannedOrders.length === 0) && (
 							<Div className='text-muted-foreground absolute inset-0 grid place-content-center text-center text-sm'>
 								<Typography className='inline-flex items-center gap-x-2'>
-									<Icon name='Inbox' size={20} />
+									<Inbox size={20} />
 									{t('ns_common:table.no_data')}
 								</Typography>
 							</Div>
@@ -334,7 +334,7 @@ const OrderDetailTable: React.FC = () => {
 					className='flex h-fit items-center justify-center gap-x-2 text-center'
 					color='muted'
 					variant='small'>
-					<Icon name='Info' size={18} />
+					<Info size={18} />
 					{t('ns_inoutbound:mo_no_box.caption')}
 				</Typography>
 			</DialogContent>
@@ -361,7 +361,7 @@ const ExchangeOrderDialogTrigger: React.FC = () => {
 
 	return (
 		<Button disabled={!selectedRows || selectedRows?.length === 0} onClick={handlePreExchangeSelectedRows}>
-			<Icon name='ArrowLeftRight' /> Exchange
+			<ArrowLeftRight /> Exchange
 		</Button>
 	)
 }

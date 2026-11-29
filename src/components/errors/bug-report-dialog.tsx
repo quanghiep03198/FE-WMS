@@ -4,10 +4,10 @@ import { TextareaFieldControl } from '@components/forms/textarea'
 import { Button, buttonVariants } from '@components/ui/button'
 import { Dialog, DialogTrigger } from '@components/ui/dialog'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { DialogContent } from '@radix-ui/react-dialog'
 import { captureFeedback } from '@sentry/react'
+import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -38,7 +38,7 @@ const BugReportDialog: React.FC<{ eventId: string }> = ({ eventId }) => {
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger className={cn(buttonVariants({ variant: 'ghost' }))}>
 				{t('ns_common:actions.report_bug')}
-				<Icon name='ArrowUpRight' />
+				<ArrowUpRight />
 			</DialogTrigger>
 			<DialogContent className='max-w-4xl'>
 				<FormProvider {...form}>

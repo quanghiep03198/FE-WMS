@@ -14,9 +14,9 @@ import {
 	DialogTitle
 } from '@components/ui/dialog'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { capitalize } from 'lodash-es'
+import { CircleFadingPlus, LoaderCircle } from 'lucide-react'
 import React, { useMemo, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -33,7 +33,7 @@ const UserFormDialogTrigger: React.FC = () => {
 
 	return (
 		<Button onClick={() => event$.emit({ action: CommonActions.CREATE })}>
-			<Icon name='CircleFadingPlus' />
+			<CircleFadingPlus />
 			{t('ns_common:actions.add')}
 		</Button>
 	)
@@ -254,7 +254,7 @@ const UserFormDialog: React.FC = () => {
 						</Div> */}
 						<DialogFooter className='col-span-full'>
 							<Button disabled={isPending} type='submit'>
-								{isPending && <Icon className='animate-spin' name='LoaderCircle' />}
+								{isPending && <LoaderCircle className='animate-spin' />}
 								{isError ? t('ns_common:actions.retry') : t('ns_common:actions.submit')}
 							</Button>
 							<DialogClose className={buttonVariants({ variant: 'secondary' })} onClick={() => form.reset({})}>

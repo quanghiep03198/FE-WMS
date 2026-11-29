@@ -1,7 +1,30 @@
 'use no memo'
 
 import { useEffect, useRef } from 'react'
-import * as THREE from 'three'
+import {
+	AmbientLight,
+	BoxGeometry,
+	BufferGeometry,
+	CatmullRomCurve3,
+	ColorManagement,
+	CylinderGeometry,
+	DirectionalLight,
+	ExtrudeGeometry,
+	Group,
+	LinearSRGBColorSpace,
+	Material,
+	Mesh,
+	MeshBasicMaterial,
+	MeshLambertMaterial,
+	PCFShadowMap,
+	PerspectiveCamera,
+	Scene,
+	Shape,
+	SphereGeometry,
+	TubeGeometry,
+	Vector3,
+	WebGLRenderer
+} from 'three'
 
 export type MascotFocusTarget = 'none' | 'username' | 'password'
 export type MascotActionType = 'nod' | 'shake'
@@ -29,31 +52,31 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 
 		// The reference was authored with three r128 (no color management, legacy light units).
 		// Mirror that so colors and shading match the original.
-		const previousColorManagement = THREE.ColorManagement.enabled
-		THREE.ColorManagement.enabled = false
+		const previousColorManagement = ColorManagement.enabled
+		ColorManagement.enabled = false
 
-		let renderer: THREE.WebGLRenderer
+		let renderer: WebGLRenderer
 		try {
-			renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
+			renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
 		} catch (error) {
-			THREE.ColorManagement.enabled = previousColorManagement
+			ColorManagement.enabled = previousColorManagement
 			console.error('Unable to initialize the login mascot WebGL renderer.', error)
 			return
 		}
 
-		renderer.outputColorSpace = THREE.LinearSRGBColorSpace
+		renderer.outputColorSpace = LinearSRGBColorSpace
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 		renderer.setClearColor(0x000000, 0)
 		renderer.setSize(192, 192, false)
 		renderer.shadowMap.enabled = true
-		renderer.shadowMap.type = THREE.PCFShadowMap
+		renderer.shadowMap.type = PCFShadowMap
 
-		const scene = new THREE.Scene()
-		const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50)
+		const scene = new Scene()
+		const camera = new PerspectiveCamera(30, 1, 0.1, 50)
 		camera.position.set(0, 0.55, 8)
-		scene.add(new THREE.AmbientLight(0xffffff, 0.85 * Math.PI))
+		scene.add(new AmbientLight(0xffffff, 0.85 * Math.PI))
 
-		const light = new THREE.DirectionalLight(0xffffff, 0.45 * Math.PI)
+		const light = new DirectionalLight(0xffffff, 0.45 * Math.PI)
 		light.position.set(3, 4, 5)
 		light.castShadow = true
 		light.shadow.mapSize.set(1024, 1024)
@@ -64,41 +87,41 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 		scene.add(light)
 
 		// r128 Lambert ignored flatShading (per-vertex lighting), so the reference is smooth-shaded.
-		const lambert = (color: number) => new THREE.MeshLambertMaterial({ color })
+		const lambert = (color: number) => new MeshLambertMaterial({ color })
 		const headMaterial = lambert(0xcfcfcf)
 		const hatMaterial = lambert(0x262626)
 		const strapMaterial = lambert(0x525252)
 		const clipMaterial = lambert(0xe5e5e5)
 		const earMaterial = lambert(0x404040)
-		const eyeMaterial = new THREE.MeshBasicMaterial({ color: 0x0a0a0a })
+		const eyeMaterial = new MeshBasicMaterial({ color: 0x0a0a0a })
 
-		const head = new THREE.Group()
+		const head = new Group()
 		scene.add(head)
 
-		const addMesh = (geometry: THREE.BufferGeometry, material: THREE.Material, x: number, y: number, z: number) => {
-			const mesh = new THREE.Mesh(geometry, material)
+		const addMesh = (geometry: BufferGeometry, material: Material, x: number, y: number, z: number) => {
+			const mesh = new Mesh(geometry, material)
 			mesh.position.set(x, y, z)
 			head.add(mesh)
 			return mesh
 		}
 
-		addMesh(new THREE.CylinderGeometry(1, 1, 0.8, 28).scale(1.25, 1, 1.12), headMaterial, 0, -0.05, 0)
-		addMesh(new THREE.CylinderGeometry(0.65, 1, 0.3, 28).scale(1.25, 1, 1.12), headMaterial, 0, 0.5, 0)
+		addMesh(new CylinderGeometry(1, 1, 0.8, 28).scale(1.25, 1, 1.12), headMaterial, 0, -0.05, 0)
+		addMesh(new CylinderGeometry(0.65, 1, 0.3, 28).scale(1.25, 1, 1.12), headMaterial, 0, 0.5, 0)
 		addMesh(
-			new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.25, 0.5, 1.12),
+			new SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.25, 0.5, 1.12),
 			headMaterial,
 			0,
 			-0.45,
 			0
 		)
 
-		const eyeShape = new THREE.Shape()
+		const eyeShape = new Shape()
 		eyeShape.moveTo(-0.13, -0.14)
 		eyeShape.lineTo(-0.13, 0.14)
 		eyeShape.absarc(0, 0.14, 0.13, Math.PI, 0, true)
 		eyeShape.lineTo(0.13, -0.14)
 		eyeShape.absarc(0, -0.14, 0.13, 0, Math.PI, true)
-		const eyeGeometry = new THREE.ExtrudeGeometry(eyeShape, {
+		const eyeGeometry = new ExtrudeGeometry(eyeShape, {
 			depth: 0.06,
 			bevelEnabled: false,
 			curveSegments: 14
@@ -109,27 +132,27 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 		const rightEye = addMesh(eyeGeometry, eyeMaterial, 0.5, -0.05, 1.05)
 		rightEye.rotation.y = 0.37
 
-		const earGeometry = new THREE.CylinderGeometry(0.32, 0.32, 0.4, 16)
+		const earGeometry = new CylinderGeometry(0.32, 0.32, 0.4, 16)
 		earGeometry.rotateZ(Math.PI / 2)
 		addMesh(earGeometry, earMaterial, -1.3, -0.05, 0)
 		addMesh(earGeometry, earMaterial, 1.3, -0.05, 0)
 
 		addMesh(
-			new THREE.SphereGeometry(1.5, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1, 0.97),
+			new SphereGeometry(1.5, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1, 0.97),
 			hatMaterial,
 			0,
 			0.5,
 			-0.1
 		)
-		const ridgePoints: THREE.Vector3[] = []
+		const ridgePoints: Vector3[] = []
 		for (let index = 0; index <= 24; index++) {
 			const angle = -Math.PI / 2 + (index * Math.PI) / 24
-			ridgePoints.push(new THREE.Vector3(0, 0.5 + 1.5 * Math.cos(angle), -0.1 + 1.455 * Math.sin(angle)))
+			ridgePoints.push(new Vector3(0, 0.5 + 1.5 * Math.cos(angle), -0.1 + 1.455 * Math.sin(angle)))
 		}
-		addMesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ridgePoints), 48, 0.06, 8, false), hatMaterial, 0, 0, 0)
-		addMesh(new THREE.CylinderGeometry(1, 1, 0.07, 28).scale(1.65, 1, 1.55), hatMaterial, 0, 0.47, -0.1)
+		addMesh(new TubeGeometry(new CatmullRomCurve3(ridgePoints), 48, 0.06, 8, false), hatMaterial, 0, 0, 0)
+		addMesh(new CylinderGeometry(1, 1, 0.07, 28).scale(1.65, 1, 1.55), hatMaterial, 0, 0.47, -0.1)
 		const peak = addMesh(
-			new THREE.CylinderGeometry(1, 1, 0.09, 28, 1, false, -Math.PI / 2, Math.PI).scale(1.4, 1, 1),
+			new CylinderGeometry(1, 1, 0.09, 28, 1, false, -Math.PI / 2, Math.PI).scale(1.4, 1, 1),
 			hatMaterial,
 			0,
 			0.49,
@@ -147,17 +170,17 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 			[0, -0.97, 0.56]
 		]
 		;[1, -1].forEach((side) => {
-			const curve = new THREE.CatmullRomCurve3(strapPoints.map(([x, y, z]) => new THREE.Vector3(x * side, y, z)))
-			addMesh(new THREE.TubeGeometry(curve, 80, 0.04, 6, false), strapMaterial, 0, 0, 0)
-			addMesh(new THREE.BoxGeometry(0.12, 0.15, 0.1), clipMaterial, 0.06 * side, -0.97, 0.56)
-			addMesh(new THREE.BoxGeometry(0.1, 0.14, 0.14), clipMaterial, 1.28 * side, 0.4, 0.46)
+			const curve = new CatmullRomCurve3(strapPoints.map(([x, y, z]) => new Vector3(x * side, y, z)))
+			addMesh(new TubeGeometry(curve, 80, 0.04, 6, false), strapMaterial, 0, 0, 0)
+			addMesh(new BoxGeometry(0.12, 0.15, 0.1), clipMaterial, 0.06 * side, -0.97, 0.56)
+			addMesh(new BoxGeometry(0.1, 0.14, 0.14), clipMaterial, 1.28 * side, 0.4, 0.46)
 		})
 
 		// Casters never receive and vice versa, so curved surfaces cannot self-shadow (the source of the stripes).
-		const receivers = new Set<THREE.Material>([headMaterial, earMaterial])
+		const receivers = new Set<Material>([headMaterial, earMaterial])
 		head.traverse((object) => {
-			if (object instanceof THREE.Mesh) {
-				const receives = receivers.has(object.material as THREE.Material)
+			if (object instanceof Mesh) {
+				const receives = receivers.has(object.material as Material)
 				object.castShadow = !receives
 				object.receiveShadow = receives
 			}
@@ -304,10 +327,10 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 		reducedMotion.addEventListener('change', onMotionPreferenceChange)
 		themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 
-		const geometries = new Set<THREE.BufferGeometry>()
-		const materials = new Set<THREE.Material>()
+		const geometries = new Set<BufferGeometry>()
+		const materials = new Set<Material>()
 		scene.traverse((object) => {
-			if (object instanceof THREE.Mesh) {
+			if (object instanceof Mesh) {
 				geometries.add(object.geometry)
 				const objectMaterials = Array.isArray(object.material) ? object.material : [object.material]
 				objectMaterials.forEach((material) => materials.add(material))
@@ -330,7 +353,7 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 			materials.forEach((material) => material.dispose())
 			light.dispose()
 			renderer.dispose()
-			THREE.ColorManagement.enabled = previousColorManagement
+			ColorManagement.enabled = previousColorManagement
 		}
 	}, [])
 

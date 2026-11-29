@@ -1,7 +1,7 @@
 import { PresetBreakPoints } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
-import { Icon } from '@components/ui/icon'
 import useMediaQuery from '@hooks/use-media-query'
+import { FileArchive, FileCode, FolderArchive } from 'lucide-react'
 import { cloneElement } from 'react'
 import { VisualCard } from './visual-card'
 
@@ -29,7 +29,7 @@ const StorageVisual: React.FC<Props> = ({ className }) => {
 		<VisualCard.Wrapper className='w-full p-6' orientation={isSmallScreen ? 'vertical' : 'horizontal'}>
 			<VisualCard.Header className='basis-1/3 space-y-2 self-center p-0 md:basis-1/2'>
 				<VisualCard.Title as='h5' className='inline-flex items-center gap-x-2 text-lg font-medium'>
-					<Icon name='FolderArchive' /> Lightweight
+					<FolderArchive /> Lightweight
 				</VisualCard.Title>
 				<VisualCard.Description>
 					<span className='text-foreground'>Minimal resource usage</span> <br /> ensures your system remains fast
@@ -51,8 +51,8 @@ const StorageVisual: React.FC<Props> = ({ className }) => {
 
 const MarqueeList: React.FC = () => {
 	const cols = [
-		<Icon className='h-6 w-6 md:h-6 md:w-6' key={0} name='FileArchive' />,
-		<Icon className='h-6 w-6 md:h-6 md:w-6' key={1} name='FileCode' />
+		<FileArchive className='h-6 w-6 md:h-6 md:w-6' key={0} />,
+		<FileCode className='h-6 w-6 md:h-6 md:w-6' key={1} />
 	]
 	return range(0, 2).map((_, idx1: number) => (
 		<div

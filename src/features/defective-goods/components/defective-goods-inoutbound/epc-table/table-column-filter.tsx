@@ -5,7 +5,6 @@ import { DebouncedInput } from '@components/customs/debounced-input'
 import { Div } from '@components/customs/div'
 import { DropdownSelect } from '@components/customs/dropdown-select'
 import { Combobox } from '@components/ui/combobox'
-import { Icon } from '@components/ui/icon'
 import { useFilterQuery } from '@features/defective-goods/hooks/use-filter-query'
 import type { IDefectiveGoods } from '@features/defective-goods/types'
 import {
@@ -15,6 +14,7 @@ import {
 } from '@features/order/hooks/use-order-request'
 import type { Column, Table } from '@tanstack/react-table'
 import { useDebounce } from 'ahooks'
+import { Minus } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -149,7 +149,7 @@ export function TableColumnFilter<Prop extends keyof IDefectiveGoods>({
 	if (!column.columnDef.enableColumnFilter)
 		return (
 			<Div className='text-muted-foreground bg-table-head flex h-(--row-height) items-center justify-center px-2 text-xs font-medium select-none'>
-				<Icon name='Minus' />
+				<Minus />
 			</Div>
 		)
 

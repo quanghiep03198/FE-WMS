@@ -1,7 +1,7 @@
 import { Div } from '@components/customs/div'
 import { Typewriter } from '@components/customs/type-writter'
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@components/ui/card'
-import { Icon } from '@components/ui/icon'
+import { BotMessageSquare, ReceiptText, SearchCheck, Ship } from 'lucide-react'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -12,9 +12,9 @@ const PlaceholderSection: React.FC = () => {
 	return (
 		<Fragment>
 			<Div className='mx-auto mt-4 flex items-center'>
-				<Icon
+				<BotMessageSquare
 					className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500'
-					name='BotMessageSquare'
+
 					size={24}
 				/>
 				&quot;
@@ -25,7 +25,7 @@ const PlaceholderSection: React.FC = () => {
 				<Card>
 					<CardHeader className='gap-x-4'>
 						<CardAction className='col-start-1 justify-self-start!'>
-							<Icon name='SearchCheck' size={32} strokeWidth={1.5} />
+							<SearchCheck size={32} strokeWidth={1.5} />
 						</CardAction>
 						<CardTitle className='col-start-2'>{t('ns_erp:titles.quick_po_search')}</CardTitle>
 						<CardDescription className='col-start-2'>{t('ns_erp:descriptions.quick_po_search')}</CardDescription>
@@ -34,7 +34,7 @@ const PlaceholderSection: React.FC = () => {
 				<Card>
 					<CardHeader className='gap-x-4'>
 						<CardAction className='col-start-1 justify-self-start!'>
-							<Icon name='ReceiptText' size={32} strokeWidth={1.5} />
+							<ReceiptText size={32} strokeWidth={1.5} />
 						</CardAction>
 						<CardTitle className='col-start-2'>{t('ns_erp:titles.order_detail')}</CardTitle>
 						<CardDescription className='col-start-2'>{t('ns_erp:descriptions.order_detail')}</CardDescription>
@@ -43,7 +43,7 @@ const PlaceholderSection: React.FC = () => {
 				<Card>
 					<CardHeader className='gap-x-4'>
 						<CardAction className='col-start-1 justify-self-start!'>
-							<Icon name='Ship' size={32} strokeWidth={1.5} />
+							<Ship size={32} strokeWidth={1.5} />
 						</CardAction>
 						<CardTitle className='col-start-2'>{t('ns_erp:titles.shipping_detail')}</CardTitle>
 						<CardDescription className='col-start-2'>{t('ns_erp:descriptions.shipping_detail')}</CardDescription>

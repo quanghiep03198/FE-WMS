@@ -2,9 +2,9 @@ import { Theme } from '@common/constants/enums'
 import type { TooltipProps } from '@components/customs/tooltip'
 import { Tooltip } from '@components/customs/tooltip'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import useTheme from '@hooks/use-theme'
 import { useKeyPress, useUpdateEffect } from 'ahooks'
+import { Moon, Sun } from 'lucide-react'
 import React, { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -38,7 +38,11 @@ const ThemeToggle: React.FC<
 				size='icon'
 				variant={variant}
 				onClick={() => toggleTheme()}>
-				<Icon aria-label={darkTheme ? 'Dark Mode' : 'Light Mode'} name={darkTheme ? 'Moon' : 'Sun'} ref={iconRef} />
+				{darkTheme ? (
+					<Moon aria-label={darkTheme ? 'Dark Mode' : 'Light Mode'} ref={iconRef} />
+				) : (
+					<Sun aria-label={darkTheme ? 'Dark Mode' : 'Light Mode'} ref={iconRef} />
+				)}
 			</Button>
 		</Tooltip>
 	)

@@ -6,12 +6,12 @@ import EllipsisList from '@components/customs/ellipsis-list'
 import { Typography } from '@components/customs/typography'
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar'
 import { Badge } from '@components/ui/badge'
-import { Icon } from '@components/ui/icon'
 import type { IUser } from '@features/auth/types'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { capitalize } from 'lodash-es'
+import { CircleCheck, CircleMinus } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetUsersQuery } from '../hooks/use-user-request'
@@ -116,11 +116,17 @@ const UserTable: React.FC = () => {
 						<Badge
 							className='justify-center gap-x-2 rounded-l-full rounded-r-full whitespace-nowrap'
 							variant='outline'>
-							<Icon
-								aria-current={!deleted}
-								className='stroke-muted-foreground aria-current:stroke-success'
-								name={!deleted ? 'CircleCheck' : 'CircleMinus'}
-							/>
+							{!deleted ? (
+								<CircleCheck
+									aria-current={!deleted}
+									className='stroke-muted-foreground aria-current:stroke-success'
+								/>
+							) : (
+								<CircleMinus
+									aria-current={!deleted}
+									className='stroke-muted-foreground aria-current:stroke-success'
+								/>
+							)}
 							{t(!deleted ? 'ns_common:status.active' : 'ns_common:status.deactivated')}
 						</Badge>
 					)

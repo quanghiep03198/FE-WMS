@@ -2,7 +2,6 @@ import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@components/ui/card'
 import { ChartContainer, ChartLegendContent, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
-import { Icon } from '@components/ui/icon'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { Skeleton } from '@components/ui/skeleton'
 import { useAnimatedChartValues } from '@hooks/use-animated-chart-values'
@@ -13,6 +12,7 @@ import { scaleLinear } from '@tanstack/charts/scales/linear'
 import { tooltip } from '@tanstack/charts/tooltip'
 import { format } from 'date-fns'
 import { capitalize } from 'lodash-es'
+import { CalendarDays, ChartColumnBig } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetAnnualInoutboundOverviewQuery } from '../hooks/use-statistic-request'
@@ -157,7 +157,7 @@ const InoutboundOverview: React.FC = () => {
 							value={year.toString()}
 							onValueChange={(value) => setYear(Number.parseInt(value))}>
 							<SelectTrigger defaultChecked className='inline-flex w-45 items-center gap-x-2'>
-								<Icon name='CalendarDays' size={18} />
+								<CalendarDays size={18} />
 								<SelectValue placeholder='Select' />
 							</SelectTrigger>
 							<SelectContent>
@@ -177,7 +177,7 @@ const InoutboundOverview: React.FC = () => {
 						<Skeleton className='w-full place-content-center place-items-center @xs:h-72 @xl:h-96 @3xl:max-h-full @3xl:min-h-96' />
 					) : isEmpty ? (
 						<Div className='bg-muted text-muted-foreground flex w-full items-center justify-center gap-x-2 rounded-lg @xs:h-72 @xl:h-96 @3xl:min-h-104'>
-							<Icon name='ChartColumnBig' size={32} strokeWidth={1} />
+							<ChartColumnBig size={32} strokeWidth={1} />
 							{t('ns_common:table.no_data')}
 						</Div>
 					) : (

@@ -10,6 +10,7 @@ import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageSeparator, PageWrapper } from '../../../../components/shared/page'
+
 // #endregion
 
 // #region Router declaration

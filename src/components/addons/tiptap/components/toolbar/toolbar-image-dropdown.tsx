@@ -1,16 +1,15 @@
-import React, { Fragment, useId, useRef, useState } from 'react'
-import tw from 'tailwind-styled-components'
-import { Tooltip } from '../../../../customs/tooltip'
-import { InputFieldControl } from '../../../../forms/input'
-import { Button, buttonVariants } from '../../../../ui/button'
-import { Dialog, DialogContent, DialogHeader, DialogTrigger } from '../../../../ui/dialog'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../../../ui/dropdown-menu'
-import { Form } from '../../../../ui/form'
-import { Icon } from '../../../../ui/icon'
-
+import { Tooltip } from '@components/customs/tooltip'
+import { InputFieldControl } from '@components/forms/input'
+import { Button, buttonVariants } from '@components/ui/button'
+import { Dialog, DialogContent, DialogHeader, DialogTrigger } from '@components/ui/dialog'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
+import { Form } from '@components/ui/form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { ImagePlus, Link2, Upload } from 'lucide-react'
+import React, { Fragment, useId, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
 import { object, url, type infer as Infer } from 'zod'
 import { useEditorContext } from '../../context/editor-context'
 
@@ -47,16 +46,16 @@ const ImageDropdown: React.FC = () => {
 				<Tooltip message={t('ns_common:editor.insert_image')} triggerProps={{ asChild: true }}>
 					<DropdownMenuTrigger
 						className={buttonVariants({ size: 'icon', variant: 'ghost', className: 'aspect-square h-8 w-8' })}>
-						<Icon name='ImagePlus' />
+						<ImagePlus />
 					</DropdownMenuTrigger>
 				</Tooltip>
 				<DropdownMenuContent align='end'>
 					<DropdownMenuItem className='gap-x-2' onSelect={() => fileInputRef.current?.click()}>
-						<Icon name='Upload' /> {t('ns_common:editor.choose_image_from_device')}
+						<Upload /> {t('ns_common:editor.choose_image_from_device')}
 					</DropdownMenuItem>
 					<DropdownMenuItem asChild className='gap-x-2'>
 						<label htmlFor={dialogTriggerId}>
-							<Icon name='Link2' /> {t('ns_common:editor.choose_from_url')}
+							<Link2 /> {t('ns_common:editor.choose_from_url')}
 						</label>
 					</DropdownMenuItem>
 				</DropdownMenuContent>

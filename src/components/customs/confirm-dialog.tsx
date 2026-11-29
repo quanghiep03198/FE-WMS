@@ -1,3 +1,4 @@
+import { LoaderCircle } from 'lucide-react'
 import React from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -11,7 +12,6 @@ import {
 	AlertDialogHeader,
 	AlertDialogTitle
 } from '../ui/alert-dialog'
-import { Icon } from '../ui/icon'
 
 type ConfirmDialogProps = {
 	open: boolean
@@ -64,7 +64,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 							if (typeof onConfirm === 'function') onConfirm()
 						}}
 						{...dialogActionProps}>
-						{isPending && <Icon className='animate-spin' name='LoaderCircle' />}
+						{isPending && <LoaderCircle className='animate-spin' />}
 						{isError
 							? t('ns_common:actions.retry')
 							: dialogActionProps?.children

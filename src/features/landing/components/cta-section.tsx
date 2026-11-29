@@ -5,10 +5,10 @@ import { Div } from '@components/customs/div'
 import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import { Button, buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import useMediaQuery from '@hooks/use-media-query'
 import { Link } from '@tanstack/react-router'
 import { useInViewport } from 'ahooks'
+import { ArrowRight, Check, Tags } from 'lucide-react'
 import { useRef } from 'react'
 import tw from 'tailwind-styled-components'
 import { usePageContext } from '../contexts/page-context'
@@ -45,9 +45,9 @@ const CTASection: React.FC = () => {
 					onClick={() => {
 						if (typeof pageContext?.handleMenuClick === 'function') pageContext.handleMenuClick(1)
 					}}>
-					<Icon name='Tags' size={20} />
+					<Tags size={20} />
 					Introducing version {env('VITE_APP_VERSION')}
-					<Icon className='ml-auto' name='ArrowRight' />
+					<ArrowRight className='ml-auto' />
 				</Button>
 			</Div>
 			<SplitText
@@ -84,7 +84,7 @@ const CTASection: React.FC = () => {
 			<List className='col-start-1 row-start-4 mx-auto grid w-full max-w-3xl gap-x-10 lg:col-start-1 lg:mt-10'>
 				{outstandingFeatures.map((feature, index) => (
 					<ListItem key={index.toString()}>
-						<Icon name='Check' size={18} />{' '}
+						<Check size={18} />{' '}
 						<Typography as='span' className='flex-1 text-base!'>
 							{feature}
 						</Typography>
@@ -100,7 +100,7 @@ const CTASection: React.FC = () => {
 					onClick={() => {
 						if (typeof pageContext?.handleMenuClick === 'function') pageContext.handleMenuClick(1)
 					}}>
-					Learn more <Icon name='ArrowRight' size={12} />
+					Learn more <ArrowRight size={12} />
 				</Button>
 			</Div>
 			<Div className='z-[-1] col-start-2 row-span-6 row-start-1 animate-none sm:inset-0 sm:col-start-1 sm:row-start-6 md:col-span-2 md:col-start-1 md:row-start-6 lg:z-[-1] lg:col-start-2 lg:row-start-4'>

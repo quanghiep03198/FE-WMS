@@ -15,12 +15,12 @@ import {
 } from '@components/ui/dialog'
 import { Field, FieldDescription, FieldGroup, FieldLegend, FieldSet } from '@components/ui/field'
 import { FormControl, FormField, FormItem, FormLabel, Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { zodResolver } from '@hookform/resolvers/zod'
 import useMediaQuery from '@hooks/use-media-query'
 import { capitalize } from 'lodash-es'
+import { Check, LoaderCircle, X } from 'lucide-react'
 import { useState } from 'react'
-import { type Resolver, useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 import { usePageContext } from '../contexts/page-context'
@@ -168,15 +168,15 @@ const UpdateDispatchOrderFormDialog: React.FC = () => {
 						</FieldGroup>
 						<DialogFooter className='mt-4 justify-end'>
 							<DialogClose className={buttonVariants({ variant: 'secondary' })}>
-								<Icon name='X' />
+								<X />
 								{t('ns_common:actions.cancel')}
 							</DialogClose>
 							<Button>
-								<Icon
-									aria-busy={isPending}
-									className='aria-busy:animate-spin'
-									name={isPending ? 'LoaderCircle' : 'Check'}
-								/>
+								{isPending ? (
+									<LoaderCircle aria-busy={isPending} className='aria-busy:animate-spin' />
+								) : (
+									<Check aria-busy={isPending} className='aria-busy:animate-spin' />
+								)}
 								{isError ? t('ns_common:actions.retry') : t('ns_common:actions.save_changes')}
 							</Button>
 						</DialogFooter>

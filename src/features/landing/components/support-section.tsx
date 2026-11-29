@@ -3,8 +3,8 @@ import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import FeedbackFormTrigger from '@components/shared/feedback-form-trigger'
 import GridBackground from '@components/shared/grid-background'
-import { Icon } from '@components/ui/icon'
 import { useInViewport } from 'ahooks'
+import { ArrowRight, Bug, Computer, MessagesSquare } from 'lucide-react'
 import { useRef } from 'react'
 import { usePageContext } from '../contexts/page-context'
 
@@ -54,10 +54,10 @@ const SupportSection: React.FunctionComponent = () => {
 				</Div>
 				<Div className='group/support flex gap-x-6'>
 					<Div className='bg-accent grid aspect-square size-12 place-content-center rounded-lg'>
-						<Icon
+						<MessagesSquare
 							aria-hidden='true'
 							className='group-hover/support:stroke-active transition-colors duration-200'
-							name='MessagesSquare'
+
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -71,16 +71,16 @@ const SupportSection: React.FunctionComponent = () => {
 						<a
 							className='text-primary inline-flex items-center gap-x-2 text-sm font-medium underline-offset-4 hover:underline'
 							href='#chat'>
-							{`Let's talk`} <Icon name='ArrowRight' size={12} />
+							{`Let's talk`} <ArrowRight size={12} />
 						</a>
 					</Div>
 				</Div>
 				<Div className='group/support flex gap-x-6'>
 					<Div className='bg-accent grid aspect-square size-12 place-content-center rounded-lg'>
-						<Icon
+						<Bug
 							aria-hidden='true'
 							className='group-hover/support:stroke-destructive transition-colors duration-200'
-							name='Bug'
+
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -93,16 +93,16 @@ const SupportSection: React.FunctionComponent = () => {
 						</Typography>
 						<FeedbackFormTrigger className='p-0' variant='link'>
 							Report bug
-							<Icon name='ArrowRight' size={12} />
+							<ArrowRight size={12} />
 						</FeedbackFormTrigger>
 					</Div>
 				</Div>
 				<Div className='group/support flex gap-x-6'>
 					<Div className='bg-accent grid aspect-square size-12 place-content-center rounded-lg'>
-						<Icon
+						<Computer
 							aria-hidden='true'
 							className='transition-colors duration-200 group-hover/support:stroke-(--primary-alt)'
-							name='Computer'
+
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -116,7 +116,7 @@ const SupportSection: React.FunctionComponent = () => {
 						<a
 							className='text-primary inline-flex items-center gap-x-2 text-sm font-medium underline-offset-4 hover:underline'
 							href='#wechat'>
-							Join our WeChat <Icon name='ArrowRight' size={12} />
+							Join our WeChat <ArrowRight size={12} />
 						</a>
 					</Div>
 				</Div>

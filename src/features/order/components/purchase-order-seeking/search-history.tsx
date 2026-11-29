@@ -1,8 +1,8 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
-import { Icon } from '@components/ui/icon'
 import useScrollOnDrag from '@hooks/use-scroll-ondrag'
+import { ChevronLeft, ChevronRight, History, X } from 'lucide-react'
 import React, { useRef } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -41,7 +41,7 @@ const SearchHistory: React.FC = () => {
 	return (
 		<Div className='flex items-center gap-6 md:gap-3'>
 			<Typography className='inline-flex items-center gap-x-2' color='muted' variant='small'>
-				<Icon name='History' size={20} strokeWidth={1.5} />
+				<History size={20} strokeWidth={1.5} />
 				<span className='sm:hidden md:hidden'>
 					{recentlySearch.length > 0
 						? t('ns_common:titles.recently_search')
@@ -51,7 +51,7 @@ const SearchHistory: React.FC = () => {
 			{recentlySearch.length > 0 && (
 				<Div className='flex items-center gap-x-2'>
 					<GhostButton type='button' onClick={scrollLeft}>
-						<Icon name='ChevronLeft' />
+						<ChevronLeft />
 					</GhostButton>
 					<Div
 						{...events}
@@ -69,13 +69,13 @@ const SearchHistory: React.FC = () => {
 								<GhostButton
 									className='ml-auto'
 									onClick={() => setRecentlySearch(recentlySearch.filter((item) => item !== term))}>
-									<Icon name='X' size={12} />
+									<X size={12} />
 								</GhostButton>
 							</Badge>
 						))}
 					</Div>
 					<GhostButton type='button' onClick={scrollRight}>
-						<Icon name='ChevronRight' />
+						<ChevronRight />
 					</GhostButton>
 				</Div>
 			)}

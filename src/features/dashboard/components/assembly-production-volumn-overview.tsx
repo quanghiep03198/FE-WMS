@@ -1,17 +1,13 @@
-import { useMemo, useState } from 'react'
-
+import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@components/ui/card'
 import type { ChartConfig } from '@components/ui/chart'
 import { ChartContainer, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { Skeleton } from '@components/ui/skeleton'
-
-import { cn } from '@common/utils/cn'
 import { areaY, defineChart } from '@tanstack/charts'
 import { d3Curve } from '@tanstack/charts/d3/shape'
 import { scaleLinear } from '@tanstack/charts/scales/linear'
@@ -20,6 +16,8 @@ import { tooltip } from '@tanstack/charts/tooltip'
 import { curveMonotoneX } from 'd3-shape'
 import { format, subDays, subMonths } from 'date-fns'
 import { capitalize } from 'lodash-es'
+import { ChartArea } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 import { useGetDailyAssemblyProductivityQuery } from '../hooks/use-statistic-request'
@@ -218,7 +216,7 @@ const AssemblyProductivityOverview: React.FC = () => {
 					<Skeleton className='h-62.5 w-full' />
 				) : !Array.isArray(chartData) || chartData.length === 0 ? (
 					<Div className='bg-muted text-muted-foreground mx-3 flex h-64 items-center justify-center gap-x-2 rounded-lg'>
-						<Icon name='ChartArea' size={32} strokeWidth={1} />
+						<ChartArea size={32} strokeWidth={1} />
 						{t('ns_common:table.no_data')}
 					</Div>
 				) : (

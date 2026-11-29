@@ -3,13 +3,13 @@ import { ROW_EXPANSION_COLUMN_ID } from '@components/addons/tanstack-table/const
 import { fuzzyFilter } from '@components/addons/tanstack-table/utils/fuzzy-filter.util'
 import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
-import { Icon } from '@components/ui/icon'
 import { TableCell, TableFooter, TableRow } from '@components/ui/table'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import type { IInboundInventory } from '@features/inventory/types'
 import type { ColumnDef, Row } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
+import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
 import React, { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import DataTable from '../data-table'
@@ -36,7 +36,7 @@ const InboundOrderTable: React.FC<InboundOrderTableProps> = ({ data }) => {
 						<button
 							className='text-muted-foreground hover:text-foreground absolute inset-0 flex h-full w-full items-center justify-center transition-colors duration-200'
 							onClick={() => table.toggleAllRowsExpanded(false)}>
-							<Icon name='ListCollapse' size={18} />
+							<ListCollapse size={18} />
 						</button>
 					</Tooltip>
 				),
@@ -47,7 +47,7 @@ const InboundOrderTable: React.FC<InboundOrderTableProps> = ({ data }) => {
 							table.toggleAllRowsExpanded(false)
 							row.toggleExpanded(!row.getIsExpanded())
 						}}>
-						<Icon name={row.getIsExpanded() ? 'ChevronDown' : 'ChevronRight'} />
+						{row.getIsExpanded() ? <ChevronDown /> : <ChevronRight />}
 					</button>
 				)
 			}),
@@ -69,7 +69,7 @@ const InboundOrderTable: React.FC<InboundOrderTableProps> = ({ data }) => {
 						format(value, 'yyyy-MM-dd')
 					) : (
 						<Div className='place-items-center'>
-							<Icon className='stroke-muted-foreground' name='CalendarOff' />
+							<CalendarOff className='stroke-muted-foreground' />
 						</Div>
 					)
 				},

@@ -1,9 +1,9 @@
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { AutoCompleteFieldControl } from '@components/forms/auto-complete'
-import { Icon } from '@components/ui/icon'
 import { useSearchPurchaseOrderQuery } from '@features/order/hooks/use-order-request'
 import { useDebounce } from 'ahooks'
+import { BadgeCheck } from 'lucide-react'
 import React from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -40,7 +40,7 @@ const PurchaseOrderAutoComplete: React.FC = () => {
 						setValue('po', value.po)
 					}}>
 					{value.po}
-					{value.is_completed && <Icon name='BadgeCheck' size={18} />}
+					{value.is_completed && <BadgeCheck size={18} />}
 				</Div>
 			)}
 		/>

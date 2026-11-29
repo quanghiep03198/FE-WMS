@@ -1,8 +1,7 @@
+import { cn } from '@common/utils/cn'
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
 import { ChevronDownIcon } from '@radix-ui/react-icons'
 import * as React from 'react'
-
-import { cn } from '@common/utils/cn'
 
 const Accordion = AccordionPrimitive.Root
 

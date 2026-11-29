@@ -15,7 +15,6 @@ import { Typography } from '@components/customs/typography'
 import UserHoverCard from '@components/shared/user-hover-card'
 import { Badge } from '@components/ui/badge'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import type { IRFIDReaderDevice } from '@features/rfid-device/types'
 import useAuth from '@hooks/use-auth'
 import { useDateLocale } from '@hooks/use-date-locale'
@@ -24,6 +23,7 @@ import type { Table } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format, formatRelative } from 'date-fns'
 import { capitalize, isNil } from 'lodash-es'
+import { AlarmClockOff, CircleCheck, CircleMinus, RefreshCcw, Router, SmartphoneNfc, Trash2 } from 'lucide-react'
 import React, { Fragment, useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -121,11 +121,11 @@ const DeviceDataTable: React.FC = () => {
 				cell: ({ row }) =>
 					isNil(row.original.device_ant) || row.original.device_ant === '0' ? (
 						<Badge className='gap-x-2' variant='secondary'>
-							<Icon name='SmartphoneNfc' /> Handhold
+							<SmartphoneNfc /> Handhold
 						</Badge>
 					) : (
 						<Badge className='gap-x-2' variant='secondary'>
-							<Icon name='Router' /> Attenna
+							<Router /> Attenna
 						</Badge>
 					)
 			}),
@@ -155,7 +155,7 @@ const DeviceDataTable: React.FC = () => {
 					info.getValue() ? (
 						capitalize(formatRelative(new Date(info.getValue()!), new Date(Date.now()), { locale: dateLocale }))
 					) : (
-						<Icon name='AlarmClockOff' stroke='var(--muted-foreground)' />
+						<AlarmClockOff stroke='var(--muted-foreground)' />
 					),
 				sortDescFirst: true
 			}),
@@ -168,12 +168,12 @@ const DeviceDataTable: React.FC = () => {
 					<Badge className={cn('justify-center gap-x-2 rounded whitespace-nowrap')} variant='outline'>
 						{!info.getValue() ? (
 							<Fragment>
-								<Icon className='fill-success stroke-success-foreground size-4' name='CircleCheck' />
+								<CircleCheck className='fill-success stroke-success-foreground size-4' />
 								{t('ns_common:status.active')}
 							</Fragment>
 						) : (
 							<Fragment>
-								<Icon className='stroke-muted-foreground size-4' name='CircleMinus' />
+								<CircleMinus className='stroke-muted-foreground size-4' />
 								{t('ns_common:status.deactivated')}
 							</Fragment>
 						)}
@@ -284,13 +284,13 @@ const DeviceDataTable: React.FC = () => {
 													?.flatRows?.map((row) => row.original.device_sn) ?? []
 											setConfirmDialogOpen(true)
 										}}>
-										<Icon name='Trash2' />
+										<Trash2 />
 									</Button>
 								</Tooltip>
 							)}
 							<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 								<Button size='icon' variant='outline' onClick={() => refetch()}>
-									<Icon name='RefreshCcw' />
+									<RefreshCcw />
 								</Button>
 							</Tooltip>
 						</Fragment>

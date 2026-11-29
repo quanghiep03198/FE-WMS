@@ -6,12 +6,12 @@ import { GhostButton } from '@components/shared/ghost-button'
 import { Badge } from '@components/ui/badge'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import { useSearchOrderHistory } from '@features/report/hooks/use-search-order-history'
 import useQueryParams from '@hooks/use-query-params'
 import useScrollOnDrag from '@hooks/use-scroll-ondrag'
 import { useUpdateEffect } from 'ahooks'
+import { ChevronLeft, ChevronRight, History, RefreshCcw, Search, X } from 'lucide-react'
 import { useMemo, useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -119,19 +119,19 @@ const SearchForm: React.FC = () => {
 						/>
 					)}
 					<Button size='lg'>
-						<Icon name='Search' />
+						<Search />
 						{t('ns_common:actions.search')}
 					</Button>
 					{hasSearch && (
 						<Button size='lg' type='button' variant='secondary' onClick={() => refetch()}>
-							<Icon name='RefreshCcw' />
+							<RefreshCcw />
 							{t('ns_common:actions.reload')}
 						</Button>
 					)}
 				</Div>
 				<Div className='flex items-center justify-center gap-6 md:gap-3'>
 					<Typography className='inline-flex items-center gap-x-2' color='muted' variant='small'>
-						<Icon name='History' size={20} strokeWidth={1.5} />
+						<History size={20} strokeWidth={1.5} />
 						<span className='sm:hidden md:hidden'>
 							{recentSearchTerms.length > 0
 								? t('ns_common:titles.recently_search')
@@ -141,7 +141,7 @@ const SearchForm: React.FC = () => {
 					{recentSearchTerms.length > 0 && (
 						<Div className='flex items-center justify-center gap-x-2'>
 							<GhostButton type='button' onClick={scrollLeft}>
-								<Icon name='ChevronLeft' />
+								<ChevronLeft />
 							</GhostButton>
 							<Div
 								{...events}
@@ -169,13 +169,13 @@ const SearchForm: React.FC = () => {
 													}
 												})
 											}}>
-											<Icon name='X' size={12} />
+											<X size={12} />
 										</GhostButton>
 									</Badge>
 								))}
 							</Div>
 							<GhostButton type='button' onClick={scrollRight}>
-								<Icon name='ChevronRight' />
+								<ChevronRight />
 							</GhostButton>
 						</Div>
 					)}

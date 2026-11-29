@@ -3,7 +3,7 @@ import { cn } from '@common/utils/cn'
 import RoleBaseAccessControl, { ACTION_RESTRICTED_TOAST_ID } from '@components/guards/role-base-access-control'
 import { PageAction, PageDescription, PageHeader, PageTitle } from '@components/shared/page'
 import { Button, buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
+import { CirclePlus, Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
@@ -24,14 +24,14 @@ const PageHeading: React.FC = () => {
 							onClick={() =>
 								toast.warning(t('ns_common:errors.403_notification'), { id: ACTION_RESTRICTED_TOAST_ID })
 							}>
-							<Icon name='Lock' />
+							<Lock />
 							{t('ns_common:actions.add')}
 						</Button>
 					}>
 					<label
 						className={cn(buttonVariants({ variant: 'default' }))}
 						htmlFor='add-storage-location-dialog-trigger'>
-						<Icon name='CirclePlus' /> {t('ns_common:actions.add')}
+						<CirclePlus /> {t('ns_common:actions.add')}
 					</label>
 				</RoleBaseAccessControl>
 			</PageAction>

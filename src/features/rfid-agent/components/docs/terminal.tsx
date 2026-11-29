@@ -1,21 +1,20 @@
 import { cn } from '@common/utils/cn'
 import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
-import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
+import { Copy, CopyCheck, Terminal as TerminalIcon, type LucideIcon } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
 type TerminalProps = {
 	command: string
 	tabTitle?: string
-	tabIcon?: IconProps['name']
+	tabIcon?: LucideIcon
 } & React.ComponentProps<'div'>
 
 const Terminal: React.FC<TerminalProps> = ({
 	command,
-	tabIcon = 'Terminal',
+	tabIcon: TabIcon = TerminalIcon,
 	tabTitle = 'CMD',
 	children,
 	className,
@@ -30,11 +29,11 @@ const Terminal: React.FC<TerminalProps> = ({
 			{...props}>
 			<div className='flex items-center justify-between p-3'>
 				<Typography className='inline-flex items-center gap-x-2 font-medium' variant='small'>
-					<Icon name={tabIcon} /> {tabTitle}
+					<TabIcon /> {tabTitle}
 				</Typography>
 				<Tooltip message={t('ns_common:editor.copy')} triggerProps={{ asChild: true }}>
 					<button onClick={() => copy(command.trim().replaceAll('\t', ''), { message: 'Copied' })}>
-						<Icon name={isCoppied ? 'CopyCheck' : 'Copy'} />
+						{isCoppied ? <CopyCheck /> : <Copy />}
 					</button>
 				</Tooltip>
 			</div>

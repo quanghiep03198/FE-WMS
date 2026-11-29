@@ -4,7 +4,6 @@ import formatIntlNumber from '@common/utils/format-intl-number'
 import { default as DataTable } from '@components/addons/tanstack-table'
 import TableCellText from '@components/addons/tanstack-table/components/table-cell-text'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import type { IPackingReport } from '@features/packing-manifest/types'
 import { ReportService } from '@features/report/services/report.service'
 import useQueryParams from '@hooks/use-query-params'
@@ -14,6 +13,7 @@ import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { saveAs } from 'file-saver'
 import { pick } from 'lodash-es'
+import { Download, RefreshCcw } from 'lucide-react'
 import React, { Fragment, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -171,10 +171,10 @@ const ReportMasterTable: React.FC = () => {
 					return (
 						<Fragment>
 							<Button size='icon' variant='outline' onClick={() => handleDownloadExcel()}>
-								<Icon name='Download' />
+								<Download />
 							</Button>
 							<Button disabled={isDownloading} size='icon' variant='outline' onClick={() => refetch()}>
-								<Icon name='RefreshCcw' />
+								<RefreshCcw />
 							</Button>
 						</Fragment>
 					)

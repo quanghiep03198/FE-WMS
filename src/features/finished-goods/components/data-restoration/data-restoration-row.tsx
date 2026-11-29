@@ -2,9 +2,9 @@ import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
 import { Checkbox } from '@components/ui/checkbox'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { TableCell, TableRow } from '@components/ui/table'
+import { Check, CircleDashed, Ellipsis, X } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StockFlow } from '../../constants/enums'
@@ -55,20 +55,36 @@ const DataRestorationRow: React.FC<DataRestorationRowProps> = ({ data, dataType,
 			<TableCell align='center' className='group-aria-selected/row:bg-table-row-selected'>
 				{dataType === StockFlow.OUTBOUND ? (
 					<Badge className='justify-center gap-x-2' variant='outline'>
-						<Icon
-							className={data.scanned ? 'stroke-success' : 'stroke-muted-foreground'}
-							name={data.scanned ? 'Check' : 'CircleDashed'}
-							size={14}
-						/>
+						{data.scanned ? (
+							<Check
+								className={data.scanned ? 'stroke-success' : 'stroke-muted-foreground'}
+
+								size={14}
+							/>
+						) : (
+							<CircleDashed
+								className={data.scanned ? 'stroke-success' : 'stroke-muted-foreground'}
+
+								size={14}
+							/>
+						)}
 						{data.scanned ? t('ns_rfid:status.scanned') : t('ns_rfid:status.unscanned')}
 					</Badge>
 				) : (
 					<Badge className='justify-center gap-x-2' variant='outline'>
-						<Icon
-							className={data.scannable ? 'stroke-success' : 'stroke-destructive'}
-							name={data.scannable ? 'Check' : 'X'}
-							size={14}
-						/>
+						{data.scannable ? (
+							<Check
+								className={data.scannable ? 'stroke-success' : 'stroke-destructive'}
+
+								size={14}
+							/>
+						) : (
+							<X
+								className={data.scannable ? 'stroke-success' : 'stroke-destructive'}
+
+								size={14}
+							/>
+						)}
 						{data.scannable ? t('ns_rfid:status.scannable') : t('ns_rfid:status.unscannable')}
 					</Badge>
 				)}
@@ -77,7 +93,7 @@ const DataRestorationRow: React.FC<DataRestorationRowProps> = ({ data, dataType,
 				<HoverCard closeDelay={100} openDelay={100}>
 					<HoverCardTrigger asChild>
 						<GhostButton>
-							<Icon name='Ellipsis' />
+							<Ellipsis />
 						</GhostButton>
 					</HoverCardTrigger>
 					<HoverCardContent

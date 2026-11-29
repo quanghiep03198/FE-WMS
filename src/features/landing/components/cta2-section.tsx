@@ -2,9 +2,9 @@ import { PresetBreakPoints } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
-import { Icon } from '@components/ui/icon'
 import useMediaQuery from '@hooks/use-media-query'
 import { useInViewport } from 'ahooks'
+import { Blocks, CloudCog, Rocket, Server } from 'lucide-react'
 import { useRef } from 'react'
 import { usePageContext } from '../contexts/page-context'
 import AnimatedBorderCard from './animated-border-card'
@@ -70,9 +70,9 @@ const CTA2Section: React.FC = () => {
 				}}>
 				<Div className='group/cta2 flex flex-col gap-x-4 gap-y-2 *:first:basis-1/6 sm:flex-row'>
 					<AnimatedBorderCard className='aspect-square size-12 min-h-12 min-w-12'>
-						<Icon
+						<Rocket
 							className='transition-colors duration-200 group-hover/cta2:stroke-(--primary-alt)'
-							name='Rocket'
+
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -89,9 +89,9 @@ const CTA2Section: React.FC = () => {
 				</Div>
 				<Div className='group/cta2 flex flex-col gap-x-4 gap-y-2 *:first:basis-1/6 sm:flex-row'>
 					<AnimatedBorderCard className='aspect-square size-12 min-h-12 min-w-12'>
-						<Icon
+						<CloudCog
 							className='transition-colors duration-200 group-hover/cta2:stroke-(--primary-alt)'
-							name='CloudCog'
+
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -108,9 +108,9 @@ const CTA2Section: React.FC = () => {
 				</Div>
 				<Div className='group/cta2 flex flex-col gap-x-4 gap-y-2 *:first:basis-1/6 sm:flex-row'>
 					<AnimatedBorderCard className='aspect-square size-12 min-h-12 min-w-12'>
-						<Icon
+						<Blocks
 							className='transition-colors duration-200 group-hover/cta2:stroke-(--primary-alt)'
-							name='Blocks'
+
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -133,9 +133,9 @@ const CTA2Section: React.FC = () => {
 				</Div>
 				<Div className='group/cta2 flex flex-col gap-x-4 gap-y-2 *:first:basis-1/6 sm:flex-row'>
 					<AnimatedBorderCard className='animate-shimmer bg-accent aspect-square size-12 min-h-12 min-w-12'>
-						<Icon
+						<Server
 							className='transition-colors duration-200 group-hover/cta2:stroke-(--primary-alt)'
-							name='Server'
+
 							size={24}
 							strokeWidth={1.5}
 						/>

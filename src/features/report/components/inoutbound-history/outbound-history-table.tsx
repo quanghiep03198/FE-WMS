@@ -1,10 +1,10 @@
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { NestedCell, NestedCellHead, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { IOutboundHistory } from '@features/report/types'
 import { isNil, sortBy } from 'lodash-es'
+import { LoaderCircle } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetOutboundHistoryQuery } from '../../hooks/inoutbound-history/use-inoutbound-history-request'
@@ -83,7 +83,7 @@ const OutboundHistoryTable: React.FC = () => {
 	if (isLoading)
 		return (
 			<Div className='text-muted-foreground grid h-20 w-full place-items-center text-center'>
-				<Icon className='animate-spin' name='LoaderCircle' />
+				<LoaderCircle className='animate-spin' />
 			</Div>
 		)
 

@@ -2,10 +2,10 @@ import env from '@common/utils/env'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { ErrorBoundaryFallback } from '@components/errors/error-boundary-fallback'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { SidebarProvider } from '@components/ui/sidebar'
 import { createLazyFileRoute } from '@tanstack/react-router'
+import { Link } from 'lucide-react'
 import { Fragment } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import FAQCommonQuestions from '../../features/rfid-agent/components/docs/faq-common-issues'
@@ -69,7 +69,7 @@ function RouteComponent() {
 								}}>
 								<Div as='article' className='space-y-20'>
 									<Typography className='inline-flex items-center gap-x-3' variant='h1'>
-										<Icon name='Link' size={26} /> Eclipse Mosquitto
+										<Link size={26} /> Eclipse Mosquitto
 									</Typography>
 									<MosquittoIntroduction />
 									<MosquittoUsageReason />
@@ -80,7 +80,7 @@ function RouteComponent() {
 								<Separator />
 								<Div as='article' className='space-y-20'>
 									<Typography className='inline-flex items-center gap-x-3' variant='h1'>
-										<Icon name='Link' size={26} /> RFID Agent
+										<Link size={26} /> RFID Agent
 									</Typography>
 									<RFIDAgentIntroduction />
 									<RFIDAgentUsageReason />
@@ -92,7 +92,7 @@ function RouteComponent() {
 								<Separator />
 								<Div as='article' className='space-y-20'>
 									<Typography className='inline-flex items-center gap-x-3' variant='h1'>
-										<Icon name='Link' size={26} /> FAQ
+										<Link size={26} /> FAQ
 									</Typography>
 									<FAQCommonQuestions />
 								</Div>

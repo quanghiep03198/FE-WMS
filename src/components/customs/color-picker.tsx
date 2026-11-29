@@ -6,16 +6,16 @@ import * as Slider from '@radix-ui/react-slider'
 import Color, { type ColorLike } from 'color'
 import { PipetteIcon } from 'lucide-react'
 import {
-	type ComponentProps,
 	createContext,
-	type HTMLAttributes,
 	memo,
 	useCallback,
 	useContext,
 	useEffect,
 	useMemo,
 	useRef,
-	useState
+	useState,
+	type ComponentProps,
+	type HTMLAttributes
 } from 'react'
 
 interface ColorPickerContextValue {

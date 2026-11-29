@@ -14,12 +14,12 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import { useEffectOnce } from '@hooks/use-effect-once'
 import { useSocketContext } from '@stores/socket.store'
 import { hasIn } from 'lodash-es'
 import type { IconNode } from 'lucide'
 import { CircleCheckBig, CircleDot, CircleMinus, CircleX, LoaderCircle } from 'lucide'
+import { ChevronDown } from 'lucide-react'
 import { MorphIcon } from 'morphicons/react'
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -98,7 +98,7 @@ const SyncDataTrigger: React.FC = () => {
 						<DropdownMenu>
 							<DropdownMenuTrigger asChild>
 								<Button className='size-8 rounded-none' size='icon' variant='ghost'>
-									<Icon name='ChevronDown' />
+									<ChevronDown />
 								</Button>
 							</DropdownMenuTrigger>
 							<DropdownMenuContent align='end' className='w-56'>

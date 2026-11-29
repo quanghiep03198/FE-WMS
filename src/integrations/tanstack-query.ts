@@ -9,6 +9,7 @@ import type { AxiosResponse } from 'axios'
 import { AxiosError, HttpStatusCode, isAxiosError } from 'axios'
 import { del, get, set } from 'idb-keyval'
 import { toast } from 'sonner'
+
 declare module '@tanstack/react-query' {
 	interface Register {
 		defaultError: AxiosError

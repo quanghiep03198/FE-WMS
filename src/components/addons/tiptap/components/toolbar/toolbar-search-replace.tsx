@@ -3,12 +3,11 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Label } from '@components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
-import { ArrowLeftIcon, ArrowRightIcon, Repeat, X } from 'lucide-react'
+import { ArrowLeftIcon, ArrowRightIcon, Repeat, Search, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useEditorContext } from '../../context/editor-context'
@@ -54,7 +53,7 @@ export function SearchAndReplaceToolbar() {
 		<Popover modal={false} open={open} onOpenChange={setOpen}>
 			<PopoverTrigger asChild disabled={!editor}>
 				<Button className={cn('font-normal')} size='sm' variant='ghost' onClick={() => setOpen(!open)}>
-					<Icon name='Search' />
+					<Search />
 					{t('ns_common:editor.search_and_replace')}
 				</Button>
 			</PopoverTrigger>

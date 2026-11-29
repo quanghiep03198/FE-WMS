@@ -24,13 +24,13 @@ import {
 	FormMessage,
 	Form as FormProvider
 } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { Separator } from '@components/ui/separator'
 import { zodResolver } from '@hookform/resolvers/zod'
 import useAuth from '@hooks/use-auth'
 import { useResetState } from 'ahooks'
 import { capitalize, isNil } from 'lodash-es'
+import { Check, CircleFadingPlus, Lock, RotateCw, X } from 'lucide-react'
 import React, { memo, useRef, useState } from 'react'
 import type { Resolver } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
@@ -105,7 +105,7 @@ const RFIDDeviceFormDialog: React.FC = () => {
 					onClick={() =>
 						toast.warning(t('ns_common:errors.403_notification'), { id: ACTION_RESTRICTED_TOAST_ID })
 					}>
-					<Icon name='Lock' />
+					<Lock />
 					{t('ns_common:actions.add')}
 				</Button>
 			}>
@@ -116,7 +116,7 @@ const RFIDDeviceFormDialog: React.FC = () => {
 						setAction(CommonActions.CREATE)
 						form.reset()
 					}}>
-					<Icon name='CircleFadingPlus' />
+					<CircleFadingPlus />
 					{t('ns_common:actions.add')}
 				</DialogTrigger>
 				<DialogContent className='max-w-2xl'>
@@ -227,7 +227,7 @@ const RFIDDeviceFormDialog: React.FC = () => {
 							<Separator className='col-span-full' />
 							<Div className='col-span-full flex items-center justify-end gap-x-1 self-end'>
 								<Button disabled={isPending} type='submit'>
-									<Icon name={isError ? 'RotateCw' : 'Check'} />{' '}
+									{isError ? <RotateCw /> : <Check />}{' '}
 									{isError ? t('ns_common:actions.retry') : t('ns_common:actions.save')}
 								</Button>
 								<DialogClose asChild>
@@ -239,7 +239,7 @@ const RFIDDeviceFormDialog: React.FC = () => {
 											resetError()
 											resetAction()
 										}}>
-										<Icon name='X' /> {t('ns_common:actions.cancel')}
+										<X /> {t('ns_common:actions.cancel')}
 									</Button>
 								</DialogClose>
 							</Div>

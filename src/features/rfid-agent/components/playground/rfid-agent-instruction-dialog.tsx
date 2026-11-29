@@ -1,7 +1,7 @@
 import { Button } from '@components/ui/button'
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious } from '@components/ui/carousel'
 import { Dialog, DialogContent, DialogTrigger } from '@components/ui/dialog'
-import { Icon } from '@components/ui/icon'
+import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 const RFIDAgentInstructionDialog: React.FC = () => {
@@ -11,7 +11,7 @@ const RFIDAgentInstructionDialog: React.FC = () => {
 		<Dialog>
 			<DialogTrigger asChild>
 				<Button size='sm' variant='link'>
-					{t('ns_common:actions.learn_more')} <Icon name='ArrowUpRight' />
+					{t('ns_common:actions.learn_more')} <ArrowUpRight />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className='max-w-8xl h-full max-h-[90vh]'>

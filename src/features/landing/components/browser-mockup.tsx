@@ -1,6 +1,6 @@
 import { Div } from '@components/customs/div'
-import { Icon } from '@components/ui/icon'
 import { Skeleton } from '@components/ui/skeleton'
+import { Boxes, ChartNoAxesCombined, ChartPie, ScanBarcode } from 'lucide-react'
 import tw from 'tailwind-styled-components'
 
 const BrowserMockup: React.FC = () => {
@@ -13,7 +13,7 @@ const BrowserMockup: React.FC = () => {
 			</BrowserToolbar>
 			<Layout>
 				<LayoutSidebar className='sm:hidden'>
-					<Icon className='mb-4' name='Boxes' size={36} stroke='var(--border)' strokeWidth={0.75} />
+					<Boxes className='mb-4' size={36} stroke='var(--border)' strokeWidth={0.75} />
 					<Skeleton className='h-3 w-full' />
 					<Skeleton className='h-3 w-3/4' />
 					<Skeleton className='h-3 w-full' />
@@ -35,17 +35,17 @@ const BrowserMockup: React.FC = () => {
 					</Div>
 					<ContentGrid>
 						<ContentGridItem className='col-span-4 flex items-center justify-center sm:col-span-5'>
-							<Icon
+							<ScanBarcode
 								className='size-16 sm:size-12'
-								name='ScanBarcode'
+
 								stroke='var(--border)'
 								strokeWidth={0.75}
 							/>
 						</ContentGridItem>
 						<ContentGridItem className='col-span-6 flex items-center justify-center sm:col-span-5'>
-							<Icon
+							<ChartNoAxesCombined
 								className='size-16 sm:size-14'
-								name='ChartNoAxesCombined'
+
 								stroke='var(--border)'
 								strokeWidth={0.75}
 							/>
@@ -56,7 +56,7 @@ const BrowserMockup: React.FC = () => {
 							))}
 						</ContentGridItem>
 						<ContentGridItem className='col-span-4 flex items-center justify-center'>
-							<Icon className='size-16 sm:size-14' name='ChartPie' stroke='var(--border)' strokeWidth={0.75} />
+							<ChartPie className='size-16 sm:size-14' stroke='var(--border)' strokeWidth={0.75} />
 						</ContentGridItem>
 					</ContentGrid>
 				</LayoutContent>

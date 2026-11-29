@@ -1,3 +1,4 @@
+import { cn } from '@common/utils/cn'
 import type { ChartValue } from '@tanstack/charts'
 import { canvasChartRenderer } from '@tanstack/charts/canvas'
 import { motion } from '@tanstack/charts/motion'
@@ -5,8 +6,6 @@ import type { ChartProps } from '@tanstack/charts/react/core'
 import { Chart as TanStackChart } from '@tanstack/charts/react/core'
 import { svgChartRenderer } from '@tanstack/charts/svg/renderer'
 import * as React from 'react'
-
-import { cn } from '@common/utils/cn'
 
 // resize: true keeps the entrance animation from being cancelled by the initial container measurement
 const chartRenderer = motion({

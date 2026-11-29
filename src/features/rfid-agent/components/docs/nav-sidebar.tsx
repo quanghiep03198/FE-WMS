@@ -1,5 +1,4 @@
 import { cn } from '@common/utils/cn'
-import { Icon } from '@components/ui/icon'
 import {
 	Sidebar,
 	SidebarContent,
@@ -14,6 +13,7 @@ import {
 } from '@components/ui/sidebar'
 import useMediaQuery from '@hooks/use-media-query'
 import { Link, useLocation } from '@tanstack/react-router'
+import { ArrowUpRight, Radio } from 'lucide-react'
 import { useState } from 'react'
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import { usePageContext } from '../../contexts/rfid-agent-docs'
@@ -96,7 +96,7 @@ const NavSidebar: React.FC = () => {
 		<Sidebar collapsible='offcanvas' side='left' variant='sidebar'>
 			<SidebarHeader className='p-4'>
 				<Link className='flex items-center gap-x-2' to='/rfid-agent'>
-					<Icon name='Radio' size={40} strokeWidth={1.5} />
+					<Radio size={40} strokeWidth={1.5} />
 					<span className='flex flex-col font-bold'>
 						RFID Agent
 						<small className='text-muted-foreground font-normal'>{data?.tag_name}</small>
@@ -161,7 +161,7 @@ const SidebarMenuLink: React.FC<any> = ({ hash, href, title, viewTransition }) =
 						href={href}
 						rel='noreferrer'
 						target='_blank'>
-						{title} <Icon name='ArrowUpRight' />
+						{title} <ArrowUpRight />
 					</a>
 				) : (
 					<Link

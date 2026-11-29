@@ -1,6 +1,6 @@
 import { ContextMenuItem, ContextMenuSeparator } from '@components/ui/context-menu'
-import { Icon } from '@components/ui/icon'
 import type { Editor } from '@tiptap/react'
+import { FoldHorizontal, Plus, Trash2, UnfoldHorizontal } from 'lucide-react'
 import React, { Fragment, useMemo } from 'react'
 
 const TableContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
@@ -21,44 +21,44 @@ const TableContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
 		<Fragment>
 			<ContextMenuSeparator />
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.addRowBefore()}>
-				<Icon name='Plus' />
+				<Plus />
 				Chèn hàng bên trên
 			</ContextMenuItem>
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.addRowAfter()}>
-				<Icon name='Plus' />
+				<Plus />
 				Chèn hàng bên dưới
 			</ContextMenuItem>
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.addColumnBefore()}>
-				<Icon name='Plus' />
+				<Plus />
 				Chèn cột bên trái
 			</ContextMenuItem>
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.addColumnAfter()}>
-				<Icon name='Plus' />
+				<Plus />
 				Chèn cột bên phải
 			</ContextMenuItem>
 			<ContextMenuSeparator />
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.deleteRow()}>
-				<Icon name='Trash2' />
+				<Trash2 />
 				Xóa hàng
 			</ContextMenuItem>
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.deleteColumn()}>
-				<Icon name='Trash2' />
+				<Trash2 />
 				Xóa cột
 			</ContextMenuItem>
 			<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.deleteTable()}>
-				<Icon name='Trash2' />
+				<Trash2 />
 				Xóa bảng
 			</ContextMenuItem>
 			{(canMergeCell || canSplitMergedCell) && <ContextMenuSeparator />}
 			{canMergeCell && (
 				<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.mergeCells()}>
-					<Icon name='FoldHorizontal' />
+					<FoldHorizontal />
 					Hợp nhất ô
 				</ContextMenuItem>
 			)}
 			{canSplitMergedCell && (
 				<ContextMenuItem className='gap-x-2' onClick={() => editor.commands.splitCell()}>
-					<Icon name='UnfoldHorizontal' />
+					<UnfoldHorizontal />
 					Hủy hợp nhất ô
 				</ContextMenuItem>
 			)}

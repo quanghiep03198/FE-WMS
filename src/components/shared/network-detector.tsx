@@ -1,10 +1,9 @@
-import env from '@common/utils/env'
 import { AppConfigs } from '@configs/app.config'
 import { useInterval } from 'ahooks'
 import axios, { AxiosError } from 'axios'
+import { Wifi, WifiOff } from 'lucide-react'
 import { useRef } from 'react'
 import { toast } from 'sonner'
-import { Icon } from '../ui/icon'
 
 /**
  * @event
@@ -25,7 +24,7 @@ export default function NetworkDetector() {
 					if (statusRef.current !== 'success') {
 						toastRef.current = toast.success('You are back to online.', {
 							id: toastRef.current,
-							icon: <Icon name='Wifi' stroke='var(--foreground)' />,
+							icon: <Wifi size={16} stroke='var(--foreground)' />,
 							description: null,
 							duration: 2000
 						})
@@ -38,7 +37,7 @@ export default function NetworkDetector() {
 						if (statusRef.current !== 'error') {
 							toastRef.current = toast.error('Network error', {
 								id: toastRef.current,
-								icon: <Icon name='WifiOff' stroke='var(--foreground)' />,
+								icon: <WifiOff stroke='var(--foreground)' />,
 								description: 'You are currently offline.',
 								duration: 2000
 							})
@@ -47,7 +46,7 @@ export default function NetworkDetector() {
 					}
 				})
 		},
-		env<RuntimeEnvironment>('VITE_NODE_ENV') === 'production' ? 5000 : 1000,
+		import.meta.env.PROD ? 5000 : 1000,
 		{ immediate: true }
 	)
 

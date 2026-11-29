@@ -6,11 +6,11 @@ import { Div } from '@components/customs/div'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { NestedCell, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
 import { Checkbox } from '@components/ui/checkbox'
-import { Icon } from '@components/ui/icon'
 import { TableCell, TableRow } from '@components/ui/table'
 import { type OrderItem } from '@features/finished-goods/types'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { sortBy } from 'lodash-es'
+import { ArrowLeftRight, Replace } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import DeleteOrderPopover from './delete-order-popover'
@@ -97,7 +97,7 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 							<button
 								className='opacity-0 duration-100 group-hover/cell:opacity-100'
 								onClick={() => setFillEpcDataDialogOpen(true)}>
-								<Icon name='Replace' size={18} />
+								<Replace size={18} />
 							</button>
 						) : (
 							<button
@@ -111,7 +111,7 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 										scanned_size_qty: aggregateSizeCount
 									})
 								}}>
-								<Icon className='stroke-active' name='ArrowLeftRight' />
+								<ArrowLeftRight className='stroke-active' />
 							</button>
 						)}
 					</RoleBaseAccessControl>
@@ -139,10 +139,7 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 														scanned_size_qty: size?.count
 													})
 												}}>
-												<Icon
-													className='stroke-active opacity-0 duration-100 group-hover/cell:opacity-100 group-has-[button[data-state=open]]/cell:opacity-100'
-													name='ArrowLeftRight'
-												/>
+												<ArrowLeftRight className='stroke-active opacity-0 duration-100 group-hover/cell:opacity-100 group-has-[button[data-state=open]]/cell:opacity-100' />
 											</button>
 											<DeleteSizePopover
 												data={{

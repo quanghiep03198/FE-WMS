@@ -16,9 +16,8 @@ import {
 	DialogTitle
 } from '@components/ui/dialog'
 import { FormDescription, FormLabel, Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { useUpsertEpcsMatchMutation } from '@features/finished-goods/hooks/use-finished-goods-mo-request'
-import { type ExchangeEpcFormValue, exchangeEpcSchema } from '@features/finished-goods/schemas/exchange-epc.schema'
+import { exchangeEpcSchema, type ExchangeEpcFormValue } from '@features/finished-goods/schemas/exchange-epc.schema'
 import {
 	useGetRawManufacturingOrderQuery,
 	useSearchManufacturingOrderQuery
@@ -27,6 +26,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { usePrevious } from 'ahooks'
 import { debounce, uniqBy } from 'lodash-es'
+import { LoaderCircle } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -219,7 +219,7 @@ const ExchangeEpcFormDialog: React.FC = () => {
 								</Button>
 							</DialogClose>
 							<Button disabled={isPending}>
-								{isPending && <Icon className='animate-[spin_1.5s_linear_infinite]' name='LoaderCircle' />}
+								{isPending && <LoaderCircle className='animate-[spin_1.5s_linear_infinite]' />}
 								{isPending
 									? t('ns_common:status.processing')
 									: isError

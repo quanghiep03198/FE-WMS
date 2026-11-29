@@ -5,17 +5,17 @@ import { Typography } from '@components/customs/typography'
 import { InputFieldControl } from '@components/forms/input'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { useUpdatePasswordMutation } from '@features/auth/hooks/use-profile-request'
 import { zodResolver } from '@hookform/resolvers/zod'
 import useAuth from '@hooks/use-auth'
 import { useDebounceEffect } from 'ahooks'
 import { compareSync } from 'bcryptjs-react'
+import { LoaderCircle } from 'lucide-react'
 import React from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
-import { type UpdatePasswordFormValues, updatePasswordFormValues } from '../schemas/update-password.schema'
+import { updatePasswordFormValues, type UpdatePasswordFormValues } from '../schemas/update-password.schema'
 
 const ChangePasswordForm: React.FC = () => {
 	const { mutateAsync, isPending, isError } = useUpdatePasswordMutation()
@@ -73,7 +73,7 @@ const ChangePasswordForm: React.FC = () => {
 							type='password'
 						/>
 						<Button disabled={isPending}>
-							{isPending && <Icon className='animate-spin' name='LoaderCircle' />}{' '}
+							{isPending && <LoaderCircle className='animate-spin' />}{' '}
 							{isError ? t('ns_common:actions.retry') : t('ns_auth:profile.change_password')}
 						</Button>
 					</Div>

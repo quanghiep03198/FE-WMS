@@ -2,6 +2,7 @@ import { cn } from '@common/utils/cn'
 import { CaretSortIcon } from '@radix-ui/react-icons'
 import { CommandLoading } from 'cmdk'
 import { isEmpty, isNil } from 'lodash-es'
+import { Check, LoaderCircle } from 'lucide-react'
 import { Fragment, useId, useMemo, useState } from 'react'
 import type { FieldValues, Path, PathValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
@@ -13,7 +14,6 @@ import type { ButtonProps } from '../../ui/button'
 import { Button } from '../../ui/button'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '../../ui/command'
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '../../ui/form'
-import { Icon } from '../../ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover'
 
 export type ComboboxFieldControlProps<T extends FieldValues, D = Record<string, any>> = Omit<
@@ -135,7 +135,7 @@ export function ComboboxFieldControl<T extends FieldValues, D extends Record<str
 										<CommandList>
 											{loading ? (
 												<CommandLoading className='h-12 cursor-wait place-content-center place-items-center'>
-													<Icon className='animate-spin' name='LoaderCircle' />
+													<LoaderCircle className='animate-spin' />
 												</CommandLoading>
 											) : (
 												<Fragment>
@@ -173,8 +173,7 @@ export function ComboboxFieldControl<T extends FieldValues, D extends Record<str
 																			{option[labelField]}
 																		</Typography>
 																	)}
-																	<Icon
-																		name='Check'
+																	<Check
 																		className={cn(
 																			'ml-auto',
 																			option[valueField] === field.value

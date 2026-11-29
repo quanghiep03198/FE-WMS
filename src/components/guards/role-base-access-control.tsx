@@ -1,7 +1,7 @@
 import { UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
-import { Icon } from '@components/ui/icon'
 import useAuth from '@hooks/use-auth'
+import { Lock } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -74,10 +74,7 @@ const RoleBaseAccessControl: React.FC<RoleBaseAccessControlProps> = ({
 					<div
 						className='ease absolute inset-0 z-20 flex items-center justify-center gap-x-2 opacity-0 transition-opacity duration-200 group-hover/rbac:opacity-100 group-aria-disabled/rbac:cursor-not-allowed group-aria-disabled/rbac:select-none'
 						data-slot='rbac-mask'>
-						<Icon
-							className='group-hover/rbac:animate-in group-hover/rbac:zoom-in-0 ease-in-out group-hover/rbac:duration-200'
-							name='Lock'
-						/>
+						<Lock className='group-hover/rbac:animate-in group-hover/rbac:zoom-in-0 ease-in-out group-hover/rbac:duration-200' />
 					</div>
 				)}
 				<div

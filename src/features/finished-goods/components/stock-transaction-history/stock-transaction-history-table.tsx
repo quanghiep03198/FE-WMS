@@ -7,13 +7,13 @@ import { Div } from '@components/customs/div'
 import Skeleton from '@components/customs/skeleton'
 import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { useGetCurrentStockTransactionQuery } from '@features/finished-goods/hooks/use-stock-transaction-request'
 import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { pick, uniqBy } from 'lodash-es'
+import { Loader, PackageOpen, RefreshCcw, Search } from 'lucide-react'
 import React, { Fragment, useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StockFlow } from '../../constants/enums'
@@ -78,7 +78,7 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 	return (
 		<Div className='flex h-full flex-col gap-6'>
 			<Div className='relative overflow-clip rounded-md border'>
-				<Icon className='absolute top-1/2 left-3 z-10 -translate-y-1/2' name='Search' />
+				<Search className='absolute top-1/2 left-3 z-10 -translate-y-1/2' />
 				<AutoComplete
 					className='border-none! pl-10'
 					datalist={autoCompleteDatalist}
@@ -124,10 +124,11 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 							<TableHead align='right' style={{ width: '10%' }}>
 								<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 									<GhostButton onClick={() => refetch()}>
-										<Icon
-											className={cn('h-full', isFetching && 'animate-spin')}
-											name={isFetching ? 'Loader' : 'RefreshCcw'}
-										/>
+										{isFetching ? (
+											<Loader className={cn('h-full', isFetching && 'animate-spin')} />
+										) : (
+											<RefreshCcw className={cn('h-full', isFetching && 'animate-spin')} />
+										)}
 									</GhostButton>
 								</Tooltip>
 							</TableHead>
@@ -150,7 +151,7 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 									className='h-[calc(100cqh-var(--header-height)-var(--footer-height)-2*var(--border-width,1px))]'
 									colSpan={6}>
 									<Div className='flex h-full items-center justify-center gap-x-3'>
-										<Icon name='PackageOpen' size={36} stroke='var(--muted-foreground)' strokeWidth={1} />
+										<PackageOpen size={36} stroke='var(--muted-foreground)' strokeWidth={1} />
 										<Typography className='font-medium' color='muted' variant='small'>
 											{t('ns_common:table.no_data')}
 										</Typography>

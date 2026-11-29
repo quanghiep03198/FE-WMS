@@ -2,8 +2,8 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Link } from '@tanstack/react-router'
+import { ArrowDown } from 'lucide-react'
 import tw from 'tailwind-styled-components'
 import { useGetLatestRelease } from '../../hooks/use-get-latest-release'
 
@@ -49,7 +49,7 @@ const Hero: React.FC = () => {
 				<Link
 					className={cn(buttonVariants({ variant: 'default', size: 'lg', className: 'mt-6 self-center' }))}
 					hash='features'>
-					Explore features <Icon className='animate-bounce' name='ArrowDown' />
+					Explore features <ArrowDown className='animate-bounce' />
 				</Link>
 			</Div>
 		</Div>

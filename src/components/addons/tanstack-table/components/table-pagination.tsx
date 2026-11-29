@@ -5,11 +5,11 @@ import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
 import { ButtonGroup } from '@components/ui/button-group'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
 import type { PaginationState, Table } from '@tanstack/react-table'
 import type { AxiosRequestConfig } from 'axios'
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import React, { memo, useEffect, useRef } from 'react'
 import isEqual from 'react-fast-compare'
 import { useTranslation } from 'react-i18next'
@@ -189,7 +189,7 @@ const TablePagination: React.FC<DataTablePaginationProps> = ({
 						onClick={goToFirstPage}
 						onPointerEnter={() => handlePrefetch({ limit: pageSize, page: 1 })}
 						onPointerLeave={cancelPrefetch}>
-						<Icon name='ChevronsLeft' />
+						<ChevronsLeft />
 					</Button>
 				</Tooltip>
 				<Tooltip
@@ -207,7 +207,7 @@ const TablePagination: React.FC<DataTablePaginationProps> = ({
 						onPointerEnter={() => {
 							if (canPreviousPage) handlePrefetch({ limit: pageSize, page: pageIndex - 1 })
 						}}>
-						<Icon name='ChevronLeft' />
+						<ChevronLeft />
 					</Button>
 				</Tooltip>
 				<Tooltip
@@ -225,7 +225,7 @@ const TablePagination: React.FC<DataTablePaginationProps> = ({
 						onPointerEnter={() => {
 							if (canNextPage) handlePrefetch({ limit: pageSize, page: pageIndex + 1 })
 						}}>
-						<Icon name='ChevronRight' />
+						<ChevronRight />
 					</Button>
 				</Tooltip>
 				<Tooltip
@@ -242,7 +242,7 @@ const TablePagination: React.FC<DataTablePaginationProps> = ({
 						onClick={goToLastPage}
 						onPointerEnter={() => handlePrefetch({ limit: pageSize, page: pageCount })}
 						onPointerLeave={cancelPrefetch}>
-						<Icon name='ChevronsRight' />
+						<ChevronsRight />
 					</Button>
 				</Tooltip>
 			</ButtonGroup>

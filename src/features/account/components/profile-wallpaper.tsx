@@ -1,8 +1,8 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar'
-import { Icon } from '@components/ui/icon'
 import useAuth from '@hooks/use-auth'
+import { BadgeCheck } from 'lucide-react'
 
 const ProfileWallpaper: React.FC = () => {
 	const { user } = useAuth()
@@ -14,9 +14,9 @@ const ProfileWallpaper: React.FC = () => {
 					<AvatarImage src={user?.avatar} />
 					<AvatarFallback>Unknown</AvatarFallback>
 				</Avatar>
-				<Icon
+				<BadgeCheck
 					className='stroke-primary-foreground absolute right-0 bottom-1 -translate-x-1/2 fill-blue-500'
-					name='BadgeCheck'
+
 					size={24}
 				/>
 			</Div>

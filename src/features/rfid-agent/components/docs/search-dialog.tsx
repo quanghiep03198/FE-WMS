@@ -12,11 +12,11 @@ import {
 	CommandList,
 	CommandSeparator
 } from '@components/ui/command'
-import { Icon } from '@components/ui/icon'
 import useMediaQuery from '@hooks/use-media-query'
 import { Link } from '@tanstack/react-router'
 import { useKeyPress, useResetState } from 'ahooks'
 import { debounce } from 'lodash-es'
+import { Search } from 'lucide-react'
 import React, { Fragment, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -52,7 +52,7 @@ const SearchDialog: React.FC = () => {
 				size={isSmallScreen ? 'icon' : 'default'}
 				variant={isSmallScreen ? 'ghost' : 'outline'}
 				onClick={() => setOpen(!open)}>
-				<Icon name='Search' />
+				<Search />
 				<Typography className='sm:hidden' variant='small'>
 					Search ...
 				</Typography>

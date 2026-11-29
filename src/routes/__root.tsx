@@ -1,8 +1,9 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import type { QueryClient } from '@tanstack/react-query'
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools'
-import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+import { LucideProvider } from 'lucide-react'
 import { Fragment } from 'react'
 
 export type RootRouteContext = {
@@ -13,7 +14,9 @@ export type RootRouteContext = {
 export const Route = createRootRouteWithContext<RootRouteContext>()({
 	component: () => (
 		<Fragment>
-			<Outlet />
+			<LucideProvider size={16}>
+				<Outlet />
+			</LucideProvider>
 			<TanStackDevtools
 				config={{
 					position: 'bottom-right'

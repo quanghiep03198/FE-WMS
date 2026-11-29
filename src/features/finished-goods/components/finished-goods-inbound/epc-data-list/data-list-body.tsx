@@ -11,7 +11,6 @@ import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { AppConfigs } from '@configs/app.config'
 import { AuthService } from '@features/auth/services/auth.service'
 import { DEFAULT_PROPS, usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
@@ -33,6 +32,7 @@ import {
 } from 'ahooks'
 import { HttpStatusCode } from 'axios'
 import { uniqBy } from 'lodash-es'
+import { ChevronsDown, ChevronsUp, Inbox, LoaderCircle, Plus, TriangleAlert, X } from 'lucide-react'
 import type { RefObject } from 'react'
 import { Fragment, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -307,7 +307,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 		<Fragment>
 			{createPortal(
 				<Alert data-state={hasInvalidEpcAlert ? 'open' : 'closed'}>
-					<Icon className='stroke-destructive-foreground' name='TriangleAlert' size={36} />
+					<TriangleAlert className='stroke-destructive-foreground' size={36} />
 					<AlertContent>
 						<AlertTitle>{t('ns_common:titles.caution')}</AlertTitle>
 						<AlertDescription>{t('ns_inoutbound:notification.invalid_epc_deteted')}</AlertDescription>
@@ -321,7 +321,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 								isInvalidEpcDismissedRef.current = true
 								setHasInvalidEpcAlert(false)
 							}}>
-							<Icon name='X' />
+							<X />
 						</AlertClose>
 					</Tooltip>
 				</Alert>,
@@ -372,10 +372,10 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 									else setCurrentPage(currentPage + 1)
 								}}>
 								{isFetching ? (
-									<Icon className='animate-spin' name='LoaderCircle' />
+									<LoaderCircle className='animate-spin' />
 								) : (
 									<Fragment>
-										<Icon name='Plus' />
+										<Plus />
 										{t('ns_common:actions.load_more')}
 									</Fragment>
 								)}
@@ -388,7 +388,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 					aria-expanded={isExpanded}
 					className='transition-height grid h-0 place-items-center overflow-clip duration-200 group-has-[#toggle-fullscreen[data-state=checked]]:h-[calc(100dvh-var(--list-header-height)-var(--list-footer-height)-4*var(--outlet-padding)-4px)] aria-expanded:h-64 @[920px]/page-container:aria-expanded:h-[calc(var(--outlet-wrapper-height)-var(--list-header-height)-var(--list-footer-height)-var(--outlet-padding))]'>
 					<Div className='inline-flex items-center gap-x-4'>
-						<Icon name='Inbox' size={32} stroke='var(--muted-foreground)' strokeWidth={1} />
+						<Inbox size={32} stroke='var(--muted-foreground)' strokeWidth={1} />
 						<Typography color='muted'> {t('ns_common:table.no_data')}</Typography>
 					</Div>
 				</Div>
@@ -401,7 +401,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 						size='lg'
 						variant='ghost'
 						onClick={() => setIsExpanded(!isExpanded)}>
-						<Icon name={isExpanded ? 'ChevronsUp' : 'ChevronsDown'} />{' '}
+						{isExpanded ? <ChevronsUp /> : <ChevronsDown />}{' '}
 						{isExpanded ? t('ns_common:actions.fold') : t('ns_common:actions.unfold')}
 					</Button>,
 					listBoxFooterRef.current

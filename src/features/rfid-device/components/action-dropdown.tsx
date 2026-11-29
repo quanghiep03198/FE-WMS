@@ -1,4 +1,5 @@
 import { CommonActions, RecordStatus, UserRole } from '@common/constants/enums'
+import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -6,15 +7,13 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import type { IRFIDReaderDevice } from '@features/rfid-device/types'
 import type { CellContext } from '@tanstack/react-table'
+import type { AxiosResponse } from 'axios'
 import { pick } from 'lodash-es'
+import { Ellipsis } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-
-import RoleBaseAccessControl from '@components/guards/role-base-access-control'
-import type { AxiosResponse } from 'axios'
 import { usePageContext } from '../contexts/page-context'
 
 type UpdateStatusHandler = (payload: {
@@ -34,7 +33,7 @@ const ActionDropdown: React.FC<
 		<RoleBaseAccessControl authorizedRoles={[UserRole.ADMIN]} mode='mask'>
 			<DropdownMenu>
 				<DropdownMenuTrigger className='text-muted-foreground hover:text-foreground transition-colors duration-200 ease-in-out'>
-					<Icon name='Ellipsis' />
+					<Ellipsis />
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align='start' side='left'>
 					<DropdownMenuItem

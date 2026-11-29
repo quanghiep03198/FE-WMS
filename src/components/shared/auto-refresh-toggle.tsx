@@ -1,13 +1,13 @@
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Slider } from '@components/ui/slider'
 import { Switch } from '@components/ui/switch'
 import useQueryParams from '@hooks/use-query-params'
 import { HoverCardPortal } from '@radix-ui/react-hover-card'
 import { useDebounce, usePrevious } from 'ahooks'
+import { Leaf, Zap } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -47,7 +47,7 @@ const AutoRefreshToggle: React.FC = () => {
 					<Div className='space-y-4'>
 						<Typography variant='small'>{t('ns_common:table.refetch_interval')}</Typography>
 						<Div className='flex items-start justify-between gap-2'>
-							<Icon className='-translate-y-2' name='Zap' size={20} />
+							<Zap className='-translate-y-2' size={20} />
 							<Div className='flex-1 basis-full space-y-3'>
 								<Slider
 									max={30000}
@@ -68,7 +68,7 @@ const AutoRefreshToggle: React.FC = () => {
 									))}
 								</Div>
 							</Div>
-							<Icon className='-translate-y-2' name='Leaf' size={20} />
+							<Leaf className='-translate-y-2' size={20} />
 						</Div>
 					</Div>
 				</HoverCardContent>

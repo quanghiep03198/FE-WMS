@@ -9,11 +9,11 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import useMediaQuery from '@hooks/use-media-query'
 import { DropdownMenuTrigger } from '@radix-ui/react-dropdown-menu'
 import { type Table, type VisibilityState } from '@tanstack/react-table'
 import { useLocalStorageState } from 'ahooks'
+import { Settings2 } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type ITruckloadDelivery } from '../types'
@@ -39,7 +39,7 @@ export function TableViewOptions({ table }: { table: Table<ITruckloadDelivery> }
 				message={t('ns_common:table.column_settings')}
 				triggerProps={{ asChild: true }}>
 				<DropdownMenuTrigger className={buttonVariants({ variant: 'outline' })}>
-					<Icon name='Settings2' />
+					<Settings2 />
 					{t('ns_common:table.column_settings')}
 				</DropdownMenuTrigger>
 			</Tooltip>

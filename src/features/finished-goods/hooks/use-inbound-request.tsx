@@ -1,6 +1,6 @@
 import type { DeleteScannedEpcsFormValues } from '@features/finished-goods/schemas/delete-epc.schema'
 import { FinishedGoodsStockService } from '@features/finished-goods/services/finished-goods-stock.service'
-import { keepPreviousData, type Register, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient, type Register } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { FinishedGoodsStockAction, StockFlow } from '../constants/enums'
 import { DEFAULT_PROPS, usePageContext } from '../contexts/finished-goods-inbound/page-context'

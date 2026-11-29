@@ -1,7 +1,7 @@
 import { CommonActions } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
+import { Pause, Play, PlugZap, RefreshCcw, Unplug } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { usePageContext } from '../../../defective-goods/contexts/page-context'
 import { PublishedTopics, useReaderPlaygroundStore } from '../../contexts/rfid-reader-playground-context'
@@ -27,10 +27,11 @@ export const PlaygroundActions: React.FC = () => {
 						action: connectionStatus.isReaderConnectionReady ? 'disconnect' : 'connect'
 					})
 				}}>
-				<Icon
-					className='hidden @sm/playground-actions:block'
-					name={connectionStatus.isReaderConnectionReady ? 'Unplug' : 'PlugZap'}
-				/>
+				{connectionStatus.isReaderConnectionReady ? (
+					<Unplug className='hidden @sm/playground-actions:block' />
+				) : (
+					<PlugZap className='hidden @sm/playground-actions:block' />
+				)}
 				{connectionStatus.isReaderConnectionReady
 					? t('ns_common:actions.disconnect')
 					: t('ns_common:actions.connect')}
@@ -44,10 +45,11 @@ export const PlaygroundActions: React.FC = () => {
 						action: connectionStatus.isReaderPlaying ? 'stop' : 'start'
 					})
 				}}>
-				<Icon
-					className='hidden @sm/playground-actions:block'
-					name={connectionStatus.isReaderPlaying ? 'Pause' : 'Play'}
-				/>
+				{connectionStatus.isReaderPlaying ? (
+					<Pause className='hidden @sm/playground-actions:block' />
+				) : (
+					<Play className='hidden @sm/playground-actions:block' />
+				)}
 				{connectionStatus.isReaderPlaying ? t('ns_common:actions.stop') : t('ns_common:actions.start')}
 			</Button>
 			<Button
@@ -60,7 +62,7 @@ export const PlaygroundActions: React.FC = () => {
 					})
 					event$.emit({ action: CommonActions.IMPORT, payload: [] })
 				}}>
-				<Icon className='hidden @sm/playground-actions:block' name='RefreshCcw' /> {t('ns_common:actions.reset')}
+				<RefreshCcw className='hidden @sm/playground-actions:block' /> {t('ns_common:actions.reset')}
 			</Button>
 		</Div>
 	)

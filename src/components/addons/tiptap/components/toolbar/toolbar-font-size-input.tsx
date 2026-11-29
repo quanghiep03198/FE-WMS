@@ -2,10 +2,10 @@
 
 import { Div } from '@components/customs/div'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { Separator } from '@components/ui/separator'
 import { useDebounce } from 'ahooks'
+import { Minus, Plus } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { useEditorContext } from '../../context/editor-context'
 
@@ -66,7 +66,7 @@ const FontSizeInput: React.FC = () => {
 				type='button'
 				variant='ghost'
 				onClick={() => handleChangeFontSize(-1)}>
-				<Icon name='Minus' size={14} />
+				<Minus size={14} />
 			</Button>
 			<Separator className='h-8 w-px' orientation='vertical' />
 			<Input
@@ -79,7 +79,7 @@ const FontSizeInput: React.FC = () => {
 			/>
 			<Separator className='h-8 w-px' orientation='vertical' />
 			<Button size='icon' type='button' variant='ghost' onClick={() => handleChangeFontSize(1)}>
-				<Icon name='Plus' size={14} />
+				<Plus size={14} />
 			</Button>
 		</Div>
 	)

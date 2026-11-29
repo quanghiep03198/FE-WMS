@@ -12,6 +12,7 @@ import { useGetOneWarehouseQuery } from '@features/warehouse/hooks/use-warehouse
 import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 // #endregion
 
 // #region Router declaration

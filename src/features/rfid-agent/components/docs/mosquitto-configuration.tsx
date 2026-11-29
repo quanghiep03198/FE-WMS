@@ -1,7 +1,7 @@
 import { Kbd, KbdKey } from '@components/customs/kbd'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
-import { Icon } from '@components/ui/icon'
+import { FileCog } from 'lucide-react'
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import SectionHeading from './section-heading'
 import { Section } from './styled'
@@ -22,12 +22,12 @@ const MosquittoConfiguration: React.FC = () => {
 					<Typography as='span'>
 						Open{' '}
 						<Badge className='gap-x-1' variant='secondary'>
-							<Icon name='FileCog' /> mosquitto.conf
+							<FileCog /> mosquitto.conf
 						</Badge>{' '}
 						file and set the following parameters:
 					</Typography>
 					<Terminal
-						tabIcon='FileCog'
+						tabIcon={FileCog}
 						tabTitle='mosquitto.conf'
 						command={
 							/* template */ `

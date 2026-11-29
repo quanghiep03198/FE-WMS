@@ -3,7 +3,6 @@ import RoleBaseAccessControl, { ACTION_RESTRICTED_TOAST_ID } from '@components/g
 import { RoleGuard } from '@components/guards/role-guard'
 import { PageAction, PageDescription, PageHeader, PageSeparator, PageTitle, PageWrapper } from '@components/shared/page'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useBreadcrumbContext } from '@contexts/breadcrumb-context'
 import CreateTruckloadDialogButton from '@features/truckload-delivery/components/create-truckload-delivery-button'
 import TruckloadDeliveryMasterTable from '@features/truckload-delivery/components/truckload-delivery-master-table'
@@ -11,6 +10,7 @@ import { PageContextProvider } from '@features/truckload-delivery/contexts/page-
 import { STORED_DELIVERY_PAGE_QUERY_KEY } from '@features/truckload-delivery/hooks/use-page-query-params'
 import { STORAGE_DELIVERY_FILTER_KEY } from '@features/truckload-delivery/hooks/use-store-filter-params'
 import { createFileRoute } from '@tanstack/react-router'
+import { Lock } from 'lucide-react'
 import { Fragment, lazy, Suspense, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -72,7 +72,7 @@ function Page() {
 													id: ACTION_RESTRICTED_TOAST_ID
 												})
 											}>
-											<Icon name='Lock' />
+											<Lock />
 											{t('ns_common:actions.add')}
 										</Button>
 									}>

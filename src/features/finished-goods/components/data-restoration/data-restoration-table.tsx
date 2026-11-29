@@ -8,12 +8,12 @@ import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
-import { Icon } from '@components/ui/icon'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { useVirtualizer } from '@tanstack/react-virtual'
+import { Loader, LoaderCircle, PackageOpen, Plus, RefreshCcw } from 'lucide-react'
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ScanCapability, ScannedStatus, StockFlow } from '../../constants/enums'
@@ -137,10 +137,11 @@ const DataRestorationTable: React.FC<DataRestorationTableProps> = ({ dataType })
 						<TableHead align='center' className='align-middle'>
 							<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 								<GhostButton onClick={() => handleRefetch()}>
-									<Icon
-										className={cn('h-full', isFetching && 'animate-spin')}
-										name={isFetching ? 'Loader' : 'RefreshCcw'}
-									/>
+									{isFetching ? (
+										<Loader className={cn('h-full', isFetching && 'animate-spin')} />
+									) : (
+										<RefreshCcw className={cn('h-full', isFetching && 'animate-spin')} />
+									)}
 								</GhostButton>
 							</Tooltip>
 						</TableHead>
@@ -163,7 +164,7 @@ const DataRestorationTable: React.FC<DataRestorationTableProps> = ({ dataType })
 								className='h-[calc(100cqh-var(--header-height)-var(--footer-height)-2*var(--border-width,1px))]'
 								colSpan={4}>
 								<Div className='flex h-full items-center justify-center gap-x-3'>
-									<Icon name='PackageOpen' size={36} stroke='var(--muted-foreground)' strokeWidth={1} />
+									<PackageOpen size={36} stroke='var(--muted-foreground)' strokeWidth={1} />
 									<Typography className='font-medium' color='muted' variant='small'>
 										{t('ns_common:table.no_data')}
 									</Typography>
@@ -190,14 +191,14 @@ const DataRestorationTable: React.FC<DataRestorationTableProps> = ({ dataType })
 								<TableRow>
 									<TableCell align='center' className='text-muted-foreground h-10' colSpan={4}>
 										{isFetchingNextPage ? (
-											<Icon className='animate-spin' name='LoaderCircle' />
+											<LoaderCircle className='animate-spin' />
 										) : (
 											<Button
 												disabled={isFetching}
 												size='lg'
 												variant='link'
 												onClick={() => handleFetchNextPage()}>
-												<Icon name='Plus' />
+												<Plus />
 												{t('ns_common:actions.load_more')}
 											</Button>
 										)}

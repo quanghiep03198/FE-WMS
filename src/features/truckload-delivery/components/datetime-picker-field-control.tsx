@@ -3,11 +3,11 @@ import { DatePickerFieldControl } from '@components/forms/date-picker'
 import { Button } from '@components/ui/button'
 import { FieldGroup } from '@components/ui/field'
 import { FormField } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { ScrollArea } from '@components/ui/scroll-area'
 import { padStart } from 'lodash-es'
+import { Clock } from 'lucide-react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import type { UpdateDispatchOrderFormValues } from '../schemas'
@@ -35,7 +35,7 @@ export const DateTimePickerFieldControl: React.FC<{ name: 'factory_entrance_time
 							<PopoverTrigger asChild>
 								<Button className='hover:bg-background justify-between font-normal' variant='outline'>
 									{field.value ?? '--:--'}
-									<Icon name='Clock' stroke='var(--muted-foreground)' />
+									<Clock stroke='var(--muted-foreground)' />
 								</Button>
 							</PopoverTrigger>
 							<PopoverContent className='w-radix-popover grid grid-cols-2 items-stretch divide-x p-2'>

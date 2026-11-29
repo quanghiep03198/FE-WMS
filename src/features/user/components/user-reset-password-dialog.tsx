@@ -9,9 +9,9 @@ import {
 	DialogHeader,
 	DialogTitle
 } from '@components/ui/dialog'
-import { Icon } from '@components/ui/icon'
 import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
 import { escape } from 'lodash-es'
+import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useResetUserPasswordMutation } from '../hooks/use-user-request'
@@ -45,7 +45,7 @@ const PasswordResetResult: React.FC<Props & { password: string }> = ({ user, pas
 							copyToClipboard(password, undefined)
 							setCopyAttempted(true)
 						}}>
-						<Icon name={isCoppied ? 'Check' : 'Copy'} />
+						{isCoppied ? <Check /> : <Copy />}
 						{t('ns_common:editor.copy')}
 					</Button>
 				</div>

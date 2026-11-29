@@ -10,7 +10,6 @@ import { Tooltip } from '@components/customs/tooltip'
 import AutoRefreshToggle from '@components/shared/auto-refresh-toggle'
 import DatePickerFilter from '@components/shared/date-picker-filter'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { ReportService } from '@features/report/services/report.service'
 import type { IOutboundReport } from '@features/report/types'
 import useMediaQuery from '@hooks/use-media-query'
@@ -19,6 +18,7 @@ import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { saveAs } from 'file-saver'
 import { pick } from 'lodash-es'
+import { ChevronDown, ChevronRight, Download, ListCollapse, RefreshCcw } from 'lucide-react'
 import { Fragment, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -43,7 +43,7 @@ const ReportDatalist: React.FC = () => {
 						<button
 							className='text-muted-foreground hover:text-foreground absolute inset-0 flex h-full w-full items-center justify-center transition-colors duration-200'
 							onClick={() => table.toggleAllRowsExpanded(false)}>
-							<Icon name='ListCollapse' size={18} />
+							<ListCollapse size={18} />
 						</button>
 					</Tooltip>
 				),
@@ -58,7 +58,7 @@ const ReportDatalist: React.FC = () => {
 							table.toggleAllRowsExpanded(false)
 							row.toggleExpanded(!row.getIsExpanded())
 						}}>
-						<Icon name={row.getIsExpanded() ? 'ChevronDown' : 'ChevronRight'} />
+						{row.getIsExpanded() ? <ChevronDown /> : <ChevronRight />}
 					</button>
 				)
 			}),
@@ -193,12 +193,12 @@ const ReportDatalist: React.FC = () => {
 									size='icon'
 									variant='outline'
 									onClick={handleDownloadExcel}>
-									<Icon name='Download' />
+									<Download />
 								</Button>
 							</Tooltip>
 							<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 								<Button size='icon' variant='outline' onClick={() => refetch()}>
-									<Icon name='RefreshCcw' />
+									<RefreshCcw />
 								</Button>
 							</Tooltip>
 						</Fragment>

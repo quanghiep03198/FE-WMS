@@ -13,13 +13,12 @@ import {
 	CommandList,
 	CommandSeparator
 } from '@components/ui/command'
-import type { IconProps } from '@components/ui/icon'
-import { Icon } from '@components/ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
 import type { IUser } from '@features/auth/types'
 import { CheckIcon } from '@radix-ui/react-icons'
 import { type Column } from '@tanstack/react-table'
+import { CirclePlus, type LucideIcon } from 'lucide-react'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -31,7 +30,7 @@ export interface DataTableFacetedFilterProps {
 	options: {
 		label: string
 		value: UserPropertyValue
-		icon?: IconProps['name']
+		icon?: LucideIcon
 	}[]
 }
 
@@ -45,7 +44,7 @@ export function DataTableFacetedFilter({ column, title, options }: DataTableFace
 		<Popover>
 			<PopoverTrigger asChild>
 				<Button className='border-dashed' variant='outline'>
-					<Icon name='CirclePlus' />
+					<CirclePlus />
 					{title}
 					{selectedValues?.size > 0 && (
 						<Div className='inline-flex items-center gap-x-2 md:hidden'>
@@ -84,7 +83,7 @@ export function DataTableFacetedFilter({ column, title, options }: DataTableFace
 					<CommandList>
 						<CommandEmpty>{t('ns_common:table.no_data')}</CommandEmpty>
 						<CommandGroup>
-							{options.map((option) => {
+							{options.map(({ icon: Icon, ...option }) => {
 								const isSelected = selectedValues.has(option.value)
 								return (
 									<CommandItem
@@ -107,9 +106,7 @@ export function DataTableFacetedFilter({ column, title, options }: DataTableFace
 											)}>
 											<CheckIcon className='text-primary-foreground size-3.5' />
 										</Div>
-										{option.icon && (
-											<Icon className='text-muted-foreground size-4.5' name={option.icon} size={18} />
-										)}
+										{Icon && <Icon className='text-muted-foreground size-4.5' size={18} />}
 										<span>{option.label}</span>
 										{facets?.get(option.value) && (
 											<span className='text-muted-foreground ml-auto flex size-4 items-center justify-center font-mono text-xs'>

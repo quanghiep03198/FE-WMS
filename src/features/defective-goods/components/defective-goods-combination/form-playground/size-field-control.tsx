@@ -7,11 +7,11 @@ import { InputFieldControl } from '@components/forms/input'
 import { GhostButton } from '@components/shared/ghost-button'
 import { Button } from '@components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@components/ui/empty'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import { useLocation } from '@tanstack/react-router'
 import { uniqBy } from 'lodash-es'
+import { CircleFadingPlus, ListPlus, X } from 'lucide-react'
 import React, { useMemo, useRef } from 'react'
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -90,7 +90,7 @@ const SizeFieldControl: React.FC<DefAutoCompleteFieldControlProps> = ({
 							<Empty>
 								<EmptyHeader>
 									<EmptyMedia variant='icon'>
-										<Icon name='CircleFadingPlus' />
+										<CircleFadingPlus />
 									</EmptyMedia>
 									<EmptyTitle>{t('ns_inoutbound:description.no_added_size')}</EmptyTitle>
 									<EmptyDescription>{t('ns_inoutbound:description.add_outbound_size')}</EmptyDescription>
@@ -102,7 +102,7 @@ const SizeFieldControl: React.FC<DefAutoCompleteFieldControlProps> = ({
 										type='button'
 										variant='outline'
 										onClick={() => append({ size_numcode: null, qty: null })}>
-										<Icon name='ListPlus' />
+										<ListPlus />
 										{t('ns_common:actions.add')}
 									</Button>
 								</EmptyContent>
@@ -134,7 +134,7 @@ const SizeFieldControl: React.FC<DefAutoCompleteFieldControlProps> = ({
 										/>
 									</Div>
 									<GhostButton onClick={() => remove(index)}>
-										<Icon name='X' />
+										<X />
 									</GhostButton>
 								</Div>
 							))
@@ -151,7 +151,7 @@ const SizeFieldControl: React.FC<DefAutoCompleteFieldControlProps> = ({
 									append({ size_numcode: '', qty: 0 })
 									scrollRef.current!.scrollTo({ top: scrollRef.current!.scrollHeight, behavior: 'smooth' })
 								}}>
-								<Icon name='ListPlus' />
+								<ListPlus />
 								{t('ns_common:actions.add')}
 							</Button>
 						</Div>

@@ -41,7 +41,7 @@ const EpcDeduplicationToggleBox: React.FC = () => {
 				if (
 					response.ok &&
 					response.headers.get('content-type') === EventStreamContentType &&
-					env<RuntimeEnvironment>('VITE_NODE_ENV') === 'production'
+					import.meta.env.PROD
 				) {
 					console.log(response.ok)
 				} else if (response.status === HttpStatusCode.Unauthorized) {

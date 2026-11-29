@@ -1,5 +1,5 @@
 import { cn } from '@common/utils/cn'
-import { type ComponentProps, Fragment, type ReactNode } from 'react'
+import { Fragment, type ComponentProps, type ReactNode } from 'react'
 
 const DefaultKbdSeparator = ({ className, children = '+', ...props }: ComponentProps<'span'>) => (
 	<span className={cn('text-muted-foreground/50', className)} {...props}>

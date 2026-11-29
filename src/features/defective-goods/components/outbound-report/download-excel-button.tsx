@@ -2,12 +2,12 @@ import { TRANSLATED_FACTORY } from '@common/constants/constants'
 import type { FactoryCode } from '@common/constants/enums'
 import env from '@common/utils/env'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useReportPageQueryParams } from '@features/report/hooks/use-report-page-query-params'
 import useMediaQuery from '@hooks/use-media-query'
 import { useMemoizedFn } from 'ahooks'
 import { saveAs } from 'file-saver'
 import { pick } from 'lodash-es'
+import { Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { DefectiveGoodsService } from '../../services/defective-goods.service'
@@ -49,7 +49,7 @@ const DownloadExcelButton: React.FC = () => {
 			size={isLargeScreen ? 'default' : 'icon'}
 			variant={isLargeScreen ? 'default' : 'outline'}
 			onClick={() => handleDownloadReport()}>
-			<Icon name='Download' />
+			<Download />
 			{isLargeScreen && t('ns_common:actions.download_excel')}
 		</Button>
 	)

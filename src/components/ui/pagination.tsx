@@ -1,9 +1,8 @@
-import { ChevronLeftIcon, ChevronRightIcon, DotsHorizontalIcon } from '@radix-ui/react-icons'
-import * as React from 'react'
-
 import { cn } from '@common/utils/cn'
 import type { ButtonProps } from '@components/ui/button'
 import { buttonVariants } from '@components/ui/button'
+import { ChevronLeftIcon, ChevronRightIcon, DotsHorizontalIcon } from '@radix-ui/react-icons'
+import * as React from 'react'
 
 const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => (
 	<nav

@@ -1,8 +1,8 @@
 import { buttonVariants } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Sheet, SheetContent, SheetTrigger } from '@components/ui/sheet'
 import { useSwitchCombinationStrategy } from '@features/defective-goods/hooks/use-switch-combination-strategy'
 import useMediaQuery from '@hooks/use-media-query'
+import { PanelBottomOpen } from 'lucide-react'
 import { ReaderPlaygroundProvider } from '../../contexts/rfid-reader-playground-context'
 import RFIDReaderPlayground from './playground'
 
@@ -52,7 +52,7 @@ export const MobileReaderPlaygroundTrigger: React.FC = () => {
 				size: 'sm',
 				className: 'inline-flex @7xl/playground-wrapper:hidden'
 			})}>
-			<Icon name='PanelBottomOpen' size={18} /> {'RFID Playground'}
+			<PanelBottomOpen size={18} /> {'RFID Playground'}
 		</label>
 	)
 }

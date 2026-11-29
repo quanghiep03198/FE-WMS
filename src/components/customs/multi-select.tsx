@@ -13,7 +13,6 @@ import {
 	CommandSeparator
 } from '@components/ui/command'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Icon } from '@components/ui/icon'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
 import useScrollToFn from '@hooks/use-scroll-fn'
@@ -22,7 +21,7 @@ import { CaretSortIcon, Cross2Icon, CrossCircledIcon } from '@radix-ui/react-ico
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useClickAway, useDeepCompareEffect } from 'ahooks'
 import { CommandLoading } from 'cmdk'
-import { CheckIcon, XCircle } from 'lucide-react'
+import { CheckIcon, LoaderCircle, XCircle } from 'lucide-react'
 import React, { Fragment, useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -358,7 +357,7 @@ export function MultiSelect<D extends SelectItem>({
 					<CommandList className='scroll-fade-y' ref={refCallback}>
 						{loading ? (
 							<CommandLoading className='flex items-center justify-center p-6'>
-								<Icon className='animate-spin' name='LoaderCircle' />
+								<LoaderCircle className='animate-spin' />
 							</CommandLoading>
 						) : (
 							<Fragment>

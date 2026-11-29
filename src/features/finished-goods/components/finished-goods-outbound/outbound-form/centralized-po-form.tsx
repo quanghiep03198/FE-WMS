@@ -5,13 +5,13 @@ import ConfirmDialog from '@components/customs/confirm-dialog'
 import { Tooltip } from '@components/customs/tooltip'
 import { MultiSelectFieldControl } from '@components/forms/multi-select'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { useSearchPurchaseOrderQuery } from '@features/order/hooks/use-order-request'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useDebounce, useResetState } from 'ahooks'
 import type { AxiosError } from 'axios'
 import { HttpStatusCode } from 'axios'
 import { sortedUniqBy } from 'lodash-es'
+import { TriangleAlert, X } from 'lucide-react'
 import { Fragment, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useForm, useWatch } from 'react-hook-form'
@@ -72,9 +72,9 @@ const CentralizedPoOutboundForm: React.FC = () => {
 		<Fragment>
 			{createPortal(
 				<Alert data-state={isError && error?.status === HttpStatusCode.BadRequest ? 'open' : 'closed'}>
-					<Icon
+					<TriangleAlert
 						className='fill-destructive-foreground stroke-destructive'
-						name='TriangleAlert'
+
 						size={40}
 						strokeWidth={2}
 					/>
@@ -89,7 +89,7 @@ const CentralizedPoOutboundForm: React.FC = () => {
 						message={t('ns_common:actions.dismiss')}
 						triggerProps={{ asChild: true }}>
 						<AlertClose onClick={() => reset()}>
-							<Icon name='X' />
+							<X />
 						</AlertClose>
 					</Tooltip>
 				</Alert>,

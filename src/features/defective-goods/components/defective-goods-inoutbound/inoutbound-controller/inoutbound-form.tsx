@@ -7,23 +7,22 @@ import { SelectFieldControl } from '@components/forms/select'
 import RoleBaseAccessControl, { ACTION_RESTRICTED_TOAST_ID } from '@components/guards/role-base-access-control'
 import { Button } from '@components/ui/button'
 import { Form as FormProvider } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { Separator } from '@components/ui/separator'
+import { CombinationStrategy, DefectiveGoodsOutboundPurpose } from '@features/defective-goods/constants/enums'
+import { usePageContext } from '@features/defective-goods/contexts/page-context'
+import { useInoutboundMethod } from '@features/defective-goods/hooks/use-select-inoutbound-method'
 import { StockFlow } from '@features/finished-goods/constants/enums'
+import PurchaseOrderFieldControl from '@features/rfid-agent/components/playground/purchase-order-field-control'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useUpdateEffect } from 'ahooks'
+import { Check, LoaderCircle, Lock, RotateCw } from 'lucide-react'
 import { Fragment, useEffect, useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
-
-import { CombinationStrategy, DefectiveGoodsOutboundPurpose } from '@features/defective-goods/constants/enums'
-import { usePageContext } from '@features/defective-goods/contexts/page-context'
-import { useInoutboundMethod } from '@features/defective-goods/hooks/use-select-inoutbound-method'
-import PurchaseOrderFieldControl from '@features/rfid-agent/components/playground/purchase-order-field-control'
 import { useUpdateDefectiveGoodsStockMutation } from '../../../hooks/use-defective-goods-request'
 import { useFilterQuery } from '../../../hooks/use-filter-query'
 import {
@@ -214,15 +213,17 @@ const InoutboundForm: React.FC = () => {
 								onClick={() =>
 									toast.warning(t('ns_common:errors.403_notification'), { id: ACTION_RESTRICTED_TOAST_ID })
 								}>
-								<Icon name='Lock' /> {t('ns_common:actions.save')}
+								<Lock /> {t('ns_common:actions.save')}
 							</Button>
 						}>
 						<Button disabled={disabled} type='submit'>
-							<Icon
-								aria-busy={isPending}
-								className='aria-busy:animate-spin'
-								name={isPending ? 'LoaderCircle' : isError ? 'RotateCw' : 'Check'}
-							/>
+							{isPending ? (
+								<LoaderCircle aria-busy className='aria-busy:animate-spin' />
+							) : isError ? (
+								<RotateCw />
+							) : (
+								<Check />
+							)}
 
 							{isError ? t('ns_common:actions.retry') : t('ns_common:actions.save')}
 						</Button>

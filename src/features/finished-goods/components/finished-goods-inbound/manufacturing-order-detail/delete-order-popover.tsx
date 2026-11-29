@@ -3,11 +3,11 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Button, buttonVariants } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { PopoverClose } from '@radix-ui/react-popover'
 import { useMemoizedFn } from 'ahooks'
+import { LoaderCircle, Trash2 } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -41,7 +41,7 @@ const DeleteOrderPopover: React.FC<{ data: { mo_no: string } }> = ({ data }) => 
 			<PopoverTrigger
 				className='[&:disabled>svg]:stroke-muted-foreground [&>svg]:stroke-destructive inline-flex size-6 items-center justify-center [&:disabled>svg]:cursor-not-allowed'
 				role='button'>
-				<Icon name='Trash2' />
+				<Trash2 />
 			</PopoverTrigger>
 			<PopoverContent align='center' className='w-96 space-y-6' side='left' sideOffset={16}>
 				<Div className='space-y-1.5'>
@@ -65,7 +65,7 @@ const DeleteOrderPopover: React.FC<{ data: { mo_no: string } }> = ({ data }) => 
 						{t('ns_common:actions.cancel')}
 					</PopoverClose>
 					<Button disabled={isDeleting} size='sm' variant='destructive' onClick={handleDeleteOrder}>
-						{isDeleting && <Icon className='animate-spin' name='LoaderCircle' />}
+						{isDeleting && <LoaderCircle className='animate-spin' />}
 						{t('ns_common:actions.delete')}
 					</Button>
 				</Div>

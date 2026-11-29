@@ -4,9 +4,9 @@ import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { Toggle } from '@components/ui/toggle'
+import { Maximize2, Minimize2, RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useListPanelContext } from '../../../contexts/list-panel-context'
@@ -31,13 +31,13 @@ const ActionButtonsGroup: React.FC = () => {
 						isTogglingExpand && 'animate-out fade-out-50 duration-200 ease-in-out'
 					)}
 					onPressedChange={toggleAllCardExpaned}>
-					<Icon name={isAllCardsExpanded ? 'Minimize2' : 'Maximize2'} strokeWidth={2} />
+					{isAllCardsExpanded ? <Minimize2 strokeWidth={2} /> : <Maximize2 strokeWidth={2} />}
 				</Toggle>
 			</Tooltip>
 			<Separator className='h-4 w-0.5' orientation='vertical' />
 			<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 				<Button size='icon' variant='ghost' onClick={() => refetch()}>
-					<Icon name='RefreshCcw' />
+					<RefreshCcw />
 				</Button>
 			</Tooltip>
 			<Separator className='h-4 w-0.5' orientation='vertical' />

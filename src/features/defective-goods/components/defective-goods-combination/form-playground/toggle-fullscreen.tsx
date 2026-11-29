@@ -1,11 +1,10 @@
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { Switch } from '@components/ui/switch'
 import useMediaQuery from '@hooks/use-media-query'
 import { useFullscreen, useKeyPress, useUnmount } from 'ahooks'
+import { Fullscreen, Maximize2, Minimize2 } from 'lucide-react'
 import React, { memo } from 'react'
-
 import { useTranslation } from 'react-i18next'
 
 const ToggleFullscreen: React.FC = () => {
@@ -30,14 +29,14 @@ const ToggleFullscreen: React.FC = () => {
 				type='button'
 				variant='ghost'
 				onClick={() => toggleFullscreen()}>
-				<Icon name={isFullscreen ? 'Minimize2' : 'Maximize2'} size={14} />
+				{isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
 				{t('ns_inoutbound:scanner_setting.toggle_fullscreen')}
 			</Button>
 		)
 
 	return (
 		<Label className='inline-flex items-center gap-x-2' htmlFor='toggle-fullscreen'>
-			<Icon name='Fullscreen' size={18} />
+			<Fullscreen size={18} />
 			{t('ns_inoutbound:scanner_setting.toggle_fullscreen')}
 			<Switch checked={isFullscreen} id='toggle-fullscreen' onCheckedChange={() => toggleFullscreen()} />
 		</Label>

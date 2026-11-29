@@ -2,9 +2,9 @@ import ConfirmDialog from '@components/customs/confirm-dialog'
 import { Tooltip } from '@components/customs/tooltip'
 import type { ButtonProps } from '@components/ui/button'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { useSearchDefectiveGoods } from '@features/defective-goods/hooks/use-search-defective-goods'
 import { isEmpty, isNil, pickBy } from 'lodash-es'
+import { Trash2 } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -46,7 +46,7 @@ const DeleteButton: React.FC<ButtonProps> = () => {
 					size='icon'
 					variant='ghost'
 					onClick={() => setConfirmDialogOpen(true)}>
-					<Icon name='Trash2' />
+					<Trash2 />
 				</Button>
 			</Tooltip>
 			<ConfirmDialog

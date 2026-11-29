@@ -4,7 +4,7 @@ import type { Header } from '@tanstack/react-table'
 import { flexRender } from '@tanstack/react-table'
 import { useUpdate } from 'ahooks'
 import { pick } from 'lodash-es'
-import type { icons } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpDown, Pin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from '../../../customs/typography'
 import {
@@ -18,7 +18,6 @@ import {
 	ContextMenuSubTrigger,
 	ContextMenuTrigger
 } from '../../../ui/context-menu'
-import { Icon } from '../../../ui/icon'
 import { ROW_ACTIONS_COLUMN_ID, ROW_EXPANSION_COLUMN_ID, ROW_SELECTION_COLUMN_ID } from '../constants'
 import { useTableContext } from '../context/table.context'
 
@@ -35,14 +34,14 @@ const TableCellHead: React.FC<TableCellHeadProps> = ({ header }) => {
 	const rerender = useUpdate()
 	const { table, event$ } = useTableContext('table', 'event$')
 
-	const currentSortingState: keyof typeof icons = (() => {
+	const SortingIcon = (() => {
 		switch (getIsSorted()) {
 			case 'asc':
-				return 'ArrowUp'
+				return ArrowUp
 			case 'desc':
-				return 'ArrowDown'
+				return ArrowDown
 			default:
-				return 'ArrowUpDown'
+				return ArrowUpDown
 		}
 	})()
 
@@ -83,11 +82,7 @@ const TableCellHead: React.FC<TableCellHeadProps> = ({ header }) => {
 				}}>
 				{columnDef.enableSorting && (
 					<span title={sortingTitle}>
-						<Icon
-							className='h-(--icon-size) max-w-(--icon-size) min-w-(--icon-size)'
-							name={currentSortingState}
-							size={14}
-						/>
+						<SortingIcon className='h-(--icon-size) max-w-(--icon-size) min-w-(--icon-size)' size={14} />
 					</span>
 				)}
 				<Typography as='small' className='line-clamp-1 text-left text-inherit' title={headerTitle} variant='small'>
@@ -115,7 +110,7 @@ const TableCellHead: React.FC<TableCellHeadProps> = ({ header }) => {
 						aria-disabled={!header.isPlaceholder && !header.column.columnDef.enablePinning}
 						className='aria-disabled:text-muted-foreground gap-x-2'
 						disabled={!header.isPlaceholder && !header.column.columnDef.enablePinning}>
-						<Icon name='Pin' size={14} />
+						<Pin size={14} />
 						{t('ns_common:actions.pin')}
 					</ContextMenuSubTrigger>
 					<ContextMenuSubContent className='w-56'>

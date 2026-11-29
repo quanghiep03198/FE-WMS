@@ -1,9 +1,9 @@
 import { TRANSLATED_FACTORY } from '@common/constants/constants'
 import env from '@common/utils/env'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import { TruckloadDeliveryService } from '@features/truckload-delivery/services/truckload-delivery.service'
 import { saveAs } from 'file-saver'
+import { Download } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -40,7 +40,7 @@ const DownloadExcelButton: React.FC = () => {
 
 	return (
 		<Button disabled={isDownloading} variant='outline' onClick={handleDownloadExcel}>
-			<Icon name='Download' /> {t('ns_common:actions.download_excel')}
+			<Download /> {t('ns_common:actions.download_excel')}
 		</Button>
 	)
 }

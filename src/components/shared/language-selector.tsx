@@ -11,9 +11,8 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
-import { Icon } from '@components/ui/icon'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
-
+import { Languages } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 export const LanguageSelect: React.FC = () => {
@@ -43,7 +42,7 @@ export const LanguageDropdown: React.FC<{ triggerProps?: ButtonProps }> = ({ tri
 			<Tooltip message={t('ns_common:settings.language')} triggerProps={{ asChild: true }}>
 				<DropdownMenuTrigger asChild>
 					<Button {...triggerProps} aria-label='Languages' size='icon' type='button'>
-						<Icon name='Languages' />
+						<Languages />
 					</Button>
 				</DropdownMenuTrigger>
 			</Tooltip>

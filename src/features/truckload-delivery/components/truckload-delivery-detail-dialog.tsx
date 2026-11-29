@@ -19,7 +19,6 @@ import {
 	DialogTrigger
 } from '@components/ui/dialog'
 import { FieldGroup, FieldSet } from '@components/ui/field'
-import { Icon } from '@components/ui/icon'
 import { Separator } from '@components/ui/separator'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -30,6 +29,19 @@ import { useResetState } from 'ahooks'
 import { format } from 'date-fns'
 import { isNil, pick, uniqBy } from 'lodash-es'
 import { Copy, CopyCheck } from 'lucide'
+import {
+	BotMessageSquare,
+	ClockAlert,
+	ListPlus,
+	LoaderCircle,
+	Lock,
+	PencilLine,
+	PenTool,
+	SaveAll,
+	SquareArrowOutUpRight,
+	Undo2,
+	X
+} from 'lucide-react'
 import { MorphIcon } from 'morphicons/react'
 import React, { Fragment, memo, useEffect, useState } from 'react'
 import isEqual from 'react-fast-compare'
@@ -42,7 +54,7 @@ import { TruckloadDeliveryStatus } from '../constants'
 import type { SignatureType } from '../contexts/page-context'
 import { usePageContext } from '../contexts/page-context'
 import { useUpsertPurchaseOrdersMutation } from '../hooks/use-truckload-delivery-request'
-import { type UpsertPurchaseOrdersFormValues, upsertPurchaseOrdersSchema } from '../schemas'
+import { upsertPurchaseOrdersSchema, type UpsertPurchaseOrdersFormValues } from '../schemas'
 import type { ITruckloadDelivery, ITruckloadDeliveryPacking } from '../types'
 import TruckloadDeliveryDetailRow from './truckload-delivery-detail-row'
 
@@ -65,7 +77,7 @@ const TruckloadDeliveryDetailDialog: React.FC<{ data: ITruckloadDelivery }> = ({
 				setOpen(open)
 			}}>
 			<DialogTrigger className='text-muted-foreground hover:text-foreground absolute inset-0 flex cursor-pointer items-center justify-center duration-200'>
-				<Icon name='SquareArrowOutUpRight' size={14} />
+				<SquareArrowOutUpRight size={14} />
 			</DialogTrigger>
 			<DialogContent className='max-w-8xl h-screen w-full overflow-hidden rounded-none xl:h-[95vh] xl:rounded-lg'>
 				<DialogHeader>
@@ -273,7 +285,7 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 										format(new Date(data.container_sealing_time), 'yyyy-MM-dd HH:mm')
 									) : (
 										<Typography className='flex items-center gap-x-2' color='muted' variant='small'>
-											<Icon name='ClockAlert' stroke='var(--muted-foreground)' />
+											<ClockAlert stroke='var(--muted-foreground)' />
 											{t('ns_common:titles.unknown')}
 										</Typography>
 									)}
@@ -283,7 +295,7 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 										format(new Date(data.factory_departure_time), 'yyyy-MM-dd HH:mm')
 									) : (
 										<Typography className='flex items-center gap-x-2' color='muted' variant='small'>
-											<Icon name='ClockAlert' stroke='var(--muted-foreground)' />
+											<ClockAlert stroke='var(--muted-foreground)' />
 											{t('ns_common:titles.unknown')}
 										</Typography>
 									)}
@@ -293,7 +305,7 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 										format(new Date(data.actual_departure_time), 'yyyy-MM-dd HH:mm')
 									) : (
 										<Typography className='flex items-center gap-x-2' color='muted' variant='small'>
-											<Icon name='ClockAlert' stroke='var(--muted-foreground)' />
+											<ClockAlert stroke='var(--muted-foreground)' />
 											{t('ns_common:titles.unknown')}
 										</Typography>
 									)}
@@ -307,9 +319,9 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 				{/* Form Actions */}
 				<FieldGroup className='grid place-content-center place-items-center gap-y-4 rounded-md pt-6'>
 					<Div className='col-span-full inline-flex items-stretch'>
-						<Icon
+						<BotMessageSquare
 							className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500'
-							name='BotMessageSquare'
+
 							size={24}
 						/>
 						&quot;
@@ -335,7 +347,7 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 											id: ACTION_RESTRICTED_TOAST_ID
 										})
 									}>
-									<Icon name='Lock' />
+									<Lock />
 									{t('ns_common:actions.update')}
 								</Button>
 							}>
@@ -346,7 +358,7 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 									type='button'
 									variant='default'
 									onClick={() => setAction(CommonActions.UPDATE)}>
-									<Icon name='PencilLine' /> {t('ns_common:actions.update')}
+									<PencilLine /> {t('ns_common:actions.update')}
 								</Button>
 							) : (
 								<Fragment>
@@ -368,14 +380,15 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 												created_by: user?.username
 											})
 										}>
-										<Icon name='ListPlus' /> {t('ns_common:table.add_row')}
+										<ListPlus /> {t('ns_common:table.add_row')}
 									</Button>
 									<Separator className='mx-2 h-8' orientation='vertical' />
 									<Button disabled={isPending} size='sm' type='submit'>
-										<Icon
-											className={cn(isPending && 'animate-spin')}
-											name={isPending ? 'LoaderCircle' : 'SaveAll'}
-										/>
+										{isPending ? (
+											<LoaderCircle className={cn(isPending && 'animate-spin')} />
+										) : (
+											<SaveAll className={cn(isPending && 'animate-spin')} />
+										)}
 										{isError ? t('ns_common:actions.retry') : t('ns_common:actions.save')}
 									</Button>
 									<Button
@@ -387,7 +400,7 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 											handleResetDeliveryDetails()
 											resetAction()
 										}}>
-										<Icon name='Undo2' />
+										<Undo2 />
 										{t('ns_common:actions.cancel')}
 									</Button>
 								</Fragment>
@@ -396,7 +409,7 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 						{action && <Separator className='mx-2 h-8' orientation='vertical' />}
 						<DialogClose asChild>
 							<Button size='sm' variant='secondary'>
-								<Icon name='X' />
+								<X />
 								{t('ns_common:actions.close')}
 							</Button>
 						</DialogClose>
@@ -449,7 +462,7 @@ const Signature: React.FC<{
 						type='button'
 						variant='secondary'
 						onClick={handleUpdateSignature}>
-						<Icon className='-rotate-90' name='PenTool' />
+						<PenTool className='-rotate-90' />
 					</Button>
 				)}
 			</Div>

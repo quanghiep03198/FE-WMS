@@ -13,7 +13,6 @@ import {
 	FormMessage,
 	Form as FormProvider
 } from '@components/ui/form'
-import { Icon } from '@components/ui/icon'
 import { Label } from '@components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { Separator } from '@components/ui/separator'
@@ -33,6 +32,7 @@ import { useEffectOnce } from '@hooks/use-effect-once'
 import { useUpdateEffect } from 'ahooks'
 import equal from 'fast-deep-equal'
 import { isEmpty, isNil } from 'lodash-es'
+import { RefreshCcw, Settings, WifiHigh, WifiLow } from 'lucide-react'
 import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -77,7 +77,7 @@ const ReaderSettingSheet: React.FC = () => {
 				message={t('ns_rfid:reader_settings_form.title')}
 				triggerProps={{ asChild: true }}>
 				<SheetTrigger className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }))}>
-					<Icon name='Settings' size={18} />
+					<Settings size={18} />
 				</SheetTrigger>
 			</Tooltip>
 			<SheetContent className='flex max-w-lg flex-col items-stretch gap-y-6'>
@@ -145,9 +145,9 @@ const ReaderSettingSheet: React.FC = () => {
 									<FormControl>
 										<Div className='space-y-2'>
 											<Div className='flex items-center justify-between gap-x-2'>
-												<Icon
+												<WifiLow
 													className='stroke-muted-foreground -translate-y-3 rotate-45'
-													name='WifiLow'
+
 													size={24}
 													strokeWidth={1.5}
 												/>
@@ -171,9 +171,9 @@ const ReaderSettingSheet: React.FC = () => {
 														))}
 													</Div>
 												</Div>
-												<Icon
+												<WifiHigh
 													className='-translate-y-3 rotate-45'
-													name='WifiHigh'
+
 													size={24}
 													strokeWidth={1.5}
 												/>
@@ -202,7 +202,7 @@ const ReaderSettingSheet: React.FC = () => {
 								size='sm'
 								type='button'
 								onClick={() => publishMessage(PublishedTopics.REQUEST_SETTINGS, { action: 'get' })}>
-								<Icon name='RefreshCcw' /> {t('ns_common:actions.sync')}
+								<RefreshCcw /> {t('ns_common:actions.sync')}
 							</Button>
 						</Div>
 						<Button className='hidden' id='submit' type='submit' value='Submit' />

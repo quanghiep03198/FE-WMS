@@ -2,7 +2,7 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { MicrosoftIcon } from '@components/icons/microsoft-icon'
 import { Badge } from '@components/ui/badge'
-import { Icon } from '@components/ui/icon'
+import { AppWindow, CircleAlert, FolderArchive, LoaderCircle } from 'lucide-react'
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import { useGetLatestRelease } from '../../hooks/use-get-latest-release'
 import { DownloadButton } from './download-button'
@@ -27,12 +27,12 @@ const RFIDAgentInstallation: React.FC = () => {
 									data?.assets.find((asset) => asset.content_type === 'application/x-msdos-program')
 										?.browser_download_url
 								}>
-								{isLoading ? <Icon className='animate-spin' name='LoaderCircle' /> : <MicrosoftIcon />}
+								{isLoading ? <LoaderCircle className='animate-spin' /> : <MicrosoftIcon />}
 								Windows Installer (.exe)
 								{isError && (
-									<Icon
+									<CircleAlert
 										className='fill-destructive stroke-destructive-foreground absolute top-0 right-0 translate-x-1/2 -translate-y-1/2'
-										name='CircleAlert'
+
 										size={18}
 									/>
 								)}
@@ -41,15 +41,12 @@ const RFIDAgentInstallation: React.FC = () => {
 								href={
 									data?.assets.find((asset) => asset.content_type === 'application/zip')?.browser_download_url
 								}>
-								<Icon
-									className={isLoading && 'animate-spin'}
-									name={isLoading ? 'LoaderCircle' : 'FolderArchive'}
-								/>{' '}
-								Portable Version (.rar)
+								{isLoading ? <LoaderCircle className='animate-spin' /> : <FolderArchive />} Portable Version
+								(.rar)
 								{isError && (
-									<Icon
+									<CircleAlert
 										className='fill-destructive stroke-destructive-foreground absolute top-0 right-0 translate-x-1/2 -translate-y-1/2'
-										name='CircleAlert'
+
 										size={18}
 									/>
 								)}
@@ -63,14 +60,14 @@ const RFIDAgentInstallation: React.FC = () => {
 						<ListItem>
 							Run{' '}
 							<Badge className='translate-y-0.5 gap-x-1' variant='secondary'>
-								<Icon name='AppWindow' /> rfid-agent.exe
+								<AppWindow /> rfid-agent.exe
 							</Badge>{' '}
 							in case you use download Window installer
 						</ListItem>
 						<ListItem>
 							Extract{' '}
 							<Badge className='translate-y-0.5 gap-x-1' variant='secondary'>
-								<Icon name='FolderArchive' /> rfid-agent.rar
+								<FolderArchive /> rfid-agent.rar
 							</Badge>{' '}
 							{`if you download "Portable Version"`}
 						</ListItem>

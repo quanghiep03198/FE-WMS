@@ -1,12 +1,11 @@
 import { Div } from '@components/customs/div'
 import { PageDescription, PageHeader, PageSeparator, PageTitle, PageWrapper } from '@components/shared/page'
 import FontSelect from '@features/appearence-settings/components/font-select'
+import LanguageSelect from '@features/appearence-settings/components/language-select'
+import ThemeRadioGroup from '@features/appearence-settings/components/theme-radio-group'
 import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
-
-import LanguageSelect from '@features/appearence-settings/components/language-select'
-import ThemeRadioGroup from '@features/appearence-settings/components/theme-radio-group'
 
 export const Route = createLazyFileRoute('/(features)/preferences/_layout/appearance-settings')({
 	component: Page

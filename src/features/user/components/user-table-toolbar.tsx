@@ -3,11 +3,11 @@
 import { UserRole } from '@common/constants/enums'
 import { Tooltip } from '@components/customs/tooltip'
 import { Button } from '@components/ui/button'
-import { Icon } from '@components/ui/icon'
 import type { IUser } from '@features/auth/types'
 import useMediaQuery from '@hooks/use-media-query'
 import type { Table } from '@tanstack/react-table'
 import type { EventEmitter } from 'ahooks/lib/useEventEmitter'
+import { FunnelX, ShieldUser, User, UserCog, UserStar } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -31,37 +31,37 @@ const UserTableToolbar: React.FC<{
 			{
 				label: t('ns_auth:roles.ADMIN'),
 				value: UserRole.ADMIN,
-				icon: 'UserCog'
+				icon: UserCog
 			},
 			{
 				label: t('ns_auth:roles.MANAGER'),
 				value: UserRole.MANAGER,
-				icon: 'UserStar'
+				icon: UserStar
 			},
 			{
 				label: t('ns_auth:roles.FG_WAREHOUSE_STAFF'),
 				value: UserRole.FG_WAREHOUSE_STAFF,
-				icon: 'User'
+				icon: User
 			},
 			{
 				label: String(t('ns_auth:roles.DG_WAREHOUSE_STAFF')),
 				value: UserRole.DG_WAREHOUSE_STAFF,
-				icon: 'User'
+				icon: User
 			},
 			{
 				label: t('ns_auth:roles.IE_STAFF'),
 				value: UserRole.IE_STAFF,
-				icon: 'User'
+				icon: User
 			},
 			{
 				label: t('ns_auth:roles.INDUSTRIAL_ENGINEERING_STAFF'),
 				value: UserRole.INDUSTRIAL_ENGINEERING_STAFF,
-				icon: 'User'
+				icon: User
 			},
 			{
 				label: t('ns_auth:roles.SECURITY_GUARD'),
 				value: UserRole.SECURITY_GUARD,
-				icon: 'ShieldUser'
+				icon: ShieldUser
 			}
 		],
 		[i18n.language]
@@ -89,7 +89,7 @@ const UserTableToolbar: React.FC<{
 								table.resetColumnFilters()
 							}}>
 							{!isMobile && t('ns_common:actions.clear_filter')}
-							<Icon name='FunnelX' />
+							<FunnelX />
 						</Button>
 					</Tooltip>
 				)}
