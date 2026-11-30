@@ -1,3 +1,5 @@
+import { Toaster } from '@components/ui/sonner'
+import { AppConfigs } from '@configs/app.config'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import type { QueryClient } from '@tanstack/react-query'
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools'
@@ -16,6 +18,7 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
 		<Fragment>
 			<LucideProvider size={16}>
 				<Outlet />
+				<Toaster className='pointer-events-auto' duration={AppConfigs.TOAST_DURATION} position='bottom-right' />
 			</LucideProvider>
 			<TanStackDevtools
 				config={{

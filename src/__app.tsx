@@ -4,8 +4,6 @@ import React from 'react'
 import { I18nextProvider } from 'react-i18next'
 
 import { ErrorBoundaryFallback } from './components/errors/error-boundary-fallback'
-import { Toaster } from './components/ui/sonner'
-import { AppConfigs } from './configs/app.config'
 import { i18n } from './i18n'
 import { QueryClientProvider } from './providers/query-client-provider'
 import { RouterProvider } from './providers/router-provider'
@@ -31,11 +29,6 @@ const App: React.FC = () => {
 						<I18nextProvider i18n={i18n}>
 							<ThemeProvider>
 								<RouterProvider />
-								<Toaster
-									className='pointer-events-auto'
-									duration={AppConfigs.TOAST_DURATION}
-									position='bottom-right'
-								/>
 							</ThemeProvider>
 						</I18nextProvider>
 					</QueryClientProvider>
