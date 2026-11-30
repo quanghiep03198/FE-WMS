@@ -12,8 +12,8 @@ const AuthGuard: React.FC<React.PropsWithChildren> = ({ children }) => {
 
 	useEffect(() => {
 		if (isError || !isAuthenticated) {
-			router.navigate({ to: '/login' })
 			AuthService.logout()
+			router.navigate({ to: '/login' })
 			return
 		}
 		if (data) setUserProfile(data)
