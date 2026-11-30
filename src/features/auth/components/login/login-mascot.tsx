@@ -1,9 +1,7 @@
 'use no memo'
 
 import { useEffect, useRef } from 'react'
-import type {
-	BufferGeometry,
-	Material} from 'three';
+import type { BufferGeometry, Material } from 'three'
 import {
 	AmbientLight,
 	BoxGeometry,
