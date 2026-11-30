@@ -9,7 +9,7 @@ type TypewriterProps = {
 	delay?: number
 	playState?: 'running' | 'paused'
 	className?: string
-}
+} & React.ComponentProps<'span'>
 
 function startTyping(text: string, startIndex: number, typeSpeed: number, setDisplayedText: (text: string) => void) {
 	let currentIndex = startIndex
@@ -30,7 +30,8 @@ export const Typewriter = ({
 	typeSpeed = 32,
 	delay = 0,
 	playState = 'running',
-	className
+	className,
+	...props
 }: TypewriterProps) => {
 	const { i18n } = useTranslation()
 	const [displayedText, setDisplayedText] = useRafState('')
@@ -59,5 +60,9 @@ export const Typewriter = ({
 		setDisplayedText(text)
 	}, [i18n.language])
 
-	return <span className={cn('leading-7 whitespace-pre-wrap', className)}>{displayedText}</span>
+	return (
+		<span {...props} className={cn('leading-7 whitespace-pre-wrap', className)}>
+			{displayedText}
+		</span>
+	)
 }

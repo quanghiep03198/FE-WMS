@@ -94,7 +94,7 @@
 	--animate-fade-in: fade-in 0.5s cubic-bezier(0.25, 0.25, 0, 1) 0.5s both;
 	--animate-slide-in: slide-in 0.3s ease-out 0.75s both;
 	--animate-shimmer: shimmer 1.5s linear infinite;
-	--animate-typing: typing 1.125s steps(25), 0.65s step-end 0s infinite alternate;
+	--animate-typing: typing 1.25s steps(30), 1s step-end 0s infinite alternate;
 
 	--width-radix-popover: var(--radix-popover-trigger-width);
 	--width-radix-select: var(--radix-select-trigger-width);
