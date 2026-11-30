@@ -4,7 +4,6 @@ import { Sheet, SheetContent, SheetTrigger } from '@components/ui/sheet'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 import DataRestoration from './data-restoration'
-import EpcDeduplicationToggleBox from './epc-deduplication-toggle-box'
 import FullscreenToggleBox from './fullscreen-toggle-box'
 import StockTransactionHistory from './stock-transaction-history'
 import SyncDataTrigger from './sync-data-trigger'
@@ -25,7 +24,7 @@ const SideToolbar: React.FC = () => {
 							<Typography className='text-lg font-semibold sm:text-base md:text-base'>
 								{t('ns_common:titles.general_settings')}
 							</Typography>
-							<EpcDeduplicationToggleBox />
+							{/* <EpcDeduplicationToggleBox /> */}
 							<FullscreenToggleBox />
 						</Div>
 						<StockTransactionHistory />
@@ -40,7 +39,7 @@ const SideToolbar: React.FC = () => {
 						<Typography className='text-lg font-semibold sm:text-base md:text-base'>
 							{t('ns_common:titles.general_settings')}
 						</Typography>
-						<EpcDeduplicationToggleBox />
+						{/* <EpcDeduplicationToggleBox /> */}
 						<FullscreenToggleBox />
 					</Div>
 					<StockTransactionHistory />
@@ -52,10 +51,10 @@ const SideToolbar: React.FC = () => {
 	)
 }
 
-const Aside = tw.div`bg-sidebar overflow-hidden rounded-lg border`
+const Aside = tw.div`bg-sidebar overflow-hidden h-full rounded-lg border`
 
 const ScrollArea = tw.div`
-	@container @[1366px]/page-container:flex flex-col grow basis-full hidden sticky group
+	@container @[1366px]/page-container:flex flex-col grow basis-full hidden sticky group h-full
 	max-h-(--outlet-wrapper-height) scrollbar-none overflow-y-auto scroll-fade-y
 	sm:rounded-none sm:border-none items-stretch gap-x-4 gap-y-6 p-4
 	group-has-[#toggle-fullscreen[data-state=checked]]:relative group-has-[#toggle-fullscreen[data-state=checked]]:top-auto 
