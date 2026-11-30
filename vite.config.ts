@@ -165,7 +165,7 @@ export default defineConfig(({ mode }) => {
 				project: process.env.VITE_SENTRY_PROJECT,
 				telemetry: false,
 				sourcemaps: {
-					disable: true,
+					disable: false,
 					// * Delete sourcemap after they're uploaded to Sentry.
 					filesToDeleteAfterUpload: ['./dist/**/*.map']
 				}
@@ -199,7 +199,61 @@ export default defineConfig(({ mode }) => {
 			reportCompressedSize: false,
 			rolldownOptions: {
 				logLevel: mode === 'production' ? 'silent' : 'debug',
-				output: { codeSplitting: true }
+				output: {
+					codeSplitting: {
+						groups: [
+							{
+								name: 'color',
+								test: /[\\/]node_modules[\\/]color[\\/]/
+							},
+							{
+								name: 'three',
+								test: /[\\/]node_modules[\\/]three[\\/]/
+							},
+							{
+								name: '@sentry/react',
+								test: /[\\/]node_modules[\\/]@sentry[\\/]react[\\/]/
+							},
+							{
+								name: '@tiptap/core',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]core[\\/]/
+							},
+							{
+								name: '@tiptap/extension-color',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-color[\\/]/
+							},
+							{
+								name: '@tiptap/extension-gapcursor',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-gapcursor[\\/]/
+							},
+							{
+								name: '@tiptap/extension-highlight',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-highlight[\\/]/
+							},
+							{ name: '@tiptap/extension-list', test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-list[\\/]/ },
+							{
+								name: '@tiptap/extension-placeholder',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-placeholder[\\/]/
+							},
+							{
+								name: '@tiptap/extension-table',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-table[\\/]/
+							},
+							{
+								name: '@tiptap/extension-text-align',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-text-align[\\/]/
+							},
+							{
+								name: '@tiptap/extension-text-style',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]extension-text-style[\\/]/
+							},
+							{
+								name: '@tiptap/starter-kit',
+								test: /[\\/]node_modules[\\/]@tiptap[\\/]starter-kit[\\/]/
+							}
+						]
+					}
+				}
 			}
 		}
 	}
