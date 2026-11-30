@@ -10,7 +10,6 @@ import { createRoot } from 'react-dom/client'
 import App from './__app.tsx'
 import env from './common/utils/env.ts'
 import { router } from './providers/router-provider.tsx'
-import reportWebVitals from './report-web-vitals.ts'
 
 import './styles/index.css'
 
@@ -53,6 +52,3 @@ createRoot(container, {
 window.addEventListener('vite:preloadError', () => {
 	window.location.reload()
 })
-
-// Reporting Web Vitals
-reportWebVitals()
