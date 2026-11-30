@@ -14,6 +14,8 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
+import { Separator } from '@components/ui/separator'
+import { Trace, TraceIcon, TraceLine } from '@components/ui/trace'
 import { useEffectOnce } from '@hooks/use-effect-once'
 import { useSocketContext } from '@stores/socket.store'
 import { hasIn } from 'lodash-es'
@@ -21,10 +23,9 @@ import type { IconNode } from 'lucide'
 import { CircleCheckBig, CircleDot, CircleMinus, CircleX, LoaderCircle } from 'lucide'
 import { ChevronDown } from 'lucide-react'
 import { MorphIcon } from 'morphicons/react'
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import tw from 'tailwind-styled-components'
 import { v4 as uuid } from 'uuid'
 
 type Factory = keyof typeof TRANSLATED_FACTORY
@@ -118,7 +119,7 @@ const SyncDataTrigger: React.FC = () => {
 					</Div>
 				</Div>
 				{hasIn(data, 'metadata') && Array.isArray(data.metadata) && data.metadata.length > 0 ? (
-					<StepList>
+					<Trace className='bg-secondary p-4 @7xl/page-container:h-full @7xl/page-container:p-6 gap-0.5 overflow-y-auto rounded-lg'>
 						{data.metadata.map((item, index) => {
 							const icon: Record<
 								SyncProcessState['status'],
@@ -133,33 +134,41 @@ const SyncDataTrigger: React.FC = () => {
 								cancelled: { icon: CircleMinus, color: 'var(--muted-foreground)' },
 								waiting: { icon: CircleDot, color: 'var(--foreground)' }
 							}
+
 							return (
-								<StepItem
-									key={item.id}
-									style={{
-										animationFillMode: 'both',
-										animationDelay: (index + 1) * 300 + 'ms'
-									}}>
-									<Div
-										aria-current={item.status === 'processing'}
-										className='translate-y-1.5 aria-current:animate-spin'>
-										<MorphIcon
-											icon={icon[item.status].icon}
-											size={18}
-											speed={2}
-											spring='smooth'
-											stroke={icon[item.status].color}
+								<Fragment key={item.id}>
+									<TraceLine aria-hidden={item.status === 'waiting'} className='aria-hidden:hidden'>
+										<TraceIcon
+											aria-current={item.status === 'processing'}
+											className='aria-current:animate-spin'>
+											<MorphIcon
+												icon={icon[item.status].icon}
+												speed={2}
+												spring='snappy'
+												stroke={icon[item.status].color}
+											/>
+										</TraceIcon>
+										<Typewriter
+											className='min-w-0 truncate motion-reduce:shimmer-none leading-none data-[status=completed]:text-foreground data-[status=processing]:shimmer'
+											data-slot='trace-title'
+											data-status={item.status}
+											delay={index * 200}
+											text={t(item.name, { ns: 'ns_rfid', defaultValue: item.name })}
+											typeSpeed={25}
 										/>
-									</Div>
-									<Typewriter
-										className='animate-typing line-clamp-1 w-full whitespace-pre-wrap'
-										delay={(index + 1) * 300}
-										text={t(item.name, { ns: 'ns_rfid', defaultValue: item.name })}
-									/>
-								</StepItem>
+									</TraceLine>
+									{index < data.metadata.length - 1 && (
+										<Separator
+											aria-hidden={false}
+											className='min-h-0 transition-height w-px h-3 bg-border translate-x-2 data-[status=completed]:bg-success duration-50 ease-linear'
+											data-status={item.status}
+											orientation='vertical'
+										/>
+									)}
+								</Fragment>
 							)
 						})}
-					</StepList>
+					</Trace>
 				) : (
 					<Div className='bg-muted text-muted-foreground xxl:min-h-44 min-h-48 flex-1 place-content-center place-items-center rounded-md text-center text-sm'>
 						{t('ns_rfid:no_sync_process')}
@@ -170,7 +179,7 @@ const SyncDataTrigger: React.FC = () => {
 	)
 }
 
-const StepList = tw.ul`bg-secondary p-4 flex h-48 will-change-contents @7xl/page-container:p-6 @7xl/page-container:gap-3 @7xl/page-container:h-full flex-col gap-y-2 overflow-y-auto transition-height duration-300 ease-out rounded-(--radius)`
-const StepItem = tw.li`flex items-start text-sm gap-2 duration-300 ease-out animate-in fade-in-0`
+// const StepList = tw.ul`bg-secondary p-4 flex h-48 will-change-contents @7xl/page-container:p-6 @7xl/page-container:gap-3 @7xl/page-container:h-full flex-col gap-y-2 overflow-y-auto transition-height duration-300 ease-out rounded-lg`
+// const StepItem = tw.li`flex items-start text-sm gap-2 duration-300 ease-out animate-in fade-in-0`
 
 export default SyncDataTrigger
