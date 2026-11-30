@@ -3,6 +3,7 @@ import i18next from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
 
+import { AppConfigs } from '@configs/app.config'
 import { resources } from './i18n-resources'
 
 i18next
@@ -18,7 +19,7 @@ i18next
 		supportedLngs: Object.values(Languages),
 		lowerCaseLng: true,
 		preload: Object.values(Languages),
-		lng: localStorage.getItem('i18nextLng') ?? Languages.ENGLISH,
+		lng: localStorage.getItem(AppConfigs.I18N_STORAGE_KEY) ?? Languages.ENGLISH,
 		interpolation: {
 			escapeValue: false
 		},
