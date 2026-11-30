@@ -7,6 +7,7 @@ import { isNil } from 'lodash-es'
 import { Router, SmartphoneNfc } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 import { FinishedGoodsInboundQueryKeys } from '../../../hooks/use-inbound-request'
 

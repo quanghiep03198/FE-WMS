@@ -16,6 +16,7 @@ import { capitalize } from 'lodash-es'
 import { ChartSpline } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { getTrendingIcon, getTrendingPercentageChange } from '../helpers'
 import { useGetLastSixMonthsNetFlow } from '../hooks/use-statistic-request'
 

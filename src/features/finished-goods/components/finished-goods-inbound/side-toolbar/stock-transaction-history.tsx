@@ -6,6 +6,7 @@ import { buttonVariants } from '@components/ui/button'
 import { Label } from '@components/ui/label'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import { useTranslation } from 'react-i18next'
+
 import StockTransactionHistorySheet from '../../stock-transaction-history'
 
 const StockTransactionHistory: React.FC = () => {

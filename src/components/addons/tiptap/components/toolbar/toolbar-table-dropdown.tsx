@@ -23,6 +23,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import type { Infer } from 'zod'
 import { number, object, string } from 'zod'
+
 import { useEditorContext } from '../../context/editor-context'
 
 const tablePresetSchema = object({

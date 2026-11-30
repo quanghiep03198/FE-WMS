@@ -1,4 +1,5 @@
 import axiosInstance from '@configs/axios.config'
+
 import type { StockFlow } from '../constants/enums'
 import type { StockBalancesPayload } from '../schemas/inoutbound.schema'
 import type { OutboundFormValues } from '../schemas/outbound.schema'

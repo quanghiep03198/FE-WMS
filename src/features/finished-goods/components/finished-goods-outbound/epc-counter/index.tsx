@@ -7,6 +7,7 @@ import { Skeleton } from '@components/ui/skeleton'
 import { useInterval, useResetState, useUnmount } from 'ahooks'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { usePageContext } from '../../../contexts/finished-goods-outbound/page-context'
 
 const INTERVAL_TIME = 5 as const

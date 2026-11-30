@@ -2,6 +2,7 @@ import { Languages } from '@common/constants/enums'
 import i18next from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
+
 import { resources } from './i18n-resources'
 
 i18next

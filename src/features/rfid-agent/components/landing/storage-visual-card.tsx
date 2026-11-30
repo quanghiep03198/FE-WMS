@@ -3,6 +3,7 @@ import { cn } from '@common/utils/cn'
 import useMediaQuery from '@hooks/use-media-query'
 import { FileArchive, FileCode, FolderArchive } from 'lucide-react'
 import { cloneElement } from 'react'
+
 import { VisualCard } from './visual-card'
 
 export const range = (start: number, end?: number, step: number = 1): number[] => {

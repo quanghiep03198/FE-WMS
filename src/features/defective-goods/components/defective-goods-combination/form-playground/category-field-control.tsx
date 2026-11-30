@@ -3,6 +3,7 @@ import { omit } from 'lodash-es'
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import { DefectiveCategory } from '../../../constants/enums'
 import { useDefectiveCategoryList } from '../../../hooks/use-defective-category-list'
 import type { DefectiveGoodsCombinationFormValues } from '../../../schemas/defective-goods.schema'

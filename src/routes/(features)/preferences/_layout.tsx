@@ -5,6 +5,7 @@ import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { useKeyPress } from 'ahooks'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import LayoutComposition from '../../../components/partials/preference-layout/layout-composition'
 
 export const Route = createFileRoute('/(features)/preferences/_layout')({

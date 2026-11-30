@@ -14,6 +14,7 @@ import { ArrowRightIcon } from '@radix-ui/react-icons'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Blocks, Menu, SunMoon, User } from 'lucide-react'
 import { useEffect, useState } from 'react'
+
 import { navigationConfig, usePageContext } from '../contexts/page-context'
 
 const Header: React.FunctionComponent = () => {

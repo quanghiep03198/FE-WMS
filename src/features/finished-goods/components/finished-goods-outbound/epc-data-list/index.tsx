@@ -51,6 +51,7 @@ import {
 import { Fragment, useLayoutEffect, useRef, useState, useTransition } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { DEFAULT_PROPS, usePageContext } from '../../../contexts/finished-goods-outbound/page-context'
 import { useGetScanningOutboundEpcQuery } from '../../../hooks/use-outbound-request'
 import DataRestorationSheet from '../../data-restoration'

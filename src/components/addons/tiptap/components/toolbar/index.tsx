@@ -23,6 +23,7 @@ import {
 	Undo2
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import { useEditorContext } from '../../context/editor-context'
 import { AlignmentDropdownMenu } from './toolbar-alignment-dropdown'
 import ToolbarColorPicker from './toolbar-color-picker'

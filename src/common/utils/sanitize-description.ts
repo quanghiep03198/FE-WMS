@@ -1,4 +1,5 @@
 import DOMPurify from 'dompurify'
+
 import { resolveImageUrl } from './image-url'
 
 export function sanitizeDescription(html: string) {

@@ -5,6 +5,7 @@ import { TableCell, TableRow } from '@components/ui/table'
 import type { Row } from '@tanstack/react-table'
 import { flexRender } from '@tanstack/react-table'
 import { Fragment, memo } from 'react'
+
 import type { TableRowData } from '.'
 import SizeTable from '../../../../../components/shared/size-table'
 import { getCanSticky } from '../../../utils/get-can-sticky'

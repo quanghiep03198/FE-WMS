@@ -10,6 +10,7 @@ import { Separator } from '@components/ui/separator'
 import { ArrowLeftIcon, ArrowRightIcon, Repeat, Search, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useEditorContext } from '../../context/editor-context'
 
 export function SearchAndReplaceToolbar() {

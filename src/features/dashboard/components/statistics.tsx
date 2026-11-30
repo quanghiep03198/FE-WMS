@@ -6,6 +6,7 @@ import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } 
 import { Skeleton } from '@components/ui/skeleton'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
 import {
 	formatPercentageChange,
 	getAnalysisSentence,

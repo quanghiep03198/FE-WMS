@@ -21,6 +21,7 @@ import { Copy, CopyCheck, Ellipsis, MousePointerClick, PencilLine, Trash2 } from
 import React, { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { CombinationStrategy, DefectiveLocation, TRANSLATED_DEFECTIVE_CATEGORY } from '../../../constants/enums'
 import { useListPanelContext } from '../../../contexts/list-panel-context'
 import { usePageContext } from '../../../contexts/page-context'

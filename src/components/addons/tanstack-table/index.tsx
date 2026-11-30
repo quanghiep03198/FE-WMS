@@ -23,6 +23,7 @@ import isEqual from 'react-fast-compare'
 import tw from 'tailwind-styled-components'
 import type { StoreApi } from 'zustand'
 import { create } from 'zustand'
+
 import { Separator } from '../../ui/separator'
 import { MemoizedTableRowCount, TableRowCount } from './components/row-count'
 import DataTable from './components/table'

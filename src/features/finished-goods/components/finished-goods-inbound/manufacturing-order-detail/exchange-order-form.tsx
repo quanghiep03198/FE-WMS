@@ -34,6 +34,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { useGetScanningInboundEpcQuery } from '../../../hooks/use-inbound-request'
 
 const ExchangeOrderFormDialog: React.FC = () => {

@@ -17,6 +17,7 @@ import { LoaderCircle } from 'lucide-react'
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import { updateStorageLocationSchema } from '../../schemas/storage-location.schema'
 
 const UpdateLocationFormDialog: React.FC = () => {

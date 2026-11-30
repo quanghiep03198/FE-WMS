@@ -5,6 +5,7 @@ import { useWarehousePageContext } from '@features/warehouse/contexts/warehouse-
 import { CirclePlus, Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { PageAction, PageDescription, PageHeader, PageTitle } from '../../../../components/shared/page'
 
 const PageHeading: React.FC = () => {

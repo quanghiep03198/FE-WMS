@@ -7,7 +7,6 @@ import { ComboboxFieldControl } from '@components/forms/combobox'
 import { SelectFieldControl } from '@components/forms/select'
 import { Button } from '@components/ui/button'
 import { FormControl, FormField, FormItem, FormLabel, FormMessage, Form as FormProvider } from '@components/ui/form'
-import type { IconProps } from '@components/ui/icon'
 import { Input } from '@components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { useGetAssemblyLineQuery } from '@features/department/hooks/use-department-request'
@@ -19,7 +18,7 @@ import useMediaQuery from '@hooks/use-media-query'
 import { useMemoizedFn } from 'ahooks'
 import type { AxiosError } from 'axios'
 import { HttpStatusCode } from 'axios'
-import { Check, CheckIcon, LoaderCircle, TriangleAlert, Undo, X } from 'lucide-react'
+import { Check, LoaderCircle, TriangleAlert, Undo, X } from 'lucide-react'
 import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Resolver } from 'react-hook-form'
@@ -27,6 +26,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
+
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 import { useGetScanningInboundEpcQuery, useUpdateStockVariationMutation } from '../../../hooks/use-inbound-request'
 import type { FormValues, StockBalancesPayload } from '../../../schemas/inoutbound.schema'
@@ -176,7 +176,7 @@ const InoutboundForm: React.FC = () => {
 														/>
 													</FormControl>
 													{t('ns_inoutbound:action_types.stock_in')}
-													<CheckIcon
+													<Check
 														aria-checked={field.value === FinishedGoodsStockAction.STOCK_IN}
 														className='ml-auto scale-75 opacity-0 transition-[scale,opacity] duration-200 aria-checked:opacity-100'
 														size={24}
@@ -197,7 +197,7 @@ const InoutboundForm: React.FC = () => {
 														/>
 													</FormControl>
 													{t('ns_inoutbound:action_types.stock_out')}
-													<CheckIcon
+													<Check
 														aria-checked={field.value === FinishedGoodsStockAction.STOCK_OUT}
 														className='ml-auto scale-75 opacity-0 transition-[scale,opacity] duration-200 aria-checked:opacity-100'
 														size={24}

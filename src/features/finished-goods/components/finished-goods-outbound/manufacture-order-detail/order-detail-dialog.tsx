@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { DialogDescription } from '@radix-ui/react-dialog'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import OrderSizeDetailTable from './order-detail-table'
 
 const OrderDetailTableDialog = () => {

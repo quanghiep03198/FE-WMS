@@ -23,6 +23,7 @@ import { Search } from 'lucide-react'
 import React, { Fragment, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+
 import type { FileRouteTypes } from '../../../route-tree.gen'
 
 const SearchDialog: React.FC = () => {

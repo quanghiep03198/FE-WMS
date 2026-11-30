@@ -7,6 +7,7 @@ import { TableCell, TableRow } from '@components/ui/table'
 import { Check, CircleDashed, Ellipsis, X } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { StockFlow } from '../../constants/enums'
 import { useDataRestorationContext } from '../../contexts/data-restoration-context'
 import type { IElectronicProductCode } from '../../types'

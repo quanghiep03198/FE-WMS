@@ -6,6 +6,7 @@ import SplitText from '@components/motions/split-text'
 import useTheme from '@hooks/use-theme'
 import { useInViewport } from 'ahooks'
 import { useMemo, useRef } from 'react'
+
 import { usePageContext } from '../contexts/page-context'
 
 const LogoCloud: React.FC = () => {

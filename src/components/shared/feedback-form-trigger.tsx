@@ -2,6 +2,7 @@ import { feedbackIntegration } from '@sentry/react'
 import { ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import type { ButtonProps } from '../ui/button'
 import { Button } from '../ui/button'
 

@@ -23,6 +23,7 @@ import { LoaderCircle, TriangleAlert } from 'lucide-react'
 import React, { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { TruckloadDeliveryStatus } from '../constants'
 import type { SignatureType } from '../contexts/page-context'
 import { usePageContext } from '../contexts/page-context'

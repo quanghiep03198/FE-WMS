@@ -9,6 +9,7 @@ import type { IDefectiveGoods } from '@features/defective-goods/types'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import React, { useCallback, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useListPanelContext } from '../../../contexts/list-panel-context'
 
 type ItemSelectionCheckboxProps = React.ComponentProps<typeof Checkbox> &

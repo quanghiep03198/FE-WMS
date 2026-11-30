@@ -10,6 +10,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Globe } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import LoginForm from './login-form'
 
 const Container = tw.div`relative flex justify-center items-center min-h-screen overflow-y-auto text-foreground scrollbar-none scrollbar`

@@ -8,6 +8,7 @@ import { i18n } from '@i18n/index'
 import axios, { HttpStatusCode, type AxiosError, type AxiosInstance } from 'axios'
 import qs from 'qs'
 import { toast } from 'sonner'
+
 import { AppConfigs } from './app.config'
 
 type PromiseExecutor<T = unknown> = {

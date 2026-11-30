@@ -11,6 +11,7 @@ import { use } from 'react'
 import type { UseFieldArrayRemove } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import { DecentralizedPoFormContext } from '../../../contexts/finished-goods-outbound/separated-form-context'
 
 const DroppableFieldItem: React.FC<{

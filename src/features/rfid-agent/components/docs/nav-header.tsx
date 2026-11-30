@@ -5,6 +5,7 @@ import { Button } from '@components/ui/button'
 import { useSidebar } from '@components/ui/sidebar'
 import useMediaQuery from '@hooks/use-media-query'
 import { ArrowUpRight, Menu } from 'lucide-react'
+
 import SearchDialog from './search-dialog'
 
 const GithubLinkButton: React.FC = () => {

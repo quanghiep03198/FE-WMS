@@ -13,6 +13,7 @@ import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-r
 import React, { memo, useEffect, useRef } from 'react'
 import isEqual from 'react-fast-compare'
 import { useTranslation } from 'react-i18next'
+
 import { type PaginationBaseProps } from '../types'
 
 export type DataTablePaginationProps = {

@@ -4,6 +4,7 @@ import { Collapsible, CollapsibleContent } from '@components/ui/collapsible'
 import { flexRender, type Row } from '@tanstack/react-table'
 import { useMemoizedFn } from 'ahooks'
 import { Fragment, memo } from 'react'
+
 import { TableCell, TableRow } from '../../../ui/table'
 import { useTableContext } from '../context/table.context'
 import { getStickyOffsetPosition } from '../utils/table.util'

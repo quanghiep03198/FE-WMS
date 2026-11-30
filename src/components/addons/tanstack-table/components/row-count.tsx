@@ -2,6 +2,7 @@ import formatIntlNumber from '@common/utils/format-intl-number'
 import type { Row } from '@tanstack/react-table'
 import React, { memo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { Typography } from '../../../customs/typography'
 import { useTableContext } from '../context/table.context'
 

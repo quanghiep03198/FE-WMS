@@ -18,6 +18,7 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { useDeleteEpcMutation } from '../../../hooks/use-inbound-request'
 import { deleteScannedEpcsSchema } from '../../../schemas/delete-epc.schema'
 

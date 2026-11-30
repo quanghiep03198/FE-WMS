@@ -18,6 +18,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Menu, Radio } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 
 type NavigationGroup = Record<

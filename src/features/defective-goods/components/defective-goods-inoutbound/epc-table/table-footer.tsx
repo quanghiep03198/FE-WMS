@@ -11,6 +11,7 @@ import { omit } from 'lodash-es'
 import { FunnelX, LoaderCircle, RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
 import InoutboundStrategySelect from '../inoutbound-controller/inoutbound-strategy-select'
 
 type TableFooterProps = {

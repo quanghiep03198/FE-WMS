@@ -11,6 +11,7 @@ import { useInViewport } from 'ahooks'
 import { ArrowRight, Check, Tags } from 'lucide-react'
 import { useRef } from 'react'
 import tw from 'tailwind-styled-components'
+
 import { usePageContext } from '../contexts/page-context'
 import AnimatedScreen from './animated-screen'
 

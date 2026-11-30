@@ -5,6 +5,7 @@ import { buttonVariants } from '@components/ui/button'
 import { Link } from '@tanstack/react-router'
 import { ArrowDown } from 'lucide-react'
 import tw from 'tailwind-styled-components'
+
 import { useGetLatestRelease } from '../../hooks/use-get-latest-release'
 
 const GridDotBackground: React.FC = () => {

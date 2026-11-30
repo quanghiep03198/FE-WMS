@@ -11,6 +11,7 @@ import { FunnelX, ShieldUser, User, UserCog, UserStar } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import type { DataTableFacetedFilterProps } from './user-facted-filter'
 import { DataTableFacetedFilter } from './user-facted-filter'
 import UserGlobalFilter from './user-global-filter'

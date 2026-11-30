@@ -11,6 +11,7 @@ import { format } from 'date-fns'
 import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import DataTable from '../data-table'
 
 type OutboundEstimationTableProps = {

@@ -5,6 +5,7 @@ import useQueryParams from '@hooks/use-query-params'
 import { Undo2 } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
 import PlaceHolderItems from '../../../../components/shared/placeholder-items'
 
 const EmptyHistory: React.FC = () => {

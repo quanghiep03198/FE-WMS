@@ -10,6 +10,7 @@ import Statistics from '@features/dashboard/components/statistics'
 import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { PageDescription, PageHeader, PageSeparator, PageTitle, PageWrapper } from '../../../components/shared/page'
 
 export const Route = createLazyFileRoute('/(features)/_layout/dashboard')({

@@ -17,6 +17,7 @@ import { Download, RefreshCcw } from 'lucide-react'
 import React, { Fragment, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import AutoRefreshToggle from '../../../../components/shared/auto-refresh-toggle'
 
 const ReportMasterTable: React.FC = () => {

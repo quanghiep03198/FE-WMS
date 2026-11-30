@@ -15,6 +15,7 @@ import { CircleFadingPlus, ListPlus, X } from 'lucide-react'
 import React, { useMemo, useRef } from 'react'
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import { CombinationStrategy, DefectiveCategory } from '../../../constants/enums'
 import { useSwitchCombinationStrategy } from '../../../hooks/use-switch-combination-strategy'
 import type { DefAutoCompleteFieldControlProps } from './type'

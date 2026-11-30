@@ -5,6 +5,7 @@ import { isEmpty } from 'lodash-es'
 import { LoaderCircle } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import SizeTable from '../../../../../components/shared/size-table'
 import { useGetProductionInventoryQuery } from '../../../hooks/use-production-inventory-request'
 import EmptyState from './empty-state'

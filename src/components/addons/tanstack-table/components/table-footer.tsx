@@ -2,6 +2,7 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Separator } from '@components/ui/separator'
 import { Fragment, memo } from 'react'
+
 import { useTableContext } from '../context/table.context'
 import { type TableFooterProps } from '../types'
 

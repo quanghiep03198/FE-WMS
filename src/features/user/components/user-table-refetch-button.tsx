@@ -5,6 +5,7 @@ import useMediaQuery from '@hooks/use-media-query'
 import { RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useGetUsersQuery } from '../hooks/use-user-request'
 
 const UserTableRefreshButton: React.FC<ButtonProps> = (props) => {

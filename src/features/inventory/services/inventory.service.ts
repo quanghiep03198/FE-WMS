@@ -1,5 +1,6 @@
 import axiosInstance from '@configs/axios.config'
 import type { AxiosRequestConfig } from 'axios'
+
 import type {
 	IInboundInventory,
 	IMonthlyInventoryAudit,

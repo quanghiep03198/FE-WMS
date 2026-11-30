@@ -2,6 +2,7 @@ import env from '@common/utils/env'
 import Loading from '@components/shared/loading'
 import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
+
 import Footer from '../../features/rfid-agent/components/landing/footer'
 import { Header } from '../../features/rfid-agent/components/landing/header'
 import Hero from '../../features/rfid-agent/components/landing/hero-section'

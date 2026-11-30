@@ -26,6 +26,7 @@ import { Info, ListPlus, LoaderCircle, X } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import type { CreateStorageLocationFormValue } from '../../schemas/storage-location.schema'
 import { createStorageLocationSchema } from '../../schemas/storage-location.schema'
 

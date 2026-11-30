@@ -1,5 +1,6 @@
 import { Funnel } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import { Tooltip } from '../../../customs/tooltip'
 import { Toggle } from '../../../ui/toggle'
 import { useTableContext } from '../context/table.context'

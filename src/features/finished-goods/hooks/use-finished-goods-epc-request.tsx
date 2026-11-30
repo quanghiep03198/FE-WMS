@@ -1,5 +1,6 @@
 import type { SearchEpcParams } from '@features/finished-goods/types'
 import { useQuery } from '@tanstack/react-query'
+
 import type { StockFlow } from '../constants/enums'
 import { FinishedGoodsSharedService } from '../services/finished-goods-shared.service'
 

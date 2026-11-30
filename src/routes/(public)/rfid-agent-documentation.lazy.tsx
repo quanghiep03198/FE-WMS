@@ -8,6 +8,7 @@ import { createLazyFileRoute } from '@tanstack/react-router'
 import { Link } from 'lucide-react'
 import { Fragment } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
+
 import FAQCommonQuestions from '../../features/rfid-agent/components/docs/faq-common-issues'
 import MosquittoConfiguration from '../../features/rfid-agent/components/docs/mosquitto-configuration'
 import MosquittoInstallation from '../../features/rfid-agent/components/docs/mosquitto-installation'

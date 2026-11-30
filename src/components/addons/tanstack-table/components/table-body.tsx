@@ -4,6 +4,7 @@ import type { Table } from '@tanstack/react-table'
 import { type Row as TRow } from '@tanstack/react-table'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { Activity, memo, useCallback, useMemo } from 'react'
+
 import { TableBody } from '../../../ui/table'
 import { useTableContext } from '../context/table.context'
 import type { RenderSubComponent } from '../types'

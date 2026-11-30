@@ -1,9 +1,12 @@
-import '@styles/nprogress.css'
 import AppLogo from '@components/shared/app-logo'
 import GridBackground from '@components/shared/grid-background'
+
+import '@styles/nprogress.css'
+
 import { useEventListener } from 'ahooks'
 import nProgress from 'nprogress'
 import { Fragment, useEffect } from 'react'
+
 import { Div } from '../customs/div'
 
 export default function Loading({ withContent = true }: { withContent?: boolean }) {

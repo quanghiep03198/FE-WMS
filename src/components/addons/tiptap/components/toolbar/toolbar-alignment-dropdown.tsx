@@ -2,6 +2,7 @@ import { cn } from '@common/utils/cn'
 import { AlignCenter, AlignJustify, AlignLeft, AlignRight, type LucideIcon } from 'lucide-react'
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { Tooltip } from '../../../../customs/tooltip'
 import { buttonVariants } from '../../../../ui/button'
 import {

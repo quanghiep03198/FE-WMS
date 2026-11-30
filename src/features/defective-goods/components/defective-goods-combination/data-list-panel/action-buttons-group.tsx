@@ -9,6 +9,7 @@ import { Toggle } from '@components/ui/toggle'
 import { Maximize2, Minimize2, RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useListPanelContext } from '../../../contexts/list-panel-context'
 import { useGetDefectiveGoodsQuery } from '../../../hooks/use-defective-goods-request'
 import DeleteButton from './delete-button'

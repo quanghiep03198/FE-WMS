@@ -1,5 +1,6 @@
 import { cn } from '@common/utils/cn'
 import React from 'react'
+
 import { TooltipContent, TooltipProvider, TooltipTrigger, Tooltip as TooltipWrapper } from '../ui/tooltip'
 
 export type TooltipProps = {

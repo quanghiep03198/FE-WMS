@@ -15,6 +15,7 @@ import {
 	Users,
 	type LucideIcon
 } from 'lucide-react'
+
 import type { FileRouteTypes } from '../route-tree.gen'
 
 export type NavigationConfig = {

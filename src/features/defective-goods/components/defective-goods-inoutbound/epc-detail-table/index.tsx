@@ -13,6 +13,7 @@ import { Inbox } from 'lucide-react'
 import { useMemo, useRef } from 'react'
 import isEqual from 'react-fast-compare'
 import { useTranslation } from 'react-i18next'
+
 import { usePageContext } from '../../../contexts/page-context'
 
 type DetailTableItem = {

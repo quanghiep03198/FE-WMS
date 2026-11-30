@@ -1,5 +1,6 @@
 import { Typography } from '@components/customs/typography'
 import { Link } from '@tanstack/react-router'
+
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import SectionHeading from './section-heading'
 import { ListItem, OrderedList, Section } from './styled'

@@ -16,6 +16,7 @@ import { Fragment, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { useBreadcrumbContext } from '../../../../contexts/breadcrumb-context'
 import { useSwitchCombinationStrategy } from '../../../../features/defective-goods/hooks/use-switch-combination-strategy'
 import { useToggleListPanel } from '../../../../features/defective-goods/hooks/use-toggle-list-panel'

@@ -7,6 +7,7 @@ import { Separator } from '@components/ui/separator'
 import { useDebounce } from 'ahooks'
 import { Minus, Plus } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
+
 import { useEditorContext } from '../../context/editor-context'
 
 const FONT_SIZE_MIN = 14

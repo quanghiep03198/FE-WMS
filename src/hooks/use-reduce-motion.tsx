@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+
 import { isBrowser } from '../common/utils/browser'
 
 const prefersReducedMotionMediaQuery = isBrowser && window.matchMedia('(prefers-reduced-motion: reduce)')

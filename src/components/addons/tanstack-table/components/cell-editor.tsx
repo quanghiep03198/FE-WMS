@@ -5,6 +5,7 @@ import { Combobox } from '@components/ui/combobox'
 import { Input, type InputProps } from '@components/ui/input'
 import type { CellContext } from '@tanstack/react-table'
 import React, { Fragment, useEffect, useState } from 'react'
+
 import { DEFAULT_ESTIMATE_SIZE } from '../constants'
 
 type BaseCellEditorProps =

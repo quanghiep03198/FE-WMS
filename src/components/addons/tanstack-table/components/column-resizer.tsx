@@ -1,5 +1,6 @@
 import { cn } from '@common/utils/cn'
 import type { Header } from '@tanstack/react-table'
+
 import { Separator } from '../../../ui/separator'
 
 type ColumnResizerProps = {

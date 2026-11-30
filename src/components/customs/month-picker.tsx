@@ -6,6 +6,7 @@ import { chunk } from 'lodash-es'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import type { ButtonProps } from '../ui/button'
 import { Button, buttonVariants } from '../ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'

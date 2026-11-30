@@ -3,6 +3,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/ho
 import { useInViewport } from 'ahooks'
 import { Globe, MapPin } from 'lucide-react'
 import { useRef } from 'react'
+
 import { usePageContext } from '../contexts/page-context'
 
 const DeploymentGlobe: React.FC = () => {

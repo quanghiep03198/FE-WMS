@@ -14,6 +14,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { useSearchManufacturingOrderQuery, useSearchPurchaseOrderQuery } from '../../../order/hooks/use-order-request'
 
 export function OrderSearchFieldControl() {

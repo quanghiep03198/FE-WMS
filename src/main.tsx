@@ -1,4 +1,3 @@
-import './styles/index.css'
 import {
 	browserTracingIntegration,
 	captureException,
@@ -7,10 +6,13 @@ import {
 	tanstackRouterBrowserTracingIntegration
 } from '@sentry/react'
 import { createRoot } from 'react-dom/client'
+
 import App from './__app.tsx'
 import env from './common/utils/env.ts'
 import { router } from './providers/router-provider.tsx'
 import reportWebVitals from './report-web-vitals.ts'
+
+import './styles/index.css'
 
 if (import.meta.env.DEV) {
 	import('react-scan').then(({ scan }) => {

@@ -12,6 +12,7 @@ import { LoaderCircle, Trash2 } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { usePageContext } from '../../../contexts/finished-goods-outbound/page-context'
 import { useDeleteScanningMoMutation } from '../../../hooks/use-outbound-request'
 

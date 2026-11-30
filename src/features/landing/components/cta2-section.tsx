@@ -6,6 +6,7 @@ import useMediaQuery from '@hooks/use-media-query'
 import { useInViewport } from 'ahooks'
 import { Blocks, CloudCog, Rocket, Server } from 'lucide-react'
 import { useRef } from 'react'
+
 import { usePageContext } from '../contexts/page-context'
 import AnimatedBorderCard from './animated-border-card'
 import DeploymentGlobe from './deployment-globe'

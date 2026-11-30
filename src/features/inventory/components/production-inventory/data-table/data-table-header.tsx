@@ -7,6 +7,7 @@ import { flexRender } from '@tanstack/react-table'
 import { useUpdate } from 'ahooks'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { memo, useMemo } from 'react'
+
 import type { TableRowData } from '.'
 import { getCanSticky } from '../../../utils/get-can-sticky'
 

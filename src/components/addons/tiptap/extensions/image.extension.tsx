@@ -33,6 +33,7 @@ import {
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { useImageUpload } from '../hooks/use-image-upload'
 
 export const ImageExtension = TiptapImageExtension.extend({

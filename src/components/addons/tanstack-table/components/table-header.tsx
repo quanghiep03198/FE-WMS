@@ -5,6 +5,7 @@ import type { RowData } from '@tanstack/react-table'
 import { type HeaderGroup } from '@tanstack/react-table'
 import { useMemoizedFn, useUpdate } from 'ahooks'
 import { Fragment, memo } from 'react'
+
 import { useTableContext } from '../context/table.context'
 import { columnSizingHandler, getStickyOffsetPosition } from '../utils/table.util'
 import ColumnResizer from './column-resizer'

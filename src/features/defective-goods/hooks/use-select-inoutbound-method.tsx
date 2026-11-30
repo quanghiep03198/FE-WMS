@@ -1,4 +1,5 @@
 import { useLocalStorageState } from 'ahooks'
+
 import { CombinationStrategy } from '../constants/enums'
 
 export const useInoutboundMethod = () => {

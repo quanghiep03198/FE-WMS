@@ -8,6 +8,7 @@ import { Trash2 } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { useListPanelContext } from '../../../contexts/list-panel-context'
 import { useDeleteManyDefectiveGoodsMutation } from '../../../hooks/use-defective-goods-request'
 

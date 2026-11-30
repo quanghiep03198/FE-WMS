@@ -9,6 +9,7 @@ import { TableKit } from '@tiptap/extension-table'
 import TextAlign from '@tiptap/extension-text-align'
 import { TextStyle } from '@tiptap/extension-text-style'
 import StarterKit from '@tiptap/starter-kit'
+
 import { FontSize } from './font-size.extension'
 import { ImagePlaceholder } from './image-placeholder.extension'
 import { ImageExtension } from './image.extension'

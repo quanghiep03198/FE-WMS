@@ -8,6 +8,7 @@ import { type OrderItem } from '@features/finished-goods/types'
 import { sortBy } from 'lodash-es'
 import { memo, useMemo } from 'react'
 import isEqual from 'react-fast-compare'
+
 import DeleteOrderPopover from './delete-order-popover'
 import DeleteSizePopover from './delete-size-popover'
 

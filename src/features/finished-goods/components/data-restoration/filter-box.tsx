@@ -16,6 +16,7 @@ import { ListFilter, Search, Undo, X } from 'lucide-react'
 import { Fragment, useMemo, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import { ScanCapability, ScannedStatus, StockFlow } from '../../constants/enums'
 import { useGetDeletedEpcSpecsQuery } from '../../hooks/use-deleted-epc-request'
 import type { SearchFormValues } from '../../hooks/use-persistent-filter-state'

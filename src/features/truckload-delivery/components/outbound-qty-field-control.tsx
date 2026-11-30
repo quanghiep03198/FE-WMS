@@ -6,6 +6,7 @@ import { InputFieldControl } from '@components/forms/input'
 import React, { useMemo } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import type { CreateDeliveryFormValues } from '../schemas'
 
 const OutboundQtyInputFieldControl: React.FC<

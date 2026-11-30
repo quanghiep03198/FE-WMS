@@ -2,6 +2,7 @@ import { type Level as HeadingLevel } from '@tiptap/extension-heading'
 import { Heading1, Heading2, Heading3, Type, type LucideIcon } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { Tooltip } from '../../../../customs/tooltip'
 import { buttonVariants } from '../../../../ui/button'
 import {

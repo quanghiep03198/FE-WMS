@@ -6,6 +6,7 @@ import { capitalize } from 'lodash-es'
 import { Keyboard, Router } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useInoutboundMethod } from '../../../hooks/use-select-inoutbound-method'
 
 const InoutboundStrategySelect: React.FC = () => {

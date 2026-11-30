@@ -1,6 +1,7 @@
 import type { ChartConfig } from '@components/ui/chart'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { DefectiveCategory, TRANSLATED_DEFECTIVE_CATEGORY } from '../../defective-goods/constants/enums'
 
 export const useDefectiveCategoryChartConfig = () => {

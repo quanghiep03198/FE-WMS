@@ -10,6 +10,7 @@ import { pick } from 'lodash-es'
 import { Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { DefectiveGoodsService } from '../../services/defective-goods.service'
 
 const TOAST_ID = 'download_defective_goods_outbound_report'

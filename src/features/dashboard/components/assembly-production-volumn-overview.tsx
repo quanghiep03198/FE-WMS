@@ -20,6 +20,7 @@ import { ChartArea } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { useGetDailyAssemblyProductivityQuery } from '../hooks/use-statistic-request'
 
 export const description = 'An interactive line chart'

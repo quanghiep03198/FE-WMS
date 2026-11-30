@@ -12,6 +12,7 @@ import type { CheckedState } from '@radix-ui/react-checkbox'
 import { sortBy } from 'lodash-es'
 import { ArrowLeftRight, Replace } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
+
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import DeleteOrderPopover from './delete-order-popover'
 import DeleteSizePopover from './delete-size-popover'

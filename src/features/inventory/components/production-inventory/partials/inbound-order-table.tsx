@@ -12,6 +12,7 @@ import { format } from 'date-fns'
 import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
 import React, { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import DataTable from '../data-table'
 
 type InboundOrderTableProps = {

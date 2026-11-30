@@ -16,6 +16,7 @@ import { useVirtualizer } from '@tanstack/react-virtual'
 import { Loader, LoaderCircle, PackageOpen, Plus, RefreshCcw } from 'lucide-react'
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { ScanCapability, ScannedStatus, StockFlow } from '../../constants/enums'
 import { useDataRestorationContext } from '../../contexts/data-restoration-context'
 import { useGetDeletedEpcQuery, useGetDeletedEpcSpecsQuery } from '../../hooks/use-deleted-epc-request'

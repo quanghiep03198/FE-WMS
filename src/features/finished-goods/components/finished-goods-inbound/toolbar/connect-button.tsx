@@ -8,6 +8,7 @@ import { PlugZap, Unplug, type LucideIcon } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 
 interface TScanningButtonProps extends Pick<ButtonProps, 'children' | 'variant'> {

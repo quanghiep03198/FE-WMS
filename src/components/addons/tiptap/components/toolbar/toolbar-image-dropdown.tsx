@@ -11,6 +11,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 import { object, url, type infer as Infer } from 'zod'
+
 import { useEditorContext } from '../../context/editor-context'
 
 const uploadSchema = object({

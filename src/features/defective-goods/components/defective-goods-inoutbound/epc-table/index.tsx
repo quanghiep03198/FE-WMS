@@ -27,6 +27,7 @@ import { LoaderCircle } from 'lucide-react'
 import React, { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import DataTableEmpty from './table-empty'
 import DataTableFooter from './table-footer'
 import { DataTableHeader, MemoizedDataTableHeader } from './table-header'

@@ -6,6 +6,7 @@ import { Badge } from '@components/ui/badge'
 import useMediaQuery from '@hooks/use-media-query'
 import { useInViewport } from 'ahooks'
 import { useRef } from 'react'
+
 import { usePageContext } from '../contexts/page-context'
 import AnimatedChip from './animated-chip'
 import FeaturesBento from './features-bento'

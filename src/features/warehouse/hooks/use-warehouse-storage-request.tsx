@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
+
 import type { UpdateStorageLocationFormValue } from '../schemas/storage-location.schema'
 import { StorageLocationService } from '../services/storage-location.service'
 import { getOneWarehouseQueryOptions, WarehouseQueryKeys } from './use-warehouse-request'

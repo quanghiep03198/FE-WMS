@@ -3,6 +3,7 @@ import { useGetProductSpecsQuery } from '@features/product-specification/hooks/u
 import React, { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import { useSwitchCombinationStrategy } from '../../../hooks/use-switch-combination-strategy'
 import type { DefectiveGoodsCombinationFormValues } from '../../../schemas/defective-goods.schema'
 

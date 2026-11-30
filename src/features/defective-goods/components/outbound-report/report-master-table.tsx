@@ -23,6 +23,7 @@ import { lowerCase } from 'lodash-es'
 import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import type { IDefectiveGoodsOutboundReport } from '../../types'
 import DownloadExcelButton from './download-excel-button'
 

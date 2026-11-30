@@ -1,6 +1,7 @@
 import type { IAnnuallyInOutboundStatistics } from '@features/dashboard/types'
 import useAuth from '@hooks/use-auth'
 import { useQuery } from '@tanstack/react-query'
+
 import { StatisticsService } from '../services/statistics.service'
 
 export enum StatisticsQueryKeys {

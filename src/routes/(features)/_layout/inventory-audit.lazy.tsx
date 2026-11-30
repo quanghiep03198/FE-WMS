@@ -7,6 +7,7 @@ import { SocketProvider } from '@stores/socket.store'
 import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import {
 	PageAction,
 	PageDescription,

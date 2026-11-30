@@ -22,6 +22,7 @@ import { ChevronDown, ChevronRight, Download, ListCollapse, RefreshCcw } from 'l
 import { Fragment, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import { useGetOutboundReport } from '../../hooks/finished-goods-outbound/use-outbound-report-request'
 import OutboundReportDetailTable from './report-detail-table'
 import ReportTableSummary from './report-table-footer'

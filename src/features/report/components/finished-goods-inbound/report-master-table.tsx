@@ -18,6 +18,7 @@ import { isNil } from 'lodash-es'
 import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import AutoRefreshToggle from '../../../../components/shared/auto-refresh-toggle'
 import SizeTable from '../../../../components/shared/size-table'
 import { useGetInboundReport } from '../../hooks/finished-goods-inbound/use-inbound-report-request'

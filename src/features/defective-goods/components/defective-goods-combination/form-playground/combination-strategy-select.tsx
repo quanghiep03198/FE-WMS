@@ -8,6 +8,7 @@ import { Keyboard, Router, Usb } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { useSwitchCombinationStrategy } from '../../../hooks/use-switch-combination-strategy'
 
 const CombinationStrategySelect: React.FC<{ disabled: boolean }> = ({ disabled }) => {

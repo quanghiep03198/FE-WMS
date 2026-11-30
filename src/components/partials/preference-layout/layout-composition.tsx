@@ -1,4 +1,5 @@
 import tw from 'tailwind-styled-components'
+
 import Heading from './heading'
 import Navbar from './navbar'
 

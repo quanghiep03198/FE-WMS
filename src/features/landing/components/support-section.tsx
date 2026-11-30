@@ -6,6 +6,7 @@ import GridBackground from '@components/shared/grid-background'
 import { useInViewport } from 'ahooks'
 import { ArrowRight, Bug, Computer, MessagesSquare } from 'lucide-react'
 import { useRef } from 'react'
+
 import { usePageContext } from '../contexts/page-context'
 
 const SupportSection: React.FunctionComponent = () => {

@@ -9,6 +9,7 @@ import { captureException } from '@sentry/react'
 import { HttpStatusCode } from 'axios'
 import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import InternalServerError from './internal-server-error'
 
 interface ErrorBoundaryFallbackProps extends Partial<Parameter<FallbackRender>> {

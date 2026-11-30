@@ -5,6 +5,7 @@ import type { UseQueryResult } from '@tanstack/react-query'
 import type { AxiosError } from 'axios'
 import { LoaderCircle } from 'lucide-react'
 import React from 'react'
+
 import EmptySection from './emtpy-section'
 import InfoCard from './info-card'
 

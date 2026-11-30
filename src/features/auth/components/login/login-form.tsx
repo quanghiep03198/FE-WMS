@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import type { LoginFormValues } from '../../schemas/login.schema'
 import { loginSchema } from '../../schemas/login.schema'
 import type { MascotActionType, MascotFocusTarget } from './login-mascot'

@@ -3,6 +3,7 @@ import { buttonVariants } from '@components/ui/button'
 import { Label } from '@components/ui/label'
 import { Settings2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import ConnectButton from './connect-button'
 import DeviceSelect from './device-select'
 import NetworkInsight from './network-insight'

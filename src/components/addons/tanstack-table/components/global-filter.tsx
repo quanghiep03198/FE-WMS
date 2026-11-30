@@ -3,6 +3,7 @@ import type { Table } from '@tanstack/react-table'
 import { pick } from 'lodash-es'
 import { Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import { DebouncedInput } from '../../../customs/debounced-input'
 import { Tooltip } from '../../../customs/tooltip'
 import { buttonVariants } from '../../../ui/button'

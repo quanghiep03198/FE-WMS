@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import type { StockFlow } from '../constants/enums'
 import { FinishedGoodsStockService } from '../services/finished-goods-stock.service'
 

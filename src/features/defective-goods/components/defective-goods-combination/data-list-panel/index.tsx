@@ -11,6 +11,7 @@ import { omit } from 'lodash-es'
 import { Clock } from 'lucide-react'
 import React, { Fragment, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { ListPanelProvider } from '../../../contexts/list-panel-context'
 import {
 	getDefectiveGoodsQueryOptions,

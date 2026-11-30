@@ -23,6 +23,7 @@ import Color from 'color'
 import { Eraser, Palette, Pipette, type LucideIcon } from 'lucide-react'
 import { Activity, useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { PresetColors } from '../../constants'
 import { useEditorContext } from '../../context/editor-context'
 

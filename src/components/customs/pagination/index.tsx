@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, EllipsisIcon } from 'lucide-react'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { Div } from '../div'
 
 type PaginationProps = Omit<Pagination<unknown>, 'data'> & {

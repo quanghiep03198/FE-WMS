@@ -6,6 +6,7 @@ import { useUpdate } from 'ahooks'
 import { pick } from 'lodash-es'
 import { ArrowDown, ArrowUp, ArrowUpDown, Pin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import { Typography } from '../../../customs/typography'
 import {
 	ContextMenu,

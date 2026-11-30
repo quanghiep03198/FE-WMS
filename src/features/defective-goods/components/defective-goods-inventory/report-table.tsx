@@ -12,6 +12,7 @@ import { split } from 'lodash-es'
 import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-react'
 import { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { TRANSLATED_DEFECTIVE_CATEGORY } from '../../constants/enums'
 import { useDefectiveCategoryList } from '../../hooks/use-defective-category-list'
 import { useGetDefectiveGoodsInventoryQuery } from '../../hooks/use-defective-goods-request'

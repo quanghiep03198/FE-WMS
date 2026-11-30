@@ -14,6 +14,7 @@ import { escape } from 'lodash-es'
 import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useResetUserPasswordMutation } from '../hooks/use-user-request'
 
 type Props = {

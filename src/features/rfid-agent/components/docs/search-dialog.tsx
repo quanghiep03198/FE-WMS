@@ -20,6 +20,7 @@ import { Search } from 'lucide-react'
 import React, { Fragment, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+
 import { menuGroups } from './nav-sidebar'
 
 const SearchDialog: React.FC = () => {

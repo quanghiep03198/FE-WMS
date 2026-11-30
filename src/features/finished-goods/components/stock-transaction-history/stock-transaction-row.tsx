@@ -7,6 +7,7 @@ import { format } from 'date-fns'
 import { Clock, Ellipsis, LogIn, LogOut, type LucideIcon } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { StockFlow } from '../../constants/enums'
 import type { IStockTransaction, StockTransactionType } from '../../types'
 import { GhostButton } from '../styled'

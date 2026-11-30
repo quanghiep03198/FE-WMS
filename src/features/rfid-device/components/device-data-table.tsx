@@ -27,6 +27,7 @@ import { AlarmClockOff, CircleCheck, CircleMinus, RefreshCcw, Router, Smartphone
 import React, { Fragment, useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
 import {
 	useDeleteRFIDDeviceMutation,
 	useGetRFIDDeviceQuery,

@@ -8,6 +8,7 @@ import { lazy, Suspense, useLayoutEffect, useState } from 'react'
 import type { FieldValues, Path, PathValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import type { EditorProps } from '../../addons/tiptap'
 
 const Editor = lazy(() => import('../../addons/tiptap'))

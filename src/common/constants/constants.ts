@@ -1,4 +1,5 @@
 import type { ResourceKeys } from 'i18next'
+
 import { Languages } from './enums'
 
 type LocaleOptions = ReadonlyArray<{ value: Languages; label: string }>

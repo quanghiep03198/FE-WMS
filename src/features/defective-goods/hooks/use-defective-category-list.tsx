@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+
 import { DefectiveCategory, TRANSLATED_DEFECTIVE_CATEGORY } from '../constants/enums'
 
 export const useDefectiveCategoryList = () => {

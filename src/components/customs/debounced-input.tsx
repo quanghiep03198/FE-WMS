@@ -1,5 +1,6 @@
 import { cn } from '@common/utils/cn'
 import { useEffect, useState } from 'react'
+
 import { Input } from '../ui/input'
 
 export type DebouncedInputProps = {

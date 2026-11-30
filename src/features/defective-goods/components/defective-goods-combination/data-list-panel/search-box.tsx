@@ -18,6 +18,7 @@ import { ListFilter, Search, Undo2, X } from 'lucide-react'
 import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
 import PurchaseOrderFieldControl from '../../../../rfid-agent/components/playground/purchase-order-field-control'
 import type { DefectiveCategory } from '../../../constants/enums'
 import type { DefectiveGoodQueryParams } from '../../../schemas/defective-goods.schema'

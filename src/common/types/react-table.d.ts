@@ -2,7 +2,9 @@ import type { NumberRangeFilterProps } from '@components/addons/tanstack-table/c
 import type { DebouncedInputProps } from '@components/customs/debounced-input'
 import type { DropdownSelectProps, MultiSelectProps, TableCell } from '@components/ui'
 import type { DateRangePickerProps } from '@components/ui/date-range-picker'
+
 import '@tanstack/react-table'
+
 import type { Row, RowData } from '@tanstack/react-table'
 
 declare module '@tanstack/react-table' {

@@ -15,6 +15,7 @@ import { capitalize } from 'lodash-es'
 import { CalendarDays, ChartColumnBig } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useGetAnnualInoutboundOverviewQuery } from '../hooks/use-statistic-request'
 
 type InoutboundChartDatum = {

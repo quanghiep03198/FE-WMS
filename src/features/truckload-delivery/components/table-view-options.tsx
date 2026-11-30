@@ -16,6 +16,7 @@ import { useLocalStorageState } from 'ahooks'
 import { Settings2 } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { type ITruckloadDelivery } from '../types'
 
 export function TableViewOptions({ table }: { table: Table<ITruckloadDelivery> }) {

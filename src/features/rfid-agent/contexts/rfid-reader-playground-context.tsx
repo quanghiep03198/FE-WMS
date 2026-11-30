@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import type { StoreApi } from 'zustand'
 import { create } from 'zustand'
+
 import { ReaderAntenna } from '../constants/rfid-reader'
 import type { ReaderSettingsFormValues } from '../schemas/reader-settings.schema'
 import { readerSettingsFormSchema } from '../schemas/reader-settings.schema'

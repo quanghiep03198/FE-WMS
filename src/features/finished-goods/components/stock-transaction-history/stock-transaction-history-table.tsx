@@ -16,6 +16,7 @@ import { pick, uniqBy } from 'lodash-es'
 import { Loader, PackageOpen, RefreshCcw, Search } from 'lucide-react'
 import React, { Fragment, useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { StockFlow } from '../../constants/enums'
 import { GhostButton } from '../styled'
 import { MemoizedStockTransactionRow, StockTransactionRow } from './stock-transaction-row'

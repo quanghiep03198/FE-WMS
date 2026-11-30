@@ -7,6 +7,7 @@ import { type Table } from '@tanstack/react-table'
 import { RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { usePageQueryParams } from '../hooks/use-page-query-params'
 import { TruckloadDeliveryQueryKeys } from '../hooks/use-truckload-delivery-request'
 import { type ITruckloadDelivery } from '../types'

@@ -7,6 +7,7 @@ import { isNil, sortBy } from 'lodash-es'
 import { LoaderCircle } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useGetOutboundHistoryQuery } from '../../hooks/inoutbound-history/use-inoutbound-history-request'
 import EmptyHistory from './empty-history'
 

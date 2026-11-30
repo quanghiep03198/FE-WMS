@@ -14,6 +14,7 @@ import { capitalize } from 'lodash-es'
 import { CircleCheck, CircleMinus } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useGetUsersQuery } from '../hooks/use-user-request'
 import RoleBadge from './role-badge'
 import UserActionDropdown from './user-action-dropdown'

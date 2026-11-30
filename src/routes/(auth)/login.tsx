@@ -14,6 +14,7 @@ import useTheme from '@hooks/use-theme'
 import { createFileRoute, Link, Navigate, redirect } from '@tanstack/react-router'
 import { Fragment, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { Container, LanguageSelector } from '../../features/auth/components/login/page-composition'
 import type { FileRouteTypes } from '../../route-tree.gen'
 

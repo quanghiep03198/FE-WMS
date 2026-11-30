@@ -1,5 +1,6 @@
 import type { Link } from '@tanstack/react-router'
 import { createContext, use, useMemo, useState } from 'react'
+
 import type { FileRoutesByTo, FileRouteTypes } from '../route-tree.gen'
 
 export type TBreadcrumb<T extends FileRouteTypes['fullPaths']> = {

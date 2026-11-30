@@ -12,6 +12,7 @@ import { capitalize } from 'lodash-es'
 import { ChartPie } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { DefectiveCategory } from '../../defective-goods/constants/enums'
 import { useDefectiveCategoryList } from '../../defective-goods/hooks/use-defective-category-list'
 import { clipPieSweep } from '../helpers/clip-pie-sweep'

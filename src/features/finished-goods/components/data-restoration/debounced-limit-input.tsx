@@ -4,6 +4,7 @@ import { Label } from '@components/ui/label'
 import { useDebounceEffect } from 'ahooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import type { StockFlow } from '../../constants/enums'
 import { usePersistentFilterState } from '../../hooks/use-persistent-filter-state'
 

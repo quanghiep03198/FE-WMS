@@ -22,6 +22,7 @@ import { useResetState } from 'ahooks'
 import { ArrowLeftRight, ArrowUpRight, Inbox, Info } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 import { useGetScanningInboundMoQuery } from '../../../hooks/use-inbound-request'

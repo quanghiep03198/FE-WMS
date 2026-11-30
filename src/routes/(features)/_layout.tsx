@@ -5,6 +5,7 @@ import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { Fragment } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import tw from 'tailwind-styled-components'
+
 import { ErrorBoundaryFallback } from '../../components/errors/error-boundary-fallback'
 import UnsupportedScreen from '../../components/errors/unsupported-screen'
 import AuthGuard from '../../components/guards/auth-guard'

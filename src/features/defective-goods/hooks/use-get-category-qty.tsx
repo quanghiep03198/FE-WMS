@@ -1,6 +1,7 @@
 import type { IDefectiveGoods } from '@features/defective-goods/types'
 import { groupBy } from 'lodash-es'
 import { useMemo } from 'react'
+
 import { DefectiveCategory } from '../constants/enums'
 
 type TData = Partial<IDefectiveGoods> & { size_ledger: Array<{ size_numcode: string; qty: number }> }

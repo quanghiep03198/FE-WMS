@@ -5,6 +5,7 @@ import type { IDefectiveGoods } from '@features/defective-goods/types'
 import type { Table } from '@tanstack/react-table'
 import { flexRender } from '@tanstack/react-table'
 import { Fragment, memo } from 'react'
+
 import { TableColumnFilter } from './table-column-filter'
 
 export const DataTableHeader: React.FC<{ table: Table<IDefectiveGoods> }> = ({ table }) => {

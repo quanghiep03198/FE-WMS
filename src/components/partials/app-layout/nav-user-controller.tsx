@@ -13,6 +13,7 @@ import useAuth from '@hooks/use-auth'
 import { Link } from '@tanstack/react-router'
 import { LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import type { FileRouteTypes } from '../../../route-tree.gen'
 
 const NavUserControl: React.FC = () => {

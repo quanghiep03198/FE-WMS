@@ -37,6 +37,7 @@ import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
 import { ReaderAntenna } from '../../constants/rfid-reader'
 import { PublishedTopics, useReaderPlaygroundStore } from '../../contexts/rfid-reader-playground-context'
 import type { ReaderSettingsFormValues } from '../../schemas/reader-settings.schema'

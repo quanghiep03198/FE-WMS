@@ -12,6 +12,7 @@ import { format } from 'date-fns'
 import { isEmpty, isNil, omitBy, pick } from 'lodash-es'
 import { Ellipsis, PencilLine, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
 import { GhostButton } from '../../../components/shared/ghost-button'
 import { usePageContext } from '../contexts/page-context'
 import type { ITruckloadDelivery } from '../types'

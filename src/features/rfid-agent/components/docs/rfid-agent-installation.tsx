@@ -3,6 +3,7 @@ import { Typography } from '@components/customs/typography'
 import { MicrosoftIcon } from '@components/icons/microsoft-icon'
 import { Badge } from '@components/ui/badge'
 import { AppWindow, CircleAlert, FolderArchive, LoaderCircle } from 'lucide-react'
+
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import { useGetLatestRelease } from '../../hooks/use-get-latest-release'
 import { DownloadButton } from './download-button'

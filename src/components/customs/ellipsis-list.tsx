@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { v4 as uuid } from 'uuid'
+
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '../ui/hover-card'
 import { Div } from './div'
 import { Typography } from './typography'

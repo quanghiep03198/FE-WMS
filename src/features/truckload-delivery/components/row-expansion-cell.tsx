@@ -1,4 +1,5 @@
 import type { CellContext } from '@tanstack/react-table'
+
 import type { ITruckloadDelivery } from '../types'
 import TruckloadDeliveryDetailDialog from './truckload-delivery-detail-dialog'
 
