@@ -19,7 +19,7 @@ import useMediaQuery from '@hooks/use-media-query'
 import { useMemoizedFn } from 'ahooks'
 import type { AxiosError } from 'axios'
 import { HttpStatusCode } from 'axios'
-import { Check, LoaderCircle, TriangleAlert, Undo, X } from 'lucide-react'
+import { Check, CheckIcon, LoaderCircle, TriangleAlert, Undo, X } from 'lucide-react'
 import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Resolver } from 'react-hook-form'
@@ -178,7 +178,7 @@ const InoutboundForm: React.FC = () => {
 													{t('ns_inoutbound:action_types.stock_in')}
 													<CheckIcon
 														aria-checked={field.value === FinishedGoodsStockAction.STOCK_IN}
-														name='Check'
+														className='ml-auto scale-75 opacity-0 transition-[scale,opacity] duration-200 aria-checked:opacity-100'
 														size={24}
 													/>
 												</StyledFormLabel>
@@ -199,7 +199,7 @@ const InoutboundForm: React.FC = () => {
 													{t('ns_inoutbound:action_types.stock_out')}
 													<CheckIcon
 														aria-checked={field.value === FinishedGoodsStockAction.STOCK_OUT}
-														name='Check'
+														className='ml-auto scale-75 opacity-0 transition-[scale,opacity] duration-200 aria-checked:opacity-100'
 														size={24}
 													/>
 												</StyledFormLabel>
@@ -300,9 +300,6 @@ const InoutboundForm: React.FC = () => {
 const Form = tw.form`grid grid-cols-2 gap-x-2 gap-y-6 max-h-full`
 const StyledFormLabel = tw(FormLabel)<React.ComponentProps<typeof FormLabel>>`
 	flex cursor-pointer select-none items-center rounded-(--radius) border p-6 font-medium transition-colors duration-200 sm:px-4 aria-checked:bg-secondary aria-checked:text-secondary-foreground
-`
-const CheckIcon = tw(Icon)<IconProps>`
-	ml-auto scale-75 opacity-0 transition-[scale,opacity] duration-200 aria-checked:opacity-100
 `
 
 export default InoutboundForm
