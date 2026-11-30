@@ -1,10 +1,12 @@
 'use no memo'
 
 import { useEffect, useRef } from 'react'
+import type {
+	BufferGeometry,
+	Material} from 'three';
 import {
 	AmbientLight,
 	BoxGeometry,
-	BufferGeometry,
 	CatmullRomCurve3,
 	ColorManagement,
 	CylinderGeometry,
@@ -12,7 +14,6 @@ import {
 	ExtrudeGeometry,
 	Group,
 	LinearSRGBColorSpace,
-	Material,
 	Mesh,
 	MeshBasicMaterial,
 	MeshLambertMaterial,
