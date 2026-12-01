@@ -30,12 +30,11 @@ const SearchForm: React.FC = () => {
 	return (
 		<FormProvider {...form}>
 			<Form
-				className='flex flex-col justify-center gap-y-10'
 				onSubmit={form.handleSubmit((data) => {
 					setParams(data)
 					setRecentlySearch([...new Set([data.po, ...recentlySearch])].filter((item) => item).slice(0, 11))
 				})}>
-				<Div className='flex items-center gap-x-2'>
+				<Div className='flex items-center gap-x-2 '>
 					<OrderSearchFieldControl />
 					<Button className='hidden' id='search-po-button' type='submit'>
 						<Search />
@@ -47,6 +46,6 @@ const SearchForm: React.FC = () => {
 	)
 }
 
-const Form = tw.form`w-full grid gap-y-10`
+const Form = tw.form`flex flex-col justify-center gap-y-10`
 
 export default SearchForm

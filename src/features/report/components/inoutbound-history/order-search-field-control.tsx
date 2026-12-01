@@ -89,7 +89,7 @@ export function OrderSearchFieldControl() {
 							<Popover modal={false} open={open} onOpenChange={setOpen}>
 								<FormControl>
 									<PopoverTrigger
-										className='focus-within:border-primary aria-invalid:border-destructive aria-invalid:focus-within:border-destructive relative flex h-10 w-full flex-1 items-center rounded-lg border px-3 py-1 transition-colors duration-200'
+										className='focus-within:border-primary bg-background aria-invalid:border-destructive aria-invalid:focus-within:border-destructive relative flex h-10 w-full flex-1 items-center rounded-lg border px-3 py-1 transition-colors duration-200'
 										onClick={(e) => e.preventDefault()}>
 										<Search className={cn('stroke-muted-foreground')} size={20} />
 										<Input

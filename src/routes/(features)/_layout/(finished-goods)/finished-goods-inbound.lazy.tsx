@@ -45,10 +45,10 @@ function Page() {
 						<AlreadyScannedEpcsAlert />
 						<PageComposition.Container>
 							<PageComposition.Wrapper>
-								<div className='order-3 @[920px]/page-container:order-none'>
+								<div className='order-3 @[920px]/page-container:order-0'>
 									<EpcListBox />
 								</div>
-								<div className='contents @[920px]/page-container:flex @[920px]/page-container:flex-col @[920px]/page-container:gap-6'>
+								<div className='bg-card border rounded-lg p-4 contents @[920px]/page-container:flex @[920px]/page-container:flex-col @[920px]/page-container:gap-6'>
 									<div className='order-1'>
 										<Toolbar />
 									</div>
@@ -62,7 +62,7 @@ function Page() {
 										<InoutboundForm />
 									</div>
 								</div>
-								<div className='order-last @[920px]/page-container:order-none'>
+								<div className='order-last @[920px]/page-container:order-0'>
 									<SideToolbar />
 								</div>
 							</PageComposition.Wrapper>

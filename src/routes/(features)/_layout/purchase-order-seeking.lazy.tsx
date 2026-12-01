@@ -41,7 +41,7 @@ function Page() {
 				<Div
 					as='section'
 					className='xxl:max-w-7xl mx-auto flex min-h-(--outlet-wrapper-height) flex-col place-content-center items-stretch gap-y-6'>
-					<Typography className='bg-background z-10 text-center font-medium capitalize' variant='h2'>
+					<Typography className='z-10 text-center font-medium capitalize' variant='h2'>
 						{t('ns_erp:titles.purchase_order_seeking')}
 					</Typography>
 					<SearchForm />

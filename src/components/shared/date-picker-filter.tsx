@@ -9,8 +9,11 @@ const DatePickerFilter: React.FC = () => {
 	return (
 		<DatePicker
 			disabled={{ after: new Date() }}
+			mode='single'
 			selected={searchParams['date:eq'] ? new Date(searchParams['date:eq']) : new Date()}
-			onSelect={(value) => setParams({ ...searchParams, 'date:eq': format(value, 'yyyy-MM-dd') })}
+			onSelect={(value) => {
+				if (value) setParams({ ...searchParams, 'date:eq': format(value, 'yyyy-MM-dd') })
+			}}
 		/>
 	)
 }

@@ -50,10 +50,14 @@ const OutboundForm: React.FC = () => {
 					</HoverCardContent>
 				</HoverCard>
 			</TabsList>
-			<TabsContent className='animate-in fade-in-0 slide-in-from-right-4' value={OutboundFormType.CENTRALIZED_PO}>
+			<TabsContent
+				className='bg-card p-4 rounded-lg animate-in fade-in-0 slide-in-from-right-4 border'
+				value={OutboundFormType.CENTRALIZED_PO}>
 				<CentralizedPoOutboundForm />
 			</TabsContent>
-			<TabsContent className='animate-in fade-in-0 slide-in-from-left-4' value={OutboundFormType.DECENTRALIZED_PO}>
+			<TabsContent
+				className='bg-card p-4 rounded-lg animate-in fade-in-0 slide-in-from-left-4 border'
+				value={OutboundFormType.DECENTRALIZED_PO}>
 				<DecentralizedPoOutboundForm />
 			</TabsContent>
 		</Tabs>

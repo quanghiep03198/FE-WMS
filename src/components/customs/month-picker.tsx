@@ -47,7 +47,7 @@ const MonthPicker: React.FC<MonthCalendarProps> = (props) => {
 				<Button
 					variant='outline'
 					className={cn(
-						'w-72 justify-start text-left font-normal',
+						'w-72 justify-start text-left font-normal bg-background',
 						!props?.selectedMonth && 'text-muted-foreground'
 					)}>
 					<CalendarIcon className='mr-2 h-4 w-4' />

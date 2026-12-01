@@ -75,7 +75,7 @@ const OrderSizeDetailTable: React.FC = () => {
 
 	return (
 		<Div
-			className='xxl:top-(--header-height) relative z-20 flex h-(--outlet-wrapper-height) max-w-full flex-1 flex-col justify-between gap-0 divide-y overflow-hidden rounded-lg border @7xl/layout-wrapper:sticky @7xl/layout-wrapper:top-[calc(var(--header-height)+var(--outlet-padding))]'
+			className='xxl:top-(--header-height) relative z-20 flex h-(--outlet-wrapper-height) bg-background max-w-full flex-1 flex-col justify-between gap-0 divide-y overflow-hidden rounded-lg border @7xl/layout-wrapper:sticky @7xl/layout-wrapper:top-[calc(var(--header-height)+var(--outlet-padding))]'
 			style={
 				{
 					'--table-footer-height': '2rem'

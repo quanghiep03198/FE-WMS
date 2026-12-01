@@ -9,7 +9,11 @@ import type { CalendarProps } from './calendar'
 import { Calendar } from './calendar'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 
-export const DatePicker: React.FC<CalendarProps> = ({ selected, ...props }) => {
+type DatePickerProps = Omit<Extract<CalendarProps, { mode: 'single' }>, 'mode'> & {
+	mode?: 'single'
+}
+
+export const DatePicker: React.FC<DatePickerProps> = ({ selected, ...props }) => {
 	const locale = useDateLocale()
 	const { t } = useTranslation()
 
@@ -17,16 +21,19 @@ export const DatePicker: React.FC<CalendarProps> = ({ selected, ...props }) => {
 		<Popover>
 			<PopoverTrigger asChild>
 				<Button
-					className={cn('min-w-60 justify-start text-left font-normal', !selected && 'text-muted-foreground')}
-					variant={'outline'}>
+					variant='outline'
+					className={cn(
+						'bg-background min-w-60 justify-start text-left font-normal',
+						!selected && 'text-muted-foreground'
+					)}>
 					<CalendarIcon className='mr-2 size-4' />
 					<span className='first-letter:uppercase'>
-						{selected ? format(selected as Date, 'PPP', { locale }) : t('ns_common:actions.pick_a_date')}
+						{selected ? format(selected, 'PPP', { locale }) : t('ns_common:actions.pick_a_date')}
 					</span>
 				</Button>
 			</PopoverTrigger>
 			<PopoverContent className='w-auto p-0'>
-				<Calendar {...({ initialFocus: true, selected, mode: 'single', ...props } as CalendarProps)} />
+				<Calendar {...props} initialFocus={true} mode='single' selected={selected} />
 			</PopoverContent>
 		</Popover>
 	)

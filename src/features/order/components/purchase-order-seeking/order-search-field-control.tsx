@@ -76,7 +76,7 @@ export function OrderSearchFieldControl() {
 							<Popover modal={false} open={open} onOpenChange={setOpen}>
 								<FormControl>
 									<PopoverTrigger asChild={true} onClick={(e) => e.preventDefault()}>
-										<Div className='focus-within:border-primary aria-invalid:border-destructive aria-invalid:focus-within:border-destructive relative flex w-full flex-1 flex-col items-stretch gap-6 rounded-lg border px-6 py-3 transition-colors duration-200'>
+										<Div className='focus-within:border-primary bg-background aria-invalid:border-destructive aria-invalid:focus-within:border-destructive relative flex w-full flex-1 flex-col items-stretch gap-6 rounded-lg border px-6 py-3 transition-colors duration-200'>
 											<Div className='flex items-center gap-x-2'>
 												<Input
 													aria-invalid={!!getFieldState('po').error}

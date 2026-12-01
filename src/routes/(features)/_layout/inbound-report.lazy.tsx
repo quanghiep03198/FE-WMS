@@ -54,7 +54,7 @@ function Page() {
 						<PageDescription>{t('ns_inoutbound:description.daily_inbound_report')}</PageDescription>
 						<PageAction>
 							<DatePickerFilter />
-							<Div className='hidden @[1024px]:block'>
+							<Div className='hidden @5xl:block'>
 								<DownloadExcelDropdown />
 							</Div>
 						</PageAction>

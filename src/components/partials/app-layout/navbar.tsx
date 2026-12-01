@@ -23,11 +23,11 @@ const Navbar: React.FC = () => {
 	return (
 		<Div
 			as='header'
-			className='bg-background xxl:border-0 xxl:px-6 xxl:py-2 xxl:shadow-none sticky top-0 z-20 flex h-(--header-height) items-center border-b md:px-2 md:shadow-sm lg:px-4 lg:shadow-sm xl:px-4'
+			className='@7xl:bg-transparent bg-background backdrop-blur-xl xxl:border-0 xxl:px-6 xxl:py-2 xxl:shadow-none sticky top-0 z-20 flex h-(--header-height) items-center border-b md:px-2 md:shadow-sm lg:px-4 lg:shadow-sm xl:px-4'
 			role='menubar'>
 			<Div
 				as='nav'
-				className='bg-accent/25 xxl:border xxl:px-3 flex w-full basis-full items-center gap-x-2 rounded-md border-0 py-2'
+				className='bg-background xxl:border xxl:px-3 flex w-full basis-full items-center gap-x-2 rounded-md border-0 py-2'
 				role='menu'>
 				<NavSidebarToggler />
 				<Separator className='mx-2 h-5 w-1 sm:hidden md:hidden' orientation='vertical' />

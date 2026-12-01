@@ -31,7 +31,7 @@ const WarehouseDataTypeFieldControl: React.FC = () => {
 				render={({ field }) => (
 					<FormItem>
 						<RadioGroup
-							className='mx-auto grid max-w-3xl grid-cols-2 items-stretch gap-x-4'
+							className='mx-auto grid max-w-3xl grid-cols-2 items-stretch gap-x-4 '
 							defaultValue={StockFlow.INBOUND}
 							value={field.value}
 							onValueChange={(value) => {
@@ -54,8 +54,7 @@ const WarehouseDataTypeFieldControl: React.FC = () => {
 									</Div>
 									<CheckIcon
 										aria-checked={field.value === StockFlow.INBOUND}
-										className='absolute top-4 right-4'
-										name='Check'
+										className='absolute top-4 right-4 ml-auto scale-75 opacity-0 transition-[scale,opacity] duration-200 aria-checked:opacity-100'
 										size={28}
 									/>
 								</StyledFormLabel>
@@ -90,7 +89,7 @@ const WarehouseDataTypeFieldControl: React.FC = () => {
 }
 
 const StyledFormLabel = tw(FormLabel)<React.ComponentProps<typeof FormLabel>>`
-	h-full relative *:text-pretty cursor-pointer select-none grid items-start grid-cols-[3rem_auto] [&>svg]:place-self-start rounded-lg border px-6 py-4 font-medium transition-colors duration-200 aria-checked:bg-secondary aria-checked:text-secondary-foreground
+	h-full relative *:text-pretty cursor-pointer select-none grid items-start grid-cols-[3rem_auto] [&>svg]:place-self-start rounded-lg border px-6 py-4 font-medium transition-colors duration-200 aria-checked:bg-background aria-checked:border-primary from-15% to-background aria-checked:text-foreground
 `
 
 export default WarehouseDataTypeFieldControl
