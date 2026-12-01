@@ -75,6 +75,7 @@ export default {
 		normal_import: '正常入庫',
 		recall: '召回',
 		recycle: '翻箱',
+		restock: '重新入库',
 		return_for_repair: '返修',
 		ruin: 'C品销毁',
 		scrap: '報廢',
@@ -104,6 +105,7 @@ export default {
 			description: '如果您刪除它, 則必須重新執行EPC掃描操作.',
 			title: '您確定要刪除此命令嗎 ?'
 		},
+		epc_cannot_be_restocked: 'EPC无法重新入库, 因为它之前已入库.',
 		exchange_order_caution: '操作后不能还原，确定要换指令？',
 		invalid_epc_deteted: '检测到无效的EPC。请联系成型部门解决此问题, 然后将其移至回收',
 		navigation_blocked_caption: '操做没保存. 你确认想离开页面吗 ?',

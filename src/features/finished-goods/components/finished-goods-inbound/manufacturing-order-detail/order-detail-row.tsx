@@ -10,9 +10,12 @@ import { TableCell, TableRow } from '@components/ui/table'
 import { type OrderItem } from '@features/finished-goods/types'
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { sortBy } from 'lodash-es'
-import { ArrowLeftRight, Replace } from 'lucide-react'
+import { ArrowLeftRight, LoaderCircle, PackageArrowBendUpLeft, Replace } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 
+import { Tooltip } from '@components/customs/tooltip'
+import { useResolveIneligibleRestockEpcs } from '@features/finished-goods/hooks/use-finished-goods-epc-request'
+import { useTranslation } from 'react-i18next'
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import DeleteOrderPopover from './delete-order-popover'
 import DeleteSizePopover from './delete-size-popover'
@@ -68,10 +71,13 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 		[data]
 	)
 
+	const shouldRecallNeeded = data?.previous_status === 'instock'
+
 	return (
 		<TableRow
+			aria-invalid={shouldRecallNeeded}
 			className={cn(
-				'w-full transition-all duration-500',
+				'group/row w-full transition-all duration-500 aria-invalid:text-destructive',
 				!hasSomeRowMatch && selectedRows.length > 0 && '*:text-muted-foreground/50!'
 			)}>
 			<TableCell>
@@ -88,34 +94,36 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 					}
 				/>
 			</TableCell>
-			<TableCell className='group/cell'>
+			<TableCell className='group/cell group-aria-invalid/row:text-destructive'>
 				<Div className='flex items-center gap-x-2'>
 					{data?.mo_no ?? FALLBACK_VALUE}
-					<RoleBaseAccessControl
-						authorizedRoles={[UserRole.ADMIN, UserRole.FG_WAREHOUSE_STAFF, UserRole.MANAGER]}
-						mode='invisible'>
-						{data?.mo_no === FALLBACK_VALUE ? (
-							<button
-								className='opacity-0 duration-100 group-hover/cell:opacity-100'
-								onClick={() => setFillEpcDataDialogOpen(true)}>
-								<Replace size={18} />
-							</button>
-						) : (
-							<button
-								className='opacity-0 duration-100 group-hover/cell:opacity-100'
-								onClick={() => {
-									setExchangeOrderDialogOpen(true)
-									setDefaultExchangeOrderFormValues({
-										mo_no: data?.mo_no,
-										color_sn: data?.color_sn,
-										factory_shoes_style: data?.factory_shoes_style,
-										scanned_size_qty: aggregateSizeCount
-									})
-								}}>
-								<ArrowLeftRight className='stroke-active' />
-							</button>
-						)}
-					</RoleBaseAccessControl>
+					{shouldRecallNeeded && (
+						<RoleBaseAccessControl
+							authorizedRoles={[UserRole.ADMIN, UserRole.FG_WAREHOUSE_STAFF, UserRole.MANAGER]}
+							mode='invisible'>
+							{data?.mo_no === FALLBACK_VALUE ? (
+								<button
+									className='opacity-0 duration-100 group-hover/cell:opacity-100'
+									onClick={() => setFillEpcDataDialogOpen(true)}>
+									<Replace size={18} />
+								</button>
+							) : (
+								<button
+									className='opacity-0 duration-100 group-hover/cell:opacity-100'
+									onClick={() => {
+										setExchangeOrderDialogOpen(true)
+										setDefaultExchangeOrderFormValues({
+											mo_no: data?.mo_no,
+											color_sn: data?.color_sn,
+											factory_shoes_style: data?.factory_shoes_style,
+											scanned_size_qty: aggregateSizeCount
+										})
+									}}>
+									<ArrowLeftRight className='stroke-active' />
+								</button>
+							)}
+						</RoleBaseAccessControl>
+					)}
 				</Div>
 			</TableCell>
 			<TableCell>{data?.factory_shoes_style}</TableCell>
@@ -129,25 +137,29 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 									<Div className='flex items-center gap-x-2'>
 										{size?.size_numcode}
 										<Fragment>
-											<button
-												onClick={() => {
-													setExchangeEpcDialogOpen(true)
-													setDefaultExchangeEpcFormValues({
+											{shouldRecallNeeded && (
+												<button
+													onClick={() => {
+														setExchangeEpcDialogOpen(true)
+														setDefaultExchangeEpcFormValues({
+															mo_no: data?.mo_no,
+															color_sn: data?.color_sn,
+															factory_shoes_style: data?.factory_shoes_style,
+															size_numcode: size?.size_numcode,
+															scanned_size_qty: size?.count
+														})
+													}}>
+													<ArrowLeftRight className='stroke-active opacity-0 duration-100 group-hover/cell:opacity-100 group-has-[button[data-state=open]]/cell:opacity-100' />
+												</button>
+											)}
+											{!shouldRecallNeeded && (
+												<DeleteSizePopover
+													data={{
 														mo_no: data?.mo_no,
-														color_sn: data?.color_sn,
-														factory_shoes_style: data?.factory_shoes_style,
-														size_numcode: size?.size_numcode,
-														scanned_size_qty: size?.count
-													})
-												}}>
-												<ArrowLeftRight className='stroke-active opacity-0 duration-100 group-hover/cell:opacity-100 group-has-[button[data-state=open]]/cell:opacity-100' />
-											</button>
-											<DeleteSizePopover
-												data={{
-													mo_no: data?.mo_no,
-													size_numcode: size?.size_numcode
-												}}
-											/>
+														size_numcode: size?.size_numcode
+													}}
+												/>
+											)}
 										</Fragment>
 									</Div>
 								</NestedCell>
@@ -160,9 +172,39 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 				{formatIntlNumber(aggregateSizeCount)}
 			</TableCell>
 			<TableCell align='center'>
-				<DeleteOrderPopover data={{ mo_no: data?.mo_no }} />
+				{shouldRecallNeeded ? (
+					<ResolveIneligibleRestockEpcsButton manufacturingOrder={data?.mo_no} />
+				) : (
+					<DeleteOrderPopover data={{ mo_no: data?.mo_no }} />
+				)}
 			</TableCell>
 		</TableRow>
+	)
+}
+
+const ResolveIneligibleRestockEpcsButton: React.FC<{ manufacturingOrder: string }> = ({
+	manufacturingOrder
+}: {
+	manufacturingOrder: string
+}) => {
+	const { t } = useTranslation()
+
+	const { mutateAsync, isPending } = useResolveIneligibleRestockEpcs()
+
+	const handleClick = async () => {
+		await mutateAsync(manufacturingOrder)
+	}
+
+	return (
+		<Tooltip message={t('ns_inoutbound:inoutbound_actions.restock')} triggerProps={{ asChild: true }}>
+			<button disabled={isPending} onClick={handleClick}>
+				{isPending ? (
+					<LoaderCircle className='stroke-foreground animate-spin' />
+				) : (
+					<PackageArrowBendUpLeft className='stroke-foreground' />
+				)}
+			</button>
+		</Tooltip>
 	)
 }
 

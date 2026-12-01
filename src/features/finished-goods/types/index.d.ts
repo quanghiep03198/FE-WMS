@@ -3,6 +3,7 @@ import type { StockFlow } from '../constants/enums'
 export interface IElectronicProductCode {
 	epc: string
 	mo_no: string
+	previous_status: Nullish<'instock' | 'recalled' | 'shipped_out' | 'scanning'>
 	factory_shoes_style?: string
 	color_sn?: string
 	size_numcode?: string
@@ -16,6 +17,7 @@ export type OrderItem = {
 	color_sn: string
 	factory_shoes_style: string
 	factory_code_produce: string
+	previous_status: Nullish<'instock' | 'recalled' | 'shipped_out' | 'scanning'>
 	sizes: Array<{
 		size_numcode: string
 		count: number

@@ -47,7 +47,7 @@ export const DEFAULT_PROPS: Pick<
 	scannedOrders: []
 }
 
-const PageContext = createContext<StoreApi<PageContextStore>>(null)
+const PageContext = createContext<StoreApi<PageContextStore>>(null!)
 
 export const PageProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
 	const storeRef = useRef<StoreApi<PageContextStore>>(null)

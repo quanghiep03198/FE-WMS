@@ -80,6 +80,7 @@ export default {
 		normal_import: 'Nhập kho bình thường',
 		recall: 'Thu hồi',
 		recycle: 'Tái chế',
+		restock: 'Nhập lại kho',
 		return_for_repair: 'Hàng trả về để sửa chữa',
 		ruin: 'Chặt bỏ',
 		scrap: 'Báo phế',
@@ -110,6 +111,7 @@ export default {
 			description: 'Nếu bạn xóa hết, thao tác quét epc sẽ phải thực hiện lại',
 			title: 'Bạn chắc chắn muốn xóa chỉ lệnh này ?'
 		},
+		epc_cannot_be_restocked: 'EPC không thể được nhập lại kho do đã nhập kho trước đó.',
 		exchange_order_caution:
 			'Sau khi đổi chỉ lệnh sẽ không thể thao tác đổi ngược lại, hãy chắc chắn trước khi bấm xác nhận đổi chỉ lệnh.',
 		invalid_epc_deteted:
@@ -117,7 +119,6 @@ export default {
 		navigation_blocked_caption: 'Các tác vụ chưa được lưu. Bạn chắc chắn muốn rời khỏi trang ngay bây giờ?',
 		navigation_blocked_message: 'Dừng đọc EPC ngay bây giờ ?',
 		posible_incorrect_po: 'Có thể PO không chính xác. Bạn có muốn tiếp tục thực hiện lưu không ?',
-
 		too_many_mono: 'Có nhiều hơn 3 chỉ lệnh được quét. Hãy kiểm tra lại.'
 	},
 	order_status: {
@@ -193,7 +194,6 @@ export default {
 		outbound_history: 'Lịch sử xuất kho',
 		production_inventory_summary: 'Tổng quan tồn kho thành phẩm',
 		rollback_stock_transaction: 'Hoàn tác giao dịch này ?',
-
 		update_truckload_delivery: 'Cập nhật thông tin đóng container'
 	}
 }

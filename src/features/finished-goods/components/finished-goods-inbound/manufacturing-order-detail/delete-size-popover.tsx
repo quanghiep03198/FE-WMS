@@ -71,7 +71,7 @@ const DeleteSizePopover: React.FC<DeleteSizePopoverProps> = ({ data }) => {
 						]
 					})
 				}>
-				<Trash2 className='stroke-destructive' />
+				<Trash2 />
 			</PopoverTrigger>
 			<PopoverContent align='start' className='w-96' side='bottom'>
 				<FormProvider {...form}>

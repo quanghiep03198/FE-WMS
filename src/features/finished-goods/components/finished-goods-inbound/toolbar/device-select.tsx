@@ -3,7 +3,6 @@ import { Typography } from '@components/customs/typography'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { useGetRFIDDeviceQuery } from '@features/rfid-device/hooks/use-rfid-device-request'
 import { useQueryClient } from '@tanstack/react-query'
-import { isNil } from 'lodash-es'
 import { Router, SmartphoneNfc } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -56,7 +55,7 @@ const DeviceSelect: React.FC = () => {
 					return (
 						<SelectItem key={device.device_sn} value={device.device_sn}>
 							<Div className='flex items-center gap-2'>
-								{isNil(device.device_ant) || device.device_ant === '0' ? <SmartphoneNfc /> : <Router />}
+								{device.device_type === 'handhold' ? <SmartphoneNfc /> : <Router />}
 								{device.device_name[i18n.language] ?? (
 									<Div className='text-muted-foreground text-sm'>{t('ns_common:titles.unknown')}</Div>
 								)}

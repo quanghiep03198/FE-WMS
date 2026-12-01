@@ -67,7 +67,7 @@ export const useGetScanningInboundMoQuery = () => {
 export const useDeleteEpcMutation = () => {
 	const { setSelectedOrder, setCurrentPage } = usePageContext('setSelectedOrder', 'setCurrentPage')
 
-	const mutationMeta = useMutationMeta()
+	const mutationMeta = useInboundMutationMeta()
 
 	mutationMeta.invalidates.push(
 		['SCANNING_EPCS', StockFlow.INBOUND],
@@ -89,7 +89,7 @@ export const useDeleteEpcMutation = () => {
 export const useDeleteScanningMoMutation = () => {
 	const { setSelectedOrder, setCurrentPage } = usePageContext('setSelectedOrder', 'setCurrentPage')
 
-	const mutationMeta = useMutationMeta(
+	const mutationMeta = useInboundMutationMeta(
 		[DeletedFinishedGoodsQueryKey.DELETED_EPCS],
 		[DeletedFinishedGoodsQueryKey.DELETED_EPCS_SPECS]
 	)
@@ -116,7 +116,7 @@ export const useUpdateStockVariationMutation = () => {
 		'setCurrentPage'
 	)
 
-	const mutationMeta = useMutationMeta([StockTransactionQueryKey.STOCK_TRANSACTION, StockFlow.INBOUND])
+	const mutationMeta = useInboundMutationMeta([StockTransactionQueryKey.STOCK_TRANSACTION, StockFlow.INBOUND])
 
 	const handler = {
 		[FinishedGoodsStockAction.STOCK_IN]: FinishedGoodsStockService.stockIn,
@@ -136,7 +136,9 @@ export const useUpdateStockVariationMutation = () => {
 	})
 }
 
-const useMutationMeta = (...extendedKeys: unknown[][]): Required<Pick<Register['mutationMeta'], 'invalidates'>> => {
+export const useInboundMutationMeta = (
+	...extendedKeys: unknown[][]
+): Required<Pick<Register['mutationMeta'], 'invalidates'>> => {
 	const { selectedDevice, currentPage, selectedOrder } = usePageContext(
 		'selectedDevice',
 		'currentPage',

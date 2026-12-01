@@ -18,6 +18,13 @@ export class FinishedGoodsStockService {
 		return await axiosInstance.put<StockBalancesPayload, ResponseBody<unknown>>(`/finished-goods/recall`, payload)
 	}
 
+	static async resolveIneligibleRestockEpcs(payload: { inbound_device_sn: string; mo_no: string }) {
+		return await axiosInstance.patch<StockBalancesPayload, ResponseBody<unknown>>(
+			`/finished-goods/resolve-ineligible-restock-epcs`,
+			payload
+		)
+	}
+
 	static async getCurrentStockTransaction(stockFlow: StockFlow) {
 		return await axiosInstance.get<void, ResponseBody<Array<IStockTransaction<typeof stockFlow>>>>(
 			`/finished-goods/transactions/${stockFlow}`

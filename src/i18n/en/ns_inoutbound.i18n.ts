@@ -88,6 +88,7 @@ export default {
 		normal_import: 'Normal import',
 		recall: 'Recall',
 		recycle: 'Recycling',
+		restock: 'Restock',
 		return_for_repair: 'Return for Repair',
 		ruin: 'Ruin',
 		scrap: 'Scrap',
@@ -118,6 +119,7 @@ export default {
 
 			title: 'Do you want to delete this order?'
 		},
+		epc_cannot_be_restocked: 'EPC cannot be restocked as it has been previously inbound.',
 		exchange_order_caution:
 			'The action of swapping production orders cannot be undone. Please make sure to confirm your changes before proceeding.',
 		invalid_epc_deteted:
@@ -199,7 +201,6 @@ export default {
 		outbound_history: 'Outbound history',
 		production_inventory_summary: 'Production inventory summary',
 		rollback_stock_transaction: 'Rollback this transaction?',
-
 		update_truckload_delivery: 'Update truckload delivery'
 	}
 }

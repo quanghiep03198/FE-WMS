@@ -32,7 +32,16 @@ import {
 } from 'ahooks'
 import { HttpStatusCode } from 'axios'
 import { uniqBy } from 'lodash-es'
-import { ChevronsDown, ChevronsUp, Inbox, LoaderCircle, Plus, TriangleAlert, X } from 'lucide-react'
+import {
+	ChevronsDown,
+	ChevronsUp,
+	Inbox,
+	LoaderCircle,
+	PackageArrowBendUpLeft,
+	Plus,
+	TriangleAlert,
+	X
+} from 'lucide-react'
 import type { RefObject } from 'react'
 import { Fragment, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -343,14 +352,25 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 							const item = scannedEpc.data[virtualItem.index]
 							return (
 								<Div
-									className='hover:bg-secondary absolute top-0 right-auto left-auto flex h-10 w-full justify-between border-b px-4 py-2 whitespace-nowrap uppercase transition-all duration-75 last:border-none'
+									aria-invalid={item.previous_status === 'instock'}
+									className='aria-invalid:text-destructive  hover:bg-secondary absolute top-0 right-auto left-auto flex h-10 w-full justify-between border-b px-4 py-2 whitespace-nowrap uppercase transition-all duration-75 last:border-none'
 									key={virtualItem.index}
 									style={{
 										height: virtualItem.size,
 										transform: `translateY(${virtualItem.start}px)`
 									}}>
-									<Typography className='font-medium'>{item.epc}</Typography>
-									<Typography className='text-foreground capitalize' variant='small'>
+									<Tooltip
+										contentProps={{ ['aria-invalid']: true }}
+										disabled={item.previous_status !== 'instock'}
+										message={t('ns_inoutbound:notification.epc_cannot_be_restocked')}>
+										<Typography className='font-medium inline-flex items-center gap-x-2' variant='small'>
+											{item.epc}
+											{item.previous_status === 'instock' && (
+												<PackageArrowBendUpLeft className='stroke-destructive' size={18} />
+											)}
+										</Typography>
+									</Tooltip>
+									<Typography className='capitalize font-medium' variant='small'>
 										{item.mo_no}
 									</Typography>
 								</Div>

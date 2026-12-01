@@ -18,7 +18,7 @@ import useMediaQuery from '@hooks/use-media-query'
 import { useMemoizedFn } from 'ahooks'
 import type { AxiosError } from 'axios'
 import { HttpStatusCode } from 'axios'
-import { Check, LoaderCircle, TriangleAlert, Undo, X } from 'lucide-react'
+import { Check, LoaderCircle, PackageArrowBendUpLeft, PackagePlus, TriangleAlert, Undo, X } from 'lucide-react'
 import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Resolver } from 'react-hook-form'
@@ -121,12 +121,7 @@ const InoutboundForm: React.FC = () => {
 		<Fragment>
 			{createPortal(
 				<Alert data-state={isError && error?.status === HttpStatusCode.BadRequest ? 'open' : 'closed'}>
-					<TriangleAlert
-						className='fill-destructive-foreground stroke-destructive'
-
-						size={40}
-						strokeWidth={2}
-					/>
+					<TriangleAlert className='fill-destructive-foreground stroke-destructive' size={40} strokeWidth={2} />
 					<AlertContent>
 						<AlertTitle>{t('ns_common:titles.caution')}</AlertTitle>
 						<AlertDescription>
@@ -175,6 +170,7 @@ const InoutboundForm: React.FC = () => {
 															value={FinishedGoodsStockAction.STOCK_IN}
 														/>
 													</FormControl>
+													<PackagePlus size={18} />
 													{t('ns_inoutbound:action_types.stock_in')}
 													<Check
 														aria-checked={field.value === FinishedGoodsStockAction.STOCK_IN}
@@ -196,7 +192,8 @@ const InoutboundForm: React.FC = () => {
 															value={FinishedGoodsStockAction.STOCK_OUT}
 														/>
 													</FormControl>
-													{t('ns_inoutbound:action_types.stock_out')}
+													<PackageArrowBendUpLeft size={18} />
+													{t('ns_inoutbound:action_types.recall')}
 													<Check
 														aria-checked={field.value === FinishedGoodsStockAction.STOCK_OUT}
 														className='ml-auto scale-75 opacity-0 transition-[scale,opacity] duration-200 aria-checked:opacity-100'
@@ -222,7 +219,7 @@ const InoutboundForm: React.FC = () => {
 										<Div className='border-input bg-background aria-disabled:text-muted-foreground flex h-9 w-full items-center rounded-md border px-3 py-1 text-sm shadow-sm'>
 											{form.watch('purpose') === StockTransactionPurpose.STOCK_IN
 												? t('ns_inoutbound:inoutbound_actions.normal_import')
-												: t('ns_inoutbound:inoutbound_actions.recycle')}
+												: t('ns_inoutbound:inoutbound_actions.recall')}
 											<Input
 												className='text-foreground h-max w-full border-none px-0 shadow-none focus-within:outline-none focus:border-none'
 												placeholder={t('ns_common:actions.select_database')}
@@ -299,7 +296,7 @@ const InoutboundForm: React.FC = () => {
 
 const Form = tw.form`grid grid-cols-2 gap-x-2 gap-y-6 max-h-full`
 const StyledFormLabel = tw(FormLabel)<React.ComponentProps<typeof FormLabel>>`
-	flex cursor-pointer select-none items-center rounded-(--radius) border p-6 font-medium transition-colors duration-200 sm:px-4 aria-checked:bg-secondary aria-checked:text-secondary-foreground
+	flex cursor-pointer select-none gap-x-2 items-center rounded-(--radius) border p-6 font-medium transition-colors duration-200 sm:px-4 aria-checked:bg-secondary aria-checked:text-secondary-foreground
 `
 
 export default InoutboundForm
