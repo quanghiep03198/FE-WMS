@@ -18,7 +18,8 @@ export function getOneWarehouseQueryOptions(
 		queryKey: [WarehouseQueryKeys.WAREHOUSE, warehouseId],
 		queryFn: () => WarehouseService.getOne(warehouseId),
 		enabled: Boolean(warehouseId),
-		select: typeof select === 'function' ? select : (response) => response.metadata
+		select: typeof select === 'function' ? select : (response) => response.metadata,
+		meta: { persist: true }
 	})
 }
 
@@ -26,7 +27,8 @@ export function useGetWarehouseQuery() {
 	return useQuery({
 		queryKey: [WarehouseQueryKeys.WAREHOUSE],
 		queryFn: WarehouseService.getAll,
-		select: (response) => response.metadata ?? []
+		select: (response) => response.metadata,
+		meta: { persist: true }
 	})
 }
 
