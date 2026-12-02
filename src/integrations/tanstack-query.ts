@@ -13,10 +13,14 @@ import { toast } from 'sonner'
 declare module '@tanstack/react-query' {
 	interface Register {
 		defaultError: AxiosError
-		mutationMeta: {
-			invalidates?: Array<QueryKey>
-			suppressNotifications?: boolean
-		}
+		queryMeta: Partial<{
+			persist: boolean
+			suppressErrorToast: boolean
+		}>
+		mutationMeta: Partial<{
+			invalidates: Array<QueryKey>
+			suppressNotifications: boolean
+		}>
 	}
 }
 
