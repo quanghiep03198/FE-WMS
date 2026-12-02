@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
 import { useGetScanningInboundEpcQuery } from '@features/finished-goods/hooks/use-inbound-request'
 import { useDeepCompareEffect, usePrevious } from 'ahooks'
-import { Info, ListFilter, LoaderCircle, TriangleAlert } from 'lucide-react'
+import { Info, ListFilter, LoaderCircle, PackageArrowBendUpLeft, TriangleAlert } from 'lucide-react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -66,11 +66,14 @@ const OrderListSelect: React.FC = () => {
 						</SelectTrigger>
 					</HoverCardTrigger>
 					<HoverCardContent
-						className='w-radix-hover-card inline-grid auto-cols-auto grid-flow-col gap-x-2 *:text-pretty'
-						side='bottom'
+						align='start'
+						className='inline-grid auto-cols-auto grid-flow-col gap-x-2 *:text-pretty'
+						side='right'
 						sideOffset={10}>
 						<Info className='stroke-active my-0.5' size={18} />
-						<Typography variant='small'>{t('ns_inoutbound:description.select_order')}</Typography>
+						<Typography className='text-pretty' variant='small'>
+							{t('ns_inoutbound:description.select_order')}
+						</Typography>
 					</HoverCardContent>
 				</HoverCard>
 				<SelectContent>
@@ -80,9 +83,17 @@ const OrderListSelect: React.FC = () => {
 							const cmdQuantity = item.sizes.reduce((acc, curr) => {
 								return acc + curr.count
 							}, 0)
+							const shouldRecall = item.previous_status === 'instock'
+
 							return (
-								<SelectItem className='flex! items-center gap-x-2' key={item.mo_no} value={item.mo_no}>
-									{item.mo_no} {`(${cmdQuantity} pairs)`}
+								<SelectItem
+									aria-invalid={shouldRecall}
+									className='aria-invalid:text-destructive aria-invalid:hover:bg-destructive/10 dark:aria-invalid:hover:bg-destructive/20'
+									key={item.mo_no}
+									value={item.mo_no}>
+									<span className='flex items-center gap-x-2 '>
+										{item.mo_no} {`(${cmdQuantity} pairs)`} {shouldRecall && <PackageArrowBendUpLeft />}
+									</span>
 								</SelectItem>
 							)
 						})}
