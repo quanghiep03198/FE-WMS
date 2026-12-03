@@ -137,21 +137,20 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 									<Div className='flex items-center gap-x-2'>
 										{size?.size_numcode}
 										<Fragment>
-											{shouldRecallNeeded && (
-												<button
-													onClick={() => {
-														setExchangeEpcDialogOpen(true)
-														setDefaultExchangeEpcFormValues({
-															mo_no: data?.mo_no,
-															color_sn: data?.color_sn,
-															factory_shoes_style: data?.factory_shoes_style,
-															size_numcode: size?.size_numcode,
-															scanned_size_qty: size?.count
-														})
-													}}>
-													<ArrowLeftRight className='stroke-active opacity-0 duration-100 group-hover/cell:opacity-100 group-has-[button[data-state=open]]/cell:opacity-100' />
-												</button>
-											)}
+											<button
+												onClick={() => {
+													setExchangeEpcDialogOpen(true)
+													setDefaultExchangeEpcFormValues({
+														mo_no: data?.mo_no,
+														color_sn: data?.color_sn,
+														factory_shoes_style: data?.factory_shoes_style,
+														size_numcode: size?.size_numcode,
+														scanned_size_qty: size?.count
+													})
+												}}>
+												<ArrowLeftRight className='stroke-active opacity-0 duration-100 group-hover/cell:opacity-100 group-has-[button[data-state=open]]/cell:opacity-100' />
+											</button>
+
 											{!shouldRecallNeeded && (
 												<DeleteSizePopover
 													data={{
