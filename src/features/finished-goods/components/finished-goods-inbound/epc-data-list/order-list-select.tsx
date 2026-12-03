@@ -1,26 +1,48 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
-import { usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
-import { useGetScanningInboundEpcQuery } from '@features/finished-goods/hooks/use-inbound-request'
 import { useDeepCompareEffect, usePrevious } from 'ahooks'
 import { Info, ListFilter, LoaderCircle, PackageArrowBendUpLeft, TriangleAlert } from 'lucide-react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import { FALLBACK_VALUE } from '@common/constants/constants'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectSeparator,
+	SelectTrigger,
+	SelectValue
+} from '@components/ui/select'
+import { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'
+import { usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
+import { useGetScanningInboundEpcQuery } from '@features/finished-goods/hooks/use-inbound-request'
+
 const TOO_MANY_ORDER_TOAST = 'TOO_MANY_ORDERS'
 
 const OrderListSelect: React.FC = () => {
 	const { t } = useTranslation()
 	const { isLoading } = useGetScanningInboundEpcQuery()
-	const { selectedOrder, scannedOrders, scanningStatus, setCurrentPage, setSelectedOrder } = usePageContext(
+	const {
+		selectedOrder,
+		scannedOrders,
+		scanningStatus,
+		selectedOrderStatus,
+		setCurrentPage,
+		setSelectedOrder,
+		setSelectedOrderStatus
+	} = usePageContext(
 		'selectedOrder',
+		'selectedOrderStatus',
 		'scannedOrders',
 		'scanningStatus',
 		'setCurrentPage',
-		'setSelectedOrder'
+		'setSelectedOrder',
+		'setSelectedOrderStatus'
 	)
 	const previousSelectedOrder = usePrevious(selectedOrder)
 
@@ -46,14 +68,25 @@ const OrderListSelect: React.FC = () => {
 		else toast.dismiss(TOO_MANY_ORDER_TOAST)
 	}, [scannedOrders, isTooManyOrdersDimssiedRef, scanningStatus])
 
-	const handleChangeOrder = (value: string) => {
-		setSelectedOrder(value)
+	const handleChangeOrder = (value: `${string}/${FinishedGoodsEpcStatus | 'Unknown'}` | 'all') => {
+		if (value === 'all') {
+			setSelectedOrder('all')
+			setSelectedOrderStatus(null)
+			return
+		}
+		setSelectedOrderStatus(value.split('/')[1] as Nullish<FinishedGoodsEpcStatus>)
+		setSelectedOrder(value.split('/')[0])
 		setCurrentPage(null)
 	}
 
+	const eligibleStockInOrders = scannedOrders.filter((item) => item.previous_status !== 'instock')
+	const ineligibleStockInOrders = scannedOrders.filter((item) => item.previous_status === 'instock')
+
 	return (
 		<Div className='w-full sm:basis-full'>
-			<Select value={selectedOrder} onValueChange={handleChangeOrder}>
+			<Select
+				value={selectedOrder !== 'all' ? `${selectedOrder}/${selectedOrderStatus}` : 'all'}
+				onValueChange={handleChangeOrder}>
 				<HoverCard closeDelay={50} openDelay={50}>
 					<HoverCardTrigger asChild>
 						<SelectTrigger className='flex w-full justify-start gap-x-2 border-0 bg-inherit shadow-none'>
@@ -76,28 +109,60 @@ const OrderListSelect: React.FC = () => {
 						</Typography>
 					</HoverCardContent>
 				</HoverCard>
-				<SelectContent>
-					<SelectGroup>
-						<SelectItem value='all'>All</SelectItem>
-						{scannedOrders.map((item) => {
-							const cmdQuantity = item.sizes.reduce((acc, curr) => {
-								return acc + curr.count
-							}, 0)
-							const shouldRecall = item.previous_status === 'instock'
+				<SelectContent align='center' className='w-[calc(var(--radix-select-trigger-width)-0.5rem)]'>
+					<SelectItem value='all'>{t('ns_common:others.all')}</SelectItem>
+					{scannedOrders.length > 0 && <SelectSeparator />}
+					{eligibleStockInOrders.length > 0 && (
+						<SelectGroup>
+							<SelectLabel> {t('ns_inoutbound:action_types.stock_in')}</SelectLabel>
+							{eligibleStockInOrders.map((item) => {
+								const cmdQuantity = item.sizes.reduce((acc, curr) => {
+									return acc + curr.count
+								}, 0)
 
-							return (
-								<SelectItem
-									aria-invalid={shouldRecall}
-									className='aria-invalid:text-destructive aria-invalid:hover:bg-destructive/10 dark:aria-invalid:hover:bg-destructive/20'
-									key={item.mo_no}
-									value={item.mo_no}>
-									<span className='flex items-center gap-x-2 '>
-										{item.mo_no} {`(${cmdQuantity} pairs)`} {shouldRecall && <PackageArrowBendUpLeft />}
-									</span>
-								</SelectItem>
-							)
-						})}
-					</SelectGroup>
+								const manufacturingOrder = item.mo_no
+								const previousStatus = item.previous_status ?? FALLBACK_VALUE
+
+								return (
+									<SelectItem
+										className='aria-invalid:text-destructive aria-invalid:hover:bg-destructive/10 dark:aria-invalid:hover:bg-destructive/20'
+										key={item.mo_no}
+										value={`${manufacturingOrder}/${previousStatus}`}
+										onClick={() => setSelectedOrderStatus(item.previous_status)}>
+										<span className='flex items-center gap-x-2 '>
+											{item.mo_no} {`(${cmdQuantity} pairs)`}
+										</span>
+									</SelectItem>
+								)
+							})}
+						</SelectGroup>
+					)}
+					{ineligibleStockInOrders.length > 0 && (
+						<SelectGroup>
+							<SelectLabel>
+								{t('ns_inoutbound:inoutbound_actions.restock')}/{t('ns_inoutbound:inoutbound_actions.recall')}
+							</SelectLabel>
+							{scannedOrders
+								.filter((item) => item.previous_status === FinishedGoodsEpcStatus.IN_STOCK)
+								.map((item) => {
+									const cmdQuantity = item.sizes.reduce((acc, curr) => {
+										return acc + curr.count
+									}, 0)
+
+									return (
+										<SelectItem
+											aria-invalid
+											className='aria-invalid:text-destructive aria-invalid:hover:bg-destructive/10 dark:aria-invalid:hover:bg-destructive/20'
+											key={item.mo_no}
+											value={item.mo_no + '/' + item.previous_status}>
+											<span className='flex items-center gap-x-2 '>
+												{item.mo_no} {`(${cmdQuantity} pairs)`} <PackageArrowBendUpLeft />
+											</span>
+										</SelectItem>
+									)
+								})}
+						</SelectGroup>
+					)}
 				</SelectContent>
 			</Select>
 		</Div>
