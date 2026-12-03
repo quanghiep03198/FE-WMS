@@ -15,10 +15,15 @@ export default {
 	plugins: [
 		'prettier-plugin-tailwindcss',
 		'prettier-plugin-tailwindcss-canonical-classes',
-		'@ianvs/prettier-plugin-sort-imports',
-		'prettier-plugin-organize-imports'
+		'@ianvs/prettier-plugin-sort-imports'
 	],
-	importOrder: ['<THIRD_PARTY_MODULES>', '', '<BUILTIN_MODULES>', '', '^[.]'],
+	importOrder: [
+		'<THIRD_PARTY_MODULES>',
+		'<BUILTIN_MODULES>',
+		'',
+		'^(@assets|@configs|@common|@components|@contexts|@features|@hooks|@i18n|@integrations|@providers|@routes|@stores|@styles)/',
+		'^[.]'
+	],
 	tailwindStylesheet: './src/styles/index.css',
 	tailwindcssCanonicalStylesheet: './src/styles/index.css'
 } satisfies Config
