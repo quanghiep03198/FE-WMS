@@ -36,8 +36,6 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { DEFAULT_PROPS, usePageContext } from '../../-contexts/page-context'
 import { useGetOutboundEpcQuery } from '../../-hooks/use-rfid-outbound-asm'
-import DataRestorationSheet from '../../../-components/shared'
-import { RFIDDataType } from '../../../-constants'
 import OrderDetailTableDialog from '../manufacture-order-detail/order-detail-dialog'
 import ConnectionInsight from './connection-insight'
 
@@ -235,19 +233,6 @@ const ScannedEpcList: React.FC = () => {
 						{t('ns_common:actions.reload')}
 					</Typography>
 				</Button>
-				<Label
-					role='button'
-					className={buttonVariants({
-						variant: 'ghost',
-						className: 'flex h-full w-full flex-col py-1 font-normal @xl/toolbar:flex-row'
-					})}
-					htmlFor='data-restoration-sheet-trigger'>
-					<Icon name='Archive' size={18} />
-					<Typography variant='small' className='text-xs text-muted-foreground @xl/toolbar:text-sm'>
-						{t('ns_common:actions.archived')}
-					</Typography>
-				</Label>
-				<DataRestorationSheet dataType={RFIDDataType.OUTBOUND} />
 				<Label
 					role='button'
 					className={buttonVariants({
