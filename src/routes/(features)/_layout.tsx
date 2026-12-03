@@ -64,7 +64,8 @@ const LayoutWrapper: React.FC<React.ComponentProps<'div'>> = tw.div`
 	[--scrollbar-thickness:10px] 
 	[--outlet-padding:12px] 
 	[--header-height:56px] 
-	[--outlet-wrapper-height:calc(var(--screen-height,100dvh)*1px-var(--header-height)-2*var(--outlet-padding))]
+	[--outlet-wrapper-height:calc(var(--screen-height,100dvh)*1px-var(--header-height)-var(--outlet-padding))]
+	xl:max-xxl:[--outlet-wrapper-height:calc(var(--screen-height,100dvh)*1px-var(--header-height)-2*var(--outlet-padding))]
 	xxl:[--header-height:80px]
 `
 
