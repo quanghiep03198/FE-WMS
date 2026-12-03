@@ -1,3 +1,10 @@
+import type { CellContext } from '@tanstack/react-table'
+import type { AxiosResponse } from 'axios'
+import { pick } from 'lodash-es'
+import { Ellipsis } from 'lucide-react'
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { CommonActions, RecordStatus, UserRole } from '@common/constants/enums'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import {
@@ -8,13 +15,6 @@ import {
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
 import type { IRFIDReaderDevice } from '@features/rfid-device/types'
-import type { CellContext } from '@tanstack/react-table'
-import type { AxiosResponse } from 'axios'
-import { pick } from 'lodash-es'
-import { Ellipsis } from 'lucide-react'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { usePageContext } from '../contexts/page-context'
 
 type UpdateStatusHandler = (payload: {

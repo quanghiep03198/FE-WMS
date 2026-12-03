@@ -1,8 +1,8 @@
+import { FileCog } from 'lucide-react'
+
 import { Kbd, KbdKey } from '@components/customs/kbd'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
-import { FileCog } from 'lucide-react'
-
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import SectionHeading from './section-heading'
 import { Section } from './styled'

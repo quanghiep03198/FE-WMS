@@ -1,3 +1,12 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { PopoverClose } from '@radix-ui/react-popover'
+import { useQueryClient } from '@tanstack/react-query'
+import { Trash2 } from 'lucide-react'
+import React, { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { MultiSelectFieldControl } from '@components/forms/multi-select'
@@ -8,15 +17,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import { useGetScanningEpcs } from '@features/finished-goods/hooks/use-finished-goods-epc-request'
 import { deleteScannedEpcsSchema } from '@features/finished-goods/schemas/delete-epc.schema'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { PopoverClose } from '@radix-ui/react-popover'
-import { useQueryClient } from '@tanstack/react-query'
-import { Trash2 } from 'lucide-react'
-import React, { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
-
 import { useDeleteEpcMutation } from '../../../hooks/use-outbound-request'
 
 type DeleteSizePopoverProps = {

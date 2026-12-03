@@ -1,3 +1,9 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { useSize } from 'ahooks'
+import { Fragment, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+
 import { UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
@@ -12,12 +18,6 @@ import { useInoutboundMethod } from '@features/defective-goods/hooks/use-select-
 import RfidReaderPlayground from '@features/rfid-agent/components/playground/playground'
 import { ReaderPlaygroundProvider } from '@features/rfid-agent/contexts/rfid-reader-playground-context'
 import useMediaQuery from '@hooks/use-media-query'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { useSize } from 'ahooks'
-import { Fragment, useEffect, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
-
 import { useBreadcrumbContext } from '../../../../contexts/breadcrumb-context'
 
 export const Route = createLazyFileRoute('/(features)/_layout/(defective-goods)/defective-goods-inoutbound')({

@@ -1,7 +1,7 @@
-import type { VirtualizerOptions } from '@tanstack/react-virtual'
 import { elementScroll } from '@tanstack/react-virtual'
-import type { RefObject } from 'react'
+import type { VirtualizerOptions } from '@tanstack/react-virtual'
 import { useCallback, useRef } from 'react'
+import type { RefObject } from 'react'
 
 type ScrollToFnArgs = Parameters<VirtualizerOptions<any, any>['scrollToFn']>
 

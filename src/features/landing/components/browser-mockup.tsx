@@ -1,7 +1,8 @@
-import { Div } from '@components/customs/div'
-import { Skeleton } from '@components/ui/skeleton'
 import { Boxes, ChartNoAxesCombined, ChartPie, ScanBarcode } from 'lucide-react'
 import tw from 'tailwind-styled-components'
+
+import { Div } from '@components/customs/div'
+import { Skeleton } from '@components/ui/skeleton'
 
 const BrowserMockup: React.FC = () => {
 	return (

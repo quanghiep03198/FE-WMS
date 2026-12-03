@@ -1,9 +1,10 @@
-import { Theme } from '@common/constants/enums'
-import { cn } from '@common/utils/cn'
-import useTheme from '@hooks/use-theme'
 import { useKeyPress } from 'ahooks'
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { useRef } from 'react'
+
+import { Theme } from '@common/constants/enums'
+import { cn } from '@common/utils/cn'
+import useTheme from '@hooks/use-theme'
 
 const themes = [
 	{

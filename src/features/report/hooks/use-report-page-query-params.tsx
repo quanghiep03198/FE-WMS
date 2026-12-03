@@ -1,5 +1,6 @@
-import useQueryParams from '@hooks/use-query-params'
 import { format } from 'date-fns'
+
+import useQueryParams from '@hooks/use-query-params'
 
 export type PageQueryParams = {
 	'date:eq': string

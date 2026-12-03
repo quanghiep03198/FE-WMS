@@ -1,7 +1,8 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
 
 const NoExchangeOrder: React.FC = () => {
 	const { t } = useTranslation()

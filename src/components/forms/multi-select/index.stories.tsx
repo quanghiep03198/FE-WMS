@@ -1,11 +1,12 @@
-import { Button } from '@components/ui/button'
-import { Form } from '@components/ui/form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { Meta, StoryFn, StoryObj } from '@storybook/react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { array, object, string, type infer as Infer } from 'zod'
+import { array, object, string } from 'zod'
+import type { infer as Infer } from 'zod'
 
+import { Button } from '@components/ui/button'
+import { Form } from '@components/ui/form'
 import type { MultipleSelectFieldControlProps } from '.'
 import { MultiSelectFieldControl } from '.'
 

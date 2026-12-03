@@ -1,10 +1,11 @@
+import type { ColumnDef } from '@tanstack/react-table'
+import React from 'react'
+
 import { PresetBreakPoints } from '@common/constants/enums'
 import Skeleton from '@components/customs/skeleton'
 import { TableBody, TableCell, TableRow } from '@components/ui/table'
 import type { IDefectiveGoods } from '@features/defective-goods/types'
 import useMediaQuery from '@hooks/use-media-query'
-import type { ColumnDef } from '@tanstack/react-table'
-import React from 'react'
 
 const DataTableLoading: React.FC<{ columns: ColumnDef<IDefectiveGoods>[] }> = ({ columns }) => {
 	const isLargeScreen = useMediaQuery(PresetBreakPoints.EXTRA_LARGE)

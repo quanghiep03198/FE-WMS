@@ -1,9 +1,10 @@
-import { AuthService } from '@features/auth/services/auth.service'
-import { useAuthStore } from '@stores/auth.store'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { isNil } from 'lodash-es'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
+import { AuthService } from '@features/auth/services/auth.service'
+import { useAuthStore } from '@stores/auth.store'
 
 /**
  * @summary Custom hook that provides authentication-related functionality.

@@ -1,7 +1,8 @@
-import { DepartmentService } from '@features/department/services/department.service'
-import { useQuery, type UseQueryOptions } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
+import type { UseQueryOptions } from '@tanstack/react-query'
 import type { AxiosError } from 'axios'
 
+import { DepartmentService } from '@features/department/services/department.service'
 import type { IDepartment } from '../types'
 
 export enum DepartmentQueryKeys {

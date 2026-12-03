@@ -1,7 +1,7 @@
-import type { SelectFieldControlProps } from '@components/forms/select'
-import { SelectFieldControl } from '@components/forms/select'
 import { useTranslation } from 'react-i18next'
 
+import { SelectFieldControl } from '@components/forms/select'
+import type { SelectFieldControlProps } from '@components/forms/select'
 import { DefectiveGoodsSource } from '../../../constants/enums'
 import type { DefectiveGoodsCombinationFormValues } from '../../../schemas/defective-goods.schema'
 

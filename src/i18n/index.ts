@@ -1,8 +1,8 @@
-import { Languages } from '@common/constants/enums'
 import i18next from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
 
+import { Languages } from '@common/constants/enums'
 import { AppConfigs } from '@configs/app.config'
 import { resources } from './i18n-resources'
 

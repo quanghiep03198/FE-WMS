@@ -1,5 +1,6 @@
 import { type Level as HeadingLevel } from '@tiptap/extension-heading'
-import { Heading1, Heading2, Heading3, Type, type LucideIcon } from 'lucide-react'
+import { Heading1, Heading2, Heading3, Type } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 

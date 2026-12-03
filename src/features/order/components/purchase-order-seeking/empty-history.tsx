@@ -1,11 +1,11 @@
-import { Button } from '@components/ui/button'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@components/ui/empty'
-import useQueryParams from '@hooks/use-query-params'
 import { Undo2 } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-import PlaceHolderItems from '../../../../components/shared/placeholder-items'
+import PlaceHolderItems from '@components/shared/placeholder-items'
+import { Button } from '@components/ui/button'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@components/ui/empty'
+import useQueryParams from '@hooks/use-query-params'
 
 const EmptySearchResult: React.FC = () => {
 	const { t } = useTranslation()

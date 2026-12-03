@@ -1,7 +1,14 @@
-import type { DivProps } from '@components/customs/div'
+import { zodResolver } from '@hookform/resolvers/zod'
+import type { CheckedState } from '@radix-ui/react-checkbox'
+import { usePrevious } from 'ahooks'
+import { debounce, uniqBy } from 'lodash-es'
+import { LoaderCircle } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+
 import { Div } from '@components/customs/div'
-import type { TypographyProps } from '@components/customs/typography'
-import { Typography } from '@components/customs/typography'
 import { ComboboxFieldControl } from '@components/forms/combobox'
 import { InputFieldControl } from '@components/forms/input'
 import { Button } from '@components/ui/button'
@@ -17,21 +24,12 @@ import {
 } from '@components/ui/dialog'
 import { FormDescription, FormLabel, Form as FormProvider } from '@components/ui/form'
 import { useUpsertEpcsMatchMutation } from '@features/finished-goods/hooks/use-finished-goods-mo-request'
-import { exchangeEpcSchema, type ExchangeEpcFormValue } from '@features/finished-goods/schemas/exchange-epc.schema'
+import { exchangeEpcSchema } from '@features/finished-goods/schemas/exchange-epc.schema'
+import type { ExchangeEpcFormValue } from '@features/finished-goods/schemas/exchange-epc.schema'
 import {
 	useGetRawManufacturingOrderQuery,
 	useSearchManufacturingOrderQuery
 } from '@features/order/hooks/use-order-request'
-import { zodResolver } from '@hookform/resolvers/zod'
-import type { CheckedState } from '@radix-ui/react-checkbox'
-import { usePrevious } from 'ahooks'
-import { debounce, uniqBy } from 'lodash-es'
-import { LoaderCircle } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
-
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 
@@ -88,6 +86,7 @@ const ExchangeEpcFormDialog: React.FC = () => {
 		if (timeoutRef.current) clearTimeout(timeoutRef.current)
 		timeoutRef.current = setTimeout(() => fetchExchangableOrder(), 200)
 		return () => {
+			if (!timeoutRef.current) return
 			clearTimeout(timeoutRef.current)
 		}
 	}, [searchTerm])
@@ -142,8 +141,8 @@ const ExchangeEpcFormDialog: React.FC = () => {
 				<FormProvider {...form}>
 					<Form onSubmit={form.handleSubmit(handleExchangeEpc)}>
 						<Div className='scroll-fade-y xxl:max-h-[90vh] grid max-h-[70vh] scrollbar-none! grid-cols-6 gap-x-2 gap-y-10 overflow-y-auto py-4'>
-							<Fieldset as='fieldset'>
-								<Legend as='legend'>{t('ns_common:titles.original_data')}</Legend>
+							<Fieldset>
+								<Legend>{t('ns_common:titles.original_data')}</Legend>
 								<InputFieldControl label={t('ns_erp:fields.mo_no')} name='mo_no' readOnly={true} />
 								<InputFieldControl label={t('ns_erp:fields.color_sn')} name='color_sn' readOnly={true} />
 								<InputFieldControl
@@ -153,7 +152,7 @@ const ExchangeEpcFormDialog: React.FC = () => {
 								/>
 								<InputFieldControl label='Size' name='size_numcode' readOnly={true} />
 							</Fieldset>
-							<Fieldset as='fieldset'>
+							<Fieldset>
 								<Legend className='inline-flex items-center gap-x-2'>
 									{t('ns_common:titles.target_data')}
 								</Legend>
@@ -236,11 +235,7 @@ const ExchangeEpcFormDialog: React.FC = () => {
 }
 
 const Form = tw.form`flex flex-col gap-y-6`
-const Fieldset = tw(
-	Div
-)<DivProps>`group relative col-span-full grid grid-cols-2 gap-x-2 gap-y-6 rounded-md border px-4 pb-4 pt-8 sm:grid-cols-1`
-const Legend = tw(
-	Typography
-)<TypographyProps>`z-10 text-sm text-muted-foreground absolute left-2 top-0 -translate-y-1/2 bg-popover px-2 font-medium`
+const Fieldset = tw.fieldset`group relative col-span-full grid grid-cols-2 gap-x-2 gap-y-6 rounded-md border px-4 pb-4 pt-8 sm:grid-cols-1`
+const Legend = tw.legend`z-10 text-sm text-muted-foreground absolute left-2 top-0 -translate-y-1/2 bg-popover px-2 font-medium`
 
 export default ExchangeEpcFormDialog

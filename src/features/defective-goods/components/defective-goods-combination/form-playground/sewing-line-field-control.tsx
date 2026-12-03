@@ -1,10 +1,11 @@
-import type { SelectFieldControlProps } from '@components/forms/select'
-import { SelectFieldControl } from '@components/forms/select'
-import type { DefectiveGoodsCombinationFormValues } from '@features/defective-goods/schemas/defective-goods.schema'
-import { useGetSewingProductLineQuery } from '@features/department/hooks/use-department-request'
 import { capitalize } from 'lodash-es'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { SelectFieldControl } from '@components/forms/select'
+import type { SelectFieldControlProps } from '@components/forms/select'
+import type { DefectiveGoodsCombinationFormValues } from '@features/defective-goods/schemas/defective-goods.schema'
+import { useGetSewingProductLineQuery } from '@features/department/hooks/use-department-request'
 
 const SewingLineFieldControl: React.FC<
 	Partial<SelectFieldControlProps<DefectiveGoodsCombinationFormValues, Record<'label' | 'value', string>>>

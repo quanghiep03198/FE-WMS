@@ -1,13 +1,13 @@
 'use no memo'
 
-import { Div } from '@components/customs/div'
-import { Button } from '@components/ui/button'
-import { Input } from '@components/ui/input'
-import { Separator } from '@components/ui/separator'
 import { useDebounce } from 'ahooks'
 import { Minus, Plus } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 
+import { Div } from '@components/customs/div'
+import { Button } from '@components/ui/button'
+import { Input } from '@components/ui/input'
+import { Separator } from '@components/ui/separator'
 import { useEditorContext } from '../../context/editor-context'
 
 const FONT_SIZE_MIN = 14

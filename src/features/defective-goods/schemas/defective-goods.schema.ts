@@ -1,11 +1,13 @@
+import { isEmpty, isNil } from 'lodash-es'
+import { array, enum as enumeric, number, object, string } from 'zod'
+import type { Infer } from 'zod'
+
 import {
 	CombinationStrategy,
 	DefectiveCategory,
 	DefectiveGoodsSource,
 	DefectiveLocation
 } from '@features/defective-goods/constants/enums'
-import { isEmpty, isNil } from 'lodash-es'
-import { array, enum as enumeric, number, object, string, type Infer } from 'zod'
 
 export const baseDefectiveGoodsSchema = object({
 	epc: array(string({ message: 'ns_validation:required' }).trim().nonempty({ message: 'ns_validation:required' }))

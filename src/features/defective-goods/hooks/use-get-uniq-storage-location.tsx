@@ -1,5 +1,6 @@
-import type { IDefectiveGoods } from '@features/defective-goods/types'
 import { useMemo } from 'react'
+
+import type { IDefectiveGoods } from '@features/defective-goods/types'
 
 export const useGetUniqStorageLocation = <T extends Partial<IDefectiveGoods>>(data: T[]) => {
 	return useMemo(() => {

@@ -1,10 +1,11 @@
+import React from 'react'
+
 import type { Theme } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Label } from '@components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import useTheme from '@hooks/use-theme'
-import React from 'react'
 
 const ThemeRadioGroup: React.FC = () => {
 	const { theme, setTheme } = useTheme()

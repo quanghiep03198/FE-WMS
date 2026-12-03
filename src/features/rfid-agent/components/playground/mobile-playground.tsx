@@ -1,9 +1,9 @@
+import { PanelBottomOpen } from 'lucide-react'
+
 import { buttonVariants } from '@components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@components/ui/sheet'
 import { useSwitchCombinationStrategy } from '@features/defective-goods/hooks/use-switch-combination-strategy'
 import useMediaQuery from '@hooks/use-media-query'
-import { PanelBottomOpen } from 'lucide-react'
-
 import { ReaderPlaygroundProvider } from '../../contexts/rfid-reader-playground-context'
 import RFIDReaderPlayground from './playground'
 

@@ -1,14 +1,14 @@
 'use no memo'
 
-import type { BaseFieldControl } from '@common/types/hook-form'
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@components/ui/form'
 import { useUpdateEffect } from 'ahooks'
 import { isEmpty } from 'lodash-es'
 import { lazy, Suspense, useLayoutEffect, useState } from 'react'
-import type { FieldValues, Path, PathValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
+import type { FieldValues, Path, PathValue } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import type { BaseFieldControl } from '@common/types/hook-form'
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@components/ui/form'
 import type { EditorProps } from '../../addons/tiptap'
 
 const Editor = lazy(() => import('../../addons/tiptap'))

@@ -1,11 +1,13 @@
-import { AutoCompleteFieldControl, type AutoCompleteFieldControlProps } from '@components/forms/auto-complete'
-import { useSearchManufacturingOrderQuery } from '@features/order/hooks/use-order-request'
 import { useDebounce } from 'ahooks'
 import { capitalize } from 'lodash-es'
 import React from 'react'
-import type { FieldValues } from 'react-hook-form'
 import { useFormContext, useWatch } from 'react-hook-form'
+import type { FieldValues } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
+import { AutoCompleteFieldControl } from '@components/forms/auto-complete'
+import type { AutoCompleteFieldControlProps } from '@components/forms/auto-complete'
+import { useSearchManufacturingOrderQuery } from '@features/order/hooks/use-order-request'
 
 type ManufacturingOrderFieldControlProps = Partial<AutoCompleteFieldControlProps<FieldValues, Record<'mo_no', string>>>
 

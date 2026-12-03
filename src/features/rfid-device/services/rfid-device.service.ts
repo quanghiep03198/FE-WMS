@@ -1,6 +1,6 @@
-import axiosInstance from '@configs/axios.config'
 import { omit } from 'lodash-es'
 
+import axiosInstance from '@configs/axios.config'
 import type { CreateRFIDReaderFormValues, UpdateRFIDReaderFormValues } from '../schemas/rfid-device.schema'
 import type { IRFIDReaderDevice } from '../types'
 

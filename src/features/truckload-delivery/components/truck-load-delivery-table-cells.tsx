@@ -1,11 +1,3 @@
-import { UserRole } from '@common/constants/enums'
-import { cn } from '@common/utils/cn'
-import { Div } from '@components/customs/div'
-import type { TypographyProps } from '@components/customs/typography'
-import { Typography } from '@components/customs/typography'
-import RoleBaseAccessControl from '@components/guards/role-base-access-control'
-import { Badge } from '@components/ui/badge'
-import { Checkbox } from '@components/ui/checkbox'
 import type { CellContext, ColumnDefBase } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import {
@@ -17,12 +9,20 @@ import {
 	Loader,
 	LogOut,
 	Truck,
-	Undo2,
-	type LucideIcon
+	Undo2
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { UserRole } from '@common/constants/enums'
+import { cn } from '@common/utils/cn'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import type { TypographyProps } from '@components/customs/typography'
+import RoleBaseAccessControl from '@components/guards/role-base-access-control'
+import { Badge } from '@components/ui/badge'
+import { Checkbox } from '@components/ui/checkbox'
 import { TruckloadDeliveryStatus } from '../constants'
 import { useUpdateContainerConditionMutation } from '../hooks/use-truckload-delivery-request'
 import type { ITruckloadDelivery } from '../types'

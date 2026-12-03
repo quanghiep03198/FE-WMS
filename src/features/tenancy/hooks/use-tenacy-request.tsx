@@ -1,6 +1,6 @@
-import env from '@common/utils/env'
 import { useQuery } from '@tanstack/react-query'
 
+import env from '@common/utils/env'
 import { TenancyService } from '../services/tenancy.service'
 
 export enum TenancyQueryKeys {

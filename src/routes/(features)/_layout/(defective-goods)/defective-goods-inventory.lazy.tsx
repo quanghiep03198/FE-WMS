@@ -1,12 +1,12 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { RoleGuard } from '@components/guards/role-guard'
 import { PageAction, PageDescription, PageHeader, PageSeparator, PageTitle, PageWrapper } from '@components/shared/page'
 import DownloadExcelButton from '@features/defective-goods/components/defective-goods-inventory/download-excel-button'
 import DefectiveGoodsInventoryTable from '@features/defective-goods/components/defective-goods-inventory/report-table'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useBreadcrumbContext } from '../../../../contexts/breadcrumb-context'
 
 export const Route = createLazyFileRoute('/(features)/_layout/(defective-goods)/defective-goods-inventory')({

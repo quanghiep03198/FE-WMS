@@ -1,19 +1,12 @@
+import { format } from 'date-fns'
+import { Blocks, ChartColumn, Check, Files, ScanBarcode, Warehouse, Workflow } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, MouseEvent as ReactMouseEvent, ReactNode, PointerEvent as ReactPointerEvent } from 'react'
+
 import { cn } from '@common/utils/cn'
 import RealtimeCursors from '@components/motions/realtime-cursor'
 import useTheme from '@hooks/use-theme'
-import { format } from 'date-fns'
-import { Blocks, ChartColumn, Check, Files, ScanBarcode, Warehouse, Workflow, type LucideIcon } from 'lucide-react'
-import {
-	useEffect,
-	useLayoutEffect,
-	useMemo,
-	useRef,
-	useState,
-	type CSSProperties,
-	type MouseEvent as ReactMouseEvent,
-	type ReactNode,
-	type PointerEvent as ReactPointerEvent
-} from 'react'
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 

@@ -1,10 +1,12 @@
+import { Copy, CopyCheck, Terminal as TerminalIcon } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { cn } from '@common/utils/cn'
 import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
-import { Copy, CopyCheck, Terminal as TerminalIcon, type LucideIcon } from 'lucide-react'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
 
 type TerminalProps = {
 	command: string

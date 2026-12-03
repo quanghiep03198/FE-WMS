@@ -1,13 +1,14 @@
-import { cn } from '@common/utils/cn'
-import { Json } from '@common/utils/json'
-import { Label } from '@components/ui/label'
 import { Slot } from '@radix-ui/react-slot'
 import { type ResourceKey } from 'i18next'
 import { TriangleAlert } from 'lucide-react'
 import * as React from 'react'
-import type { ControllerProps, FieldPath, FieldValues } from 'react-hook-form'
 import { Controller, FormProvider, useFormContext } from 'react-hook-form'
+import type { ControllerProps, FieldPath, FieldValues } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+
+import { cn } from '@common/utils/cn'
+import { Json } from '@common/utils/json'
+import { Label } from '@components/ui/label'
 
 const Form = FormProvider
 

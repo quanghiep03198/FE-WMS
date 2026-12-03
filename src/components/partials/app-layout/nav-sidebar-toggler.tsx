@@ -1,9 +1,10 @@
-import { Tooltip } from '@components/customs/tooltip'
-import { Button } from '@components/ui/button'
-import { useSidebar } from '@components/ui/sidebar'
 import { Menu } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Tooltip } from '@components/customs/tooltip'
+import { Button } from '@components/ui/button'
+import { useSidebar } from '@components/ui/sidebar'
 
 const NavSidebarToggler: React.FC = () => {
 	const { t } = useTranslation()

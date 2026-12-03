@@ -1,11 +1,12 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Button } from '@components/ui/button'
-import { Separator } from '@components/ui/separator'
 import { useRouter } from '@tanstack/react-router'
 import { HttpStatusCode } from 'axios'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { Button } from '@components/ui/button'
+import { Separator } from '@components/ui/separator'
 
 export default function NotFoundPage() {
 	const { t } = useTranslation()

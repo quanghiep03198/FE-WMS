@@ -1,6 +1,6 @@
 import { cn } from '@common/utils/cn'
-import type { TypographyProps } from '@components/customs/typography'
 import { Typography } from '@components/customs/typography'
+import type { TypographyProps } from '@components/customs/typography'
 import { Separator } from '@components/ui/separator'
 
 type PageTitleProps = React.PropsWithChildren &

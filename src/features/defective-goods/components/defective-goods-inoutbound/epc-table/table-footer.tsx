@@ -1,5 +1,10 @@
 'use no memo'
 
+import { omit } from 'lodash-es'
+import { FunnelX, LoaderCircle, RefreshCcw } from 'lucide-react'
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
@@ -7,11 +12,6 @@ import { Button } from '@components/ui/button'
 import { Separator } from '@components/ui/separator'
 import { useGetCanInoutboundEpcQuery } from '@features/defective-goods/hooks/use-defective-goods-request'
 import { useFilterQuery } from '@features/defective-goods/hooks/use-filter-query'
-import { omit } from 'lodash-es'
-import { FunnelX, LoaderCircle, RefreshCcw } from 'lucide-react'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-
 import InoutboundStrategySelect from '../inoutbound-controller/inoutbound-strategy-select'
 
 type TableFooterProps = {

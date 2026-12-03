@@ -1,13 +1,13 @@
-import { cn } from '@common/utils/cn'
-import { Div } from '@components/customs/div'
-import { Collapsible, CollapsibleContent } from '@components/ui/collapsible'
-import { TableCell, TableRow } from '@components/ui/table'
-import type { Row } from '@tanstack/react-table'
 import { flexRender } from '@tanstack/react-table'
+import type { Row } from '@tanstack/react-table'
 import { Fragment, memo } from 'react'
 
+import { cn } from '@common/utils/cn'
+import { Div } from '@components/customs/div'
+import SizeTable from '@components/shared/size-table'
+import { Collapsible, CollapsibleContent } from '@components/ui/collapsible'
+import { TableCell, TableRow } from '@components/ui/table'
 import type { TableRowData } from '.'
-import SizeTable from '../../../../../components/shared/size-table'
 import { getCanSticky } from '../../../utils/get-can-sticky'
 
 type DataTableRowProps = {

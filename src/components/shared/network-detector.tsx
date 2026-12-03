@@ -1,9 +1,10 @@
-import { AppConfigs } from '@configs/app.config'
 import { useInterval } from 'ahooks'
 import axios, { AxiosError } from 'axios'
 import { Wifi, WifiOff } from 'lucide-react'
 import { useRef } from 'react'
 import { toast } from 'sonner'
+
+import { AppConfigs } from '@configs/app.config'
 
 /**
  * @event

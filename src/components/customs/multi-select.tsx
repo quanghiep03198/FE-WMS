@@ -1,3 +1,11 @@
+import { CaretSortIcon, Cross2Icon, CrossCircledIcon } from '@radix-ui/react-icons'
+import { useVirtualizer } from '@tanstack/react-virtual'
+import { useClickAway, useDeepCompareEffect } from 'ahooks'
+import { CommandLoading } from 'cmdk'
+import { CheckIcon, LoaderCircle, XCircle } from 'lucide-react'
+import React, { Fragment, useCallback, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
@@ -17,13 +25,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
 import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
-import { CaretSortIcon, Cross2Icon, CrossCircledIcon } from '@radix-ui/react-icons'
-import { useVirtualizer } from '@tanstack/react-virtual'
-import { useClickAway, useDeepCompareEffect } from 'ahooks'
-import { CommandLoading } from 'cmdk'
-import { CheckIcon, LoaderCircle, XCircle } from 'lucide-react'
-import React, { Fragment, useCallback, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 
 type SelectItem = { disabled?: boolean; [key: string]: any }
 

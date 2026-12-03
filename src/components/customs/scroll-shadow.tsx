@@ -1,8 +1,9 @@
-import { cn } from '@common/utils/cn'
-import { useLayoutEffectOnce } from '@hooks/use-effect-once'
 import { useRafState, useScroll } from 'ahooks'
 import { debounce } from 'lodash-es'
 import React, { useCallback, useMemo, useRef } from 'react'
+
+import { cn } from '@common/utils/cn'
+import { useLayoutEffectOnce } from '@hooks/use-effect-once'
 
 export interface ScrollShadowProps extends React.PropsWithChildren, React.ComponentProps<'div'> {
 	orientation?: 'vertical' | 'horizontal'

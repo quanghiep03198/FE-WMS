@@ -1,7 +1,7 @@
-import env from '@common/utils/env'
 import { createLazyFileRoute } from '@tanstack/react-router'
 import { Fragment } from 'react'
 
+import env from '@common/utils/env'
 import PageComposition from '../../features/landing/components/page-composition'
 import { PageProvider } from '../../features/landing/contexts/page-context'
 

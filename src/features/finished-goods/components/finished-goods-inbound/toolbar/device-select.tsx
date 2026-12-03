@@ -1,12 +1,12 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
-import { useGetRFIDDeviceQuery } from '@features/rfid-device/hooks/use-rfid-device-request'
 import { useQueryClient } from '@tanstack/react-query'
 import { Router, SmartphoneNfc } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
+import { useGetRFIDDeviceQuery } from '@features/rfid-device/hooks/use-rfid-device-request'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 import { FinishedGoodsInboundQueryKeys } from '../../../hooks/use-inbound-request'
 

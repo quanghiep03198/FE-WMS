@@ -1,3 +1,7 @@
+import { Link, useLocation } from '@tanstack/react-router'
+import { ArrowUpRight, Radio } from 'lucide-react'
+import { useState } from 'react'
+
 import { cn } from '@common/utils/cn'
 import {
 	Sidebar,
@@ -12,10 +16,6 @@ import {
 	useSidebar
 } from '@components/ui/sidebar'
 import useMediaQuery from '@hooks/use-media-query'
-import { Link, useLocation } from '@tanstack/react-router'
-import { ArrowUpRight, Radio } from 'lucide-react'
-import { useState } from 'react'
-
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import { usePageContext } from '../../contexts/rfid-agent-docs'
 import { useGetLatestRelease } from '../../hooks/use-get-latest-release'

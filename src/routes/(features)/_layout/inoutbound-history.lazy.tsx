@@ -1,3 +1,7 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { RoleGuard } from '@components/guards/role-guard'
@@ -6,10 +10,6 @@ import DataSection from '@features/report/components/inoutbound-history/data-sec
 import PageHeader from '@features/report/components/inoutbound-history/header'
 import SearchForm from '@features/report/components/inoutbound-history/search-form'
 import useQueryParams from '@hooks/use-query-params'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useBreadcrumbContext } from '../../../contexts/breadcrumb-context'
 
 export const Route = createLazyFileRoute('/(features)/_layout/inoutbound-history')({

@@ -6,7 +6,6 @@ import type {
 	UpdateDispatchOrderFormValues,
 	UpsertPurchaseOrdersFormValues
 } from '@features/truckload-delivery/schemas'
-
 import type { ITruckloadDelivery, ITruckloadDeliveryPacking, TruckloadDeliveryDispatchOrder } from '../types'
 
 export class TruckloadDeliveryService {

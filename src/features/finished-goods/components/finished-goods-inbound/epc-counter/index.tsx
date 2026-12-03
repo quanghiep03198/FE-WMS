@@ -1,13 +1,13 @@
-import formatIntlNumber from '@common/utils/format-intl-number'
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Badge } from '@components/ui/badge'
-import { Skeleton } from '@components/ui/skeleton'
 import { Separator } from '@radix-ui/react-context-menu'
 import { useInterval, useResetState, useUnmount } from 'ahooks'
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import formatIntlNumber from '@common/utils/format-intl-number'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { Badge } from '@components/ui/badge'
+import { Skeleton } from '@components/ui/skeleton'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 
 const INTERVAL_TIME = 5 as const

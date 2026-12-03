@@ -1,8 +1,8 @@
+import { RouterProvider as BrowserRouterProvider, createRouter } from '@tanstack/react-router'
+
 import NotFoundPage from '@components/errors/not-found'
 import useAuth from '@hooks/use-auth'
 import { queryClient } from '@integrations/tanstack-query'
-import { RouterProvider as BrowserRouterProvider, createRouter } from '@tanstack/react-router'
-
 import { routeTree } from '../route-tree.gen'
 
 const RELOAD_STORAGE_KEY = 'chunk-reload-retry'

@@ -1,5 +1,13 @@
 'use no memo'
 
+import { useDebounceFn } from 'ahooks'
+import Color from 'color'
+import type { ColorLike } from 'color'
+import { Eraser, Palette, Pipette } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { Activity, useCallback, useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { Theme } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import {
@@ -17,13 +25,6 @@ import { Button } from '@components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
 import useTheme from '@hooks/use-theme'
-import { useDebounceFn } from 'ahooks'
-import type { ColorLike } from 'color'
-import Color from 'color'
-import { Eraser, Palette, Pipette, type LucideIcon } from 'lucide-react'
-import { Activity, useCallback, useEffect, useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { PresetColors } from '../../constants'
 import { useEditorContext } from '../../context/editor-context'
 

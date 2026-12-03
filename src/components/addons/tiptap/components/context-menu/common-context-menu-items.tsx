@@ -1,7 +1,8 @@
-import { ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from '@components/ui/context-menu'
 import type { Editor } from '@tiptap/react'
 import { ClipboardPaste, ClipboardX, Copy, Scissors } from 'lucide-react'
 import { Fragment, useEffect, useState } from 'react'
+
+import { ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from '@components/ui/context-menu'
 
 const getCopiedData = async () => {
 	try {

@@ -1,17 +1,17 @@
 'use no memo'
 
-import { cn } from '@common/utils/cn'
-import { Div } from '@components/customs/div'
-import { InputFieldControl } from '@components/forms/input'
-import { SelectFieldControl } from '@components/forms/select'
 import { defaultAnimateLayoutChanges, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { GripVertical, X } from 'lucide-react'
 import { use } from 'react'
-import type { UseFieldArrayRemove } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
+import type { UseFieldArrayRemove } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { cn } from '@common/utils/cn'
+import { Div } from '@components/customs/div'
+import { InputFieldControl } from '@components/forms/input'
+import { SelectFieldControl } from '@components/forms/select'
 import { DecentralizedPoFormContext } from '../../../contexts/finished-goods-outbound/separated-form-context'
 
 const DroppableFieldItem: React.FC<{

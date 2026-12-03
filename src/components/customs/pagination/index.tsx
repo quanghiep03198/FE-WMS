@@ -1,11 +1,11 @@
-import { cn } from '@common/utils/cn'
-import { Button } from '@components/ui/button'
-import type { LucideProps } from 'lucide-react'
 import { ChevronLeft, ChevronRight, EllipsisIcon } from 'lucide-react'
+import type { LucideProps } from 'lucide-react'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
+import { cn } from '@common/utils/cn'
+import { Button } from '@components/ui/button'
 import { Div } from '../div'
 
 type PaginationProps = Omit<Pagination<unknown>, 'data'> & {

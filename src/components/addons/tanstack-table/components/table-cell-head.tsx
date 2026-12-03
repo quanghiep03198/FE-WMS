@@ -1,12 +1,12 @@
-import { cn } from '@common/utils/cn'
 import { ArrowDownIcon, ArrowUpIcon, EyeClosedIcon, WidthIcon } from '@radix-ui/react-icons'
-import type { Header } from '@tanstack/react-table'
 import { flexRender } from '@tanstack/react-table'
+import type { Header } from '@tanstack/react-table'
 import { useUpdate } from 'ahooks'
 import { pick } from 'lodash-es'
 import { ArrowDown, ArrowUp, ArrowUpDown, Pin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { cn } from '@common/utils/cn'
 import { Typography } from '../../../customs/typography'
 import {
 	ContextMenu,

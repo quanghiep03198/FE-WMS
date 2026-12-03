@@ -1,12 +1,12 @@
-import { Div } from '@components/customs/div'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
-import { CombinationStrategy } from '@features/defective-goods/constants/enums'
-import { useFilterQuery } from '@features/defective-goods/hooks/use-filter-query'
 import { capitalize } from 'lodash-es'
 import { Keyboard, Router } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Div } from '@components/customs/div'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
+import { CombinationStrategy } from '@features/defective-goods/constants/enums'
+import { useFilterQuery } from '@features/defective-goods/hooks/use-filter-query'
 import { useInoutboundMethod } from '../../../hooks/use-select-inoutbound-method'
 
 const InoutboundStrategySelect: React.FC = () => {

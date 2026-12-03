@@ -1,5 +1,5 @@
-import type { UseNavigateResult } from '@tanstack/react-router'
 import { useNavigate, useSearch } from '@tanstack/react-router'
+import type { UseNavigateResult } from '@tanstack/react-router'
 import { useCallback, useLayoutEffect, useRef } from 'react'
 
 type NavigateFnOptions = Parameter<UseNavigateResult<string>>

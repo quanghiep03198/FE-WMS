@@ -1,8 +1,9 @@
+import { BadgeCheck } from 'lucide-react'
+
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar'
 import useAuth from '@hooks/use-auth'
-import { BadgeCheck } from 'lucide-react'
 
 const ProfileWallpaper: React.FC = () => {
 	const { user } = useAuth()

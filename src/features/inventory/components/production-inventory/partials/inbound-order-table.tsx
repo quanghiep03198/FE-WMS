@@ -1,3 +1,10 @@
+import { createColumnHelper } from '@tanstack/react-table'
+import type { ColumnDef, Row } from '@tanstack/react-table'
+import { format } from 'date-fns'
+import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
+import React, { memo, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { ROW_EXPANSION_COLUMN_ID } from '@components/addons/tanstack-table/constants'
 import { fuzzyFilter } from '@components/addons/tanstack-table/utils/fuzzy-filter.util'
@@ -6,13 +13,6 @@ import { Tooltip } from '@components/customs/tooltip'
 import { TableCell, TableFooter, TableRow } from '@components/ui/table'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import type { IInboundInventory } from '@features/inventory/types'
-import type { ColumnDef, Row } from '@tanstack/react-table'
-import { createColumnHelper } from '@tanstack/react-table'
-import { format } from 'date-fns'
-import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
-import React, { memo, useMemo } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import DataTable from '../data-table'
 
 type InboundOrderTableProps = {

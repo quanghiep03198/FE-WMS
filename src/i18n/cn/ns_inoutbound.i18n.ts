@@ -59,7 +59,7 @@ export default {
 		rollback_stock_transaction: '回滚此交易后, 库存数量将恢复到之前的状态. 您确定要继续吗？',
 
 		seal_number_field: '集装箱封条编号.',
-		select_order: '选择生产订单以查看已扫描的EPC数据并进行入库或出库操作.',
+		select_order: '选择生产订单以查看已扫描的EPC数据并进行入库或召回操作.',
 		size_qty_caption: '按尺码统计的总产品数量',
 		transferred_order: '要交换的实际订单代码',
 		truckload_delivery: '管理从工厂出货的集装箱装载信息.',

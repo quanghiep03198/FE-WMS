@@ -1,5 +1,4 @@
 import type { Languages } from '@common/constants/enums'
-
 import type { IBaseEntity } from '../../../common/types/entities'
 
 export interface IDepartment extends IBaseEntity, Pick<ICompany, 'company_code'> {

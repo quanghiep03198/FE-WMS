@@ -1,7 +1,10 @@
+import { Languages } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+
 import { LOCALES } from '@common/constants/constants'
 import { Tooltip } from '@components/customs/tooltip'
-import type { ButtonProps } from '@components/ui/button'
 import { Button } from '@components/ui/button'
+import type { ButtonProps } from '@components/ui/button'
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -12,8 +15,6 @@ import {
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
-import { Languages } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
 
 export const LanguageSelect: React.FC = () => {
 	const { i18n } = useTranslation()

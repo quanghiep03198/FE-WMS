@@ -1,11 +1,11 @@
-import { Tooltip } from '@components/customs/tooltip'
-import type { ButtonProps } from '@components/ui/button'
-import { Button } from '@components/ui/button'
-import useMediaQuery from '@hooks/use-media-query'
 import { RefreshCcw } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Tooltip } from '@components/customs/tooltip'
+import { Button } from '@components/ui/button'
+import type { ButtonProps } from '@components/ui/button'
+import useMediaQuery from '@hooks/use-media-query'
 import { useGetUsersQuery } from '../hooks/use-user-request'
 
 const UserTableRefreshButton: React.FC<ButtonProps> = (props) => {

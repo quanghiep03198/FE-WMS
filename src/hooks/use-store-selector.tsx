@@ -1,7 +1,7 @@
 import { pick } from 'lodash-es'
 import { use } from 'react'
-import type { StoreApi } from 'zustand'
 import { useStore } from 'zustand'
+import type { StoreApi } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 
 /**

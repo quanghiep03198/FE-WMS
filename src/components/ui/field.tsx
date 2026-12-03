@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
-import { cva, type VariantProps } from 'class-variance-authority'
+import { cva } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
 import { useMemo } from 'react'
 
+import { cn } from '@common/utils/cn'
 import { Label } from './label'
 import { Separator } from './separator'
 

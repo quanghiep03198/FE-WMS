@@ -1,15 +1,15 @@
+import { captureException } from '@sentry/react'
+import type { FallbackRender } from '@sentry/react'
+import { HttpStatusCode } from 'axios'
+import React, { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import FeedbackFormTrigger from '@components/shared/feedback-form-trigger'
 import { Button } from '@components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@components/ui/dialog'
 import { Separator } from '@components/ui/separator'
-import type { FallbackRender } from '@sentry/react'
-import { captureException } from '@sentry/react'
-import { HttpStatusCode } from 'axios'
-import React, { useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import InternalServerError from './internal-server-error'
 
 interface ErrorBoundaryFallbackProps extends Partial<Parameter<FallbackRender>> {

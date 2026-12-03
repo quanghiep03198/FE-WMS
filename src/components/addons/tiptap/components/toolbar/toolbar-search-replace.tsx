@@ -1,3 +1,7 @@
+import { ArrowLeftIcon, ArrowRightIcon, Repeat, Search, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
@@ -7,10 +11,6 @@ import { Input } from '@components/ui/input'
 import { Label } from '@components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
-import { ArrowLeftIcon, ArrowRightIcon, Repeat, Search, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useEditorContext } from '../../context/editor-context'
 
 export function SearchAndReplaceToolbar() {

@@ -1,9 +1,9 @@
+import React from 'react'
+
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { MicrosoftIcon } from '@components/icons/microsoft-icon'
 import { Kbd, KbdGroup } from '@components/ui/kbd'
-import React from 'react'
-
 import { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import { DownloadButton } from './download-button'
 import SectionHeading from './section-heading'

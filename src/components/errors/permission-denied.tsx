@@ -1,9 +1,10 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Separator } from '@components/ui/separator'
 import { HttpStatusCode } from 'axios'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { Separator } from '@components/ui/separator'
 
 const PermissionDenied: React.FC = () => {
 	const { t } = useTranslation()

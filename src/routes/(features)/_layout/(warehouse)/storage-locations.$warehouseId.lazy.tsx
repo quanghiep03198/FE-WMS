@@ -1,4 +1,8 @@
 // #region Modules
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { RoleGuard } from '@components/guards/role-guard'
 import { PageSeparator, PageWrapper } from '@components/shared/page'
@@ -9,9 +13,6 @@ import StorageList from '@features/warehouse/components/storage-location/storage
 import UpdateLocationFormDialog from '@features/warehouse/components/storage-location/update-location-form-dialog'
 import { StorageLocationPageProvider } from '@features/warehouse/contexts/storage-location-page-context'
 import { useGetOneWarehouseQuery } from '@features/warehouse/hooks/use-warehouse-request'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
 
 // #endregion
 

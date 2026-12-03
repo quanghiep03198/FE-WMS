@@ -1,11 +1,5 @@
-import {
-	mergeAttributes,
-	Node,
-	NodeViewWrapper,
-	ReactNodeViewRenderer,
-	type CommandProps,
-	type NodeViewProps
-} from '@tiptap/react'
+import { mergeAttributes, Node, NodeViewWrapper, ReactNodeViewRenderer } from '@tiptap/react'
+import type { CommandProps, NodeViewProps } from '@tiptap/react'
 import { LoaderCircle } from 'lucide-react'
 import { useState } from 'react'
 

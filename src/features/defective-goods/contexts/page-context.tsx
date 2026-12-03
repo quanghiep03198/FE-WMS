@@ -1,8 +1,8 @@
-import type { CommonActions } from '@common/constants/enums'
 import { useEventEmitter } from 'ahooks'
 import type { EventEmitter } from 'ahooks/lib/useEventEmitter'
 import { createContext, use } from 'react'
 
+import type { CommonActions } from '@common/constants/enums'
 import type { UpdateDefectiveGoodsFormValues } from '../schemas/defective-goods.schema'
 
 type EventPayload =

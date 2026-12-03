@@ -1,7 +1,8 @@
-import { UserService } from '@features/user/services/user.service'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+
+import { UserService } from '@features/user/services/user.service'
 
 export enum UserQueryKeys {
 	USERS = 'USERS'

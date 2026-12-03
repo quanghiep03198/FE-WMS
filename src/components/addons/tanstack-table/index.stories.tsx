@@ -1,8 +1,8 @@
 import { i18n } from '@/i18n'
 import { faker } from '@faker-js/faker'
 import type { Meta } from '@storybook/react'
-import type { AccessorKeyColumnDef } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
+import type { AccessorKeyColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { I18nextProvider } from 'react-i18next'
 

@@ -1,7 +1,8 @@
+import React from 'react'
+
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Separator } from '@components/ui/separator'
-import React from 'react'
 
 const AppLogo: React.FC = () => {
 	return (

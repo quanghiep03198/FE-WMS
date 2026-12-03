@@ -1,8 +1,9 @@
-import { UserService } from '@features/user/services/user.service'
-import useAuth from '@hooks/use-auth'
 import { queryOptions, useMutation, useQuery } from '@tanstack/react-query'
 import type { AxiosRequestConfig } from 'axios'
 import { useEffect, useMemo, useRef } from 'react'
+
+import { UserService } from '@features/user/services/user.service'
+import useAuth from '@hooks/use-auth'
 
 export enum AuthQueryKeys {
 	PROFILE = 'PROFILE'

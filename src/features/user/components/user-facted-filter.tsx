@@ -1,5 +1,12 @@
 'use no memo'
 
+import { CheckIcon } from '@radix-ui/react-icons'
+import { type Column } from '@tanstack/react-table'
+import { CirclePlus } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { Fragment } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Badge } from '@components/ui/badge'
@@ -16,11 +23,6 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
 import type { IUser } from '@features/auth/types'
-import { CheckIcon } from '@radix-ui/react-icons'
-import { type Column } from '@tanstack/react-table'
-import { CirclePlus, type LucideIcon } from 'lucide-react'
-import { Fragment } from 'react'
-import { useTranslation } from 'react-i18next'
 
 type UserPropertyValue = IUser[keyof IUser]
 

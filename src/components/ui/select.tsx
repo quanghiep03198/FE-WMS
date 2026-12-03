@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
 import { CaretSortIcon, CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@radix-ui/react-icons'
 import * as SelectPrimitive from '@radix-ui/react-select'
 import * as React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 const Select = SelectPrimitive.Root
 
@@ -83,7 +84,10 @@ const SelectContent: React.FC<React.ComponentProps<typeof SelectPrimitive.Conten
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
 const SelectLabel: React.FC<React.ComponentProps<typeof SelectPrimitive.Label>> = ({ className, ...props }) => (
-	<SelectPrimitive.Label className={cn('px-2 py-1.5 text-sm font-semibold', className)} {...props} />
+	<SelectPrimitive.Label
+		className={cn('px-2 py-1.5 text-xs font-semibold text-muted-foreground', className)}
+		{...props}
+	/>
 )
 SelectLabel.displayName = SelectPrimitive.Label.displayName
 

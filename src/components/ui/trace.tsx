@@ -1,6 +1,5 @@
-import * as React from 'react'
-
 import { ChevronRightIcon } from 'lucide-react'
+import * as React from 'react'
 
 import { cn } from '@common/utils/cn'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@components/ui/collapsible'

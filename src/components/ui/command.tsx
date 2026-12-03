@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
-import { cn } from '@common/utils/cn'
-import { Dialog, DialogContent } from '@components/ui/dialog'
 import { type DialogProps } from '@radix-ui/react-dialog'
 import { Command as CommandPrimitive } from 'cmdk'
 import { SearchIcon } from 'lucide-react'
 import * as React from 'react'
+
+import { cn } from '@common/utils/cn'
+import { Dialog, DialogContent } from '@components/ui/dialog'
 
 const Command: React.FC<React.ComponentProps<typeof CommandPrimitive>> = ({ className, ...props }) => (
 	<CommandPrimitive

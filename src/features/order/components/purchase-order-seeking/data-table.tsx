@@ -1,19 +1,14 @@
-import formatIntlNumber from '@common/utils/format-intl-number'
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
-import type { IPurchaseOrder } from '@features/order/types'
 import { sortBy } from 'lodash-es'
 import { LoaderCircle } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import {
-	NestedCell,
-	NestedCellHead,
-	NestedColumn,
-	NestedTable
-} from '../../../../components/shared/horizontal-nested-table'
+import formatIntlNumber from '@common/utils/format-intl-number'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { NestedCell, NestedCellHead, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
+import type { IPurchaseOrder } from '@features/order/types'
 import { useGetPurchaseOrderQuery } from '../../hooks/use-po-detail-request'
 import EmptySearchResult from './empty-history'
 

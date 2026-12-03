@@ -1,12 +1,5 @@
 'use no memo'
 
-import { cn } from '@common/utils/cn'
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { FormControl, FormField, FormItem } from '@components/ui/form'
-import { Input } from '@components/ui/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
-import { StockFlow } from '@features/finished-goods/constants/enums'
 import { CheckIcon } from '@radix-ui/react-icons'
 import { capitalize } from 'lodash-es'
 import { LoaderCircle, Search } from 'lucide-react'
@@ -15,6 +8,13 @@ import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
+import { cn } from '@common/utils/cn'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { FormControl, FormField, FormItem } from '@components/ui/form'
+import { Input } from '@components/ui/input'
+import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
+import { StockFlow } from '@features/finished-goods/constants/enums'
 import { useSearchManufacturingOrderQuery, useSearchPurchaseOrderQuery } from '../../../order/hooks/use-order-request'
 
 export function OrderSearchFieldControl() {

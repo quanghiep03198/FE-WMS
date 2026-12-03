@@ -17,7 +17,7 @@ export type OrderItem = {
 	color_sn: string
 	factory_shoes_style: string
 	factory_code_produce: string
-	previous_status: Nullish<'instock' | 'recalled' | 'shipped_out' | 'scanning'>
+	previous_status: Nullish<FinishedGoodsEpcStatus>
 	sizes: Array<{
 		size_numcode: string
 		count: number

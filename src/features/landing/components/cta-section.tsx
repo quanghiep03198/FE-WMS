@@ -1,3 +1,9 @@
+import { Link } from '@tanstack/react-router'
+import { useInViewport } from 'ahooks'
+import { ArrowRight, Check, Tags } from 'lucide-react'
+import { useRef } from 'react'
+import tw from 'tailwind-styled-components'
+
 import { PresetBreakPoints } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import env from '@common/utils/env'
@@ -6,12 +12,6 @@ import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import { Button, buttonVariants } from '@components/ui/button'
 import useMediaQuery from '@hooks/use-media-query'
-import { Link } from '@tanstack/react-router'
-import { useInViewport } from 'ahooks'
-import { ArrowRight, Check, Tags } from 'lucide-react'
-import { useRef } from 'react'
-import tw from 'tailwind-styled-components'
-
 import { usePageContext } from '../contexts/page-context'
 import AnimatedScreen from './animated-screen'
 

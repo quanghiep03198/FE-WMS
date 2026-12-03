@@ -1,13 +1,14 @@
-import generateAvatar from '@common/utils/generate-avatar'
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Avatar, AvatarImage } from '@components/ui/avatar'
-import { useDateLocale } from '@hooks/use-date-locale'
 import { format, formatRelative, isValid } from 'date-fns'
 import { FileCog } from 'lucide-react'
 import { Fragment } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import { useTranslation } from 'react-i18next'
+
+import generateAvatar from '@common/utils/generate-avatar'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { Avatar, AvatarImage } from '@components/ui/avatar'
+import { useDateLocale } from '@hooks/use-date-locale'
 
 type UserActivityInfoProps = Partial<{ createdBy: string; createdAt: Date | string; lastUpdatedAt: Date | string }>
 

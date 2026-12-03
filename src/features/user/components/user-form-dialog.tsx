@@ -1,3 +1,12 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { capitalize } from 'lodash-es'
+import { CircleFadingPlus, LoaderCircle } from 'lucide-react'
+import React, { useMemo, useRef, useState } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+import type z from 'zod'
+
 import { CommonActions, UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
@@ -14,15 +23,6 @@ import {
 	DialogTitle
 } from '@components/ui/dialog'
 import { Form as FormProvider } from '@components/ui/form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { capitalize } from 'lodash-es'
-import { CircleFadingPlus, LoaderCircle } from 'lucide-react'
-import React, { useMemo, useRef, useState } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
-import type z from 'zod'
-
 import { usePageContext } from '../contexts'
 import { useCreateUserMutation, useUpdateUserMutation } from '../hooks/use-user-request'
 import type { CreateUserFormValues, UpdateUserFormValues } from '../schemas/user.schema'

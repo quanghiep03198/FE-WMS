@@ -1,5 +1,3 @@
-import { UserRole } from '@common/constants/enums'
-import env from '@common/utils/env'
 import {
 	Blocks,
 	ChartNetwork,
@@ -12,10 +10,12 @@ import {
 	LayoutList,
 	Link,
 	Settings,
-	Users,
-	type LucideIcon
+	Users
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
+import { UserRole } from '@common/constants/enums'
+import env from '@common/utils/env'
 import type { FileRouteTypes } from '../route-tree.gen'
 
 export type NavigationConfig = {

@@ -1,11 +1,11 @@
-import { AutoCompleteFieldControl } from '@components/forms/auto-complete'
-import { DefectiveCategory } from '@features/defective-goods/constants/enums'
-import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import { uniqBy } from 'lodash-es'
 import React, { useMemo } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { AutoCompleteFieldControl } from '@components/forms/auto-complete'
+import { DefectiveCategory } from '@features/defective-goods/constants/enums'
+import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import type { DefAutoCompleteFieldControlProps } from './type'
 
 const ColorFieldControl: React.FC<DefAutoCompleteFieldControlProps> = ({ loading, readOnly, disabled, ...props }) => {

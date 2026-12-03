@@ -1,9 +1,9 @@
+import React, { useState } from 'react'
+
 import { CommonActions } from '@common/constants/enums'
 import { sanitizeDescription } from '@common/utils/sanitize-description'
 import { Div } from '@components/customs/div'
 import { Dialog, DialogContent } from '@components/ui/dialog'
-import React, { useState } from 'react'
-
 import { usePageContext } from '../../../contexts/page-context'
 
 const DetailDialog: React.FC = () => {

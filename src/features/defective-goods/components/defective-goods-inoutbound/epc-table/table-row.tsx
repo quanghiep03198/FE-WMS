@@ -1,9 +1,10 @@
-import { TableCell, TableRow } from '@components/ui/table'
-import type { IDefectiveGoods } from '@features/defective-goods/types'
-import type { Row } from '@tanstack/react-table'
 import { flexRender } from '@tanstack/react-table'
+import type { Row } from '@tanstack/react-table'
 import type { VirtualItem } from '@tanstack/react-virtual'
 import React, { memo } from 'react'
+
+import { TableCell, TableRow } from '@components/ui/table'
+import type { IDefectiveGoods } from '@features/defective-goods/types'
 
 export const DataTableRow: React.FC<{
 	row: Row<IDefectiveGoods>

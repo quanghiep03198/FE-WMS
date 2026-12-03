@@ -1,7 +1,10 @@
+import { useCallback, useRef } from 'react'
+import type { RefObject } from 'react'
+import SignaturePad from 'signature_pad'
+import type { Options, PointGroup } from 'signature_pad'
+
 import trimCanvas from '@common/libs/trim-canvas'
 import { useEffectOnce, useLayoutEffectOnce } from '@hooks/use-effect-once'
-import { useCallback, useRef, type RefObject } from 'react'
-import SignaturePad, { type Options, type PointGroup } from 'signature_pad'
 
 export type SignatureCanvasInstance = {
 	toDataURL: (options?: {

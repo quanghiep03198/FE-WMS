@@ -1,12 +1,12 @@
+import { useInViewport } from 'ahooks'
+import { Blocks, CloudCog, Rocket, Server } from 'lucide-react'
+import { useRef } from 'react'
+
 import { PresetBreakPoints } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import useMediaQuery from '@hooks/use-media-query'
-import { useInViewport } from 'ahooks'
-import { Blocks, CloudCog, Rocket, Server } from 'lucide-react'
-import { useRef } from 'react'
-
 import { usePageContext } from '../contexts/page-context'
 import AnimatedBorderCard from './animated-border-card'
 import DeploymentGlobe from './deployment-globe'

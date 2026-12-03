@@ -1,5 +1,6 @@
-import { cn } from '@common/utils/cn'
 import type { ClassNameValue } from 'tailwind-merge'
+
+import { cn } from '@common/utils/cn'
 
 const GridBackground: React.FC<{ className?: ClassNameValue }> = ({ className }) => {
 	return (

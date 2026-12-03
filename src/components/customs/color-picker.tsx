@@ -1,22 +1,14 @@
+import * as Slider from '@radix-ui/react-slider'
+import Color from 'color'
+import type { ColorLike } from 'color'
+import { PipetteIcon } from 'lucide-react'
+import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import type { ComponentProps, HTMLAttributes } from 'react'
+
 import { cn } from '@common/utils/cn'
 import { Button } from '@components/ui/button'
 import { Input } from '@components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
-import * as Slider from '@radix-ui/react-slider'
-import Color, { type ColorLike } from 'color'
-import { PipetteIcon } from 'lucide-react'
-import {
-	createContext,
-	memo,
-	useCallback,
-	useContext,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-	type ComponentProps,
-	type HTMLAttributes
-} from 'react'
 
 interface ColorPickerContextValue {
 	hue: number

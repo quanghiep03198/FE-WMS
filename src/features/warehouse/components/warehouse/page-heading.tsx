@@ -1,12 +1,12 @@
-import { CommonActions, UserRole } from '@common/constants/enums'
-import RoleBaseAccessControl, { ACTION_RESTRICTED_TOAST_ID } from '@components/guards/role-base-access-control'
-import { Button } from '@components/ui/button'
-import { useWarehousePageContext } from '@features/warehouse/contexts/warehouse-page-context'
 import { CirclePlus, Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
-import { PageAction, PageDescription, PageHeader, PageTitle } from '../../../../components/shared/page'
+import { CommonActions, UserRole } from '@common/constants/enums'
+import RoleBaseAccessControl, { ACTION_RESTRICTED_TOAST_ID } from '@components/guards/role-base-access-control'
+import { PageAction, PageDescription, PageHeader, PageTitle } from '@components/shared/page'
+import { Button } from '@components/ui/button'
+import { useWarehousePageContext } from '@features/warehouse/contexts/warehouse-page-context'
 
 const PageHeading: React.FC = () => {
 	const { t } = useTranslation()

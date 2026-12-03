@@ -1,8 +1,8 @@
-import { Div } from '@components/customs/div'
-import { Separator } from '@components/ui/separator'
 import type { Column } from '@tanstack/react-table'
 import { useState } from 'react'
 
+import { Div } from '@components/customs/div'
+import { Separator } from '@components/ui/separator'
 import { DebouncedInput } from '../../../customs/debounced-input'
 import { useTableContext } from '../context/table.context'
 

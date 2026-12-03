@@ -1,13 +1,13 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Badge } from '@components/ui/badge'
-import useScrollOnDrag from '@hooks/use-scroll-ondrag'
 import { ChevronLeft, ChevronRight, History, X } from 'lucide-react'
 import React, { useRef } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { GhostButton } from '../../../../components/shared/ghost-button'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { GhostButton } from '@components/shared/ghost-button'
+import { Badge } from '@components/ui/badge'
+import useScrollOnDrag from '@hooks/use-scroll-ondrag'
 import { useSearchPurchaseOrderHistory } from '../../hooks/use-search-po-history'
 
 const SearchHistory: React.FC = () => {

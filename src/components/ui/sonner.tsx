@@ -1,5 +1,6 @@
-import useTheme from '@hooks/use-theme'
 import { Toaster as Sonner } from 'sonner'
+
+import useTheme from '@hooks/use-theme'
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
 

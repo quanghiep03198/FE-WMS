@@ -1,6 +1,6 @@
-import { StatusIndicator } from '@components/customs/status-indicator'
 import { useTranslation } from 'react-i18next'
 
+import { StatusIndicator } from '@components/customs/status-indicator'
 import { useReaderPlaygroundStore } from '../../contexts/rfid-reader-playground-context'
 
 const PlaygroundStatusIndicator: React.FC = () => {

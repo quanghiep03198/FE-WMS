@@ -1,3 +1,9 @@
+import { useMemoizedFn, useResetState, useThrottleFn, useUpdateEffect } from 'ahooks'
+import { Inbox } from 'lucide-react'
+import { useMemo, useRef } from 'react'
+import isEqual from 'react-fast-compare'
+import { useTranslation } from 'react-i18next'
+
 import { FALLBACK_VALUE } from '@common/constants/constants'
 import { CommonActions } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
@@ -8,12 +14,6 @@ import { NestedCell, NestedColumn, NestedTable } from '@components/shared/horizo
 import { Separator } from '@components/ui/separator'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import axiosInstance from '@configs/axios.config'
-import { useMemoizedFn, useResetState, useThrottleFn, useUpdateEffect } from 'ahooks'
-import { Inbox } from 'lucide-react'
-import { useMemo, useRef } from 'react'
-import isEqual from 'react-fast-compare'
-import { useTranslation } from 'react-i18next'
-
 import { usePageContext } from '../../../contexts/page-context'
 
 type DetailTableItem = {

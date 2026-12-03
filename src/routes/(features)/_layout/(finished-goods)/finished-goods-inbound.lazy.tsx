@@ -1,3 +1,7 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { RoleGuard } from '@components/guards/role-guard'
 import { useBreadcrumbContext } from '@contexts/breadcrumb-context'
@@ -11,9 +15,6 @@ import SideToolbar from '@features/finished-goods/components/finished-goods-inbo
 import Toolbar from '@features/finished-goods/components/finished-goods-inbound/toolbar'
 import { PageProvider } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
 import { SocketProvider } from '@stores/socket.store'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
 
 export const Route = createLazyFileRoute('/(features)/_layout/(finished-goods)/finished-goods-inbound')({
 	component: Page

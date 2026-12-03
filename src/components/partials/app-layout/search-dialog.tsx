@@ -1,3 +1,11 @@
+import { Link } from '@tanstack/react-router'
+import { useKeyPress, useResetState } from 'ahooks'
+import { debounce } from 'lodash-es'
+import { Search } from 'lucide-react'
+import React, { Fragment, useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
+
 import { PresetBreakPoints } from '@common/constants/enums'
 import { Kbd, KbdKey } from '@components/customs/kbd'
 import { Tooltip } from '@components/customs/tooltip'
@@ -16,14 +24,6 @@ import {
 } from '@components/ui/command'
 import { navigationConfig } from '@configs/navigation.config'
 import useMediaQuery from '@hooks/use-media-query'
-import { Link } from '@tanstack/react-router'
-import { useKeyPress, useResetState } from 'ahooks'
-import { debounce } from 'lodash-es'
-import { Search } from 'lucide-react'
-import React, { Fragment, useEffect } from 'react'
-import { createPortal } from 'react-dom'
-import { useTranslation } from 'react-i18next'
-
 import type { FileRouteTypes } from '../../../route-tree.gen'
 
 const SearchDialog: React.FC = () => {

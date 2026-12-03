@@ -1,3 +1,7 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { RoleGuard } from '@components/guards/role-guard'
@@ -6,9 +10,6 @@ import { PageAction, PageDescription, PageHeader, PageSeparator, PageTitle, Page
 import { useBreadcrumbContext } from '@contexts/breadcrumb-context'
 import DownloadExcelButton from '@features/defective-goods/components/outbound-report/download-excel-button'
 import InboundReportMasterTable from '@features/defective-goods/components/outbound-report/report-master-table'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
 
 export const Route = createLazyFileRoute('/(features)/_layout/(defective-goods)/defective-goods-outbound-report')({
 	component: Page

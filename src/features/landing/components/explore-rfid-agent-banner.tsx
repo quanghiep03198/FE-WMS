@@ -1,8 +1,8 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
 import { useGetLatestRelease } from '../../rfid-agent/hooks/use-get-latest-release'
 
 export function ExploreRfidAgentBanner() {

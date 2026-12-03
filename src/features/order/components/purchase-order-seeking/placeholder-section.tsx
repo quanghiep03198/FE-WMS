@@ -1,10 +1,11 @@
-import { Div } from '@components/customs/div'
-import { Typewriter } from '@components/customs/type-writter'
-import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@components/ui/card'
 import { BotMessageSquare, ReceiptText, SearchCheck, Ship } from 'lucide-react'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
+import { Div } from '@components/customs/div'
+import { Typewriter } from '@components/customs/type-writter'
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@components/ui/card'
 
 const PlaceholderSection: React.FC = () => {
 	const { t } = useTranslation()

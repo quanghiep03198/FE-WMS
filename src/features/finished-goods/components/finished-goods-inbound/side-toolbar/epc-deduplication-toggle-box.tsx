@@ -1,3 +1,10 @@
+import { EventStreamContentType, fetchEventSource } from '@microsoft/fetch-event-source'
+import type { EventSourceMessage } from '@microsoft/fetch-event-source'
+import { useAsyncEffect, useDebounce, useLocalStorageState, useUnmount } from 'ahooks'
+import { HttpStatusCode } from 'axios'
+import { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { RequestHeaders, RequestMethod } from '@common/constants/enums'
 import { FatalError, RetriableError } from '@common/errors'
 import env from '@common/utils/env'
@@ -10,11 +17,6 @@ import { AppConfigs } from '@configs/app.config'
 import axiosInstance from '@configs/axios.config'
 import { AuthService } from '@features/auth/services/auth.service'
 import useAuth from '@hooks/use-auth'
-import { EventStreamContentType, fetchEventSource, type EventSourceMessage } from '@microsoft/fetch-event-source'
-import { useAsyncEffect, useDebounce, useLocalStorageState, useUnmount } from 'ahooks'
-import { HttpStatusCode } from 'axios'
-import { useRef } from 'react'
-import { useTranslation } from 'react-i18next'
 
 const EpcDeduplicationToggleBox: React.FC = () => {
 	const { t } = useTranslation()

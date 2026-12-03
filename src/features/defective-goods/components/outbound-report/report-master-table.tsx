@@ -1,3 +1,10 @@
+import { createColumnHelper } from '@tanstack/react-table'
+import type { Table, Table as TTable } from '@tanstack/react-table'
+import { lowerCase } from 'lodash-es'
+import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-react'
+import { Fragment, useEffect, useMemo, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { default as DataTable } from '@components/addons/tanstack-table'
 import TableCellText from '@components/addons/tanstack-table/components/table-cell-text'
@@ -17,13 +24,6 @@ import { useDefectiveCategoryList } from '@features/defective-goods/hooks/use-de
 import { useGetDefectiveGoodsOutboundReportQuery } from '@features/defective-goods/hooks/use-defective-goods-request'
 import { useGetCategoriesQty } from '@features/defective-goods/hooks/use-get-category-qty'
 import useMediaQuery from '@hooks/use-media-query'
-import type { Table, Table as TTable } from '@tanstack/react-table'
-import { createColumnHelper } from '@tanstack/react-table'
-import { lowerCase } from 'lodash-es'
-import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-react'
-import { Fragment, useEffect, useMemo, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import type { IDefectiveGoodsOutboundReport } from '../../types'
 import DownloadExcelButton from './download-excel-button'
 

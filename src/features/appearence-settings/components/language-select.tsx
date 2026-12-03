@@ -1,7 +1,8 @@
+import { useTranslation } from 'react-i18next'
+
 import { Div } from '@components/customs/div'
 import { LanguageSelect } from '@components/shared/language-selector'
 import { Label } from '@components/ui/label'
-import { useTranslation } from 'react-i18next'
 
 const LanguageDropdownSelect: React.FC = () => {
 	const { t } = useTranslation()

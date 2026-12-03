@@ -1,5 +1,6 @@
-import { cn } from '@common/utils/cn'
 import * as CollapsiblePrimitive from '@radix-ui/react-collapsible'
+
+import { cn } from '@common/utils/cn'
 
 const Collapsible = CollapsiblePrimitive.Root
 

@@ -1,7 +1,6 @@
 import { RequestHeaders } from '@common/constants/enums'
 import axiosInstance from '@configs/axios.config'
 import type { IPackingReport } from '@features/packing-manifest/types'
-
 import type { IInboundReport, IOutboundReport } from '../types'
 
 export class ReportService {

@@ -1,3 +1,7 @@
+import type { CheckedState } from '@radix-ui/react-checkbox'
+import React, { useCallback, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
@@ -6,10 +10,6 @@ import { Typography } from '@components/customs/typography'
 import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { Checkbox } from '@components/ui/checkbox'
 import type { IDefectiveGoods } from '@features/defective-goods/types'
-import type { CheckedState } from '@radix-ui/react-checkbox'
-import React, { useCallback, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useListPanelContext } from '../../../contexts/list-panel-context'
 
 type ItemSelectionCheckboxProps = React.ComponentProps<typeof Checkbox> &

@@ -1,5 +1,6 @@
-import type { OrderItem } from '@features/finished-goods/types'
 import { createContext } from 'react'
+
+import type { OrderItem } from '@features/finished-goods/types'
 
 export const DecentralizedPoFormContext = createContext<Pick<OrderItem, 'sizes'>>(null)
 

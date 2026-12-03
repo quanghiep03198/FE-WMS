@@ -1,4 +1,5 @@
-import { array, number, object, string, type Infer } from 'zod'
+import { array, number, object, string } from 'zod'
+import type { Infer } from 'zod'
 
 export const standardOutboundValidator = object({
 	po: string({ message: 'ns_validation:required' })

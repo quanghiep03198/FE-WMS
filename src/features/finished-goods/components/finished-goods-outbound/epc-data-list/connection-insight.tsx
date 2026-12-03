@@ -1,6 +1,6 @@
-import { StatusIndicator } from '@components/customs/status-indicator'
 import { useTranslation } from 'react-i18next'
 
+import { StatusIndicator } from '@components/customs/status-indicator'
 import { usePageContext } from '../../../contexts/finished-goods-outbound/page-context'
 
 const ConnectionInsight: React.FC = () => {

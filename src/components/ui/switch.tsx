@@ -1,6 +1,7 @@
-import { cn } from '@common/utils/cn'
 import * as SwitchPrimitives from '@radix-ui/react-switch'
 import * as React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 const Switch: React.FC<React.ComponentProps<typeof SwitchPrimitives.Root>> = ({ className, ...props }) => (
 	<SwitchPrimitives.Root

@@ -1,10 +1,10 @@
-import { VirtualPlaceholderRow } from '@components/addons/tanstack-table/components/table-row'
-import { TableBody } from '@components/ui/table'
-import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
 import type { Row } from '@tanstack/react-table'
 import type { Virtualizer } from '@tanstack/react-virtual'
 import { Fragment, memo } from 'react'
 
+import { VirtualPlaceholderRow } from '@components/addons/tanstack-table/components/table-row'
+import { TableBody } from '@components/ui/table'
+import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
 import type { TableRowData } from '.'
 import DataTableEmptyState from './data-table-empty-state'
 import { DataTableRow, MemoizedDataTableRow } from './data-table-row'

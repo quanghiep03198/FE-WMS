@@ -1,11 +1,11 @@
-import { cn } from '@common/utils/cn'
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { buttonVariants } from '@components/ui/button'
 import { Link } from '@tanstack/react-router'
 import { ArrowDown } from 'lucide-react'
 import tw from 'tailwind-styled-components'
 
+import { cn } from '@common/utils/cn'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { buttonVariants } from '@components/ui/button'
 import { useGetLatestRelease } from '../../hooks/use-get-latest-release'
 
 const GridDotBackground: React.FC = () => {

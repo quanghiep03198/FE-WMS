@@ -1,3 +1,10 @@
+import type { CheckedState } from '@radix-ui/react-checkbox'
+import { useResetState } from 'ahooks'
+import { ArrowLeftRight, ArrowUpRight, Inbox, Info } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { FALLBACK_VALUE } from '@common/constants/constants'
 import { cn } from '@common/utils/cn'
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
@@ -17,12 +24,6 @@ import { Input } from '@components/ui/input'
 import { Separator } from '@components/ui/separator'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { type OrderItem } from '@features/finished-goods/types'
-import type { CheckedState } from '@radix-ui/react-checkbox'
-import { useResetState } from 'ahooks'
-import { ArrowLeftRight, ArrowUpRight, Inbox, Info } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 import { useGetScanningInboundMoQuery } from '../../../hooks/use-inbound-request'
@@ -45,7 +46,7 @@ const OrderDetailTable: React.FC = () => {
 	)
 
 	const [columnFilters, setColumnFilters, resetColumnFilters] = useResetState<
-		Omit<OrderItem, 'sizes' | 'factory_code_produce'>
+		Pick<OrderItem, 'mo_no' | 'color_sn' | 'factory_shoes_style'>
 	>({
 		mo_no: '',
 		color_sn: '',
@@ -60,7 +61,7 @@ const OrderDetailTable: React.FC = () => {
 	}, [scanningStatus])
 
 	useEffect(() => {
-		setScannedOrders(retrievedOrderDetail)
+		setScannedOrders(retrievedOrderDetail ?? [])
 	}, [retrievedOrderDetail])
 
 	useEffect(() => {
@@ -303,7 +304,12 @@ const OrderDetailTable: React.FC = () => {
 							{Array.isArray(filteredScannedOrders) && filteredScannedOrders.length > 0 && (
 								<TableBody>
 									{filteredScannedOrders.map((order) => {
-										return <TableDataRow data={order} key={order.mo_no} />
+										return (
+											<TableDataRow
+												data={order}
+												key={`${order.mo_no}/${order.previous_status ?? FALLBACK_VALUE}`}
+											/>
+										)
 									})}
 								</TableBody>
 							)}

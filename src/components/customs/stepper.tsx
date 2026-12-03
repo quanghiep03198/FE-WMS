@@ -1,10 +1,11 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
 import type { TFunction } from 'i18next'
 import { Check } from 'lucide-react'
 import React, { createContext, use, useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
+
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
 
 // #region Step types
 export type TStep = {

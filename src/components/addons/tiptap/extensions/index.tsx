@@ -1,4 +1,3 @@
-import { i18n } from '@i18n/index'
 import { type Extension } from '@tiptap/core'
 import { Color } from '@tiptap/extension-color'
 import Gapcursor from '@tiptap/extension-gapcursor'
@@ -10,6 +9,7 @@ import TextAlign from '@tiptap/extension-text-align'
 import { TextStyle } from '@tiptap/extension-text-style'
 import StarterKit from '@tiptap/starter-kit'
 
+import { i18n } from '@i18n/index'
 import { FontSize } from './font-size.extension'
 import { ImagePlaceholder } from './image-placeholder.extension'
 import { ImageExtension } from './image.extension'

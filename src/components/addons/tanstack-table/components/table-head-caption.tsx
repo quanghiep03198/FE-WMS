@@ -1,6 +1,7 @@
-import type { DivProps } from '@components/customs/div'
-import { Div } from '@components/customs/div'
 import React, { memo } from 'react'
+
+import { Div } from '@components/customs/div'
+import type { DivProps } from '@components/customs/div'
 
 export const TableHeadCaption: React.FC<DivProps & React.PropsWithChildren> = memo(
 	({ children, ...props }) => {

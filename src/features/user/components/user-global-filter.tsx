@@ -1,11 +1,12 @@
-import { DebouncedInput } from '@components/customs/debounced-input'
-import { buttonVariants } from '@components/ui/button'
-import { ButtonGroup } from '@components/ui/button-group'
-import type { IUser } from '@features/auth/types'
 import type { Table } from '@tanstack/react-table'
 import { Search } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { DebouncedInput } from '@components/customs/debounced-input'
+import { buttonVariants } from '@components/ui/button'
+import { ButtonGroup } from '@components/ui/button-group'
+import type { IUser } from '@features/auth/types'
 
 const UserGlobalFilter: React.FC<{ table: Table<IUser> }> = ({ table }) => {
 	const { t } = useTranslation()

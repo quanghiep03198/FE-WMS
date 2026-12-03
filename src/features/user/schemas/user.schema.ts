@@ -1,6 +1,7 @@
-import { UserRole } from '@common/constants/enums'
-import type { Infer } from 'zod'
 import { array, boolean, email, enum as enums, object, string } from 'zod'
+import type { Infer } from 'zod'
+
+import { UserRole } from '@common/constants/enums'
 
 export const createUserSchema = object({
 	username: string({ error: 'ns_validation:required' })

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
@@ -5,8 +7,6 @@ import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { buttonVariants } from '@components/ui/button'
 import { Label } from '@components/ui/label'
 import { StockFlow } from '@features/finished-goods/constants/enums'
-import { useTranslation } from 'react-i18next'
-
 import StockTransactionHistorySheet from '../../stock-transaction-history'
 
 const StockTransactionHistory: React.FC = () => {

@@ -22,3 +22,10 @@ export enum StockTransactionPurpose {
 	STOCK_IN = 'A',
 	RECALL = 'C'
 }
+
+export enum FinishedGoodsEpcStatus {
+	SCANNING = 'scanning',
+	IN_STOCK = 'instock',
+	SHIPPED = 'shipped',
+	RECALLED = 'recalled'
+}

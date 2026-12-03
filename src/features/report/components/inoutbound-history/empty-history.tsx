@@ -1,12 +1,12 @@
-import { Button } from '@components/ui/button'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@components/ui/empty'
-import type { StockFlow } from '@features/finished-goods/constants/enums'
-import useQueryParams from '@hooks/use-query-params'
 import { Undo2 } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-import PlaceHolderItems from '../../../../components/shared/placeholder-items'
+import PlaceHolderItems from '@components/shared/placeholder-items'
+import { Button } from '@components/ui/button'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '@components/ui/empty'
+import type { StockFlow } from '@features/finished-goods/constants/enums'
+import useQueryParams from '@hooks/use-query-params'
 
 const EmptyHistory: React.FC = () => {
 	const { t } = useTranslation()

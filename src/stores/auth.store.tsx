@@ -1,7 +1,8 @@
-import type { IUser } from '@features/auth/types'
 import { shared } from 'use-broadcast-ts'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+
+import type { IUser } from '@features/auth/types'
 
 export interface IAuthState {
 	user: Partial<IUser> | null

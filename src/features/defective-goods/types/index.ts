@@ -1,6 +1,5 @@
 import type { IBaseEntity } from '@common/types/entities'
 import type { IDepartment } from '@features/department/types'
-
 import type {
 	CombinationStrategy,
 	DefectiveCategory,

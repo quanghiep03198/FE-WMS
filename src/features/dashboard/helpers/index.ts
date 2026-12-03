@@ -1,7 +1,9 @@
-import formatIntlNumber from '@common/utils/format-intl-number'
 import type { ResourceKeys } from 'i18next'
 import { isNil } from 'lodash-es'
-import { TrendingDown, TrendingUp, type LucideIcon } from 'lucide-react'
+import { TrendingDown, TrendingUp } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+
+import formatIntlNumber from '@common/utils/format-intl-number'
 
 /**
  * Gets detailed change description with quantity for i18n

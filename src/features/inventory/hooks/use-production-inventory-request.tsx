@@ -1,7 +1,8 @@
-import { InventoryService } from '@features/inventory/services/inventory.service'
-import useQueryParams from '@hooks/use-query-params'
 import { useQuery } from '@tanstack/react-query'
 import { isEmpty } from 'lodash-es'
+
+import { InventoryService } from '@features/inventory/services/inventory.service'
+import useQueryParams from '@hooks/use-query-params'
 
 export enum ProductionInventoryQueryKeys {
 	PRODUCTION_INVENTORY = 'PRODUCTION_INVENTORY'

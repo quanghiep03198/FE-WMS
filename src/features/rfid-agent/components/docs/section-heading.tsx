@@ -1,8 +1,8 @@
-import type { TypographyProps } from '@components/customs/typography'
-import { Typography } from '@components/customs/typography'
 import { useInViewport } from 'ahooks'
 import React, { useEffect, useRef } from 'react'
 
+import { Typography } from '@components/customs/typography'
+import type { TypographyProps } from '@components/customs/typography'
 import type { DocumentHashNavigation } from '../../constants/document-hash-navigation'
 import { usePageContext } from '../../contexts/rfid-agent-docs'
 

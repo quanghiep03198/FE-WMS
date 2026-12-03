@@ -1,3 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { CirclePlus, Plus, Table, Trash2 } from 'lucide-react'
+import React from 'react'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { number, object, string } from 'zod'
+import type { Infer } from 'zod'
+
 import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
 import { InputFieldControl } from '@components/forms/input'
@@ -16,14 +24,6 @@ import {
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
 import { Form } from '@components/ui/form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { CirclePlus, Plus, Table, Trash2 } from 'lucide-react'
-import React from 'react'
-import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import type { Infer } from 'zod'
-import { number, object, string } from 'zod'
-
 import { useEditorContext } from '../../context/editor-context'
 
 const tablePresetSchema = object({

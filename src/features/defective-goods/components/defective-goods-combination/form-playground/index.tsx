@@ -1,5 +1,16 @@
 'use no memo'
 
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useLocation, useNavigate } from '@tanstack/react-router'
+import { useLocalStorageState, usePrevious, useResetState, useUpdateEffect } from 'ahooks'
+import { isEmpty, isNil } from 'lodash-es'
+import { Check, CircleFadingPlus, LoaderCircle, Lock, Sparkles, TriangleAlert, Undo2, X } from 'lucide-react'
+import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import tw from 'tailwind-styled-components'
+
 import { CommonActions, UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { type EditorHandle } from '@components/addons/tiptap'
@@ -17,17 +28,6 @@ import { useGetManufacturingOrderQuery } from '@features/order/hooks/use-order-r
 import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import { MobileReaderPlaygroundTrigger } from '@features/rfid-agent/components/playground/mobile-playground'
 import PurchaseOrderFieldControl from '@features/rfid-agent/components/playground/purchase-order-field-control'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useLocation, useNavigate } from '@tanstack/react-router'
-import { useLocalStorageState, usePrevious, useResetState, useUpdateEffect } from 'ahooks'
-import { isEmpty, isNil } from 'lodash-es'
-import { Check, CircleFadingPlus, LoaderCircle, Lock, Sparkles, TriangleAlert, Undo2, X } from 'lucide-react'
-import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import tw from 'tailwind-styled-components'
-
 import {
 	CombinationStrategy,
 	DefectiveCategory,

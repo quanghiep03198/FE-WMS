@@ -1,5 +1,6 @@
-import { cn } from '@common/utils/cn'
 import React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 interface StatusIndicatorProps {
 	state: 'active' | 'down' | 'fixing' | 'idle'

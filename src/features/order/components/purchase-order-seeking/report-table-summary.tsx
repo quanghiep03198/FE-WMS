@@ -1,10 +1,11 @@
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Separator } from '@components/ui/separator'
 import type { IPurchaseOrder } from '@features/order/types'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
 
 const ReportTableSummary: React.FC<{ data: IPurchaseOrder[] }> = ({ data }) => {
 	const { t } = useTranslation()

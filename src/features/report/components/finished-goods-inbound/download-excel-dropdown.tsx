@@ -1,3 +1,6 @@
+import { Download, FileChartColumn } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+
 import { cn } from '@common/utils/cn'
 import { Tooltip } from '@components/customs/tooltip'
 import { buttonVariants } from '@components/ui/button'
@@ -11,9 +14,6 @@ import {
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
 import useMediaQuery from '@hooks/use-media-query'
-import { Download, FileChartColumn } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-
 import { useDownloadReport } from '../../hooks/finished-goods-inbound/use-download-report'
 
 const DownloadExcelDropdown: React.FC = () => {

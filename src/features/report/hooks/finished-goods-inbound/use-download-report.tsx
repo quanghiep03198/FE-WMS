@@ -1,12 +1,13 @@
+import { useMemoizedFn } from 'ahooks'
+import { saveAs } from 'file-saver'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+
 import { TRANSLATED_FACTORY } from '@common/constants/constants'
 import env from '@common/utils/env'
 import type { UrlQueryParams } from '@features/report/components/finished-goods-inbound/report-master-table'
 import { ReportService } from '@features/report/services/report.service'
 import useQueryParams from '@hooks/use-query-params'
-import { useMemoizedFn } from 'ahooks'
-import { saveAs } from 'file-saver'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 export const useDownloadReport = () => {
 	const { searchParams } = useQueryParams<UrlQueryParams>()

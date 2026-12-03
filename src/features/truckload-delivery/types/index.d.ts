@@ -1,6 +1,5 @@
 import type { IBaseEntity } from '@common/types/entities'
 import type { IUser } from '@features/auth/types'
-
 import type { TruckloadDeliveryStatus } from '../constants'
 
 export type TruckloadDeliveryDispatchOrder = `GL${number}-EXP-${string}-${string}`

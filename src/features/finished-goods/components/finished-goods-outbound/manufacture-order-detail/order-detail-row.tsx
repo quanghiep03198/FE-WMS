@@ -1,3 +1,7 @@
+import { sortBy } from 'lodash-es'
+import { memo, useMemo } from 'react'
+import isEqual from 'react-fast-compare'
+
 import { FALLBACK_VALUE } from '@common/constants/constants'
 import { cn } from '@common/utils/cn'
 import formatIntlNumber from '@common/utils/format-intl-number'
@@ -5,10 +9,6 @@ import { Div } from '@components/customs/div'
 import { NestedCell, NestedColumn } from '@components/shared/horizontal-nested-table'
 import { TableCell, TableRow } from '@components/ui/table'
 import { type OrderItem } from '@features/finished-goods/types'
-import { sortBy } from 'lodash-es'
-import { memo, useMemo } from 'react'
-import isEqual from 'react-fast-compare'
-
 import DeleteOrderPopover from './delete-order-popover'
 import DeleteSizePopover from './delete-size-popover'
 

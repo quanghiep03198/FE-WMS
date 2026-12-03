@@ -1,14 +1,15 @@
+import { BotMessageSquare, CheckIcon, Forklift, Truck } from 'lucide-react'
+import React from 'react'
+import { useFormContext } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+
 import { Div } from '@components/customs/div'
 import { Typewriter } from '@components/customs/type-writter'
 import { Typography } from '@components/customs/typography'
 import { FormControl, FormField, FormItem, FormLabel } from '@components/ui/form'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { StockFlow } from '@features/finished-goods/constants/enums'
-import { BotMessageSquare, CheckIcon, Forklift, Truck } from 'lucide-react'
-import React from 'react'
-import { useFormContext } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
 
 const WarehouseDataTypeFieldControl: React.FC = () => {
 	const { t } = useTranslation()

@@ -1,5 +1,6 @@
-import { cn } from '@common/utils/cn'
 import React, { useRef } from 'react'
+
+import { cn } from '@common/utils/cn'
 
 export type DivProps = { as?: React.ElementType | keyof HTMLElementTagNameMap } & React.ComponentProps<
 	'div' extends keyof HTMLElementTagNameMap ? keyof HTMLElementTagNameMap : React.ElementType

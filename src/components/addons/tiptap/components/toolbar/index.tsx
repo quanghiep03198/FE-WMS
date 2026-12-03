@@ -1,10 +1,5 @@
 'use no memo'
 
-import { cn } from '@common/utils/cn'
-import { Div } from '@components/customs/div'
-import { Tooltip } from '@components/customs/tooltip'
-import { Button } from '@components/ui/button'
-import { Separator } from '@components/ui/separator'
 import { useEditorState } from '@tiptap/react'
 import {
 	Baseline,
@@ -24,6 +19,11 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { cn } from '@common/utils/cn'
+import { Div } from '@components/customs/div'
+import { Tooltip } from '@components/customs/tooltip'
+import { Button } from '@components/ui/button'
+import { Separator } from '@components/ui/separator'
 import { useEditorContext } from '../../context/editor-context'
 import { AlignmentDropdownMenu } from './toolbar-alignment-dropdown'
 import ToolbarColorPicker from './toolbar-color-picker'

@@ -1,8 +1,8 @@
-import { cn } from '@common/utils/cn'
 import type { CellContext } from '@tanstack/react-table'
 import { isEmpty, isNil } from 'lodash-es'
 import { useTranslation } from 'react-i18next'
 
+import { cn } from '@common/utils/cn'
 import { Typography } from '../../../customs/typography'
 
 const TableCellText: React.FC<CellContext<any, any> & React.ComponentProps<'small'>> = (props) => {

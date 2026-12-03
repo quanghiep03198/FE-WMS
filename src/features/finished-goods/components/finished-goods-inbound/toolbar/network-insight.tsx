@@ -1,10 +1,11 @@
-import { Div } from '@components/customs/div'
-import { StatusIndicator } from '@components/customs/status-indicator'
-import { NETWORK_CONNECTION_CHANGE } from '@components/shared/network-detector'
 import { useEventListener } from 'ahooks'
 import { Server, ServerCrash } from 'lucide'
 import { MorphIcon } from 'morphicons/react'
 import { useState } from 'react'
+
+import { Div } from '@components/customs/div'
+import { StatusIndicator } from '@components/customs/status-indicator'
+import { NETWORK_CONNECTION_CHANGE } from '@components/shared/network-detector'
 
 const NetworkInsight: React.FC<React.ComponentProps<'div'>> = () => {
 	const [isNetworkAvailable, setIsNetworkAvailable] = useState<boolean>(true)

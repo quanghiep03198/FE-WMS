@@ -1,9 +1,9 @@
-import { Typewriter } from '@components/customs/type-writter'
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { useInViewport } from 'ahooks'
 import { Globe, MapPin } from 'lucide-react'
 import { useRef } from 'react'
 
+import { Typewriter } from '@components/customs/type-writter'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { usePageContext } from '../contexts/page-context'
 
 const DeploymentGlobe: React.FC = () => {

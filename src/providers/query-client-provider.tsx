@@ -1,5 +1,7 @@
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
+import type { Persister } from '@tanstack/react-query-persist-client'
+
 import { asyncStoragePersister, queryClient } from '@integrations/tanstack-query'
-import { PersistQueryClientProvider, type Persister } from '@tanstack/react-query-persist-client'
 
 export const QueryClientProvider: React.FC<React.PropsWithChildren> = ({ children }) => (
 	<PersistQueryClientProvider

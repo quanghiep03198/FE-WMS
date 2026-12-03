@@ -1,12 +1,12 @@
+import { useVirtualizer } from '@tanstack/react-virtual'
+import type { VirtualItem } from '@tanstack/react-virtual'
+import { omit } from 'lodash-es'
+import { memo, useCallback, useEffect, useRef } from 'react'
+
 import { CommonActions } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import useScrollToFn from '@hooks/use-scroll-fn'
-import type { VirtualItem } from '@tanstack/react-virtual'
-import { useVirtualizer } from '@tanstack/react-virtual'
-import { omit } from 'lodash-es'
-import { memo, useCallback, useEffect, useRef } from 'react'
-
 import { usePageContext } from '../../../defective-goods/contexts/page-context'
 import { useReaderPlaygroundStore } from '../../contexts/rfid-reader-playground-context'
 

@@ -1,5 +1,13 @@
 'use no memo'
 
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useKeyPress } from 'ahooks'
+import { capitalize } from 'lodash-es'
+import { Info, ListPlus, LoaderCircle, X } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import { useFieldArray, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Tooltip } from '@components/customs/tooltip'
 import { InputFieldControl } from '@components/forms/input'
@@ -19,14 +27,6 @@ import { Form as FormProvider } from '@components/ui/form'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { useCreateStorageMutation } from '@features/warehouse/hooks/use-warehouse-storage-request'
 import type { IWarehouse } from '@features/warehouse/types'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useKeyPress } from 'ahooks'
-import { capitalize } from 'lodash-es'
-import { Info, ListPlus, LoaderCircle, X } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
-import { useFieldArray, useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-
 import type { CreateStorageLocationFormValue } from '../../schemas/storage-location.schema'
 import { createStorageLocationSchema } from '../../schemas/storage-location.schema'
 

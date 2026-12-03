@@ -1,11 +1,11 @@
 'use no memo'
 
-import { cn } from '@common/utils/cn'
-import { Separator } from '@components/ui/separator'
-import useTheme from '@hooks/use-theme'
 import { useInViewport } from 'ahooks'
 import React, { useEffect, useRef, useState } from 'react'
 
+import { cn } from '@common/utils/cn'
+import { Separator } from '@components/ui/separator'
+import useTheme from '@hooks/use-theme'
 import { usePageContext } from '../contexts/page-context'
 
 const ACTIVE_STANDALONE_CUBE_CLASS =

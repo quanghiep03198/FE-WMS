@@ -1,8 +1,9 @@
-import { createStoreSelector } from '@hooks/use-store-selector'
 import type { Table } from '@tanstack/react-table'
 import type { EventEmitter } from 'ahooks/lib/useEventEmitter'
 import { createContext } from 'react'
 import type { StoreApi } from 'zustand'
+
+import { createStoreSelector } from '@hooks/use-store-selector'
 
 export type TableContextStore = {
 	table: Table<any>

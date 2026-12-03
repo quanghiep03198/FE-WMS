@@ -1,6 +1,7 @@
-import { cn } from '@common/utils/cn'
 import * as AvatarPrimitive from '@radix-ui/react-avatar'
 import * as React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 const Avatar: React.FC<React.ComponentProps<typeof AvatarPrimitive.Root>> = ({ className, ...props }) => (
 	<AvatarPrimitive.Root

@@ -1,17 +1,7 @@
 import { format, isBefore } from 'date-fns'
 import { isEmpty, isNil, omitBy } from 'lodash-es'
-import {
-	array,
-	boolean,
-	coerce,
-	date,
-	enum as enumeration,
-	literal,
-	number,
-	object,
-	string,
-	type infer as Infer
-} from 'zod'
+import { array, boolean, coerce, date, enum as enumeration, literal, number, object, string } from 'zod'
+import type { infer as Infer } from 'zod'
 
 import type { TruckloadDeliveryDispatchOrder } from '../types'
 

@@ -1,11 +1,12 @@
+import { X } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import tw from 'tailwind-styled-components'
+
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
 import { Input } from '@components/ui/input'
-import { X } from 'lucide-react'
-import { useCallback, useState } from 'react'
-import tw from 'tailwind-styled-components'
 
 /**
  * used for identifying the split char and use will pasting

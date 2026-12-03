@@ -1,9 +1,9 @@
-import { Div } from '@components/customs/div'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
-import type { IOutboundReport } from '@features/report/types'
 import { Inbox } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { Div } from '@components/customs/div'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
+import type { IOutboundReport } from '@features/report/types'
 import ReportDetailFooter from './report-detail-footer'
 import { ReportDetailRow } from './report-detail-row'
 

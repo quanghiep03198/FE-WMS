@@ -65,7 +65,7 @@ export default {
 			'Sau khi hoàn tác, các giao dịch nhập/xuất kho sẽ được khôi phục về trạng thái trước đó. Bạn có chắc chắn muốn thực hiện thao tác này không?',
 
 		seal_number_field: 'Số chì niêm phong gắn trên container.',
-		select_order: 'Chọn chỉ lệnh sản xuất để xem dữ liệu EPC đã quét được và thao tác nhập hoặc xuất kho',
+		select_order: 'Chọn chỉ lệnh sản xuất để xem dữ liệu EPC đã quét được và thao tác nhập hoặc thu hồi',
 		size_qty_caption: 'Tổng quan số lượng theo từng cỡ',
 		transferred_order: 'Chỉ lệnh thực cần hoán đổi',
 		truckload_delivery: 'Quản lý thông tin đóng container xuất hàng khỏi nhà máy',

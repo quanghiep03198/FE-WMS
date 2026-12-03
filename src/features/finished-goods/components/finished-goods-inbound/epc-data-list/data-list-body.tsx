@@ -1,24 +1,5 @@
 'use no memo'
 
-import type { FactoryCode } from '@common/constants/enums'
-import { RequestHeaders, RequestMethod } from '@common/constants/enums'
-import { FatalError, RetriableError } from '@common/errors'
-import { cn } from '@common/utils/cn'
-import env from '@common/utils/env'
-import { Json } from '@common/utils/json'
-import { Alert, AlertClose, AlertContent, AlertDescription, AlertTitle } from '@components/customs/alert'
-import { Div } from '@components/customs/div'
-import { Tooltip } from '@components/customs/tooltip'
-import { Typography } from '@components/customs/typography'
-import { Button } from '@components/ui/button'
-import { AppConfigs } from '@configs/app.config'
-import { AuthService } from '@features/auth/services/auth.service'
-import { DEFAULT_PROPS, usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
-import { useGetScanningInboundEpcQuery } from '@features/finished-goods/hooks/use-inbound-request'
-import type { IElectronicProductCode } from '@features/finished-goods/types'
-import { type RFIDStreamEventData } from '@features/finished-goods/types'
-import useMediaQuery from '@hooks/use-media-query'
-import useScrollToFn from '@hooks/use-scroll-fn'
 import type { EventSourceMessage } from '@microsoft/fetch-event-source'
 import { EventStreamContentType, fetchEventSource } from '@microsoft/fetch-event-source'
 import { useVirtualizer } from '@tanstack/react-virtual'
@@ -49,6 +30,26 @@ import isEqual from 'react-fast-compare'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import type { FactoryCode } from '@common/constants/enums'
+import { RequestHeaders, RequestMethod } from '@common/constants/enums'
+import { FatalError, RetriableError } from '@common/errors'
+import { cn } from '@common/utils/cn'
+import env from '@common/utils/env'
+import { Json } from '@common/utils/json'
+import { Alert, AlertClose, AlertContent, AlertDescription, AlertTitle } from '@components/customs/alert'
+import { Div } from '@components/customs/div'
+import { Tooltip } from '@components/customs/tooltip'
+import { Typography } from '@components/customs/typography'
+import { Button } from '@components/ui/button'
+import { AppConfigs } from '@configs/app.config'
+import { AuthService } from '@features/auth/services/auth.service'
+import { DEFAULT_PROPS, usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
+import { useGetScanningInboundEpcQuery } from '@features/finished-goods/hooks/use-inbound-request'
+import type { IElectronicProductCode } from '@features/finished-goods/types'
+import { type RFIDStreamEventData } from '@features/finished-goods/types'
+import useMediaQuery from '@hooks/use-media-query'
+import useScrollToFn from '@hooks/use-scroll-fn'
+
 const VIRTUAL_ITEM_SIZE = 40
 const PRERENDERED_ITEMS = 5
 const DEFAULT_NEXT_CURSOR = 2
@@ -67,6 +68,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 		currentPage,
 		selectedDevice,
 		selectedOrder,
+		selectedOrderStatus,
 		scannedEpc,
 		scanningStatus,
 		setCurrentPage,
@@ -79,6 +81,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 		'currentPage',
 		'selectedDevice',
 		'selectedOrder',
+		'selectedOrderStatus',
 		'scannedEpc',
 		'scanningStatus',
 		'setCurrentPage',
@@ -273,7 +276,9 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 		if (!scanningStatus) return
 		try {
 			const { data: metadata } = await manualFetchEpc()
-			const previousFilteredEpc = scannedEpc?.data.filter((e) => e.mo_no === selectedOrder)
+			const previousFilteredEpc = scannedEpc?.data.filter(
+				(e) => e.mo_no === selectedOrder && e.previous_status === selectedOrderStatus
+			)
 			const nextFilteredEpc = metadata?.data ?? []
 			setScannedEpc({
 				...metadata,
@@ -282,7 +287,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 		} catch {
 			throw new RetriableError()
 		}
-	}, [selectedOrder])
+	}, [selectedOrder, selectedOrderStatus])
 
 	useUpdateEffect(() => {
 		if (retrievedEpcData)

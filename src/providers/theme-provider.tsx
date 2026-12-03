@@ -1,7 +1,8 @@
-import { Theme } from '@common/constants/enums'
 import { useLocalStorageState } from 'ahooks'
 import type { SetState } from 'ahooks/lib/createUseStorageState'
 import React, { createContext, useEffect } from 'react'
+
+import { Theme } from '@common/constants/enums'
 
 type ThemeProviderProps = {
 	children: React.ReactNode

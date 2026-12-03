@@ -1,9 +1,3 @@
-import { cn } from '@common/utils/cn'
-import { InputFieldControl } from '@components/forms/input'
-import { TextareaFieldControl } from '@components/forms/textarea'
-import { Button, buttonVariants } from '@components/ui/button'
-import { Dialog, DialogTrigger } from '@components/ui/dialog'
-import { Form as FormProvider } from '@components/ui/form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { DialogContent } from '@radix-ui/react-dialog'
 import { captureFeedback } from '@sentry/react'
@@ -12,7 +6,15 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
-import { email, object, string, type infer as Infer } from 'zod'
+import { email, object, string } from 'zod'
+import type { infer as Infer } from 'zod'
+
+import { cn } from '@common/utils/cn'
+import { InputFieldControl } from '@components/forms/input'
+import { TextareaFieldControl } from '@components/forms/textarea'
+import { Button, buttonVariants } from '@components/ui/button'
+import { Dialog, DialogTrigger } from '@components/ui/dialog'
+import { Form as FormProvider } from '@components/ui/form'
 
 const bugReportSchema = object({
 	email: email('Invalid email').nonempty('Email is required'),

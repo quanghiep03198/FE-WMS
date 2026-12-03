@@ -1,3 +1,9 @@
+import type { CellContext } from '@tanstack/react-table'
+import { pick } from 'lodash-es'
+import { Ellipsis, LoaderCircle } from 'lucide-react'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { CommonActions } from '@common/constants/enums'
 import {
 	DropdownMenu,
@@ -8,12 +14,6 @@ import {
 	DropdownMenuTrigger
 } from '@components/ui/dropdown-menu'
 import type { IUser } from '@features/auth/types'
-import type { CellContext } from '@tanstack/react-table'
-import { pick } from 'lodash-es'
-import { Ellipsis, LoaderCircle } from 'lucide-react'
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { usePageContext } from '../contexts'
 import { useUpdateUserMutation } from '../hooks/use-user-request'
 

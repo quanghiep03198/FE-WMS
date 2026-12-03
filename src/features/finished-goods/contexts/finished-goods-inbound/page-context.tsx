@@ -1,11 +1,13 @@
 'use no memo'
 
+import React, { createContext, useRef } from 'react'
+import { create } from 'zustand'
+import type { StoreApi } from 'zustand'
+import { immer } from 'zustand/middleware/immer'
+
+import type { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'
 import type { IElectronicProductCode, OrderItem } from '@features/finished-goods/types'
 import { createStoreSelector } from '@hooks/use-store-selector'
-import React, { createContext, useRef } from 'react'
-import type { StoreApi } from 'zustand'
-import { create } from 'zustand'
-import { immer } from 'zustand/middleware/immer'
 
 export type ScanningStatus = 'connecting' | 'connected' | 'disconnected' | undefined
 
@@ -15,10 +17,12 @@ type PageContextStore = {
 	scannedOrders: Array<OrderItem>
 	scanningStatus: ScanningStatus
 	selectedOrder: string
+	selectedOrderStatus: Nullish<FinishedGoodsEpcStatus>
 	selectedDevice: string | null
 	setCurrentPage: (page: number | null) => void
 	setScanningStatus: (status: ScanningStatus) => void
 	setSelectedOrder: (value: string) => void
+	setSelectedOrderStatus: (status: Nullish<FinishedGoodsEpcStatus>) => void
 	setScannedEpc: (data: Pagination<IElectronicProductCode>) => void
 	setScannedOrders: (data: Array<OrderItem>) => void
 	setSelectedDevice: (deviceSerialNumber: string) => void
@@ -27,12 +31,19 @@ type PageContextStore = {
 }
 export const DEFAULT_PROPS: Pick<
 	PageContextStore,
-	'currentPage' | 'scannedEpc' | 'scannedOrders' | 'scanningStatus' | 'selectedOrder' | 'selectedDevice'
+	| 'currentPage'
+	| 'scannedEpc'
+	| 'scannedOrders'
+	| 'scanningStatus'
+	| 'selectedOrder'
+	| 'selectedOrderStatus'
+	| 'selectedDevice'
 > = {
 	currentPage: 1,
 	scanningStatus: undefined,
 	selectedDevice: null,
 	selectedOrder: 'all',
+	selectedOrderStatus: undefined,
 	scannedEpc: {
 		data: [],
 		hasNextPage: false,
@@ -68,6 +79,11 @@ export const PageProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
 				setSelectedOrder: (value) => {
 					set((state) => {
 						state.selectedOrder = value
+					})
+				},
+				setSelectedOrderStatus: (status) => {
+					set((state) => {
+						state.selectedOrderStatus = status
 					})
 				},
 				setScannedEpc: (data) => {

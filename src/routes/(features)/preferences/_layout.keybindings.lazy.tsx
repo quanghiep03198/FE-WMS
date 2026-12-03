@@ -1,17 +1,18 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { createColumnHelper } from '@tanstack/react-table'
+import type { Table } from '@tanstack/react-table'
+import { Search } from 'lucide-react'
+import { Fragment } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import DataTable from '@components/addons/tanstack-table'
 import { fuzzySort } from '@components/addons/tanstack-table/utils/fuzzy-sort.util'
 import { DebouncedInput } from '@components/customs/debounced-input'
 import { Div } from '@components/customs/div'
 import { PageDescription, PageHeader, PageSeparator, PageTitle, PageWrapper } from '@components/shared/page'
 import { Badge } from '@components/ui/badge'
-import type { NavigationConfig } from '@configs/navigation.config'
 import { navigationConfig } from '@configs/navigation.config'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import type { Table } from '@tanstack/react-table'
-import { createColumnHelper } from '@tanstack/react-table'
-import { Search } from 'lucide-react'
-import { Fragment } from 'react'
-import { useTranslation } from 'react-i18next'
+import type { NavigationConfig } from '@configs/navigation.config'
 
 type CommandList = Pick<NavigationConfig, 'title' | 'keybinding'>[]
 

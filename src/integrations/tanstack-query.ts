@@ -1,14 +1,15 @@
-import { i18n } from '@i18n/index'
 // import AsyncStorage from '@react-native-async-storage/async-storage'
 import { captureException } from '@sentry/react'
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
 import { broadcastQueryClient } from '@tanstack/query-broadcast-client-experimental'
-import type { QueryKey } from '@tanstack/react-query'
 import { matchQuery, MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
-import type { AxiosResponse } from 'axios'
+import type { QueryKey } from '@tanstack/react-query'
 import { AxiosError, HttpStatusCode, isAxiosError } from 'axios'
+import type { AxiosResponse } from 'axios'
 import { del, get, set } from 'idb-keyval'
 import { toast } from 'sonner'
+
+import { i18n } from '@i18n/index'
 
 declare module '@tanstack/react-query' {
 	interface Register {

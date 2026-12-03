@@ -1,12 +1,13 @@
 'use no memo'
 
-import type { IElectronicProductCode } from '@features/finished-goods/types'
-import { type OrderItem } from '@features/finished-goods/types'
-import { createStoreSelector } from '@hooks/use-store-selector'
 import React, { createContext, useRef } from 'react'
-import type { StoreApi } from 'zustand'
 import { create } from 'zustand'
+import type { StoreApi } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
+
+import { type OrderItem } from '@features/finished-goods/types'
+import type { IElectronicProductCode } from '@features/finished-goods/types'
+import { createStoreSelector } from '@hooks/use-store-selector'
 
 export type ScanningState = 'pending' | 'success' | 'error'
 

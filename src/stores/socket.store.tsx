@@ -1,12 +1,15 @@
+import { useUpdateEffect } from 'ahooks'
+import React, { createContext, useEffect, useRef } from 'react'
+import { io } from 'socket.io-client'
+import type { Socket } from 'socket.io-client'
+import { create } from 'zustand'
+import type { StoreApi } from 'zustand'
+
 import env from '@common/utils/env'
 import { AppConfigs } from '@configs/app.config'
 import { AuthService } from '@features/auth/services/auth.service'
 import useAuth from '@hooks/use-auth'
 import { createStoreSelector } from '@hooks/use-store-selector'
-import { useUpdateEffect } from 'ahooks'
-import React, { createContext, useEffect, useRef } from 'react'
-import { io, type Socket } from 'socket.io-client'
-import { create, type StoreApi } from 'zustand'
 
 type TSocketContextStore = {
 	isConnected: boolean

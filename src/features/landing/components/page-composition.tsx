@@ -1,6 +1,6 @@
-import { Div } from '@components/customs/div'
 import tw from 'tailwind-styled-components'
 
+import { Div } from '@components/customs/div'
 import { navigationConfig, usePageContext } from '../contexts/page-context'
 import { ExploreRfidAgentBanner } from './explore-rfid-agent-banner'
 import Footer from './footer'

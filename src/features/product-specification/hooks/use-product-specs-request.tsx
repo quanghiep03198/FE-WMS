@@ -1,6 +1,7 @@
+import { useQuery } from '@tanstack/react-query'
+
 import axiosInstance from '@configs/axios.config'
 import type { IProductSpecification } from '@features/product-specification/types'
-import { useQuery } from '@tanstack/react-query'
 
 export enum ProductSpecificationQueryKey {
 	PRODUCT_SPECIFICATION = 'PRODUCT_SPECIFICATION'

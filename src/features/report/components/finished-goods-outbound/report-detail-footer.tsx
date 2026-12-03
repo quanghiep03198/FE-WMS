@@ -1,12 +1,12 @@
-import formatIntlNumber from '@common/utils/format-intl-number'
-import { Div } from '@components/customs/div'
-import { TableCell, TableFooter, TableRow } from '@components/ui/table'
-import type { IOutboundReport } from '@features/report/types'
 import { capitalize, sortBy } from 'lodash-es'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { NestedCell, NestedColumn } from '../../../../components/shared/horizontal-nested-table'
+import formatIntlNumber from '@common/utils/format-intl-number'
+import { Div } from '@components/customs/div'
+import { NestedCell, NestedColumn } from '@components/shared/horizontal-nested-table'
+import { TableCell, TableFooter, TableRow } from '@components/ui/table'
+import type { IOutboundReport } from '@features/report/types'
 
 const ReportDetailFooter: React.FC<{ data: IOutboundReport['overall'] }> = ({ data }) => {
 	const { t } = useTranslation()

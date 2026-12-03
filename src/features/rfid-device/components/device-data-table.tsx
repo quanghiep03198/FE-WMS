@@ -1,5 +1,14 @@
-import type { RecordStatus } from '@common/constants/enums'
+import { createColumnHelper } from '@tanstack/react-table'
+import type { Table } from '@tanstack/react-table'
+import { format, formatRelative } from 'date-fns'
+import { capitalize, isNil } from 'lodash-es'
+import { AlarmClockOff, CircleCheck, CircleMinus, RefreshCcw, Router, SmartphoneNfc, Trash2 } from 'lucide-react'
+import React, { Fragment, useCallback, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+
 import { UserRole } from '@common/constants/enums'
+import type { RecordStatus } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { default as DataTable } from '@components/addons/tanstack-table'
 import {
@@ -19,15 +28,6 @@ import type { IRFIDReaderDevice } from '@features/rfid-device/types'
 import useAuth from '@hooks/use-auth'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { useReactiveRef } from '@hooks/use-reactive-ref'
-import type { Table } from '@tanstack/react-table'
-import { createColumnHelper } from '@tanstack/react-table'
-import { format, formatRelative } from 'date-fns'
-import { capitalize, isNil } from 'lodash-es'
-import { AlarmClockOff, CircleCheck, CircleMinus, RefreshCcw, Router, SmartphoneNfc, Trash2 } from 'lucide-react'
-import React, { Fragment, useCallback, useMemo, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-
 import {
 	useDeleteRFIDDeviceMutation,
 	useGetRFIDDeviceQuery,

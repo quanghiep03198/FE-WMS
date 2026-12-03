@@ -1,11 +1,14 @@
-import { Input } from '@components/ui/input'
-import { TableHead, TableHeader, TableRow } from '@components/ui/table'
-import type { OrderItem } from '@features/finished-goods/types'
 import React, { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Input } from '@components/ui/input'
+import { TableHead, TableHeader, TableRow } from '@components/ui/table'
+import type { OrderItem } from '@features/finished-goods/types'
+
 type OrderSizeHeaderProps = {
-	onColumnFilterChange: React.Dispatch<React.SetStateAction<Omit<OrderItem, 'sizes' | 'factory_code_produce'>>>
+	onColumnFilterChange: React.Dispatch<
+		React.SetStateAction<Pick<OrderItem, 'mo_no' | 'color_sn' | 'factory_shoes_style'>>
+	>
 }
 
 const OrderDetailTableHeader: React.FC<OrderSizeHeaderProps> = ({ onColumnFilterChange }) => {

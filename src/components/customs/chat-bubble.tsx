@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
-import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
 import React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 const chatBubbleVariant = cva(
 	'rounded-md max-w-64 text-sm p-3 hover:opacity-80 transtion-all duration-200 text-pretty',

@@ -1,10 +1,10 @@
-import { cn } from '@common/utils/cn'
-import { buttonVariants } from '@components/ui/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@components/ui/dialog'
 import { DialogDescription } from '@radix-ui/react-dialog'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { cn } from '@common/utils/cn'
+import { buttonVariants } from '@components/ui/button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@components/ui/dialog'
 import OrderSizeDetailTable from './order-detail-table'
 
 const OrderDetailTableDialog = () => {

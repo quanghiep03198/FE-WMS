@@ -291,7 +291,6 @@ export default {
 		all: '全部',
 		lookup_question: '你在找什么 ?',
 		or: '或',
-
 		other: '其他'
 	},
 	pagination: {

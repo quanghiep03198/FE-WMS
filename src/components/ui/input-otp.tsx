@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
 import { MinusIcon } from '@radix-ui/react-icons'
 import { OTPInput, OTPInputContext } from 'input-otp'
 import * as React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 const InputOTP: React.FC<React.ComponentProps<typeof OTPInput>> = ({ className, containerClassName, ...props }) => (
 	<OTPInput

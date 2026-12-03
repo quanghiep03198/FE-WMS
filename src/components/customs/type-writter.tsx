@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
 import { useRafState, useUpdateEffect } from 'ahooks'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { cn } from '@common/utils/cn'
 
 type TypewriterProps = {
 	text: string

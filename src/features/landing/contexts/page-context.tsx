@@ -1,6 +1,6 @@
 import { useInViewport, useMemoizedFn } from 'ahooks'
-import type { RefObject } from 'react'
 import { createContext, use, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 
 import CTASection from '../components/cta-section'
 import CTA2Section from '../components/cta2-section'

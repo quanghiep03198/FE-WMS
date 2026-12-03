@@ -1,4 +1,5 @@
-import { enum as enums, object, string, type Infer } from 'zod'
+import { enum as enums, object, string } from 'zod'
+import type { Infer } from 'zod'
 
 import { FinishedGoodsStockAction, StockTransactionPurpose } from '../constants/enums'
 

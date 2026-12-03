@@ -1,5 +1,15 @@
 'use no memo'
 
+import { zodResolver } from '@hookform/resolvers/zod'
+import type { CheckedState } from '@radix-ui/react-checkbox'
+import { useResetState } from 'ahooks'
+import { TriangleAlert } from 'lucide-react'
+import { useEffect, useId, useState } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import tw from 'tailwind-styled-components'
+
 import { FALLBACK_VALUE } from '@common/constants/constants'
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
@@ -26,16 +36,6 @@ import {
 	useGetRawManufacturingOrderQuery,
 	useSearchManufacturingOrderQuery
 } from '@features/order/hooks/use-order-request'
-import { zodResolver } from '@hookform/resolvers/zod'
-import type { CheckedState } from '@radix-ui/react-checkbox'
-import { useResetState } from 'ahooks'
-import { TriangleAlert } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import tw from 'tailwind-styled-components'
-
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import type { UpsertEpcFormValues } from '../../../schemas/fill-epc-data.schema'
 import { updateEpcFormSchema } from '../../../schemas/fill-epc-data.schema'

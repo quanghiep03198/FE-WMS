@@ -1,11 +1,11 @@
-import { Div } from '@components/customs/div'
-import type Pagination from '@components/customs/pagination'
-import type { IDefectiveGoods } from '@features/defective-goods/types'
 import type { UseQueryResult } from '@tanstack/react-query'
 import type { AxiosError } from 'axios'
 import { LoaderCircle } from 'lucide-react'
 import React from 'react'
 
+import { Div } from '@components/customs/div'
+import type Pagination from '@components/customs/pagination'
+import type { IDefectiveGoods } from '@features/defective-goods/types'
 import EmptySection from './emtpy-section'
 import InfoCard from './info-card'
 

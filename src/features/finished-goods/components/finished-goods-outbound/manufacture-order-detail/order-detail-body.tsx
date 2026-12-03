@@ -1,8 +1,8 @@
+import { notUndefined } from '@tanstack/react-virtual'
+import type { Virtualizer } from '@tanstack/react-virtual'
+
 import { TableBody, TableCell, TableRow } from '@components/ui/table'
 import type { OrderItem } from '@features/finished-goods/types'
-import type { Virtualizer } from '@tanstack/react-virtual'
-import { notUndefined } from '@tanstack/react-virtual'
-
 import TableDataRow from './order-detail-row'
 
 type OrderDetailTableBodyProps = {

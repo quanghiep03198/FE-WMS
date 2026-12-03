@@ -1,5 +1,11 @@
 'use no memo'
 
+import { useVirtualizer } from '@tanstack/react-virtual'
+import { pick, uniqBy } from 'lodash-es'
+import { Loader, PackageOpen, RefreshCcw, Search } from 'lucide-react'
+import React, { Fragment, useCallback, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { cn } from '@common/utils/cn'
 import { VirtualPlaceholderRow } from '@components/addons/tanstack-table/components/table-row'
 import AutoComplete from '@components/customs/auto-complete'
@@ -11,12 +17,6 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 import { useGetCurrentStockTransactionQuery } from '@features/finished-goods/hooks/use-stock-transaction-request'
 import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
-import { useVirtualizer } from '@tanstack/react-virtual'
-import { pick, uniqBy } from 'lodash-es'
-import { Loader, PackageOpen, RefreshCcw, Search } from 'lucide-react'
-import React, { Fragment, useCallback, useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { StockFlow } from '../../constants/enums'
 import { GhostButton } from '../styled'
 import { MemoizedStockTransactionRow, StockTransactionRow } from './stock-transaction-row'

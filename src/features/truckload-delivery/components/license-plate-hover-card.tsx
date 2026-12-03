@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { Truck } from 'lucide-react'
 import { url } from 'zod'
+
+import { cn } from '@common/utils/cn'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 
 const LicensePlateHoverCard: React.FC<{
 	licensePlate: Nullish<string>

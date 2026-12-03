@@ -1,5 +1,6 @@
-import type { CommonActions } from '@common/constants/enums'
 import { createContext, use, useReducer } from 'react'
+
+import type { CommonActions } from '@common/constants/enums'
 
 export type TAction = 'CREATE' | 'UPDATE' | 'RESET' | undefined
 

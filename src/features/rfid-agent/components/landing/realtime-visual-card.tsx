@@ -1,8 +1,8 @@
-import { cn } from '@common/utils/cn'
-import RealtimeCursors from '@components/motions/realtime-cursor'
 import { MousePointerClick } from 'lucide-react'
 import React from 'react'
 
+import { cn } from '@common/utils/cn'
+import RealtimeCursors from '@components/motions/realtime-cursor'
 import { VisualCard } from './visual-card'
 
 interface RealtimeVisualProps {

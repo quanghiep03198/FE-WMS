@@ -1,7 +1,9 @@
-import { Extension, type Editor as CoreEditor, type Range, type Storage } from '@tiptap/core'
+import { Extension } from '@tiptap/core'
+import type { Editor as CoreEditor, Range, Storage } from '@tiptap/core'
 import type { Node as PMNode } from '@tiptap/pm/model'
 import { Plugin, PluginKey } from '@tiptap/pm/state'
-import { Decoration, DecorationSet, type EditorView } from '@tiptap/pm/view'
+import { Decoration, DecorationSet } from '@tiptap/pm/view'
+import type { EditorView } from '@tiptap/pm/view'
 
 declare module '@tiptap/core' {
 	interface Commands<ReturnType> {

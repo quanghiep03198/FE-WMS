@@ -1,10 +1,11 @@
-import { DebouncedInput } from '@components/customs/debounced-input'
-import { Div } from '@components/customs/div'
-import type { StockFlow } from '@features/finished-goods/constants/enums'
 import type { Updater } from '@tanstack/react-table'
 import { capitalize } from 'lodash-es'
 import { Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+
+import { DebouncedInput } from '@components/customs/debounced-input'
+import { Div } from '@components/customs/div'
+import type { StockFlow } from '@features/finished-goods/constants/enums'
 
 type DataTableGlobalFilterProps = {
 	globalFilter: any

@@ -1,13 +1,13 @@
+import { Check, CircleDashed, Ellipsis, X } from 'lucide-react'
+import { memo } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
 import { Checkbox } from '@components/ui/checkbox'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { Label } from '@components/ui/label'
 import { TableCell, TableRow } from '@components/ui/table'
-import { Check, CircleDashed, Ellipsis, X } from 'lucide-react'
-import { memo } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { StockFlow } from '../../constants/enums'
 import { useDataRestorationContext } from '../../contexts/data-restoration-context'
 import type { IElectronicProductCode } from '../../types'

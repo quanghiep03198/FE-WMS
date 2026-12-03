@@ -1,8 +1,9 @@
-import type { ButtonProps } from '@components/ui/button'
-import { Button } from '@components/ui/button'
 import { useFullscreen } from 'ahooks'
 import { Fullscreen } from 'lucide-react'
 import React from 'react'
+
+import { Button } from '@components/ui/button'
+import type { ButtonProps } from '@components/ui/button'
 
 const FullScreenToggler: React.FC<ButtonProps> = (props) => {
 	const [isFullScreen, { enterFullscreen, exitFullscreen }] = useFullscreen(document.body, {})

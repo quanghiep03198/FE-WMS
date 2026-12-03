@@ -1,9 +1,12 @@
+import { createFileRoute, Navigate, useRouter } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
+import { LoaderCircle } from 'lucide-react'
+import { object, string } from 'zod'
+import type { infer as Infer } from 'zod'
+
 import { Div } from '@components/customs/div'
 import { AuthService } from '@features/auth/services/auth.service'
 import { UserService } from '@features/user/services/user.service'
-import { createFileRoute, Navigate, useRouter, type ErrorComponentProps } from '@tanstack/react-router'
-import { LoaderCircle } from 'lucide-react'
-import { object, string, type infer as Infer } from 'zod'
 
 const authorizationSearchSchema = object({
 	token: string(),

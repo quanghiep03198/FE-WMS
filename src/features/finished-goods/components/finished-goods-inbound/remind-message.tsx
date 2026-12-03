@@ -1,8 +1,9 @@
-import { Div } from '@components/customs/div'
-import { Typewriter } from '@components/customs/type-writter'
 import { BotMessageSquare } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Div } from '@components/customs/div'
+import { Typewriter } from '@components/customs/type-writter'
 
 const RemindMessage: React.FC = () => {
 	const { t } = useTranslation()

@@ -1,6 +1,7 @@
+import React from 'react'
+
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
-import React from 'react'
 
 const PlaceHolderItems: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
 	return (

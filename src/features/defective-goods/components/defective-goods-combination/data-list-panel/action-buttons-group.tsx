@@ -1,3 +1,7 @@
+import { Maximize2, Minimize2, RefreshCcw } from 'lucide-react'
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
@@ -6,10 +10,6 @@ import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { Button } from '@components/ui/button'
 import { Separator } from '@components/ui/separator'
 import { Toggle } from '@components/ui/toggle'
-import { Maximize2, Minimize2, RefreshCcw } from 'lucide-react'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useListPanelContext } from '../../../contexts/list-panel-context'
 import { useGetDefectiveGoodsQuery } from '../../../hooks/use-defective-goods-request'
 import DeleteButton from './delete-button'

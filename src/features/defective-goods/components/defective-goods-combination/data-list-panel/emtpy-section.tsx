@@ -1,8 +1,9 @@
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import PlaceHolderItems from '@components/shared/placeholder-items'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
 
 const EmptySection: React.FC = () => {
 	const { t } = useTranslation()

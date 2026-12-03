@@ -1,3 +1,12 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useUpdateEffect } from 'ahooks'
+import { Check, LoaderCircle, Lock, RotateCw } from 'lucide-react'
+import { Fragment, useEffect, useRef } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import tw from 'tailwind-styled-components'
+
 import { CommonActions, UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
@@ -15,21 +24,12 @@ import { usePageContext } from '@features/defective-goods/contexts/page-context'
 import { useInoutboundMethod } from '@features/defective-goods/hooks/use-select-inoutbound-method'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import PurchaseOrderFieldControl from '@features/rfid-agent/components/playground/purchase-order-field-control'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useUpdateEffect } from 'ahooks'
-import { Check, LoaderCircle, Lock, RotateCw } from 'lucide-react'
-import { Fragment, useEffect, useRef } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import tw from 'tailwind-styled-components'
-
 import { useUpdateDefectiveGoodsStockMutation } from '../../../hooks/use-defective-goods-request'
 import { useFilterQuery } from '../../../hooks/use-filter-query'
+import type { InboundOutboundFormValues } from '../../../schemas/defective-goods-inoutbound.schema'
 import {
 	defectiveGoodsInboundFormValues,
-	defectiveGoodsOutboundFormValues,
-	type InboundOutboundFormValues
+	defectiveGoodsOutboundFormValues
 } from '../../../schemas/defective-goods-inoutbound.schema'
 import QuantityFiledControl from './quantity-field-control'
 

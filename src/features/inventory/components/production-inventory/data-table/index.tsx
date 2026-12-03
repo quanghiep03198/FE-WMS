@@ -1,3 +1,17 @@
+import {
+	getCoreRowModel,
+	getFacetedRowModel,
+	getFacetedUniqueValues,
+	getFilteredRowModel,
+	getSortedRowModel,
+	useReactTable
+} from '@tanstack/react-table'
+import type { ColumnDef, ColumnFiltersState, ExpandedState, Row, RowData, SortingState } from '@tanstack/react-table'
+import { useVirtualizer } from '@tanstack/react-virtual'
+import { useMemoizedFn, useSize } from 'ahooks'
+import React, { useId, useRef, useState } from 'react'
+import tw from 'tailwind-styled-components'
+
 import { fuzzyFilter } from '@components/addons/tanstack-table/utils/fuzzy-filter.util'
 import { dateRangeFilter } from '@components/addons/tanstack-table/utils/in-date-range-filter.util'
 import { Typography } from '@components/customs/typography'
@@ -5,21 +19,6 @@ import { Table, TableCaption } from '@components/ui/table'
 import type { StockFlow } from '@features/finished-goods/constants/enums'
 import type { SizeQuantity } from '@features/inventory/types'
 import useScrollToFn from '@hooks/use-scroll-fn'
-import type { ColumnDef, ColumnFiltersState, ExpandedState, Row, SortingState } from '@tanstack/react-table'
-import {
-	getCoreRowModel,
-	getFacetedRowModel,
-	getFacetedUniqueValues,
-	getFilteredRowModel,
-	getSortedRowModel,
-	useReactTable,
-	type RowData
-} from '@tanstack/react-table'
-import { useVirtualizer } from '@tanstack/react-virtual'
-import { useMemoizedFn, useSize } from 'ahooks'
-import React, { useId, useRef, useState } from 'react'
-import tw from 'tailwind-styled-components'
-
 import { DataTableBody } from './data-table-body'
 import DataTableGlobalFilter from './data-table-filter'
 import { DataTableHeader, MemoizedDataTableHeader } from './data-table-header'

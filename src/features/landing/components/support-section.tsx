@@ -1,12 +1,12 @@
+import { useInViewport } from 'ahooks'
+import { ArrowRight, Bug, Computer, MessagesSquare } from 'lucide-react'
+import { useRef } from 'react'
+
 import { Div } from '@components/customs/div'
 import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import FeedbackFormTrigger from '@components/shared/feedback-form-trigger'
 import GridBackground from '@components/shared/grid-background'
-import { useInViewport } from 'ahooks'
-import { ArrowRight, Bug, Computer, MessagesSquare } from 'lucide-react'
-import { useRef } from 'react'
-
 import { usePageContext } from '../contexts/page-context'
 
 const SupportSection: React.FunctionComponent = () => {

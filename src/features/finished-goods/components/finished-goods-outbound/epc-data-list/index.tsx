@@ -1,27 +1,7 @@
 'use no memo'
 
-import type { FactoryCode } from '@common/constants/enums'
-import { RequestHeaders, RequestMethod } from '@common/constants/enums'
-import { FatalError, RetriableError } from '@common/errors'
-import { cn } from '@common/utils/cn'
-import env from '@common/utils/env'
-import { Json } from '@common/utils/json'
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { Button, buttonVariants } from '@components/ui/button'
-import { Label } from '@components/ui/label'
-import { AppConfigs } from '@configs/app.config'
-import { AuthService } from '@features/auth/services/auth.service'
-import UploadDataFileDialog from '@features/finished-goods/components/upload-data-dialog'
-import { StockFlow } from '@features/finished-goods/constants/enums'
-import type { IElectronicProductCode } from '@features/finished-goods/types'
-import { type RFIDStreamEventData } from '@features/finished-goods/types'
-import useAuth from '@hooks/use-auth'
-import { useEffectOnce } from '@hooks/use-effect-once'
-import useQuerySelector from '@hooks/use-query-selector'
-import useScrollToFn from '@hooks/use-scroll-fn'
-import type { EventSourceMessage } from '@microsoft/fetch-event-source'
 import { EventStreamContentType, fetchEventSource } from '@microsoft/fetch-event-source'
+import type { EventSourceMessage } from '@microsoft/fetch-event-source'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import {
 	useAsyncEffect,
@@ -52,6 +32,26 @@ import { Fragment, useLayoutEffect, useRef, useState, useTransition } from 'reac
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import { RequestHeaders, RequestMethod } from '@common/constants/enums'
+import type { FactoryCode } from '@common/constants/enums'
+import { FatalError, RetriableError } from '@common/errors'
+import { cn } from '@common/utils/cn'
+import env from '@common/utils/env'
+import { Json } from '@common/utils/json'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { Button, buttonVariants } from '@components/ui/button'
+import { Label } from '@components/ui/label'
+import { AppConfigs } from '@configs/app.config'
+import { AuthService } from '@features/auth/services/auth.service'
+import UploadDataFileDialog from '@features/finished-goods/components/upload-data-dialog'
+import { StockFlow } from '@features/finished-goods/constants/enums'
+import { type RFIDStreamEventData } from '@features/finished-goods/types'
+import type { IElectronicProductCode } from '@features/finished-goods/types'
+import useAuth from '@hooks/use-auth'
+import { useEffectOnce } from '@hooks/use-effect-once'
+import useQuerySelector from '@hooks/use-query-selector'
+import useScrollToFn from '@hooks/use-scroll-fn'
 import { DEFAULT_PROPS, usePageContext } from '../../../contexts/finished-goods-outbound/page-context'
 import { useGetScanningOutboundEpcQuery } from '../../../hooks/use-outbound-request'
 import DataRestorationSheet from '../../data-restoration'
@@ -253,7 +253,7 @@ const ScannedEpcList: React.FC = () => {
 	})
 
 	return (
-		<Div className='relative flex flex-col items-stretch justify-between overflow-clip rounded-md rounded-t-none border border-t-0 @4xl:sticky @4xl:top-(--header-height) @4xl:h-(--outlet-wrapper-height) @4xl/playground:rounded-md @4xl/playground:border @7xl/layout-wrapper:rounded-t-none @7xl/layout-wrapper:border-t-0'>
+		<Div className='relative bg-background flex flex-col items-stretch justify-between overflow-clip rounded-md rounded-t-none border border-t-0 @4xl:sticky @4xl:top-(--header-height) @4xl:h-(--outlet-wrapper-height) @4xl/playground:rounded-md @4xl/playground:border @7xl/layout-wrapper:rounded-t-none @7xl/layout-wrapper:border-t-0'>
 			{/* Datalist header */}
 			<Div className='@container/toolbar grid w-full auto-cols-auto grid-flow-col items-center border-b [&>*[role=button]]:rounded-none [&>button]:rounded-none'>
 				<Label

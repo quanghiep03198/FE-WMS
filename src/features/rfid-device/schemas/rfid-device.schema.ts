@@ -1,4 +1,5 @@
-import { enum as enums, ipv4, object, string, type Infer } from 'zod'
+import { enum as enums, ipv4, object, string } from 'zod'
+import type { Infer } from 'zod'
 
 import { RFIDDeviceType } from '../constants'
 

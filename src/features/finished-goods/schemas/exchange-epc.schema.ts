@@ -1,4 +1,5 @@
-import { number, object, string, type Infer } from 'zod'
+import { number, object, string } from 'zod'
+import type { Infer } from 'zod'
 
 // const currentYear = new Date().getFullYear() - 1911
 // const validYears = [currentYear - 1, currentYear, currentYear + 1].map((year) => year.toString().padStart(3, '0'))

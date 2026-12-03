@@ -1,3 +1,13 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import type { CheckedState } from '@radix-ui/react-checkbox'
+import { useResetState } from 'ahooks'
+import { debounce, uniqBy } from 'lodash-es'
+import { LoaderCircle, TriangleAlert } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+
 import { FALLBACK_VALUE } from '@common/constants/constants'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
@@ -23,18 +33,8 @@ import {
 	useExchangeEpcMutation,
 	useSearchExchangableOrderQuery
 } from '@features/finished-goods/hooks/use-finished-goods-mo-request'
-import type { ExchangeOrderFormValue } from '@features/finished-goods/schemas/exchange-epc.schema'
 import { exchangeOrderSchema } from '@features/finished-goods/schemas/exchange-epc.schema'
-import { zodResolver } from '@hookform/resolvers/zod'
-import type { CheckedState } from '@radix-ui/react-checkbox'
-import { useResetState } from 'ahooks'
-import { debounce, uniqBy } from 'lodash-es'
-import { LoaderCircle, TriangleAlert } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
-
+import type { ExchangeOrderFormValue } from '@features/finished-goods/schemas/exchange-epc.schema'
 import { useGetScanningInboundEpcQuery } from '../../../hooks/use-inbound-request'
 
 const ExchangeOrderFormDialog: React.FC = () => {

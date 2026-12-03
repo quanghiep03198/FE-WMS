@@ -1,7 +1,6 @@
 'use no memo'
 
 import { useEffect, useRef } from 'react'
-import type { BufferGeometry, Material } from 'three'
 import {
 	AmbientLight,
 	BoxGeometry,
@@ -24,6 +23,7 @@ import {
 	Vector3,
 	WebGLRenderer
 } from 'three'
+import type { BufferGeometry, Material } from 'three'
 
 export type MascotFocusTarget = 'none' | 'username' | 'password'
 export type MascotActionType = 'nod' | 'shake'

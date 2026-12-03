@@ -1,8 +1,8 @@
-import { Div } from '@components/customs/div'
-import { TableBody, TableCell, TableRow } from '@components/ui/table'
 import { Database } from 'lucide-react'
 import React from 'react'
 
+import { Div } from '@components/customs/div'
+import { TableBody, TableCell, TableRow } from '@components/ui/table'
 import { useTableContext } from '../context/table.context'
 
 const DataTableEmpty: React.FC = () => {

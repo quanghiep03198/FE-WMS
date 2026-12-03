@@ -1,10 +1,11 @@
+import { sortBy } from 'lodash-es'
+import { useMemo } from 'react'
+
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { NestedCell, NestedColumn } from '@components/shared/horizontal-nested-table'
 import { TableCell, TableRow } from '@components/ui/table'
 import type { IOutboundReport } from '@features/report/types'
-import { sortBy } from 'lodash-es'
-import { useMemo } from 'react'
 
 export const ReportDetailRow: React.FC<{ data: IOutboundReport['detail'][number] }> = ({ data }) => {
 	const aggregateSizeCount = useMemo(

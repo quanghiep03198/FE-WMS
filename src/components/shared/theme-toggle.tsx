@@ -1,12 +1,13 @@
-import { Theme } from '@common/constants/enums'
-import type { TooltipProps } from '@components/customs/tooltip'
-import { Tooltip } from '@components/customs/tooltip'
-import { Button } from '@components/ui/button'
-import useTheme from '@hooks/use-theme'
 import { useKeyPress, useUpdateEffect } from 'ahooks'
 import { Moon, Sun } from 'lucide-react'
 import React, { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Theme } from '@common/constants/enums'
+import { Tooltip } from '@components/customs/tooltip'
+import type { TooltipProps } from '@components/customs/tooltip'
+import { Button } from '@components/ui/button'
+import useTheme from '@hooks/use-theme'
 
 const ThemeToggle: React.FC<
 	React.ComponentProps<typeof Button.prototype> & { tooltipProps: Partial<TooltipProps> }

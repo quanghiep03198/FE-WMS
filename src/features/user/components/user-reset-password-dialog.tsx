@@ -1,3 +1,8 @@
+import { escape } from 'lodash-es'
+import { Check, Copy } from 'lucide-react'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import ConfirmDialog from '@components/customs/confirm-dialog'
 import { Button } from '@components/ui/button'
 import {
@@ -10,11 +15,6 @@ import {
 	DialogTitle
 } from '@components/ui/dialog'
 import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
-import { escape } from 'lodash-es'
-import { Check, Copy } from 'lucide-react'
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useResetUserPasswordMutation } from '../hooks/use-user-request'
 
 type Props = {

@@ -1,9 +1,10 @@
+import { useFullscreen, useKeyPress, useUnmount } from 'ahooks'
+import { useTranslation } from 'react-i18next'
+
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Label } from '@components/ui/label'
 import { Switch } from '@components/ui/switch'
-import { useFullscreen, useKeyPress, useUnmount } from 'ahooks'
-import { useTranslation } from 'react-i18next'
 
 const FullscreenToggleBox: React.FC<{ shouldExitOnUnmount?: boolean }> = ({ shouldExitOnUnmount = true }) => {
 	const { t } = useTranslation()

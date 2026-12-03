@@ -1,3 +1,22 @@
+import TiptapImageExtension from '@tiptap/extension-image'
+import { mergeAttributes, NodeViewWrapper, ReactNodeViewRenderer } from '@tiptap/react'
+import type { NodeViewProps } from '@tiptap/react'
+import {
+	AlignCenter,
+	AlignLeft,
+	AlignRight,
+	Edit,
+	Image,
+	ImageIcon,
+	LoaderCircle,
+	Maximize,
+	MoreVertical,
+	Trash
+} from 'lucide-react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+
 import { cn } from '@common/utils/cn'
 import { resolveImageUrl } from '@common/utils/image-url'
 import { Div } from '@components/customs/div'
@@ -16,24 +35,6 @@ import {
 import { Input } from '@components/ui/input'
 import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
-import TiptapImageExtension from '@tiptap/extension-image'
-import { mergeAttributes, NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from '@tiptap/react'
-import {
-	AlignCenter,
-	AlignLeft,
-	AlignRight,
-	Edit,
-	Image,
-	ImageIcon,
-	LoaderCircle,
-	Maximize,
-	MoreVertical,
-	Trash
-} from 'lucide-react'
-import { Fragment, useEffect, useId, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-
 import { useImageUpload } from '../hooks/use-image-upload'
 
 export const ImageExtension = TiptapImageExtension.extend({

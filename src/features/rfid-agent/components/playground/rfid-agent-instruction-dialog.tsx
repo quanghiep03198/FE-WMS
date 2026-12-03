@@ -1,8 +1,9 @@
+import { ArrowUpRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+
 import { Button } from '@components/ui/button'
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious } from '@components/ui/carousel'
 import { Dialog, DialogContent, DialogTrigger } from '@components/ui/dialog'
-import { ArrowUpRight } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
 
 const RFIDAgentInstructionDialog: React.FC = () => {
 	const { t } = useTranslation()

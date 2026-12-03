@@ -1,8 +1,10 @@
-import { UserRole } from '@common/constants/enums'
-import { Badge } from '@components/ui/badge'
-import { ShieldUser, User, UserCog, UserStar, type LucideIcon } from 'lucide-react'
+import { ShieldUser, User, UserCog, UserStar } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { UserRole } from '@common/constants/enums'
+import { Badge } from '@components/ui/badge'
 
 const RoleBadge: React.FC<{ data: UserRole }> = ({ data }) => {
 	const { t } = useTranslation()

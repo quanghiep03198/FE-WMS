@@ -72,7 +72,7 @@ export default {
 
 		seal_number_field: 'Seal number that coresponding to container number',
 		select_order:
-			'Select the production order to view its scanned EPC data and perform warehouse inbound or outbound operations.',
+			'Select the production order to view its scanned EPC data and perform warehouse inbound or recall operations.',
 		size_qty_caption: 'Total product quantity by size',
 		transferred_order: 'The actual order code to be exchanged.',
 		truckload_delivery: 'Manage container loading information for outbound shipments from the factory',

@@ -1,11 +1,12 @@
-import { ContextMenuItem, ContextMenuSeparator } from '@components/ui/context-menu'
-import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
 import type { Editor } from '@tiptap/react'
 import { Copy, SquareArrowUpRight, Unlink } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { url } from 'zod'
+
+import { ContextMenuItem, ContextMenuSeparator } from '@components/ui/context-menu'
+import useCopyToClipboard from '@hooks/use-copy-to-clipboard'
 
 const LinkContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
 	const [copyToClipboard, { isCoppied }] = useCopyToClipboard()

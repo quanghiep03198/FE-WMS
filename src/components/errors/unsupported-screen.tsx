@@ -1,6 +1,7 @@
+import React from 'react'
+
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
-import React from 'react'
 
 const UnsupportedScreen: React.FC = () => {
 	return (

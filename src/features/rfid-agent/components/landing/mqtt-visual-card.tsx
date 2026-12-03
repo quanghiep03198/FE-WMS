@@ -1,9 +1,9 @@
-import { cn } from '@common/utils/cn'
-import { Badge } from '@components/ui/badge'
 import { useEventListener } from 'ahooks'
 import { Blocks, Check } from 'lucide-react'
 import React, { cloneElement, useRef, useState } from 'react'
 
+import { cn } from '@common/utils/cn'
+import { Badge } from '@components/ui/badge'
 import { VisualCard } from './visual-card'
 
 interface Props {

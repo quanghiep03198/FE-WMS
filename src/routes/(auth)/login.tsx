@@ -1,3 +1,7 @@
+import { createFileRoute, Link, Navigate, redirect } from '@tanstack/react-router'
+import { Fragment, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import ShapeGrid from '@components/motions/shape-grid'
@@ -7,14 +11,10 @@ import Loading from '@components/shared/loading'
 import ThemeToggle from '@components/shared/theme-toggle'
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
 import LoginForm from '@features/auth/components/login/login-form'
-import type { MascotAction, MascotActionType, MascotFocusTarget } from '@features/auth/components/login/login-mascot'
 import LoginMascot from '@features/auth/components/login/login-mascot'
+import type { MascotAction, MascotActionType, MascotFocusTarget } from '@features/auth/components/login/login-mascot'
 import useAuth from '@hooks/use-auth'
 import useTheme from '@hooks/use-theme'
-import { createFileRoute, Link, Navigate, redirect } from '@tanstack/react-router'
-import { Fragment, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { Container, LanguageSelector } from '../../features/auth/components/login/page-composition'
 import type { FileRouteTypes } from '../../route-tree.gen'
 

@@ -1,11 +1,12 @@
-import { Div } from '@components/customs/div'
-import { Tooltip } from '@components/customs/tooltip'
-import { Typography } from '@components/customs/typography'
-import { Button } from '@components/ui/button'
 import { ArrowLeftIcon, ArrowRightIcon, HomeIcon } from '@radix-ui/react-icons'
 import { Link, useRouter } from '@tanstack/react-router'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Div } from '@components/customs/div'
+import { Tooltip } from '@components/customs/tooltip'
+import { Typography } from '@components/customs/typography'
+import { Button } from '@components/ui/button'
 
 const Heading: React.FC = () => {
 	const { t } = useTranslation('ns_common')

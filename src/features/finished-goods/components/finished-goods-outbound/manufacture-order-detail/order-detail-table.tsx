@@ -1,3 +1,8 @@
+import { useVirtualizer } from '@tanstack/react-virtual'
+import { useMemoizedFn, useResetState } from 'ahooks'
+import { sortBy } from 'lodash-es'
+import { useMemo, useRef } from 'react'
+
 import { cn } from '@common/utils/cn'
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
@@ -5,11 +10,6 @@ import { Table } from '@components/ui/table'
 import type { OrderItem } from '@features/finished-goods/types'
 import useMeasureElement from '@hooks/use-measure-element'
 import useScrollToFn from '@hooks/use-scroll-fn'
-import { useVirtualizer } from '@tanstack/react-virtual'
-import { useMemoizedFn, useResetState } from 'ahooks'
-import { sortBy } from 'lodash-es'
-import { useMemo, useRef } from 'react'
-
 import { usePageContext } from '../../../contexts/finished-goods-outbound/page-context'
 import TableBody from './order-detail-body'
 import TableEmptyState from './order-detail-empty-state'
@@ -20,7 +20,9 @@ const VIRTUAL_ROW_HEIGHT = 75 // Default row height for virtualized table
 
 const OrderSizeDetailTable: React.FC = () => {
 	const { scannedOrders } = usePageContext('scannedOrders')
-	const [columnFilters, setColumnFilters] = useResetState<Omit<OrderItem, 'sizes' | 'factory_code_produce'>>({
+	const [columnFilters, setColumnFilters] = useResetState<
+		Pick<OrderItem, 'mo_no' | 'color_sn' | 'factory_shoes_style'>
+	>({
 		mo_no: '',
 		color_sn: '',
 		factory_shoes_style: ''
@@ -75,14 +77,14 @@ const OrderSizeDetailTable: React.FC = () => {
 
 	return (
 		<Div
-			className='xxl:top-(--header-height) relative z-20 flex h-(--outlet-wrapper-height) bg-background max-w-full flex-1 flex-col justify-between gap-0 divide-y overflow-hidden rounded-lg border @7xl/layout-wrapper:sticky @7xl/layout-wrapper:top-[calc(var(--header-height)+var(--outlet-padding))]'
+			className='xxl:top-(--header-height) relative z-20 flex h-[((--outlet-wrapper-height))] bg-background max-w-full flex-1 flex-col justify-between gap-0 divide-y overflow-hidden rounded-lg border @7xl/layout-wrapper:sticky @7xl/layout-wrapper:top-[calc(var(--header-height)+var(--outlet-padding))]'
 			style={
 				{
 					'--table-footer-height': '2rem'
 				} as React.CSSProperties
 			}>
 			<Div
-				className='scrollbar-track-accent/20 @container h-[calc(var(--outlet-wrapper-height,100vh)-var(--table-footer-height))] w-full max-w-full overflow-scroll rounded-lg'
+				className='scrollbar-track-accent/20 @container h-[calc(var(--outlet-wrapper-height,100vh)-var(--outlet-padding)-var(--table-footer-height))] w-full max-w-full overflow-scroll rounded-lg'
 				ref={containerRef}
 				style={
 					{

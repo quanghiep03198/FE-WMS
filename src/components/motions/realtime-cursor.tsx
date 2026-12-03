@@ -1,6 +1,7 @@
+import React, { useRef, useState } from 'react'
+
 import { cn } from '@common/utils/cn'
 import { useReducedMotion } from '@hooks/use-reduce-motion'
-import React, { useRef, useState } from 'react'
 
 function RealtimeCursors() {
 	const cardRef = useRef<HTMLDivElement | null>(null)

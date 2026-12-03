@@ -1,3 +1,10 @@
+import type { PaginationState, Table } from '@tanstack/react-table'
+import type { AxiosRequestConfig } from 'axios'
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
+import React, { memo, useEffect, useRef } from 'react'
+import isEqual from 'react-fast-compare'
+import { useTranslation } from 'react-i18next'
+
 import AutoComplete from '@components/customs/auto-complete'
 import { Div } from '@components/customs/div'
 import Pagination from '@components/customs/pagination'
@@ -7,13 +14,6 @@ import { Button } from '@components/ui/button'
 import { ButtonGroup } from '@components/ui/button-group'
 import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
-import type { PaginationState, Table } from '@tanstack/react-table'
-import type { AxiosRequestConfig } from 'axios'
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
-import React, { memo, useEffect, useRef } from 'react'
-import isEqual from 'react-fast-compare'
-import { useTranslation } from 'react-i18next'
-
 import { type PaginationBaseProps } from '../types'
 
 export type DataTablePaginationProps = {

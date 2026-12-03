@@ -1,3 +1,8 @@
+import { Link } from '@tanstack/react-router'
+import { ArrowLeft, Globe } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Tooltip } from '@components/customs/tooltip'
@@ -6,11 +11,6 @@ import { LanguageSelect } from '@components/shared/language-selector'
 import ThemeToggle from '@components/shared/theme-toggle'
 import { buttonVariants } from '@components/ui/button'
 import { Label } from '@components/ui/label'
-import { Link } from '@tanstack/react-router'
-import { ArrowLeft, Globe } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
-
 import LoginForm from './login-form'
 
 const Container = tw.div`relative flex justify-center items-center min-h-screen overflow-y-auto text-foreground scrollbar-none scrollbar`

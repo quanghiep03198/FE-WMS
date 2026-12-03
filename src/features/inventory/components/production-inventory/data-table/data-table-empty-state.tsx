@@ -1,8 +1,9 @@
-import { Div } from '@components/customs/div'
-import { TableCell, TableRow } from '@components/ui/table'
 import { Database } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Div } from '@components/customs/div'
+import { TableCell, TableRow } from '@components/ui/table'
 
 const EmptyState: React.FC<{ colSpan: number }> = ({ colSpan }) => {
 	const { t } = useTranslation()

@@ -1,6 +1,7 @@
+import { format, subYears } from 'date-fns'
+
 import { MonthPicker } from '@components/customs/month-picker'
 import useQueryParams from '@hooks/use-query-params'
-import { format, subYears } from 'date-fns'
 
 export const MonthPickerFilter: React.FC = () => {
 	const { searchParams, setParams } = useQueryParams<{ 'month:eq': string; 'auto-refresh': false | number }>()

@@ -1,13 +1,6 @@
 'use no memo'
 
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import { InputFieldControl } from '@components/forms/input'
-import { Button } from '@components/ui/button'
-import { Form as FormProvider } from '@components/ui/form'
-import { useUpdatePasswordMutation } from '@features/auth/hooks/use-profile-request'
 import { zodResolver } from '@hookform/resolvers/zod'
-import useAuth from '@hooks/use-auth'
 import { useDebounceEffect } from 'ahooks'
 import { compareSync } from 'bcryptjs-react'
 import { LoaderCircle } from 'lucide-react'
@@ -16,7 +9,15 @@ import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
-import { updatePasswordFormValues, type UpdatePasswordFormValues } from '../schemas/update-password.schema'
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { InputFieldControl } from '@components/forms/input'
+import { Button } from '@components/ui/button'
+import { Form as FormProvider } from '@components/ui/form'
+import { useUpdatePasswordMutation } from '@features/auth/hooks/use-profile-request'
+import useAuth from '@hooks/use-auth'
+import type { UpdatePasswordFormValues } from '../schemas/update-password.schema'
+import { updatePasswordFormValues } from '../schemas/update-password.schema'
 
 const ChangePasswordForm: React.FC = () => {
 	const { mutateAsync, isPending, isError } = useUpdatePasswordMutation()

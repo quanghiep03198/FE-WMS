@@ -1,13 +1,13 @@
-import formatIntlNumber from '@common/utils/format-intl-number'
-import { Div } from '@components/customs/div'
-import { NestedCell, NestedCellHead, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
-import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
-import type { IOutboundHistory } from '@features/report/types'
 import { isNil, sortBy } from 'lodash-es'
 import { LoaderCircle } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import formatIntlNumber from '@common/utils/format-intl-number'
+import { Div } from '@components/customs/div'
+import { NestedCell, NestedCellHead, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
+import type { IOutboundHistory } from '@features/report/types'
 import { useGetOutboundHistoryQuery } from '../../hooks/inoutbound-history/use-inoutbound-history-request'
 import EmptyHistory from './empty-history'
 

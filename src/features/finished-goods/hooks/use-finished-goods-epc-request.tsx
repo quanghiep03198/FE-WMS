@@ -1,6 +1,6 @@
-import type { SearchEpcParams } from '@features/finished-goods/types'
 import { useMutation, useQuery } from '@tanstack/react-query'
 
+import type { SearchEpcParams } from '@features/finished-goods/types'
 import type { StockFlow } from '../constants/enums'
 import { usePageContext } from '../contexts/finished-goods-inbound/page-context'
 import { FinishedGoodsSharedService } from '../services/finished-goods-shared.service'

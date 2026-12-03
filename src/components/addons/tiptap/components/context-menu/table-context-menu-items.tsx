@@ -1,7 +1,8 @@
-import { ContextMenuItem, ContextMenuSeparator } from '@components/ui/context-menu'
 import type { Editor } from '@tiptap/react'
 import { FoldHorizontal, Plus, Trash2, UnfoldHorizontal } from 'lucide-react'
 import React, { Fragment, useMemo } from 'react'
+
+import { ContextMenuItem, ContextMenuSeparator } from '@components/ui/context-menu'
 
 const TableContextMenuItems: React.FC<{ editor: Editor }> = ({ editor }) => {
 	const canSplitMergedCell = useMemo(() => {

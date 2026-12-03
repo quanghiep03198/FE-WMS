@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
 import { useScroll } from 'ahooks'
 import { Fragment } from 'react'
 import { createPortal } from 'react-dom'
+
+import { cn } from '@common/utils/cn'
 
 type SpotlightProps = {
 	className?: string

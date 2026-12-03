@@ -1,14 +1,15 @@
-import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
-import type { ButtonProps } from '@components/ui/button'
-import { Button } from '@components/ui/button'
-import { useBrowserTabStatus } from '@hooks/use-browser-tab-status'
 import { usePrevious } from 'ahooks'
-import { PlugZap, Unplug, type LucideIcon } from 'lucide-react'
+import { PlugZap, Unplug } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
+import { Button } from '@components/ui/button'
+import type { ButtonProps } from '@components/ui/button'
+import { useBrowserTabStatus } from '@hooks/use-browser-tab-status'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 
 interface TScanningButtonProps extends Pick<ButtonProps, 'children' | 'variant'> {

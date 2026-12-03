@@ -1,5 +1,6 @@
-import axiosInstance from '@configs/axios.config'
 import { useQuery } from '@tanstack/react-query'
+
+import axiosInstance from '@configs/axios.config'
 
 enum AgentIPv4QueryKey {
 	AgentIPv4 = 'AGENT_IPV4'

@@ -1,10 +1,11 @@
-import type { IElectronicProductCode } from '@features/finished-goods/types'
-import { createStoreSelector } from '@hooks/use-store-selector'
 import { uniqBy } from 'lodash-es'
 import { createContext, useRef } from 'react'
-import type { StoreApi } from 'zustand'
 import { create } from 'zustand'
+import type { StoreApi } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
+
+import type { IElectronicProductCode } from '@features/finished-goods/types'
+import { createStoreSelector } from '@hooks/use-store-selector'
 
 type RestorableElectronicProductCode = IElectronicProductCode & { scanned?: boolean }
 

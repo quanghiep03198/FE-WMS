@@ -1,3 +1,9 @@
+import { Lock, LockOpen } from 'lucide'
+import { TriangleAlert } from 'lucide-react'
+import { MorphIcon } from 'morphicons/react'
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -12,11 +18,6 @@ import {
 } from '@components/ui/alert-dialog'
 import { Button } from '@components/ui/button'
 import { useCheckoutInventoryAuditMutation } from '@features/inventory/hooks/use-inventory-audit-request'
-import { Lock, LockOpen } from 'lucide'
-import { TriangleAlert } from 'lucide-react'
-import { MorphIcon } from 'morphicons/react'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
 
 const CheckoutInventoryAuditConfirmDialog: React.FC<{ isClosed: boolean; isPlaceholder: boolean }> = ({
 	isClosed,

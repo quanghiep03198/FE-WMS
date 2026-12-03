@@ -1,8 +1,3 @@
-import { UserRole } from '@common/constants/enums'
-import RoleBaseAccessControl from '@components/guards/role-base-access-control'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
-import { getOneWarehouseQueryOptions } from '@features/warehouse/hooks/use-warehouse-request'
-import type { IWarehouse } from '@features/warehouse/types'
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
@@ -10,6 +5,12 @@ import type { Row } from '@tanstack/react-table'
 import { Lock, Pencil, SquareDashedMousePointer, Trash2 } from 'lucide-react'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { UserRole } from '@common/constants/enums'
+import RoleBaseAccessControl from '@components/guards/role-base-access-control'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
+import { getOneWarehouseQueryOptions } from '@features/warehouse/hooks/use-warehouse-request'
+import type { IWarehouse } from '@features/warehouse/types'
 
 type WarehouseRowActionsProps = {
 	row: Row<IWarehouse>

@@ -1,5 +1,6 @@
 import type { FieldValues } from 'react-hook-form'
-import { array, enum as enumeric, object, string, type Infer } from 'zod'
+import { array, enum as enumeric, object, string } from 'zod'
+import type { Infer } from 'zod'
 
 import { CombinationStrategy, DefectiveGoodsOutboundPurpose } from '../constants/enums'
 

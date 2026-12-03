@@ -1,11 +1,12 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { Div } from '@components/customs/div'
 import { Separator } from '@components/ui/separator'
 import ChangePasswordForm from '@features/account/components/change-password-form'
 import ProfileForm from '@features/account/components/profile-form'
 import ProfileWallpaper from '@features/account/components/profile-wallpaper'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment } from 'react'
-import { useTranslation } from 'react-i18next'
 
 export const Route = createLazyFileRoute('/(features)/preferences/_layout/account')({
 	component: Page

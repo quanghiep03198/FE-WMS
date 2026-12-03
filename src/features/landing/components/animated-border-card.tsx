@@ -1,7 +1,8 @@
-import { cn } from '@common/utils/cn'
-import type { DivProps } from '@components/customs/div'
-import { Div } from '@components/customs/div'
 import React from 'react'
+
+import { cn } from '@common/utils/cn'
+import { Div } from '@components/customs/div'
+import type { DivProps } from '@components/customs/div'
 
 const AnimatedBorderCard: React.FC<DivProps> = ({ className, children, ...props }) => {
 	return (

@@ -1,5 +1,6 @@
-import { cn } from '@common/utils/cn'
 import * as React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 export type InputProps = React.ComponentProps<'input'>
 

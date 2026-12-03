@@ -1,3 +1,7 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { RoleGuard } from '@components/guards/role-guard'
@@ -7,10 +11,6 @@ import DefectiveGoodsInventoryOverview from '@features/dashboard/components/defe
 import InoutboundOverview from '@features/dashboard/components/inoutbound-overview'
 import NetFlowOverview from '@features/dashboard/components/net-flow-overview'
 import Statistics from '@features/dashboard/components/statistics'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { PageDescription, PageHeader, PageSeparator, PageTitle, PageWrapper } from '../../../components/shared/page'
 
 export const Route = createLazyFileRoute('/(features)/_layout/dashboard')({

@@ -1,3 +1,7 @@
+import { createLazyFileRoute } from '@tanstack/react-router'
+import { Fragment, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { RoleGuard } from '@components/guards/role-guard'
@@ -6,10 +10,6 @@ import ScannedEpcList from '@features/finished-goods/components/finished-goods-o
 import OrderSizeDetailTable from '@features/finished-goods/components/finished-goods-outbound/manufacture-order-detail/order-detail-table'
 import OutboundForm from '@features/finished-goods/components/finished-goods-outbound/outbound-form'
 import { PageProvider } from '@features/finished-goods/contexts/finished-goods-outbound/page-context'
-import { createLazyFileRoute } from '@tanstack/react-router'
-import { Fragment, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { useBreadcrumbContext } from '../../../../contexts/breadcrumb-context'
 
 export const Route = createLazyFileRoute('/(features)/_layout/(finished-goods)/finished-goods-outbound')({
@@ -33,7 +33,7 @@ function Page() {
 				{/* Temporarily disable navigation blocker because of potential preventing update service worker  */}
 				{/* <PageNavigationBlocker /> */}
 				<PageProvider>
-					<Div className='static gap-4 @7xl/layout-wrapper:grid @7xl/layout-wrapper:grid-cols-12 @7xl/layout-wrapper:p-0'>
+					<Div className='static gap-4 @7xl/layout-wrapper:grid @7xl/layout-wrapper:grid-cols-12 @7xl/layout-wrapper:p-0 item-stretch'>
 						<Div className='@container/playground h-full @7xl/layout-wrapper:col-span-4'>
 							<Div className='flex flex-col items-stretch gap-0 @4xl/playground:grid @4xl/playground:grid-flow-col @4xl/playground:auto-rows-auto @4xl/playground:grid-cols-2 @4xl/playground:gap-4 @7xl/layout-wrapper:gap-0'>
 								<Div className='order-first col-span-full @[1400px]/playground:hidden @4xl/playground:col-span-1'>

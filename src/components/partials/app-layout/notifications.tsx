@@ -1,9 +1,10 @@
+import { Bell, Inbox } from 'lucide-react'
+import React from 'react'
+
 import { cn } from '@common/utils/cn'
 import { Typography } from '@components/customs/typography'
 import { buttonVariants } from '@components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
-import { Bell, Inbox } from 'lucide-react'
-import React from 'react'
 
 const Notification: React.FC = () => {
 	return (

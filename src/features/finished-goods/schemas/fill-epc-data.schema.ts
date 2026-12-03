@@ -1,4 +1,5 @@
-import { number, object, string, type Infer } from 'zod'
+import { number, object, string } from 'zod'
+import type { Infer } from 'zod'
 
 export const updateEpcFormSchema = object({
 	color_sn: string({ message: 'ns_validation:required' }).nonempty({ message: 'ns_validation:required' }),

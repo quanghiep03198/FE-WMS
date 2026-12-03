@@ -1,5 +1,6 @@
-import { cn } from '@common/utils/cn'
 import React from 'react'
+
+import { cn } from '@common/utils/cn'
 
 const Skeleton: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
 	return (

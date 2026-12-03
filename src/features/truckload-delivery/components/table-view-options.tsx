@@ -1,5 +1,12 @@
 'use no memo'
 
+import { DropdownMenuTrigger } from '@radix-ui/react-dropdown-menu'
+import { type Table, type VisibilityState } from '@tanstack/react-table'
+import { useLocalStorageState } from 'ahooks'
+import { Settings2 } from 'lucide-react'
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { Tooltip } from '@components/customs/tooltip'
 import { buttonVariants } from '@components/ui/button'
 import {
@@ -10,13 +17,6 @@ import {
 	DropdownMenuSeparator
 } from '@components/ui/dropdown-menu'
 import useMediaQuery from '@hooks/use-media-query'
-import { DropdownMenuTrigger } from '@radix-ui/react-dropdown-menu'
-import { type Table, type VisibilityState } from '@tanstack/react-table'
-import { useLocalStorageState } from 'ahooks'
-import { Settings2 } from 'lucide-react'
-import { useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-
 import { type ITruckloadDelivery } from '../types'
 
 export function TableViewOptions({ table }: { table: Table<ITruckloadDelivery> }) {

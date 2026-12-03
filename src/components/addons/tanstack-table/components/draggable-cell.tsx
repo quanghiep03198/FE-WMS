@@ -1,9 +1,10 @@
-import { cn } from '@common/utils/cn'
-import { TableCell } from '@components/ui/table'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import type { Cell, Row } from '@tanstack/react-table'
 import React from 'react'
+
+import { cn } from '@common/utils/cn'
+import { TableCell } from '@components/ui/table'
 
 type DraggableCellProps<TData = unknown, TValue = unknown> = {
 	cell: Cell<TData, TValue>

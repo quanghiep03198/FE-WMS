@@ -1,9 +1,10 @@
-import { SelectFieldControl, type SelectFieldControlProps } from '@components/forms/select'
-import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import React, { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { SelectFieldControl } from '@components/forms/select'
+import type { SelectFieldControlProps } from '@components/forms/select'
+import { useGetProductSpecsQuery } from '@features/product-specification/hooks/use-product-specs-request'
 import { useSwitchCombinationStrategy } from '../../../hooks/use-switch-combination-strategy'
 import type { DefectiveGoodsCombinationFormValues } from '../../../schemas/defective-goods.schema'
 

@@ -1,8 +1,8 @@
-import { Button } from '@components/ui/button'
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Button } from '@components/ui/button'
 import { useToggleListPanel } from '../../../hooks/use-toggle-list-panel'
 
 const ListPanelToggle: React.FC = () => {

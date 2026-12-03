@@ -1,12 +1,12 @@
-import { Div } from '@components/customs/div'
-import { Typography, typographyVariants } from '@components/customs/typography'
-import type { LogoItem } from '@components/motions/logo-loop'
-import LogoLoop from '@components/motions/logo-loop'
-import SplitText from '@components/motions/split-text'
-import useTheme from '@hooks/use-theme'
 import { useInViewport } from 'ahooks'
 import { useMemo, useRef } from 'react'
 
+import { Div } from '@components/customs/div'
+import { Typography, typographyVariants } from '@components/customs/typography'
+import LogoLoop from '@components/motions/logo-loop'
+import type { LogoItem } from '@components/motions/logo-loop'
+import SplitText from '@components/motions/split-text'
+import useTheme from '@hooks/use-theme'
 import { usePageContext } from '../contexts/page-context'
 
 const LogoCloud: React.FC = () => {

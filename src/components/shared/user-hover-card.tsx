@@ -1,11 +1,12 @@
+import { format } from 'date-fns'
+import { t } from 'i18next'
+
 import generateAvatar from '@common/utils/generate-avatar'
 import { Avatar, AvatarFallback, AvatarImage } from '@components/ui/avatar'
 import { buttonVariants } from '@components/ui/button'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemSeparator, ItemTitle } from '@components/ui/item'
 import type { IUser } from '@features/auth/types'
-import { format } from 'date-fns'
-import { t } from 'i18next'
 
 const UserHoverCard: React.FC<{ user: IUser }> = ({ user }) => {
 	if (!user) return null

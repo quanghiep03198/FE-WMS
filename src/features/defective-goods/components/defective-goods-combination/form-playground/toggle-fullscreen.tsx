@@ -1,11 +1,12 @@
-import { Button } from '@components/ui/button'
-import { Label } from '@components/ui/label'
-import { Switch } from '@components/ui/switch'
-import useMediaQuery from '@hooks/use-media-query'
 import { useFullscreen, useKeyPress, useUnmount } from 'ahooks'
 import { Fullscreen, Maximize2, Minimize2 } from 'lucide-react'
 import React, { memo } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Button } from '@components/ui/button'
+import { Label } from '@components/ui/label'
+import { Switch } from '@components/ui/switch'
+import useMediaQuery from '@hooks/use-media-query'
 
 const ToggleFullscreen: React.FC = () => {
 	const isMobile = useMediaQuery('(max-width: 1023px)')

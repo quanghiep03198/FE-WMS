@@ -1,3 +1,11 @@
+import { Link } from '@tanstack/react-router'
+import { useKeyPress, useResetState } from 'ahooks'
+import { debounce } from 'lodash-es'
+import { Search } from 'lucide-react'
+import React, { Fragment, useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
+
 import { PresetBreakPoints } from '@common/constants/enums'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
@@ -13,14 +21,6 @@ import {
 	CommandSeparator
 } from '@components/ui/command'
 import useMediaQuery from '@hooks/use-media-query'
-import { Link } from '@tanstack/react-router'
-import { useKeyPress, useResetState } from 'ahooks'
-import { debounce } from 'lodash-es'
-import { Search } from 'lucide-react'
-import React, { Fragment, useEffect } from 'react'
-import { createPortal } from 'react-dom'
-import { useTranslation } from 'react-i18next'
-
 import { menuGroups } from './nav-sidebar'
 
 const SearchDialog: React.FC = () => {

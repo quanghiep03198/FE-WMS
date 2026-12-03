@@ -1,10 +1,11 @@
+import type { GenericAbortSignal } from 'axios'
+import { isNil } from 'lodash-es'
+
 import axiosInstance from '@configs/axios.config'
 import type { LoginFormValues } from '@features/auth/schemas/login.schema'
 import { asyncStoragePersister, queryClient } from '@integrations/tanstack-query'
-import type { IAuthState } from '@stores/auth.store'
 import { useAuthStore } from '@stores/auth.store'
-import type { GenericAbortSignal } from 'axios'
-import { isNil } from 'lodash-es'
+import type { IAuthState } from '@stores/auth.store'
 
 export type RefreshTokenResponse = ResponseBody<{ newAccessToken: string; newRefreshToken: string }>
 

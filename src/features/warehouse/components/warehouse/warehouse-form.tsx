@@ -1,9 +1,3 @@
-import { CommonActions } from '@common/constants/enums'
-import { InputFieldControl } from '@components/forms/input'
-import { Button } from '@components/ui/button'
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@components/ui/dialog'
-import { Form as FormProvider } from '@components/ui/form'
-import { useWarehousePageContext } from '@features/warehouse/contexts/warehouse-page-context'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useResetState } from 'ahooks'
 import React, { useRef, useState } from 'react'
@@ -11,14 +5,20 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
+import { CommonActions } from '@common/constants/enums'
+import { InputFieldControl } from '@components/forms/input'
+import { Button } from '@components/ui/button'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@components/ui/dialog'
+import { Form as FormProvider } from '@components/ui/form'
+import { useWarehousePageContext } from '@features/warehouse/contexts/warehouse-page-context'
 import { useCreateOrUpdateWarehouseMutation } from '../../hooks/use-warehouse-request'
-import type { CreateWarehouseFormValue, UpdateWarehouseFormValue } from '../../schemas/warehouse.schema'
-import {
-	createWarehouseFormSchema,
-	updateWarehouseFormSchema,
-	type CreateWarehouseFormSchema,
-	type UpdateWarehouseFormSchema
+import type {
+	CreateWarehouseFormSchema,
+	CreateWarehouseFormValue,
+	UpdateWarehouseFormSchema,
+	UpdateWarehouseFormValue
 } from '../../schemas/warehouse.schema'
+import { createWarehouseFormSchema, updateWarehouseFormSchema } from '../../schemas/warehouse.schema'
 
 const WarehouseFormDialog: React.FC = () => {
 	const { t } = useTranslation()

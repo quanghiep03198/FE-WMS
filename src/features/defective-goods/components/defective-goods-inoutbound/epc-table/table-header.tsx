@@ -1,11 +1,11 @@
+import { flexRender } from '@tanstack/react-table'
+import type { Table } from '@tanstack/react-table'
+import { Fragment, memo } from 'react'
+
 import { cn } from '@common/utils/cn'
 import { Separator } from '@components/ui/separator'
 import { TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { IDefectiveGoods } from '@features/defective-goods/types'
-import type { Table } from '@tanstack/react-table'
-import { flexRender } from '@tanstack/react-table'
-import { Fragment, memo } from 'react'
-
 import { TableColumnFilter } from './table-column-filter'
 
 export const DataTableHeader: React.FC<{ table: Table<IDefectiveGoods> }> = ({ table }) => {

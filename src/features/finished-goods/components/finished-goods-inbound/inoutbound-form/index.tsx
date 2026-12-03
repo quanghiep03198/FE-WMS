@@ -1,3 +1,16 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useMemoizedFn } from 'ahooks'
+import { HttpStatusCode } from 'axios'
+import type { AxiosError } from 'axios'
+import { Check, LoaderCircle, PackageArrowBendUpLeft, PackagePlus, TriangleAlert, Undo, X } from 'lucide-react'
+import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useForm } from 'react-hook-form'
+import type { Resolver } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import tw from 'tailwind-styled-components'
+
 import { FALLBACK_VALUE } from '@common/constants/constants'
 import { cn } from '@common/utils/cn'
 import { Alert, AlertClose, AlertContent, AlertDescription, AlertTitle } from '@components/customs/alert'
@@ -13,29 +26,17 @@ import { useGetAssemblyLineQuery } from '@features/department/hooks/use-departme
 import { FinishedGoodsStockAction, StockTransactionPurpose } from '@features/finished-goods/constants/enums'
 import { useGetWarehouseQuery } from '@features/warehouse/hooks/use-warehouse-request'
 import { useGetStorageLocationByWarehouseQuery } from '@features/warehouse/hooks/use-warehouse-storage-request'
-import { zodResolver } from '@hookform/resolvers/zod'
 import useMediaQuery from '@hooks/use-media-query'
-import { useMemoizedFn } from 'ahooks'
-import type { AxiosError } from 'axios'
-import { HttpStatusCode } from 'axios'
-import { Check, LoaderCircle, PackageArrowBendUpLeft, PackagePlus, TriangleAlert, Undo, X } from 'lucide-react'
-import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
-import { createPortal } from 'react-dom'
-import type { Resolver } from 'react-hook-form'
-import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import tw from 'tailwind-styled-components'
-
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 import { useGetScanningInboundEpcQuery, useUpdateStockVariationMutation } from '../../../hooks/use-inbound-request'
 import type { FormValues, StockBalancesPayload } from '../../../schemas/inoutbound.schema'
 import { outboundSchema, stockBalancesSchema } from '../../../schemas/inoutbound.schema'
 
 const InoutboundForm: React.FC = () => {
-	const { selectedDevice, selectedOrder, scanningStatus, setScannedEpc } = usePageContext(
+	const { selectedDevice, selectedOrder, selectedOrderStatus, scanningStatus, setScannedEpc } = usePageContext(
 		'selectedDevice',
 		'selectedOrder',
+		'selectedOrderStatus',
 		'scanningStatus',
 		'setScannedEpc'
 	)
@@ -106,7 +107,8 @@ const InoutboundForm: React.FC = () => {
 		try {
 			await mutateAsync({
 				...data,
-				mo_no: selectedOrder === FALLBACK_VALUE ? null : selectedOrder,
+				mo_no: selectedOrder === FALLBACK_VALUE ? null : selectedOrder.split('/')[0],
+				previous_status: selectedOrderStatus,
 				inbound_device_sn: selectedDevice
 			} as StockBalancesPayload)
 			// * Always select all scanned order after performing update stock
@@ -116,6 +118,11 @@ const InoutboundForm: React.FC = () => {
 			toast.error(t('ns_common:notification.error'))
 		}
 	}
+
+	const canSubmit =
+		selectedOrder === 'all' ||
+		isPending ||
+		(action === FinishedGoodsStockAction.STOCK_IN && selectedOrderStatus === 'instock')
 
 	return (
 		<Fragment>
@@ -268,7 +275,7 @@ const InoutboundForm: React.FC = () => {
 						<Div className='col-span-full grid grid-cols-2 gap-x-2'>
 							<Button
 								className='w-full'
-								disabled={selectedOrder === 'all' || isPending}
+								disabled={canSubmit}
 								size={isMobileScreen ? 'lg' : 'default'}
 								type='submit'>
 								{isPending ? (

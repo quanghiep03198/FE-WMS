@@ -1,3 +1,11 @@
+import { CollapsibleTrigger } from '@radix-ui/react-collapsible'
+import { Link, useRouterState } from '@tanstack/react-router'
+import { ChevronRight, Lock } from 'lucide-react'
+import React, { Fragment, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import tw from 'tailwind-styled-components'
+import { v4 as uuid } from 'uuid'
+
 import { UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import AppLogo from '@components/shared/app-logo'
@@ -18,17 +26,10 @@ import {
 	SidebarSeparator,
 	useSidebar
 } from '@components/ui/sidebar'
-import { navigationConfig, type NavigationConfig } from '@configs/navigation.config'
+import { navigationConfig } from '@configs/navigation.config'
+import type { NavigationConfig } from '@configs/navigation.config'
 import useAuth from '@hooks/use-auth'
 import useMediaQuery from '@hooks/use-media-query'
-import { CollapsibleTrigger } from '@radix-ui/react-collapsible'
-import { Link, useRouterState } from '@tanstack/react-router'
-import { ChevronRight, Lock } from 'lucide-react'
-import React, { Fragment, useEffect, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
-import { v4 as uuid } from 'uuid'
-
 import type { FileRouteTypes } from '../../../route-tree.gen'
 
 type NavLinkProps = Pick<NavigationConfig, 'url' | 'title' | 'icon' | 'authorizedRoles'> & {

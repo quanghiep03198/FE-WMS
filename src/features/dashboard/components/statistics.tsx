@@ -1,12 +1,12 @@
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Badge } from '@components/ui/badge'
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
 import { Skeleton } from '@components/ui/skeleton'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-
 import {
 	formatPercentageChange,
 	getAnalysisSentence,

@@ -1,12 +1,13 @@
-import { UserRole } from '@common/constants/enums'
-import RoleBaseAccessControl from '@components/guards/role-base-access-control'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
-import type { IStorageLocation } from '@features/warehouse/types'
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import type { Row } from '@tanstack/react-table'
 import { Lock, Pencil, Trash2 } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { UserRole } from '@common/constants/enums'
+import RoleBaseAccessControl from '@components/guards/role-base-access-control'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@components/ui/dropdown-menu'
+import type { IStorageLocation } from '@features/warehouse/types'
 
 type WarehouseRowActionsProps = {
 	row: Row<IStorageLocation>

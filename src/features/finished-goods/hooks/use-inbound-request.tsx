@@ -1,8 +1,9 @@
-import type { DeleteScannedEpcsFormValues } from '@features/finished-goods/schemas/delete-epc.schema'
-import { FinishedGoodsStockService } from '@features/finished-goods/services/finished-goods-stock.service'
-import { keepPreviousData, useMutation, useQuery, useQueryClient, type Register } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { Register } from '@tanstack/react-query'
 import { useEffect } from 'react'
 
+import type { DeleteScannedEpcsFormValues } from '@features/finished-goods/schemas/delete-epc.schema'
+import { FinishedGoodsStockService } from '@features/finished-goods/services/finished-goods-stock.service'
 import { FinishedGoodsStockAction, StockFlow } from '../constants/enums'
 import { DEFAULT_PROPS, usePageContext } from '../contexts/finished-goods-inbound/page-context'
 import type { StockBalancesPayload } from '../schemas/inoutbound.schema'
@@ -19,9 +20,10 @@ export enum FinishedGoodsInboundQueryKeys {
 export type FetchEpcQueryKey = [typeof FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_EPCS, number, string]
 
 export const useGetScanningInboundEpcQuery = () => {
-	const { selectedDevice, currentPage, selectedOrder, scanningStatus } = usePageContext(
+	const { selectedDevice, currentPage, selectedOrder, selectedOrderStatus, scanningStatus } = usePageContext(
 		'selectedDevice',
 		'selectedOrder',
+		'selectedOrderStatus',
 		'scanningStatus',
 		'currentPage'
 	)
@@ -30,6 +32,8 @@ export const useGetScanningInboundEpcQuery = () => {
 		_page: currentPage,
 		'mo_no:eq': selectedOrder
 	}
+
+	if (selectedOrderStatus) params['previous_status:eq'] = selectedOrderStatus
 
 	return useQuery({
 		queryKey: [FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_EPCS, selectedDevice, params],

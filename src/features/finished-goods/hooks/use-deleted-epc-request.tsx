@@ -3,7 +3,8 @@ import { omitBy, uniqBy } from 'lodash-es'
 
 import { ScanCapability, ScannedStatus, StockFlow } from '../constants/enums'
 import { FinishedGoodsSharedService } from '../services/finished-goods-shared.service'
-import { usePersistentFilterState, type SearchFormValues } from './use-persistent-filter-state'
+import type { SearchFormValues } from './use-persistent-filter-state'
+import { usePersistentFilterState } from './use-persistent-filter-state'
 
 export enum DeletedFinishedGoodsQueryKey {
 	DELETED_EPCS = 'DELETED_FINISHED_GOODS_EPCS',

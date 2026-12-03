@@ -1,15 +1,16 @@
 'use no memo'
 
-import { cn } from '@common/utils/cn'
-import { Tooltip } from '@components/customs/tooltip'
-import { FormControl, FormField, FormItem } from '@components/ui/form'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import type { ResourceKey } from 'i18next'
-import { CircleCheckBig, Loader, Undo2, type LucideIcon } from 'lucide-react'
+import { CircleCheckBig, Loader, Undo2 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { cn } from '@common/utils/cn'
+import { Tooltip } from '@components/customs/tooltip'
+import { FormControl, FormField, FormItem } from '@components/ui/form'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { TruckloadDeliveryStatus } from '../constants'
 
 type DropdownOption = { label: string; value: TruckloadDeliveryStatus; icon: LucideIcon }
