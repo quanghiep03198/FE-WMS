@@ -52,10 +52,10 @@ const SideToolbar: React.FC = () => {
 	)
 }
 
-const Aside = tw.div`bg-sidebar overflow-hidden h-full rounded-lg border`
+const Aside = tw.div`@[1024px]/page-container:block hidden bg-sidebar overflow-hidden h-full rounded-lg border`
 
 const ScrollArea = tw.div`
-	@container @[1366px]/page-container:flex flex-col grow basis-full hidden sticky group h-full
+	@container flex flex-col grow basis-full sticky group h-full
 	max-h-(--outlet-wrapper-height) scrollbar-none overflow-y-auto scroll-fade-y
 	sm:rounded-none sm:border-none items-stretch gap-x-4 gap-y-6 p-4
 	group-has-[#toggle-fullscreen[data-state=checked]]:relative group-has-[#toggle-fullscreen[data-state=checked]]:top-auto 

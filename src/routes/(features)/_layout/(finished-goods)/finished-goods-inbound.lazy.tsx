@@ -63,9 +63,8 @@ function Page() {
 										<InoutboundForm />
 									</div>
 								</div>
-								<div className='order-last @[920px]/page-container:order-0'>
-									<SideToolbar />
-								</div>
+
+								<SideToolbar />
 							</PageComposition.Wrapper>
 						</PageComposition.Container>
 					</PageProvider>
