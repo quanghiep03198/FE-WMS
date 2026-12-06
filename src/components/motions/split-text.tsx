@@ -114,6 +114,8 @@ const SplitText = ({
 	const liveRef = useRef({ trigger, hoverEffect, accentColor })
 	const [fontsLoaded, setFontsLoaded] = useState(fontsAreLoaded)
 	const [ready, setReady] = useState(false)
+	const [nearViewport, setNearViewport] = useState(false)
+	const deferSplit = trigger === 'view' && !nearViewport && typeof IntersectionObserver !== 'undefined'
 
 	useIsoLayoutEffect(() => {
 		onCompleteRef.current = onLetterAnimationComplete
@@ -131,11 +133,27 @@ const SplitText = ({
 		}
 	}, [fontsLoaded])
 
+	useEffect(() => {
+		const el = ref.current
+		if (!el || !deferSplit) return
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					setNearViewport(true)
+					observer.disconnect()
+				}
+			},
+			{ rootMargin: '200px' }
+		)
+		observer.observe(el)
+		return () => observer.disconnect()
+	}, [deferSplit, text])
+
 	useGSAP(
 		() => {
 			const el = ref.current
 			if (!el || !text || !fontsLoaded) return
-			el.getBoundingClientRect()
 			if (!fontsAreLoaded()) {
 				setFontsLoaded(false)
 				return
@@ -152,6 +170,7 @@ const SplitText = ({
 				finish()
 				return
 			}
+			if (deferSplit) return
 
 			const startPct = (1 - threshold) * 100
 			const marginMatch = /^(-?\d+(?:\.\d+)?)(px|em|rem|%)?$/.exec(rootMargin)
@@ -428,7 +447,8 @@ const SplitText = ({
 				trigger,
 				loop,
 				loopDelay,
-				fontsLoaded
+				fontsLoaded,
+				deferSplit
 			],
 			scope: ref,
 			revertOnUpdate: true
@@ -448,7 +468,7 @@ const SplitText = ({
 				textAlign,
 				wordWrap: 'break-word',
 				color,
-				visibility: ready ? undefined : 'hidden'
+				visibility: ready || deferSplit ? undefined : 'hidden'
 			}}>
 			{text}
 		</Tag>
