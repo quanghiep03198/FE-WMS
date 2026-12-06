@@ -398,14 +398,12 @@ const AnalyticsVisual = () => {
 	useIsomorphicLayoutEffect(() => {
 		const plot = plotRef.current
 		if (!plot) return
-		const update = () => {
-			const next = { width: plot.clientWidth, height: plot.clientHeight }
+		const observer = new ResizeObserver(([entry]) => {
+			const next = { width: entry.contentRect.width, height: entry.contentRect.height }
 			setSize((previous) =>
 				previous && previous.width === next.width && previous.height === next.height ? previous : next
 			)
-		}
-		update()
-		const observer = new ResizeObserver(update)
+		})
 		observer.observe(plot)
 		return () => observer.disconnect()
 	}, [])
@@ -645,6 +643,7 @@ const FeaturesBento = ({
 	const starRefs = useRef<(HTMLCanvasElement | null)[]>([])
 	const engineRef = useRef<{ sync: () => void } | null>(null)
 	const [cols, setCols] = useState(Math.max(1, Math.round(columns)))
+	const [visualsReady, setVisualsReady] = useState(() => typeof IntersectionObserver === 'undefined')
 	const { theme } = useTheme()
 	const glowColor = theme === 'dark' ? '#4ade80' : '#22c55e'
 
@@ -669,6 +668,23 @@ const FeaturesBento = ({
 	}
 	const settingsRef = useRef(settings)
 	settingsRef.current = settings
+
+	useEffect(() => {
+		const root = rootRef.current
+		if (!root || visualsReady) return
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					setVisualsReady(true)
+					observer.disconnect()
+				}
+			},
+			{ rootMargin: '200px' }
+		)
+		observer.observe(root)
+		return () => observer.disconnect()
+	}, [visualsReady])
 
 	useIsomorphicLayoutEffect(() => {
 		const root = rootRef.current
@@ -1197,7 +1213,7 @@ const FeaturesBento = ({
 			{items.map((item, index) => {
 				const entry: MagicBentoItem = item ?? {}
 				const Visual = typeof entry.visual === 'string' ? VISUALS[entry.visual] : null
-				const visual = Visual ? <Visual /> : typeof entry.visual === 'string' ? null : entry.visual
+				const visual = Visual ? visualsReady && <Visual /> : typeof entry.visual === 'string' ? null : entry.visual
 				const clickable = Boolean(entry.href || entry.onClick || onItemClick)
 				const handleClick = (event: ReactMouseEvent<HTMLElement>) => {
 					entry.onClick?.(event)
@@ -1235,7 +1251,7 @@ const FeaturesBento = ({
 											{entry.label && <span className={LABEL_CLASS}>{entry.label}</span>}
 										</div>
 									)}
-									{visual && (
+									{(Visual || visual) && (
 										<div aria-hidden='true' className={VISUAL_CLASS}>
 											{visual}
 										</div>

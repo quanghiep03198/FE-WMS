@@ -1,5 +1,5 @@
 import { useInViewport } from 'ahooks'
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 
 import { PresetBreakPoints } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
@@ -9,7 +9,8 @@ import { Badge } from '@components/ui/badge'
 import useMediaQuery from '@hooks/use-media-query'
 import { usePageContext } from '../contexts/page-context'
 import AnimatedChip from './animated-chip'
-import FeaturesBento from './features-bento'
+
+const FeaturesBento = lazy(() => import('./features-bento'))
 
 const FeaturesSection: React.FunctionComponent = () => {
 	const pageContext = usePageContext()
@@ -90,7 +91,22 @@ const FeaturesSection: React.FunctionComponent = () => {
 						</Badge>
 					</Div>
 				</Div>
-				<FeaturesBento />
+				{/* Match the default bento grid dimensions while its chunk loads. */}
+				<Suspense
+					fallback={
+						<div aria-hidden='true' className='@container w-full' data-slot='features-bento-placeholder'>
+							<div className='grid auto-rows-[200px] grid-flow-row-dense grid-cols-1 gap-[12px] @min-[412px]:grid-cols-2 @min-[636px]:grid-cols-4'>
+								<div />
+								<div />
+								<div className='row-span-2 @min-[412px]:col-span-2' />
+								<div className='row-span-2 @min-[412px]:col-span-2' />
+								<div />
+								<div />
+							</div>
+						</div>
+					}>
+					<FeaturesBento />
+				</Suspense>
 				{/* <Div className='grid w-full items-start gap-6 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2'>
 					{features.map((feature, index) => (
 						// className={cn(
