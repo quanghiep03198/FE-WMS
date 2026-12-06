@@ -106,8 +106,6 @@ const InoutboundForm: React.FC = () => {
 			(!Array.isArray(scannedEpcs) || scannedEpcs.length === 0)) ||
 		isPending
 
-	console.log(form.getErrors())
-
 	return (
 		<Div className='flex w-full flex-row items-center justify-between gap-x-3 @4xl:gap-x-6 @6xl:flex-1 @6xl:justify-end'>
 			<DropdownSelect

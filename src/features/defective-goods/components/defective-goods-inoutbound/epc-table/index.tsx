@@ -290,7 +290,6 @@ const EpcTable: React.FC = () => {
 		}
 
 		if (lastItem.index >= rows.length - 1 && hasNextPage && !isFetchingNextPage) {
-			console.log('Fetching next page, last item index:', lastItem.index)
 			fetchNextPage()
 		}
 	}, [hasNextPage, fetchNextPage, rows.length, isFetchingNextPage, rowVirtualizer.getVirtualItems()])
