@@ -23,6 +23,17 @@ export class OrderService {
 		)
 	}
 
+	// static async searchSimilarSpecsManufacturingOrder(params: {
+	// 	'mo_no:eq': string
+	// 	'size_numcode:eq': string
+	// 	q: Nullish<string>
+	// }) {
+	// 	return await axiosInstance.get<unknown, ResponseBody<Record<'mo_no', string>[]>>(
+	// 		'/finished-goods/search-exchangable-order',
+	// 		{ params }
+	// 	)
+	// }
+
 	static async searchPurchaseOrder(params: { q: Nullish<string>; filter_all_brands: boolean }) {
 		return await axiosInstance.get<unknown, ResponseBody<Array<IPurchaseOrderResult>>>(
 			'/order/purchase-order/search',

@@ -10,10 +10,20 @@ export enum OrderQueryKeys {
 	RAW_MANUFACTURING_ORDER = 'RAW_MANUFACTURING_ORDER'
 }
 
-export const useSearchManufacturingOrderQuery = (searchTerm: Nullish<string>, shouldFetch = true) => {
+export const useSearchManufacturingOrderQuery = (
+	searchTerm: Nullish<string>,
+	shouldFetch = true,
+	similarTo: Nullish<{ targetMo: string; sizeNumber?: string }> = undefined
+) => {
 	return useQuery({
-		queryKey: [OrderQueryKeys.SEARCH_MANUFACTURING_ORDER, searchTerm],
-		queryFn: async () => await OrderService.searchManufacturingOrder({ q: searchTerm }),
+		queryKey: !similarTo
+			? [OrderQueryKeys.SEARCH_MANUFACTURING_ORDER, searchTerm]
+			: [OrderQueryKeys.SEARCH_MANUFACTURING_ORDER, { searchTerm, ...similarTo }],
+		queryFn: async () =>
+			await OrderService.searchManufacturingOrder({
+				q: searchTerm,
+				...(similarTo && { 'mo_no:eq': similarTo.targetMo, 'size_numcode:eq': similarTo.sizeNumber })
+			}),
 		enabled: typeof searchTerm === 'string' && shouldFetch,
 		select: (response) => {
 			if (!Array.isArray(response.metadata)) return []
