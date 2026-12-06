@@ -3,8 +3,8 @@ import { useResetState } from 'ahooks'
 import { capitalize, isNil } from 'lodash-es'
 import { Check, CircleFadingPlus, Lock, RotateCw, X } from 'lucide-react'
 import React, { memo, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
@@ -89,8 +89,6 @@ const RFIDDeviceFormDialog: React.FC = () => {
 	}
 
 	const handleSubmitForm = async (data) => {
-		console.log('data', data)
-
 		if (isNil(action)) return
 		if (action === CommonActions.CREATE) createAsync(data)
 		else if (action === CommonActions.UPDATE) updateAsync(data)
