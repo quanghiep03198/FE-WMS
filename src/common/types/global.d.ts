@@ -76,7 +76,7 @@ export declare global {
 
 	export type FactoryCode = 'VA1' | 'VB1' | 'VB2' | 'CA1'
 
-	type Locale = 'vi' | 'en' | 'cn'
+	type Locale = 'vi' | 'en' | 'cn' | 'km'
 
 	type Bit = 0 | 1
 
@@ -95,6 +95,8 @@ export declare global {
 	type ExtractObjectValue<T extends AnyObject, K extends keyof T> = T[K]
 
 	type Nullish<T> = T | null | undefined
+
+	type Literal<T> = T extends string | number | boolean ? T : never
 
 	interface Set<T> {
 		at(index: number): T | undefined
