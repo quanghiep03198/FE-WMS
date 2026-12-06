@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
+import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import { Button, buttonVariants } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
@@ -39,11 +40,13 @@ const DeleteOrderPopover: React.FC<{ data: { mo_no: string } }> = ({ data }) => 
 
 	return (
 		<Popover modal={true} open={popoverOpen} onOpenChange={setPopoverOpen}>
-			<PopoverTrigger
-				className='[&:disabled>svg]:stroke-muted-foreground [&>svg]:stroke-destructive inline-flex size-6 items-center justify-center [&:disabled>svg]:cursor-not-allowed'
-				role='button'>
-				<Trash2 />
-			</PopoverTrigger>
+			<Tooltip message={t('ns_common:actions.delete')} triggerProps={{ asChild: true }}>
+				<PopoverTrigger
+					className='[&:disabled>svg]:stroke-muted-foreground [&>svg]:stroke-destructive inline-flex size-6 items-center justify-center [&:disabled>svg]:cursor-not-allowed'
+					role='button'>
+					<Trash2 />
+				</PopoverTrigger>
+			</Tooltip>
 			<PopoverContent align='center' className='w-96 space-y-6' side='left' sideOffset={16}>
 				<Div className='space-y-1.5'>
 					<Typography className='font-medium'>

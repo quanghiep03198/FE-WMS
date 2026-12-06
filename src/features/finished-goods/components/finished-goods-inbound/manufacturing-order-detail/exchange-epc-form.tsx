@@ -22,14 +22,12 @@ import {
 	DialogHeader,
 	DialogTitle
 } from '@components/ui/dialog'
+import { FieldSet } from '@components/ui/field'
 import { FormDescription, FormLabel, Form as FormProvider } from '@components/ui/form'
 import { useUpsertEpcsMatchMutation } from '@features/finished-goods/hooks/use-finished-goods-mo-request'
-import { exchangeEpcSchema } from '@features/finished-goods/schemas/exchange-epc.schema'
 import type { ExchangeEpcFormValue } from '@features/finished-goods/schemas/exchange-epc.schema'
-import {
-	useGetRawManufacturingOrderQuery,
-	useSearchManufacturingOrderQuery
-} from '@features/order/hooks/use-order-request'
+import { exchangeEpcSchema } from '@features/finished-goods/schemas/exchange-epc.schema'
+import { useSearchManufacturingOrderQuery } from '@features/order/hooks/use-order-request'
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 
@@ -58,19 +56,28 @@ const ExchangeEpcFormDialog: React.FC = () => {
 		mode: 'onChange'
 	})
 	const quantity = useWatch({ control: form.control, name: 'quantity' })
-	const actualOrder = useWatch({ control: form.control, name: 'mo_no_actual' })
-	const scannedSizeQuantity = useWatch({ control: form.control, name: 'scanned_size_qty' })
+	const newManufacturingOrder = useWatch({ control: form.control, name: 'mo_no_actual' })
+	const scannedQuantity = useWatch({ control: form.control, name: 'scanned_quantity' })
+
+	const shouldFetchSimilarManufacturingOrder =
+		typeof defaultValues?.mo_no === 'string' && typeof defaultValues?.size_numcode === 'string'
 
 	const previousQuantity = usePrevious(quantity)
-	const { data: availableCommandNumbers, refetch: fetchExchangableOrder } =
-		useSearchManufacturingOrderQuery(searchTerm)
-	const { data: orderDetail } = useGetRawManufacturingOrderQuery(actualOrder)
+	const { data: availableCommandNumbers, refetch: fetchExchangableOrder } = useSearchManufacturingOrderQuery(
+		searchTerm,
+		shouldFetchSimilarManufacturingOrder,
+		shouldFetchSimilarManufacturingOrder
+			? {
+					targetMo: defaultValues.mo_no,
+					sizeNumber: defaultValues.size_numcode!
+				}
+			: undefined
+	)
+	// const { data: orderDetail } = useGetManufacturingOrderQuery(newManufacturingOrder)
 
 	const exchangableOrders = useMemo(() => {
 		return uniqBy(
-			scannedOrders.filter(
-				(item) => item.mo_no !== defaultValues?.mo_no && item.color_sn === defaultValues?.color_sn
-			),
+			scannedOrders.filter((item) => item.mo_no !== defaultValues?.mo_no),
 			'mo_no'
 		)
 	}, [defaultValues])
@@ -91,34 +98,14 @@ const ExchangeEpcFormDialog: React.FC = () => {
 		}
 	}, [searchTerm])
 
-	useEffect(() => {
-		if (orderDetail) {
-			form.reset({
-				...form.getValues(),
-				cust_shoes_style: orderDetail.cust_shoes_style,
-				factory_shoes_style_actual: orderDetail.factory_shoes_style,
-				color_sn_actual: orderDetail.color_sn,
-				mo_noseq: orderDetail.mo_noseq,
-				mat_code: orderDetail.mat_code,
-				or_no: orderDetail.or_no,
-				or_cust_po: orderDetail.or_cust_po,
-				size_code: orderDetail.size_code,
-				size_qty: orderDetail.sizes.find((size) => size.size_numcode === defaultValues.size_numcode)?.size_qty ?? 0,
-				size_numcode_actual:
-					orderDetail.sizes.find((size) => size.size_numcode === defaultValues.size_numcode)?.size_numcode ?? 'N/A'
-			})
-		}
-	}, [orderDetail])
-
 	const handleToggleSelectAll = (checked: CheckedState) => {
 		setIsExchangeAll(checked)
-		if (checked) form.setValue('quantity', defaultValues?.scanned_size_qty ?? 0)
+		if (checked) form.setValue('quantity', defaultValues?.scanned_quantity ?? 0)
 		else form.setValue('quantity', previousQuantity ?? 0)
 	}
 
 	const handleExchangeEpc = async (data: ExchangeEpcFormValue) => {
 		await mutateAsync(data)
-
 		resetSelectedRows()
 		setOpen(!open)
 	}
@@ -133,85 +120,55 @@ const ExchangeEpcFormDialog: React.FC = () => {
 
 	return (
 		<Dialog open={open} onOpenChange={handleOpenChange}>
-			<DialogContent className='grid max-w-3xl gap-6'>
+			<DialogContent className='grid max-w-lg'>
 				<DialogHeader>
 					<DialogTitle>{t('ns_inoutbound:titles.exchange_epc')}</DialogTitle>
 					<DialogDescription>{t('ns_inoutbound:description.exchange_epc_dialog_desc')}</DialogDescription>
 				</DialogHeader>
 				<FormProvider {...form}>
 					<Form onSubmit={form.handleSubmit(handleExchangeEpc)}>
-						<Div className='scroll-fade-y xxl:max-h-[90vh] grid max-h-[70vh] scrollbar-none! grid-cols-6 gap-x-2 gap-y-10 overflow-y-auto py-4'>
-							<Fieldset>
-								<Legend>{t('ns_common:titles.original_data')}</Legend>
-								<InputFieldControl label={t('ns_erp:fields.mo_no')} name='mo_no' readOnly={true} />
-								<InputFieldControl label={t('ns_erp:fields.color_sn')} name='color_sn' readOnly={true} />
-								<InputFieldControl
-									label={t('ns_erp:fields.factory_shoes_style')}
-									name='factory_shoes_style'
-									readOnly={true}
-								/>
-								<InputFieldControl label='Size' name='size_numcode' readOnly={true} />
-							</Fieldset>
-							<Fieldset>
-								<Legend className='inline-flex items-center gap-x-2'>
-									{t('ns_common:titles.target_data')}
-								</Legend>
-								<ComboboxFieldControl
-									datalist={uniqBy([...exchangableOrders, ...(availableCommandNumbers ?? [])], 'mo_no')}
-									label={t('ns_erp:fields.mo_no_actual')}
-									labelField='mo_no'
-									name='mo_no_actual'
-									shouldFilter={false}
-									valueField='mo_no'
-									onInput={debounce((value) => setSearchTerm(value), 200)}
-									onSelect={(value) => {
-										form.reset({
-											...form.getValues(),
-											mo_no_actual: value
-										})
-									}}
-								/>
-								<InputFieldControl
-									label={t('ns_erp:fields.mo_noseq')}
-									name='mo_noseq'
-									placeholder='001'
-									readOnly={true}
-								/>
-								<InputFieldControl
-									label={t('ns_erp:fields.factory_shoes_style')}
-									name='factory_shoes_style_actual'
-									placeholder='XX01 XX01-1'
-									readOnly={true}
-								/>
-								<InputFieldControl
-									label={t('ns_erp:fields.color_sn')}
-									name='color_sn_actual'
-									placeholder='Black'
-									readOnly={true}
-								/>
-								<InputFieldControl label='Size' name='size_numcode_actual' placeholder='10' readOnly={true} />
-								<InputFieldControl
-									autoComplete='off'
-									disabled={!actualOrder}
-									min={1}
-									name='quantity'
-									placeholder='1'
-									readOnly={Boolean(isExchangeAll)}
-									type='number'
-									label={t('ns_common:common_fields.quantity_with_limit', {
-										limit: scannedSizeQuantity,
-										defaultValue: `Quantity (max ${scannedSizeQuantity})`
-									})}
-								/>
-								<Div className='col-span-full flex flex-row items-start space-y-0 space-x-3 rounded-md border p-4 shadow-sm'>
-									<Checkbox checked={isExchangeAll} onCheckedChange={handleToggleSelectAll} />
-									<Div className='flex flex-col gap-1'>
-										<FormLabel>{t('ns_inoutbound:labels.exchange_all')}</FormLabel>
-										<FormDescription>{t('ns_inoutbound:description.exchange_all')}</FormDescription>
-									</Div>
+						<FieldSet>
+							<InputFieldControl label={t('ns_erp:fields.mo_no')} name='mo_no' readOnly={true} />
+							<InputFieldControl label='Size' name='size_numcode' readOnly={true} />
+							<ComboboxFieldControl
+								datalist={uniqBy([...exchangableOrders, ...(availableCommandNumbers ?? [])], 'mo_no')}
+								label={t('ns_erp:fields.mo_no_actual')}
+								labelField='mo_no'
+								name='mo_no_actual'
+								shouldFilter={false}
+								valueField='mo_no'
+								placeholder={t('ns_common:form_placeholder.search', {
+									object: t('ns_erp:fields.mo_no').toLowerCase()
+								})}
+								onInput={debounce((value) => setSearchTerm(value), 200)}
+								onSelect={(value) => {
+									form.reset({
+										...form.getValues(),
+										mo_no_actual: value
+									})
+								}}
+							/>
+							<InputFieldControl
+								autoComplete='off'
+								disabled={!newManufacturingOrder}
+								min={1}
+								name='quantity'
+								placeholder='1'
+								readOnly={Boolean(isExchangeAll)}
+								type='number'
+								label={t('ns_common:common_fields.quantity_with_limit', {
+									limit: scannedQuantity,
+									defaultValue: `Quantity (max ${scannedQuantity})`
+								})}
+							/>
+							<Div className='col-span-full flex flex-row items-start space-y-0 space-x-3 rounded-md border p-4 shadow-sm'>
+								<Checkbox checked={isExchangeAll} onCheckedChange={handleToggleSelectAll} />
+								<Div className='flex flex-col gap-1'>
+									<FormLabel>{t('ns_inoutbound:labels.exchange_all')}</FormLabel>
+									<FormDescription>{t('ns_inoutbound:description.exchange_all')}</FormDescription>
 								</Div>
-							</Fieldset>
-						</Div>
+							</Div>
+						</FieldSet>
 						<DialogFooter className='col-span-full'>
 							<DialogClose asChild>
 								<Button disabled={isPending} variant='secondary' onClick={() => form.reset()}>
@@ -235,7 +192,5 @@ const ExchangeEpcFormDialog: React.FC = () => {
 }
 
 const Form = tw.form`flex flex-col gap-y-6`
-const Fieldset = tw.fieldset`group relative col-span-full grid grid-cols-2 gap-x-2 gap-y-6 rounded-md border px-4 pb-4 pt-8 sm:grid-cols-1`
-const Legend = tw.legend`z-10 text-sm text-muted-foreground absolute left-2 top-0 -translate-y-1/2 bg-popover px-2 font-medium`
 
 export default ExchangeEpcFormDialog

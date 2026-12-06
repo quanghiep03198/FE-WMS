@@ -94,9 +94,10 @@ const OrderDetailTable: React.FC = () => {
 			setSelectedRows(
 				allMatchingRowsSelection.map((item) => ({
 					mo_no: item.mo_no,
+					previous_status: item.previous_status,
 					factory_shoes_style: item.factory_shoes_style,
 					color_sn: item.color_sn,
-					scanned_size_qty:
+					scanned_quantity:
 						item?.sizes?.reduce((acc, curr) => {
 							return acc + curr.count
 						}, 0) ?? 0
@@ -161,7 +162,7 @@ const OrderDetailTable: React.FC = () => {
 							{
 								'--row-selection-col-width': '50px',
 								'--sticky-left-col-width': '140px',
-								'--sticky-right-col-width': '100px',
+								'--sticky-right-col-width': '120px',
 								'--row-action-col-width': '60px'
 							} as React.CSSProperties
 						}>
@@ -362,7 +363,7 @@ const ExchangeOrderDialogTrigger: React.FC = () => {
 			mo_no: selectedRows.map((row) => row.mo_no).join(', '),
 			color_sn: selectedRows[0]?.color_sn,
 			factory_shoes_style: selectedRows[0]?.factory_shoes_style,
-			scanned_size_qty: selectedRows.reduce((acc, curr) => acc + curr.scanned_size_qty, 0)
+			scanned_quantity: selectedRows.reduce((acc, curr) => acc + curr.scanned_quantity, 0)
 		})
 	}
 

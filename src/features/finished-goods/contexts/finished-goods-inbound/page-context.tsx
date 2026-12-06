@@ -1,8 +1,8 @@
 'use no memo'
 
 import React, { createContext, useRef } from 'react'
-import { create } from 'zustand'
 import type { StoreApi } from 'zustand'
+import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 
 import type { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'

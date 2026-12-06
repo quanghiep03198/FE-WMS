@@ -11,6 +11,7 @@ import tw from 'tailwind-styled-components'
 
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
+import { Tooltip } from '@components/customs/tooltip'
 import { MultiSelectFieldControl } from '@components/forms/multi-select'
 import { Button, buttonVariants } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
@@ -58,21 +59,23 @@ const DeleteSizePopover: React.FC<DeleteSizePopoverProps> = ({ data }) => {
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
-			<PopoverTrigger
-				className='opacity-0 group-hover/cell:opacity-100 data-[state=open]:opacity-100'
-				onMouseEnter={() =>
-					queryClient.query({
-						queryKey: [
-							'INBOUND_EPC_BY_SIZE',
-							{
-								['mo_no:eq']: data.mo_no,
-								['size_numcode:eq']: data.size_numcode
-							}
-						]
-					})
-				}>
-				<Trash2 className='stroke-destructive' />
-			</PopoverTrigger>
+			<Tooltip message={t('ns_common:actions.delete')} triggerProps={{ asChild: true }}>
+				<PopoverTrigger
+					className='opacity-0 group-hover/cell:opacity-100 data-[state=open]:opacity-100'
+					onMouseEnter={() =>
+						queryClient.query({
+							queryKey: [
+								'INBOUND_EPC_BY_SIZE',
+								{
+									['mo_no:eq']: data.mo_no,
+									['size_numcode:eq']: data.size_numcode
+								}
+							]
+						})
+					}>
+					<Trash2 className='stroke-destructive' />
+				</PopoverTrigger>
+			</Tooltip>
 			<PopoverContent align='start' className='w-96' side='bottom'>
 				<FormProvider {...form}>
 					<Form onSubmit={form.handleSubmit(handleDeleteEpcs)}>

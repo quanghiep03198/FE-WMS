@@ -68,14 +68,17 @@ const OrderListSelect: React.FC = () => {
 		else toast.dismiss(TOO_MANY_ORDER_TOAST)
 	}, [scannedOrders, isTooManyOrdersDimssiedRef, scanningStatus])
 
-	const handleChangeOrder = (value: `${string}/${FinishedGoodsEpcStatus | 'Unknown'}` | 'all') => {
+	const handleChangeOrder = (
+		value: `${string}/${FinishedGoodsEpcStatus | Literal<typeof FALLBACK_VALUE>}` | 'all'
+	) => {
 		if (value === 'all') {
 			setSelectedOrder('all')
 			setSelectedOrderStatus(null)
 			return
 		}
-		setSelectedOrderStatus(value.split('/')[1] as Nullish<FinishedGoodsEpcStatus>)
-		setSelectedOrder(value.split('/')[0])
+		const [order, status] = value.split('/')
+		setSelectedOrder(order)
+		setSelectedOrderStatus(status === FALLBACK_VALUE ? null : (status as FinishedGoodsEpcStatus))
 		setCurrentPage(null)
 	}
 
@@ -85,7 +88,7 @@ const OrderListSelect: React.FC = () => {
 	return (
 		<Div className='w-full sm:basis-full'>
 			<Select
-				value={selectedOrder !== 'all' ? `${selectedOrder}/${selectedOrderStatus}` : 'all'}
+				value={selectedOrder !== 'all' ? `${selectedOrder}/${selectedOrderStatus ?? FALLBACK_VALUE}` : 'all'}
 				onValueChange={handleChangeOrder}>
 				<HoverCard closeDelay={50} openDelay={50}>
 					<HoverCardTrigger asChild>

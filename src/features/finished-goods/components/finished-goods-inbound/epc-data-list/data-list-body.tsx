@@ -13,16 +13,7 @@ import {
 } from 'ahooks'
 import { HttpStatusCode } from 'axios'
 import { uniqBy } from 'lodash-es'
-import {
-	ChevronsDown,
-	ChevronsUp,
-	Inbox,
-	LoaderCircle,
-	PackageArrowBendUpLeft,
-	Plus,
-	TriangleAlert,
-	X
-} from 'lucide-react'
+import { ChevronsDown, ChevronsUp, Inbox, LoaderCircle, Plus, TriangleAlert, X } from 'lucide-react'
 import type { RefObject } from 'react'
 import { Fragment, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -370,9 +361,6 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 										message={t('ns_inoutbound:notification.epc_cannot_be_restocked')}>
 										<Typography className='font-medium inline-flex items-center gap-x-2' variant='small'>
 											{item.epc}
-											{item.previous_status === 'instock' && (
-												<PackageArrowBendUpLeft className='stroke-destructive' size={18} />
-											)}
 										</Typography>
 									</Tooltip>
 									<Typography className='capitalize font-medium' variant='small'>

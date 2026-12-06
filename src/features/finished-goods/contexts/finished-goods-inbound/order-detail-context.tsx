@@ -1,19 +1,21 @@
 import { uniqBy } from 'lodash-es'
 import { createContext, useRef } from 'react'
-import { create } from 'zustand'
 import type { StoreApi } from 'zustand'
+import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 
+import type { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'
 import { createStoreSelector } from '@hooks/use-store-selector'
 
 // import { OrderSize } from './-page-context'
 
 type SelectedRow = {
 	mo_no: string
-	factory_shoes_style: string
-	color_sn: string
+	previous_status: Nullish<FinishedGoodsEpcStatus>
+	factory_shoes_style?: string
+	color_sn?: string
 	size_numcode?: string
-	scanned_size_qty: number
+	scanned_quantity: number
 }
 
 type TOrderDetailContext = {
@@ -21,8 +23,8 @@ type TOrderDetailContext = {
 	exchangeEpcDialogOpen: boolean
 	exchangeOrderDialogOpen: boolean
 	fillEpcDataDialogOpen: boolean
-	defaultExchangeEpcFormValues: SelectedRow
-	defaultExchangeOrderFormValues: Partial<SelectedRow>
+	defaultExchangeEpcFormValues: Nullish<SelectedRow>
+	defaultExchangeOrderFormValues: Nullish<Partial<SelectedRow>>
 	pushSelectedRow: (order: SelectedRow) => void
 	pullSelectedRow: (order: SelectedRow) => void
 	setSelectedRows: (orders: Array<SelectedRow>) => void
@@ -34,7 +36,7 @@ type TOrderDetailContext = {
 	setDefaultExchangeOrderFormValues: (value: Partial<SelectedRow>) => void
 }
 
-const OrderDetailContext = createContext<StoreApi<TOrderDetailContext>>(null)
+const OrderDetailContext = createContext<StoreApi<TOrderDetailContext>>(null!)
 
 export const OrderDetailProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
 	const storeRef = useRef<StoreApi<TOrderDetailContext>>(null)

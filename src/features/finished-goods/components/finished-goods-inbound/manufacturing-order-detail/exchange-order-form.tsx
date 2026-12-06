@@ -29,12 +29,10 @@ import { Label } from '@components/ui/label'
 import { Separator } from '@components/ui/separator'
 import { useOrderDetailContext } from '@features/finished-goods/contexts/finished-goods-inbound/order-detail-context'
 import { usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
-import {
-	useExchangeEpcMutation,
-	useSearchExchangableOrderQuery
-} from '@features/finished-goods/hooks/use-finished-goods-mo-request'
-import { exchangeOrderSchema } from '@features/finished-goods/schemas/exchange-epc.schema'
+import { useExchangeEpcMutation } from '@features/finished-goods/hooks/use-finished-goods-mo-request'
 import type { ExchangeOrderFormValue } from '@features/finished-goods/schemas/exchange-epc.schema'
+import { exchangeOrderSchema } from '@features/finished-goods/schemas/exchange-epc.schema'
+import { useSearchManufacturingOrderQuery } from '@features/order/hooks/use-order-request'
 import { useGetScanningInboundEpcQuery } from '../../../hooks/use-inbound-request'
 
 const ExchangeOrderFormDialog: React.FC = () => {
@@ -64,12 +62,11 @@ const ExchangeOrderFormDialog: React.FC = () => {
 		resolver: zodResolver(exchangeOrderSchema)
 	})
 
-	const { data: orderDetail, refetch: fetchExchangableOrder } = useSearchExchangableOrderQuery({
-		'mo_no:eq': defaultValues?.mo_no,
-		'factory_shoes_style:eq': defaultValues?.factory_shoes_style,
-		'color_sn:eq': defaultValues?.color_sn,
-		q: searchTerm
-	})
+	const { data: orderDetail, refetch: fetchExchangableOrder } = useSearchManufacturingOrderQuery(
+		searchTerm,
+		!!defaultValues?.mo_no,
+		defaultValues?.mo_no ? { targetMo: defaultValues.mo_no } : undefined
+	)
 
 	useEffect(() => {
 		if (!defaultValues) return

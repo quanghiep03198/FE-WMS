@@ -1,6 +1,6 @@
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { sortBy } from 'lodash-es'
-import { ArrowLeftRight, LoaderCircle, PackageArrowBendUpLeft, Replace } from 'lucide-react'
+import { ArrowLeftRight, Combine, LoaderCircle, PackageArrowBendUpLeft } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -25,6 +25,7 @@ type OrderDetailTableRowProps = {
 }
 
 const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
+	const { t } = useTranslation()
 	const {
 		selectedRows,
 		pushSelectedRow,
@@ -97,17 +98,18 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 			<TableCell className='group/cell group-aria-invalid/row:text-destructive'>
 				<Div className='flex items-center gap-x-2'>
 					{data?.mo_no ?? FALLBACK_VALUE}
-					{shouldRecallNeeded && (
-						<RoleBaseAccessControl
-							authorizedRoles={[UserRole.ADMIN, UserRole.FG_WAREHOUSE_STAFF, UserRole.MANAGER]}
-							mode='invisible'>
-							{data?.mo_no === FALLBACK_VALUE ? (
-								<button
-									className='opacity-0 duration-100 group-hover/cell:opacity-100'
-									onClick={() => setFillEpcDataDialogOpen(true)}>
-									<Replace size={18} />
-								</button>
-							) : (
+
+					<RoleBaseAccessControl
+						authorizedRoles={[UserRole.ADMIN, UserRole.FG_WAREHOUSE_STAFF, UserRole.MANAGER]}
+						mode='invisible'>
+						{data?.mo_no === FALLBACK_VALUE ? (
+							<button
+								className='opacity-0 duration-100 group-hover/cell:opacity-100'
+								onClick={() => setFillEpcDataDialogOpen(true)}>
+								<Combine size={18} />
+							</button>
+						) : (
+							<Tooltip message={t('ns_inoutbound:titles.exchange_order')}>
 								<button
 									className='opacity-0 duration-100 group-hover/cell:opacity-100'
 									onClick={() => {
@@ -116,14 +118,14 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 											mo_no: data?.mo_no,
 											color_sn: data?.color_sn,
 											factory_shoes_style: data?.factory_shoes_style,
-											scanned_size_qty: aggregateSizeCount
+											scanned_quantity: aggregateSizeCount
 										})
 									}}>
 									<ArrowLeftRight className='stroke-active' />
 								</button>
-							)}
-						</RoleBaseAccessControl>
-					)}
+							</Tooltip>
+						)}
+					</RoleBaseAccessControl>
 				</Div>
 			</TableCell>
 			<TableCell>{data?.factory_shoes_style}</TableCell>
@@ -137,19 +139,20 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 									<Div className='flex items-center gap-x-2'>
 										{size?.size_numcode}
 										<Fragment>
-											<button
-												onClick={() => {
-													setExchangeEpcDialogOpen(true)
-													setDefaultExchangeEpcFormValues({
-														mo_no: data?.mo_no,
-														color_sn: data?.color_sn,
-														factory_shoes_style: data?.factory_shoes_style,
-														size_numcode: size?.size_numcode,
-														scanned_size_qty: size?.count
-													})
-												}}>
-												<ArrowLeftRight className='stroke-active opacity-0 duration-100 group-hover/cell:opacity-100 group-has-[button[data-state=open]]/cell:opacity-100' />
-											</button>
+											<Tooltip message={t('ns_inoutbound:titles.exchange_order')}>
+												<button
+													onClick={() => {
+														setExchangeEpcDialogOpen(true)
+														setDefaultExchangeEpcFormValues({
+															mo_no: data.mo_no,
+															size_numcode: size.size_numcode,
+															previous_status: data.previous_status,
+															scanned_quantity: size.count
+														})
+													}}>
+													<ArrowLeftRight className='opacity-0 duration-100 group-hover/cell:opacity-100 stroke-active group-has-[button[data-state=open]]/cell:opacity-100' />
+												</button>
+											</Tooltip>
 
 											{!shouldRecallNeeded && (
 												<DeleteSizePopover
