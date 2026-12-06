@@ -13,13 +13,13 @@ const PageComposition: React.FC = () => {
 	return (
 		<Container
 			data-state='expanded'
-			ref={pageContext?.parentScrollRef}
+			ref={pageContext?.parentScrollRef as React.RefObject<HTMLDivElement>}
 			style={
 				{
 					'--primary-alt': 'var(--success)'
 				} as React.CSSProperties
 			}>
-			<Main ref={pageContext?.contentScrollRef}>
+			<Main ref={pageContext?.contentScrollRef as React.RefObject<HTMLDivElement>}>
 				<ExploreRfidAgentBanner />
 				<Header />
 				<Div>
@@ -44,7 +44,7 @@ const PageComposition: React.FC = () => {
 const Container: React.FC<React.ComponentProps<'div'>> =
 	tw.div`relative h-screen z-10 overflow-hidden scroll-m-2 text-foreground antialiased group`
 const Main: React.FC<React.ComponentProps<'div'>> =
-	tw.div`overflow-y-auto h-full scrollbar-none flex flex-col items-stretch`
+	tw.div`overflow-y-auto h-full scrollbar-none overflow-x-hidden flex flex-col items-stretch`
 const Wrapper: React.FC<React.ComponentProps<'div'>> = tw.div`relative z-0 xl:min-h-[80vh] xl:first:min-h-fit`
 
 export default PageComposition
