@@ -8,8 +8,8 @@ import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
 import { v4 as uuid } from 'uuid'
 
-import { PresetBreakPoints, RequestHeaders } from '@common/constants/enums'
 import type { FactoryCode } from '@common/constants/enums'
+import { PresetBreakPoints, RequestHeaders } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import env from '@common/utils/env'
 import { Div } from '@components/customs/div'
@@ -25,7 +25,6 @@ import {
 } from '@components/ui/dialog'
 import { Input } from '@components/ui/input'
 import axiosInstance from '@configs/axios.config'
-import useAuth from '@hooks/use-auth'
 import useMediaQuery from '@hooks/use-media-query'
 
 type UploadDataFileDialogProps = {
@@ -38,7 +37,6 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 	const isExtraLargeScreen = useMediaQuery(PresetBreakPoints.ULTIMATE_LARGE)
 	const [isDragActive, setIsDragActive] = useState(false)
 	const [files, setFiles, resetFiles] = useResetState<File[]>([])
-	const { user } = useAuth()
 	const inputRef = useRef<HTMLInputElement>(null)
 	const dropFileAreaId = useId()
 
