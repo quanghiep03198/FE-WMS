@@ -87,8 +87,8 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 
 		// r128 Lambert ignored flatShading (per-vertex lighting), so the reference is smooth-shaded.
 		const lambert = (color: number) => new MeshLambertMaterial({ color })
-		const headMaterial = lambert(0xcfcfcf)
-		const hatMaterial = lambert(0x262626)
+		const headMaterial = lambert(0xffffff)
+		const hatMaterial = lambert(0xf97316)
 		const strapMaterial = lambert(0x525252)
 		const clipMaterial = lambert(0xe5e5e5)
 		const earMaterial = lambert(0x404040)
@@ -187,8 +187,6 @@ const LoginMascot: React.FC<LoginMascotProps> = ({ action, focusTarget, password
 
 		const applyTheme = () => {
 			const isDark = document.documentElement.classList.contains('dark')
-			headMaterial.color.setHex(isDark ? 0x9a9a9a : 0xcfcfcf)
-			hatMaterial.color.setHex(isDark ? 0xf5f5f5 : 0x262626)
 			strapMaterial.color.setHex(isDark ? 0x737373 : 0x525252)
 			clipMaterial.color.setHex(isDark ? 0xd4d4d4 : 0xa3a3a3)
 			earMaterial.color.setHex(isDark ? 0x6e6e6e : 0x404040)
