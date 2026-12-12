@@ -3,8 +3,8 @@ import { CommandLoading } from 'cmdk'
 import { isEmpty, isNil } from 'lodash-es'
 import { Check, LoaderCircle } from 'lucide-react'
 import { Fragment, useId, useMemo, useState } from 'react'
-import { useFormContext } from 'react-hook-form'
 import type { FieldValues, Path, PathValue } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@common/utils/cn'
@@ -109,7 +109,7 @@ export function ComboboxFieldControl<T extends FieldValues, D extends Record<str
 											variant='outline'
 											className={cn(
 												triggerProps?.className,
-												'bg-background aria-invalid:border-destructive aria-invalid:focus-within:border-destructive hover:bg-background focus:border-primary w-full justify-between px-3 font-normal'
+												'bg-background shadow-xs aria-invalid:border-destructive aria-invalid:focus-within:border-destructive hover:bg-background focus:border-primary w-full justify-between px-3 font-normal'
 											)}>
 											<Typography className='line-clamp-1' variant='small'>
 												{isNil(field.value) || isEmpty(field.value)

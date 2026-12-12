@@ -5,8 +5,8 @@ import type { ResourceKey } from 'i18next'
 import { Eye, EyeOff } from 'lucide'
 import { MorphIcon } from 'morphicons/react'
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { useFormContext } from 'react-hook-form'
 import type { ControllerRenderProps, FieldValues, Path } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@common/utils/cn'
@@ -114,7 +114,7 @@ export function InputFieldControl<T extends FieldValues>(props: InputFieldContro
 											value={value}
 											className={cn(
 												className,
-												'aria-invalid:border-destructive aria-invalid:focus-within:border-destructive disabled:opacity-50 shadow-xs',
+												'aria-invalid:border-destructive aria-invalid:focus-within:border-destructive disabled:opacity-50',
 												type === 'password' && 'placeholder:font-pass placeholder:tracking-wider',
 												orientation === 'horizontal' && 'mb-2 block'
 											)}
