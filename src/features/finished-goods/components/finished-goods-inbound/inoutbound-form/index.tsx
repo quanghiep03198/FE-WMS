@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMemoizedFn } from 'ahooks'
-import { HttpStatusCode } from 'axios'
 import type { AxiosError } from 'axios'
+import { HttpStatusCode } from 'axios'
 import { Check, LoaderCircle, PackageArrowBendUpLeft, PackagePlus, TriangleAlert, Undo, X } from 'lucide-react'
 import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
@@ -223,7 +223,7 @@ const InoutboundForm: React.FC = () => {
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel>{t('ns_common:common_fields.actions')}</FormLabel>
-										<Div className='border-input bg-background aria-disabled:text-muted-foreground flex h-9 w-full items-center rounded-md border px-3 py-1 text-sm shadow-sm'>
+										<Div className='border-input bg-background aria-disabled:text-muted-foreground flex h-9 w-full items-center rounded-md border px-3 py-1 text-sm shadow-xs'>
 											{form.watch('purpose') === StockTransactionPurpose.STOCK_IN
 												? t('ns_inoutbound:inoutbound_actions.normal_import')
 												: t('ns_inoutbound:inoutbound_actions.recall')}
