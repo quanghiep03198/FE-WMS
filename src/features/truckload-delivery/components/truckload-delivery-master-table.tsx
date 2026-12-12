@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { createColumnHelper } from '@tanstack/react-table'
 import type { CellContext, OnChangeFn, PaginationState, SortingState, VisibilityState } from '@tanstack/react-table'
+import { createColumnHelper } from '@tanstack/react-table'
 import { useDeepCompareEffect, useLocalStorageState } from 'ahooks'
 import { unflatten } from 'flat'
 import { omit, omitBy } from 'lodash-es'
@@ -334,7 +334,7 @@ const TruckloadDeliveryMasterTable: React.FC = () => {
 			virtualizerOptions={virtualizerOptions}
 			containerProps={{
 				'aria-busy': isPlaceholderData,
-				style: { height: 'calc(var(--outlet-wrapper-height) - 10rem)' },
+				style: { height: 'calc(var(--outlet-wrapper-height) - 11rem)' },
 				className: 'aria-busy:opacity-80 aria-busy:pointer-events-none ease-in-out transition-opacity duration-200'
 			}}
 			onPaginationChange={changePagination as OnChangeFn<PaginationState>}
