@@ -72,9 +72,12 @@ export default {
 	},
 	texts: {
 		description: 'Nhập tài khoản, mật khẩu và chọn bộ phận đang công tác để truy cập vào hệ thống',
+		end_to_end_workflows: 'Quy trình khép kín',
+		full_digitization: 'Số hóa toàn diện',
 		qr_code_verification: 'Xác thực mã QR',
 		qr_code_verification_description: 'Quét mã QR trên thẻ nhân viên của bạn để xác thực tài khoản.',
-
+		supply_chain_description:
+			'Số hóa toàn bộ quy trình nhập kho, xuất kho và quản lý tồn kho trên một nền tảng duy nhất. Kiểm soát chính xác từng công đoạn và nâng cao hiệu quả chuỗi cung ứng.',
 		title: 'Đăng nhập vào hệ thống'
 	},
 	titles: {

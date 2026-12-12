@@ -15,6 +15,9 @@ export default {
 
 		station_no: 'Số hiệu trạm sử dụng'
 	},
+	labels: {
+		device: 'Thiết bị'
+	},
 	no_sync_process: 'Không có tiến trình đồng bộ đang hoạt động',
 	placeholders: {
 		search_epc: 'Quét hoặc nhập EPC để tìm kiếm ...'
@@ -73,5 +76,9 @@ export default {
 		rfid_device_management: 'Quản lý thiết bị RFID',
 		watching: 'Đang theo dõi'
 	},
-	use_rfid_device: 'Sử dụng thiết bị cầm tay'
+	use_rfid_device: 'Sử dụng thiết bị cầm tay',
+	warning: {
+		no_device_selected: 'Vui lòng chọn thiết bị trước khi tải dữ liệu',
+		no_file_selected: 'Vui lòng chọn tệp CSV trước khi tải dữ liệu'
+	}
 }

@@ -64,9 +64,12 @@ export default {
 	steps: { select_department: 'Select department', verify_account: 'Verify your account' },
 	texts: {
 		description: 'Enter account, password then select department access to the system',
+		end_to_end_workflows: 'End-to-End Workflows',
+		full_digitization: 'Full Digitization',
 		qr_code_verification: 'QR Code Verification',
 		qr_code_verification_description: 'Scan the QR code on your employee card to verify your account.',
-
+		supply_chain_description:
+			'Fully digitize your inbound, outbound, and inventory workflows on a single platform. Gain pinpoint control at every touchpoint and supercharge your supply chain efficiency.',
 		title: 'Sign in to your account'
 	},
 	titles: {

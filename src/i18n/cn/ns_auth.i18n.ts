@@ -71,9 +71,11 @@ export default {
 	},
 	texts: {
 		description: '进入用户和密码跟选择部门与可以登入系统',
+		end_to_end_workflows: '端到端工作流程',
+		full_digitization: '全面数字化',
 		qr_code_verification: 'QR 码确认',
 		qr_code_verification_description: '扫描您员工卡上的 QR 码以确认您的帐户.',
-
+		supply_chain_description: '在一个平台上全面数字化入库、出库和库存管理流程，精准掌控每个环节，提升供应链效率。',
 		title: '登入系统'
 	},
 	titles: {

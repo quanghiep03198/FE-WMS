@@ -15,6 +15,9 @@ export default {
 
 		station_no: '站点编号'
 	},
+	labels: {
+		device: '设备'
+	},
 	no_sync_process: '没有同步进程正在运行',
 	placeholders: {
 		search_epc: '扫描或输入EPC以搜索 ...'
@@ -69,5 +72,9 @@ export default {
 		rfid_device_management: 'RFID设备管理',
 		watching: '正在观看'
 	},
-	use_rfid_device: '使用手持机'
+	use_rfid_device: '使用手持机',
+	warning: {
+		no_device_selected: '请在上传数据前选择设备',
+		no_file_selected: '请在上传数据前选择CSV文件'
+	}
 }

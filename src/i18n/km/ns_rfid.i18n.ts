@@ -14,6 +14,9 @@ export default {
 		last_used_time: 'ពេលវេលាប្រើប្រាស់ចុងក្រោយ',
 		station_no: 'លេខស្ថានីយ'
 	},
+	labels: {
+		device: 'ឧបករណ៍'
+	},
 	no_sync_process: 'មិនមានដំណើរការធ្វើសមកាលកម្មកំពុងដំណើរការទេ',
 	placeholders: {
 		search_epc: 'ស្កេន ឬវាយ EPC ដើម្បីស្វែងរក...'
@@ -62,5 +65,9 @@ export default {
 		rfid_device_management: 'ការគ្រប់គ្រងឧបករណ៍ RFID',
 		watching: 'កំពុងតាមដាន'
 	},
-	use_rfid_device: 'ប្រើឧបករណ៍កាន់ដៃ'
+	use_rfid_device: 'ប្រើឧបករណ៍កាន់ដៃ',
+	warning: {
+		no_device_selected: 'សូមជ្រើសឧបករណ៍មុនពេលផ្ទុកទិន្នន័យ',
+		no_file_selected: 'សូមជ្រើសឯកសារ CSV មុនពេលផ្ទុកទិន្នន័យ'
+	}
 }

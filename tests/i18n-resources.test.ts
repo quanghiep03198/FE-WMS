@@ -1,3 +1,4 @@
+import i18next from 'i18next'
 import { describe, expect, it } from 'vitest'
 import { LOCALES } from '../src/common/constants/constants'
 import { Languages } from '../src/common/constants/enums'
@@ -44,6 +45,20 @@ const expectSortedKeys = (value: unknown, path = '') => {
 }
 
 describe('i18n resources', () => {
+	it('provides login messages in every supported language', async () => {
+		const i18n = i18next.createInstance()
+		await i18n.init({ resources, fallbackLng: false })
+
+		for (const language of ['en', 'vi', 'cn', 'km']) {
+			for (const key of ['end_to_end_workflows', 'full_digitization', 'supply_chain_description']) {
+				expect(i18n.exists(`ns_auth:texts.${key}`, { lng: language }), `${language}: ${key}`).toBe(true)
+			}
+		}
+
+		expect(i18n.t('ns_auth:texts.full_digitization', { lng: 'en' })).toBe('Full Digitization')
+		expect(i18n.t('ns_auth:texts.end_to_end_workflows', { lng: 'en' })).toBe('End-to-End Workflows')
+	})
+
 	it('registers Khmer while preserving the existing locales', () => {
 		expect(Reflect.get(Languages, 'KHMER')).toBe('km')
 		expect(LOCALES).toContainEqual({ value: 'km', label: 'Khmer' })
