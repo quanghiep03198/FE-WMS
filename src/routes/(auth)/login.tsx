@@ -1,21 +1,25 @@
 import { createFileRoute, Link, Navigate, redirect } from '@tanstack/react-router'
+import { Globe } from 'lucide-react'
 import { Fragment, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
+import { Typography } from '@components/customs/typography'
 import ShapeGrid from '@components/motions/shape-grid'
 import AppLogo from '@components/shared/app-logo'
 import GridBackground from '@components/shared/grid-background'
+import { LanguageSelect } from '@components/shared/language-selector'
 import Loading from '@components/shared/loading'
 import ThemeToggle from '@components/shared/theme-toggle'
+import { Badge } from '@components/ui/badge'
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
+import { Label } from '@components/ui/label'
 import LoginForm from '@features/auth/components/login/login-form'
-import LoginMascot from '@features/auth/components/login/login-mascot'
 import type { MascotAction, MascotActionType, MascotFocusTarget } from '@features/auth/components/login/login-mascot'
+import LoginMascot from '@features/auth/components/login/login-mascot'
 import useAuth from '@hooks/use-auth'
 import useTheme from '@hooks/use-theme'
-import { Container, LanguageSelector } from '../../features/auth/components/login/page-composition'
 import type { FileRouteTypes } from '../../route-tree.gen'
 
 export const Route = createFileRoute('/(auth)/login')({
@@ -58,26 +62,40 @@ function LoginPage() {
 			<title>Login</title>
 			<meta content='Warehouse management system authentication' name='description' />
 
-			<Container>
+			<Div className='relative flex justify-center items-center min-h-screen overflow-y-auto text-foreground scrollbar-none scrollbar'>
 				<Card className=' z-10 mx-auto grid gap-0 w-full max-w-6xl auto-rows-max gap-y-0 overflow-clip rounded-lg border p-0 shadow-2xl md:max-w-xl lg:max-w-lg xl:grid-cols-[1.5fr_1fr]'>
 					<Div
-						className='relative row-span-3 hidden overflow-clip xl:block'
+						className='relative row-span-3 h-full hidden overflow-clip xl:flex xl:flex-col xl:justify-between xl:items-start p-6'
 						onContextMenu={(e) => e.preventDefault()}>
-						<Link
-							className='absolute top-6 z-10 left-6 group mx-auto mb-6 sm:zoom-[0.8]'
-							data-state='expanded'
-							to='/'>
+						<Link className='z-10 left-6 group mb-6 sm:zoom-[0.8]' data-state='expanded' to='/'>
 							<AppLogo />
 						</Link>
-						<ShapeGrid
-							fade={0.5}
-							fillOpacity={0.5}
-							hoverFillColor={theme === 'dark' ? '#fafafa' : '#171717'}
-							lineColor={theme === 'dark' ? '#262626' : '#e5e5e5'}
-							tiltX={45}
-							tiltY={-30}
-							twinkle={0.25}
-						/>
+						<Div className='flex flex-col item-start gap-3 mt-auto relative z-10'>
+							<Div className='prose bg-accent/50 text-accent-foreground p-4 rounded-md max-w-md text-pretty'>
+								<Div className='flex items-center gap-2'>
+									<Badge>{t('ns_auth:texts.full_digitization')}</Badge>
+									<Badge>{t('ns_auth:texts.end_to_end_workflows')}</Badge>
+								</Div>
+								<Typography variant='blockquote'>{t('ns_auth:texts.supply_chain_description')}</Typography>
+							</Div>
+						</Div>
+						<Div className='absolute inset-0 z-0'>
+							<ShapeGrid
+								cellSize={96}
+								clickCascade={false}
+								fade={0.75}
+								fillOpacity={0.25}
+								hoverFillColor={theme === 'dark' ? '#fafafa' : '#171717'}
+								intro={false}
+								lineColor={theme === 'dark' ? '#262626' : '#e5e5e5'}
+								radius={0.1}
+								speed={0.25}
+								tiltX={45}
+								tiltY={-30}
+								trail={0.25}
+								twinkle={0.25}
+							/>
+						</Div>
 					</Div>
 					<CardHeader className='py-6 xl:col-start-2'>
 						<LoginMascot
@@ -102,10 +120,18 @@ function LoginPage() {
 						/>
 					</CardContent>
 					<CardFooter className='py-10 xl:col-start-2 xl:basis-2/5 flex flex-col gap-4'>
-						<LanguageSelector />
+						<Div className='flex w-full items-center justify-center gap-x-2'>
+							<Label className='inline-flex items-center gap-x-2'>
+								<Globe strokeWidth={1} />
+								{t('ns_common:settings.language')}
+							</Label>
+							<Div className='basis-32'>
+								<LanguageSelect />
+							</Div>
+						</Div>
 					</CardFooter>
 				</Card>
-			</Container>
+			</Div>
 			<GridBackground className='mask-[radial-gradient(75%_100%_at_top_left,white,transparent)]' />
 		</Fragment>
 	)
