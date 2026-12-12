@@ -1,6 +1,7 @@
 import { useInViewport } from 'ahooks'
 import { Globe, MapPin } from 'lucide-react'
-import { useRef } from 'react'
+import React, { useRef } from 'react'
+import tw from 'tailwind-styled-components'
 
 import { Typewriter } from '@components/customs/type-writter'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
@@ -18,15 +19,15 @@ const DeploymentGlobe: React.FC = () => {
 		<div
 			className='relative inset-0 mx-auto aspect-978/678 w-full max-w-2xl xl:max-w-3xl xl:translate-y-12'
 			ref={ref}>
-			<div className='group border-primary/50 bg-background hover:border-primary absolute top-[5%] left-[calc(50%+0.5rem)] z-20 flex w-72 -translate-x-1/2 items-center gap-x-3 rounded-md border px-3 py-2 whitespace-nowrap shadow-2xl transition-colors duration-200 sm:top-0 sm:w-60 sm:gap-2 sm:px-2 sm:py-1'>
-				<div className='inline-flex flex-1 items-center gap-x-2'>
-					<Globe size={18} stroke='var(--muted-foreground)' strokeWidth={1} />
+			<div className='group bg-card absolute top-[5%] left-[calc(50%+0.5rem)] z-20 flex min-w-56 -translate-x-1/2 whitespace-nowrap shadow-2xl transition-colors duration-200 sm:top-0'>
+				<GradientBorderBox>
+					<Globe className='relative z-20' size={18} stroke='var(--muted-foreground)' strokeWidth={1} />
 					<Typewriter
-						className='font-jetbrains text-foreground align-middle text-xs leading-relaxed sm:text-[10px]'
+						className='relative z-20 font-jetbrains text-foreground align-middle text-xs leading-relaxed sm:text-[10px]'
 						playState={inViewport ? 'running' : 'paused'}
 						text='Available in 2 regions'
 					/>
-				</div>
+				</GradientBorderBox>
 			</div>
 			<svg
 				className='data-[viewport=visible]:running data-[viewport=invisible]:paused absolute animate-[fade-in_1s_cubic-bezier(.25,.25,0,1)_1.5s_both]'
@@ -161,5 +162,29 @@ const DeploymentGlobe: React.FC = () => {
 		</div>
 	)
 }
+
+const GradientBorderBox: React.FC<React.ComponentProps<'div'>> = tw.div`
+	relative w-full flex items-center gap-x-2 justify-start px-3 py-2
+
+	before:absolute 
+	before:inset-0 
+	before:z-0
+	before:rounded-md
+	before:-translate-y-px 
+	before:bg-[conic-gradient(from_100deg_at_50%_50%,var(--accent)_90deg,var(--accent)_180deg,var(--success)_270deg,var(--accent)_0.95turn)] 
+	before:content-[""]
+	
+	after:absolute 
+	after:inset-0 
+	after:z-10
+	after:left-1/2 
+	after:top-1/2 
+	after:h-[calc(100%-3px)] 
+	after:w-[calc(100%-2px)] 
+	after:-translate-x-1/2 
+	after:-translate-y-[calc(50%+1px)]
+	after:rounded-md 
+	after:bg-background 
+`
 
 export default DeploymentGlobe

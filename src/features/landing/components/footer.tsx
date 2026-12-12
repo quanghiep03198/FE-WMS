@@ -10,8 +10,6 @@ import { Label } from '@components/ui/label'
 const Footer: React.FC = () => {
 	return (
 		<Div as='footer' className='bg-background/90 bg-opacity-90 relative border-t px-6 mix-blend-screen'>
-			{/* <Separator className='mx-auto h-px max-w-7xl rounded-full bg-success mask-[linear-gradient(90deg,transparent,white_50%,white_50%,transparent)]' /> */}
-
 			<Div className='xxl:max-w-8xl mx-auto max-w-7xl divide-y'>
 				<Div className='flex flex-wrap items-start gap-y-10 py-12'>
 					<Div className='basis-1/5 space-y-4 sm:basis-full md:basis-1/3'>

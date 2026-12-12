@@ -1,5 +1,6 @@
 import { useInViewport } from 'ahooks'
 import { useMemo, useRef } from 'react'
+import tw from 'tailwind-styled-components'
 
 import { Div } from '@components/customs/div'
 import { Typography, typographyVariants } from '@components/customs/typography'
@@ -97,16 +98,16 @@ const LogoCloud: React.FC = () => {
 	)
 
 	return (
-		<Div
-			as='section'
-			className='from-accent/40 animate-in fade-in-0 slide-in-from-bottom-4 relative w-full bg-linear-to-t to-transparent to-30% duration-700 sm:px-2 py-10'
+		<Section
+			// as='section'
+			// className='from-accent/40 animate-in fade-in-0 slide-in-from-bottom-4 relative w-full bg-linear-to-t to-transparent to-30% duration-700 sm:px-2 py-10'
 			id='logo-cloud'
 			ref={ref}
 			style={{
 				animationFillMode: 'both',
 				animationPlayState: inViewport ? 'running' : 'paused'
 			}}>
-			<Div className='xxl:max-w-8xl mx-auto flex w-full max-w-7xl flex-col flex-wrap items-center pb-20 text-center'>
+			<Div className='xxl:max-w-8xl relative z-10 mx-auto flex justify-center w-full max-w-7xl flex-col flex-wrap items-center text-center'>
 				<SplitText
 					className={typographyVariants({ variant: 'h1', className: 'mt-4 mb-6' })}
 					delay={50}
@@ -139,14 +140,25 @@ const LogoCloud: React.FC = () => {
 					scaleOnHover={true}
 					speed={100}
 				/>
-				{/* <Div className='group/scroll flex w-full max-w-xl flex-nowrap items-center justify-around space-x-4 overflow-hidden mask-[linear-gradient(to_right,transparent_5%,var(--sidebar-background)_15%_85%,transparent)]'>
-					<LogoList />
-					{cloneElement(<LogoList />, { 'aria-hidden': true })}
-					{cloneElement(<LogoList />, { 'aria-hidden': true })}
-				</Div> */}
 			</Div>
-		</Div>
+		</Section>
 	)
 }
+
+const Section: React.FC<React.ComponentProps<'section'>> = tw.section`
+	relative animate-in fade-in-0 z-20 slide-in-from-bottom-4 w-full duration-700 sm:px-2 py-10 place-content-center
+
+	before:absolute 
+	before:inset-0 
+	before:-z-10
+	before:-translate-y-px 
+	before:bg-[conic-gradient(from_100deg_at_50%_50%,transparent_90deg,var(--accent)_180deg,var(--success)_270deg,transparent_0.94turn)] 
+	before:content-[""]
+	
+	after:absolute 
+	after:inset-0 
+	after:z-0
+	after:bg-background
+`
 
 export default LogoCloud
