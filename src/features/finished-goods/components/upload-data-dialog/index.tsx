@@ -1,17 +1,15 @@
 import { useMutation } from '@tanstack/react-query'
 import { useResetState } from 'ahooks'
 import { filesize } from 'filesize'
-import { CloudUpload, File, LoaderCircle, Upload, X } from 'lucide-react'
+import { CloudUpload, File, LoaderCircle, Router, SmartphoneNfc, Upload, X } from 'lucide-react'
 import React, { useCallback, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
 import { v4 as uuid } from 'uuid'
 
-import type { FactoryCode } from '@common/constants/enums'
 import { PresetBreakPoints, RequestHeaders } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
-import env from '@common/utils/env'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Button, buttonVariants } from '@components/ui/button'
@@ -23,8 +21,12 @@ import {
 	DialogTitle,
 	DialogTrigger
 } from '@components/ui/dialog'
+import { Field } from '@components/ui/field'
 import { Input } from '@components/ui/input'
+import { Label } from '@components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import axiosInstance from '@configs/axios.config'
+import { useGetRFIDDeviceQuery } from '@features/rfid-device/hooks/use-rfid-device-request'
 import useMediaQuery from '@hooks/use-media-query'
 
 type UploadDataFileDialogProps = {
@@ -39,24 +41,18 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 	const [files, setFiles, resetFiles] = useResetState<File[]>([])
 	const inputRef = useRef<HTMLInputElement>(null)
 	const dropFileAreaId = useId()
+	const { data: devices } = useGetRFIDDeviceQuery()
+	const [selectedDevice, setSelectedDevice] = useState('')
+	const deviceSelectId = useId()
 
 	const { mutateAsync, isPending } = useMutation({
-		mutationFn: async () => {
-			const formData = new FormData()
-			/**
-			 * Station prefix is used to identify the station where the file is uploaded.
-			 * 'CUS' prefix represents the customer's EPC data.
-			 */
-			const STATION_PREFIX = 'CUS'
-			formData.append('station', `${STATION_PREFIX}_${env<FactoryCode>('VITE_APP_TENANT')}_${station}`)
-			files.forEach((file) => formData.append('files', file, uuid()))
+		mutationFn: async (formData: FormData) => {
 			return await axiosInstance.post(`/rfid/upload-data`, formData, {
 				headers: {
 					[RequestHeaders.CONTENT_TYPE]: 'multipart/form-data'
 				}
 			})
 		},
-
 		onSuccess: () => {
 			resetFiles()
 			if (inputRef.current) inputRef.current.value = ''
@@ -110,6 +106,21 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 		}
 	}
 
+	const handleUpload = async () => {
+		if (!selectedDevice) {
+			toast.warning(t('ns_rfid:warning.no_device_selected'))
+			return
+		}
+		if (!files.length) {
+			toast.warning(t('ns_rfid:warning.no_file_selected'))
+			return
+		}
+		const formData = new FormData()
+		formData.append('device_sn', selectedDevice)
+		files.forEach((file) => formData.append('files', file, uuid()))
+		await mutateAsync(formData)
+	}
+
 	return (
 		<Dialog>
 			<DialogTrigger
@@ -129,6 +140,31 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 					<DialogTitle>{t('ns_common:titles.import_data')}</DialogTitle>
 					<DialogDescription>{t('ns_common:descriptions.import_data')}</DialogDescription>
 				</DialogHeader>
+				<Field>
+					<Label htmlFor={deviceSelectId}>{t('ns_rfid:labels.device')}</Label>
+					<Select value={selectedDevice} onValueChange={(value) => setSelectedDevice(value)}>
+						<SelectTrigger id={deviceSelectId}>
+							<SelectValue
+								placeholder={t('ns_common:form_placeholder.select', {
+									object: t('ns_rfid:labels.device').toLowerCase()
+								})}
+							/>
+						</SelectTrigger>
+						<SelectContent>
+							{Array.isArray(devices) &&
+								devices
+									.filter((item) => item.station_no.endsWith(station))
+									.map((device) => (
+										<SelectItem key={device._id} value={device.device_sn}>
+											<Div className='flex items-center gap-2'>
+												{device.device_type === 'handhold' ? <SmartphoneNfc /> : <Router />}
+												{device.device_sn}
+											</Div>
+										</SelectItem>
+									))}
+						</SelectContent>
+					</Select>
+				</Field>
 				<DroppableArea
 					aria-disabled={files.length >= maxFiles}
 					data-drag-active={isDragActive}
@@ -171,7 +207,7 @@ const UploadDataFileDialog: React.FC<UploadDataFileDialogProps> = ({ station, ma
 						{filesize(files.map((item) => item.size).reduce<number>((acc, curr) => acc + curr, 0))}
 					</Typography>
 				</Div>
-				<Button disabled={isPending || files.length === 0} size='lg' onClick={() => mutateAsync()}>
+				<Button disabled={isPending || files.length === 0 || !selectedDevice} size='lg' onClick={handleUpload}>
 					{isPending ? (
 						<LoaderCircle className={cn({ 'animate-spin': isPending })} />
 					) : (
