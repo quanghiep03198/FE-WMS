@@ -49,7 +49,8 @@ const Hero: React.FC = () => {
 				</Typography>
 				<Link
 					className={cn(buttonVariants({ variant: 'default', size: 'lg', className: 'mt-6 self-center' }))}
-					hash='features'>
+					hash='features'
+					to='/rfid-agent'>
 					Explore features <ArrowDown className='animate-bounce' />
 				</Link>
 			</Div>
