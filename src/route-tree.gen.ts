@@ -632,7 +632,7 @@ declare module '@tanstack/react-router' {
     '/(features)/_layout': {
       id: '/(features)/_layout'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof featuresLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
