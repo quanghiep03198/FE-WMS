@@ -4,15 +4,15 @@ import { useResetState } from 'ahooks'
 import { debounce, uniqBy } from 'lodash-es'
 import { LoaderCircle, TriangleAlert } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
 import { FALLBACK_VALUE } from '@common/constants/constants'
 import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
 import { ComboboxFieldControl } from '@components/forms/combobox'
 import { InputFieldControl } from '@components/forms/input'
+import { Alert, AlertDescription, AlertTitle } from '@components/ui/alert'
 import { Button } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
 import {
@@ -26,7 +26,7 @@ import {
 } from '@components/ui/dialog'
 import { Form as FormProvider } from '@components/ui/form'
 import { Label } from '@components/ui/label'
-import { Separator } from '@components/ui/separator'
+import { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'
 import { useOrderDetailContext } from '@features/finished-goods/contexts/finished-goods-inbound/order-detail-context'
 import { usePageContext } from '@features/finished-goods/contexts/finished-goods-inbound/page-context'
 import { useExchangeEpcMutation } from '@features/finished-goods/hooks/use-finished-goods-mo-request'
@@ -61,6 +61,9 @@ const ExchangeOrderFormDialog: React.FC = () => {
 	const form = useForm<ExchangeOrderFormValue>({
 		resolver: zodResolver(exchangeOrderSchema)
 	})
+
+	const previousStatus = useWatch({ control: form.control, name: 'previous_status' })
+	const shouldAlert = previousStatus === FinishedGoodsEpcStatus.IN_STOCK
 
 	const { data: orderDetail, refetch: fetchExchangableOrder } = useSearchManufacturingOrderQuery(
 		searchTerm,
@@ -124,32 +127,31 @@ const ExchangeOrderFormDialog: React.FC = () => {
 							/>
 						</Div>
 
-						<Div className='col-span-full space-y-4'>
-							<Div className='space-y-1.5 leading-none'>
-								<Typography className='inline-flex items-center gap-x-2 font-semibold' color='destructive'>
-									<TriangleAlert /> {t('ns_common:titles.caution')}
-								</Typography>
-								<Typography className='text-sm'>
-									{t('ns_inoutbound:notification.exchange_order_caution')}
-								</Typography>
+						{shouldAlert && (
+							<Div className='col-span-full space-y-3'>
+								<Alert variant='destructive'>
+									<TriangleAlert />
+									<AlertTitle>{t('ns_common:titles.caution')}</AlertTitle>
+									<AlertDescription>{t('ns_inoutbound:notification.exchange_order_caution')}</AlertDescription>
+								</Alert>
+
+								<Div className='inline-flex items-center gap-x-2'>
+									<Checkbox
+										checked={isConfirmed}
+										id={checkboxId}
+										onCheckedChange={(value) => setIsConfirmed(value)}
+									/>
+									<Label htmlFor={checkboxId}>{t('ns_common:confirmation.understand_and_proceed')}</Label>
+								</Div>
 							</Div>
-							<Separator />
-							<Div className='inline-flex items-center gap-x-2'>
-								<Checkbox
-									checked={isConfirmed}
-									id={checkboxId}
-									onCheckedChange={(value) => setIsConfirmed(value)}
-								/>
-								<Label htmlFor={checkboxId}>{t('ns_common:confirmation.understand_and_proceed')}</Label>
-							</Div>
-						</Div>
+						)}
 						<DialogFooter className='col-span-full'>
 							<DialogClose asChild>
 								<Button disabled={isPending} variant='secondary'>
 									{t('ns_common:actions.cancel')}
 								</Button>
 							</DialogClose>
-							<Button disabled={!isConfirmed || isPending} type='submit'>
+							<Button disabled={(shouldAlert && !isConfirmed) || isPending} type='submit'>
 								{isPending && <LoaderCircle className='animate-[spin_1.5s_linear_infinite]' />}
 								{isPending ? t('ns_common:status.processing') : t('ns_common:actions.confirm')}
 							</Button>

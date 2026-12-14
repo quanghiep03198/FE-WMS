@@ -116,6 +116,7 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 										setExchangeOrderDialogOpen(true)
 										setDefaultExchangeOrderFormValues({
 											mo_no: data?.mo_no,
+											previous_status: data?.previous_status,
 											color_sn: data?.color_sn,
 											factory_shoes_style: data?.factory_shoes_style,
 											scanned_quantity: aggregateSizeCount

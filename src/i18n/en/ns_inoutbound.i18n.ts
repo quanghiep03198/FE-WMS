@@ -121,7 +121,7 @@ export default {
 		},
 		epc_cannot_be_restocked: 'EPC cannot be restocked as it has been previously inbound.',
 		exchange_order_caution:
-			'The action of swapping production orders cannot be undone. Please make sure to confirm your changes before proceeding.',
+			'After exchanging the manufacturing order, the inbound quantity and inventory will be offset between the orders. The inbound history will not record this change.',
 		invalid_epc_deteted:
 			'Invalid EPC detected. Please contact the shaping department for this issue, then move them to recycle.',
 		navigation_blocked_caption: 'Unsaved tasks. Are you sure you want to leave the page right now?',

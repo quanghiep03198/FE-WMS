@@ -10,7 +10,7 @@ export default {
 		confirm_reset_password: '确认重置账户 <strong>{{username}}</strong> 的密码？',
 		create_user: '创建一个新用户以允许他们访问系统',
 		page_description: '管理用户基本信息并分配角色以控制系统访问权限.',
-		password_reset: '{{username}} 的新密码。请在关闭此对话框前复制。',
+		password_reset: '{{username}} 的新密码. 请在关闭此对话框前复制. ',
 		update_user: '更新现有用户的信息和权限'
 	},
 	fields: {
@@ -39,7 +39,7 @@ export default {
 		logout_success: '登出',
 		password_copied: '密码已复制',
 		password_copy_failed: '无法复制密码',
-		session_expired: '您的会话已过期，请重新登录',
+		session_expired: '您的会话已过期, 请重新登录',
 		viewonly: '您目前处于"仅限查看"模式. 编辑权限受限.'
 	},
 	profile: {
@@ -75,7 +75,7 @@ export default {
 		full_digitization: '全面数字化',
 		qr_code_verification: 'QR 码确认',
 		qr_code_verification_description: '扫描您员工卡上的 QR 码以确认您的帐户.',
-		supply_chain_description: '在一个平台上全面数字化入库、出库和库存管理流程，精准掌控每个环节，提升供应链效率。',
+		supply_chain_description: '在一个平台上全面数字化入库、出库和库存管理流程, 精准掌控每个环节, 提升供应链效率. ',
 		title: '登入系统'
 	},
 	titles: {

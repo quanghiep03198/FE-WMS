@@ -60,7 +60,7 @@ export default {
 		slightly_increased_by: '较上期轻微增长 {{count}} ({{unit}}) 单位'
 	},
 
-	dashboard_description: '提供关键指标的概览，包括统计数据和入出库操作',
+	dashboard_description: '提供关键指标的概览, 包括统计数据和入出库操作',
 	defective_goods_inventory_overview: '次品库存总览',
 	defective_goods_inventory_overview_description: '按类别划分的次品库存结构',
 	inoutbound_overview: '入库/出库概览',

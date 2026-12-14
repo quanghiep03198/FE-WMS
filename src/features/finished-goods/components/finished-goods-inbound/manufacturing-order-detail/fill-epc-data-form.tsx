@@ -129,7 +129,7 @@ const FillEpcDataFormDialog: React.FC<any> = () => {
 				<FormProvider {...form}>
 					<Form onSubmit={form.handleSubmit(handleCombineEpcInfo)}>
 						<ComboboxFieldControl
-							datalist={commandNumbers}
+							datalist={commandNumbers ?? []}
 							label={t('ns_erp:fields.mo_no_actual')}
 							labelField='mo_no'
 							name='mo_no_actual'

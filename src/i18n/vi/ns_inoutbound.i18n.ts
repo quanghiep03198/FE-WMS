@@ -113,7 +113,7 @@ export default {
 		},
 		epc_cannot_be_restocked: 'EPC không thể được nhập lại kho do đã nhập kho trước đó.',
 		exchange_order_caution:
-			'Sau khi đổi chỉ lệnh sẽ không thể thao tác đổi ngược lại, hãy chắc chắn trước khi bấm xác nhận đổi chỉ lệnh.',
+			'Sau khi đổi chỉ lệnh, sản lượng nhập và tồn kho sẽ được bù trừ giữa các chỉ lệnh. Lịch sử nhập hàng sẽ không ghi lại thay đổi này.',
 		invalid_epc_deteted:
 			'Phát hiện EPC không hợp lệ. Vui lòng liên hệ bộ phận thành hình để xử lý, sau đó chuyển đến tái chế',
 		navigation_blocked_caption: 'Các tác vụ chưa được lưu. Bạn chắc chắn muốn rời khỏi trang ngay bây giờ?',

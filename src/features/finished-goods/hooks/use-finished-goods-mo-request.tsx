@@ -6,16 +6,24 @@ import { FinishedGoodsMoService } from '../services/finished-goods-mo.service'
 import { FinishedGoodsInboundQueryKeys } from './use-inbound-request'
 
 export const useExchangeEpcMutation = () => {
-	const { selectedDevice, setSelectedOrder, setCurrentPage } = usePageContext(
+	const { selectedDevice, currentPage, selectedOrder, setSelectedOrder, setCurrentPage } = usePageContext(
 		'selectedDevice',
+		'currentPage',
+		'selectedOrder',
 		'setSelectedOrder',
 		'setCurrentPage'
 	)
 
+	const params = {
+		_page: currentPage,
+		'mo_no:eq': selectedOrder
+	}
+
 	return useMutation({
 		meta: {
 			invalidates: [
-				[FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_MO, FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_EPCS]
+				[FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_MO, selectedDevice],
+				[FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_EPCS, selectedDevice, params]
 			]
 		},
 		mutationFn: async (payload: ExchangeOrderFormValue) =>
@@ -28,16 +36,24 @@ export const useExchangeEpcMutation = () => {
 }
 
 export const useUpsertEpcsMatchMutation = () => {
-	const { selectedDevice, setSelectedOrder, setCurrentPage } = usePageContext(
+	const { selectedDevice, currentPage, selectedOrder, setSelectedOrder, setCurrentPage } = usePageContext(
 		'selectedDevice',
+		'currentPage',
+		'selectedOrder',
 		'setSelectedOrder',
 		'setCurrentPage'
 	)
 
+	const params = {
+		_page: currentPage,
+		'mo_no:eq': selectedOrder
+	}
+
 	return useMutation({
 		meta: {
 			invalidates: [
-				[FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_MO, FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_EPCS]
+				[FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_MO, selectedDevice],
+				[FinishedGoodsInboundQueryKeys.SCANNING_INBOUND_EPCS, selectedDevice, params]
 			]
 		},
 		mutationFn: async (payload: ExchangeEpcPayload) =>

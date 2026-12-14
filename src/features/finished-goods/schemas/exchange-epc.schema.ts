@@ -38,6 +38,7 @@ export const exchangeEpcSchema = object({
 export const exchangeOrderSchema = object({
 	mo_no: string().nonempty({ message: 'ns_validation:required' }),
 	mo_no_actual: string().trim().nonempty({ message: 'ns_validation:required' }),
+	previous_status: enumeric(FinishedGoodsEpcStatus).nullish(),
 	factory_shoes_style: string().nonempty({ message: 'ns_validation:required' }),
 	color_sn: string().nonempty({ message: 'ns_validation:required' })
 })

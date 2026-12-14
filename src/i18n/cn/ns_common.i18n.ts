@@ -136,7 +136,7 @@ export default {
 		heading_3: '标题 3',
 		highlight: '高亮',
 		image: '相片',
-		image_upload_failed: '图片上传失败，请检查图片格式和大小。',
+		image_upload_failed: '图片上传失败, 请检查图片格式和大小. ',
 		insert_column_left: '在左侧插入列',
 		insert_column_right: '在右侧插入列',
 		insert_image: '添加图片',
@@ -186,7 +186,7 @@ export default {
 			row_num_required: '行数是必需的'
 		},
 
-		wait_for_upload: '请等待编辑器和图片加载完成。'
+		wait_for_upload: '请等待编辑器和图片加载完成. '
 	},
 	errors: {
 		'303': '永久移动',
@@ -201,7 +201,7 @@ export default {
 		'403_notification': '你无权执行此操作.',
 		'404_message': '页面不存在. 请检查链接.',
 		'500_message':
-			'我们对此不便深感抱歉. 您可以重试之前的操作，如果仍然无法解决，请向我们发送反馈，描述您遇到的错误. 我们会尽快修复.',
+			'我们对此不便深感抱歉. 您可以重试之前的操作, 如果仍然无法解决, 请向我们发送反馈, 描述您遇到的错误. 我们会尽快修复.',
 		'502_message':
 			'主機目前因 IP 政策限制, 無法處理您的請求. 請用公司內部網路的 IP 位址訪問 {{url}} 及繼續 {{factoryCode}} 的此功能. 若需要了解更多詳細訊息, 請聯繫 IT 部門',
 		'503_message': '功能正在开发/维护中. 请稍后再试',
@@ -285,7 +285,7 @@ export default {
 		processing_request: '正在处理请求 ...',
 		receiving_data: '等待数据 ...',
 		success: '成功 !',
-		synchronizing_data: '正在同步数据，请稍候 ...'
+		synchronizing_data: '正在同步数据, 请稍候 ...'
 	},
 	others: {
 		all: '全部',
