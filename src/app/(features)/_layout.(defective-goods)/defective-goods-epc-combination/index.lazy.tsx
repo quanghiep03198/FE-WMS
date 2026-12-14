@@ -47,7 +47,12 @@ function RouteComponent() {
 			<meta name='description' content='Matching EPCs for defective goods' />
 
 			<RoleGuard
-				authorizedRoles={[UserRole.ADMIN, UserRole.MANAGER, UserRole.DG_WAREHOUSE_STAFF, UserRole.IE_STAFF]}>
+				authorizedRoles={[
+					UserRole.ADMIN,
+					UserRole.MANAGER,
+					UserRole.DG_WAREHOUSE_STAFF,
+					UserRole.INDUSTRIAL_ENGINEERING_STAFF
+				]}>
 				<IpPolicyGuard>
 					<HostCompatibleGuard>
 						<Container>
