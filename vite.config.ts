@@ -51,9 +51,9 @@ export default defineConfig(({ mode }) => {
 		define: { __SENTRY_DEBUG__: false },
 		devtools: {
 			apply: 'build',
+			enabled: process.env.VITE_ENABLE_DEVTOOLS === '1',
 			build: {
-				outDir: 'dev-dist',
-				withApp: true // generate DevTools output during `vite build`
+				outDir: 'dev-dist'
 			}
 		},
 		resolve: {
