@@ -66,7 +66,7 @@ export const navigationConfig: Record<'main' | 'preferences' | 'integrations' | 
 					{
 						title: 'navigation.defective_goods_epc_combination',
 						url: '/defective-goods-epc-combination',
-						authorizedRoles: [UserRole.ADMIN, UserRole.MANAGER, UserRole.DG_WAREHOUSE_STAFF]
+						authorizedRoles: [UserRole.ADMIN, UserRole.MANAGER, UserRole.DG_WAREHOUSE_STAFF, UserRole.IE_STAFF]
 					},
 					{
 						title: 'navigation.defective_goods_inoutbound',
