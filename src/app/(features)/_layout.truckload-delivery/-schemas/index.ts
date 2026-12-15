@@ -20,7 +20,7 @@ const ALPHANUMERIC_PATTERN = /^[A-Za-z0-9]+$/
 export const createDeliverySchema = object({
 	license_plate: string({ error: 'ns_validation:required' })
 		.trim()
-		.regex(ALPHANUMERIC_PATTERN, { message: 'ns_validation:invalid_value' })
+		// .regex(ALPHANUMERIC_PATTERN, { message: 'ns_validation:invalid_value' })
 		.transform((value) => value.toUpperCase())
 		.nullish(),
 	container_number: string({ error: 'ns_validation:required' })
@@ -73,7 +73,7 @@ export const updateDispatchOrderSchema = object({
 	dispatch_order: string({ error: 'ns_validation:required' }).trim().nonempty({ error: 'ns_validation:required' }),
 	license_plate: string({ error: 'ns_validation:required' })
 		.trim()
-		.regex(ALPHANUMERIC_PATTERN, { message: 'ns_validation:invalid_value' })
+		// .regex(ALPHANUMERIC_PATTERN, { message: 'ns_validation:invalid_value' })
 		.nullish()
 		.transform((value) => (isNil(value) ? null : value.toUpperCase())),
 	container_number: string({ error: 'ns_validation:required' })
