@@ -53,14 +53,18 @@ const EpcDetailTable: React.FC = () => {
 		{ wait: 100 }
 	)
 
-	const inoutboundFormSubmissionHandler = useMemoizedFn((e: { action: CommonActions; payload: [] }) => {
+	const inoutboundFormSubmissionHandler = useMemoizedFn((e: { action: CommonActions }) => {
 		if (e.action === CommonActions.SAVE) {
 			resetData()
 			resetScannedEpcs()
 		}
 	})
 
-	event$.useSubscription(captureDataChangeHandler)
+	event$.useSubscription((e) => {
+		if (e.action === CommonActions.IMPORT && Array.isArray(e.payload)) {
+			captureDataChangeHandler({ action: e.action, payload: e.payload })
+		}
+	})
 	event$.useSubscription(inoutboundFormSubmissionHandler)
 
 	const terminateFetchRequests = () => {
@@ -98,7 +102,7 @@ const EpcDetailTable: React.FC = () => {
 	return (
 		<Div className='divide-border grid grid-rows-[auto_var(--bar-height)] divide-y overflow-hidden'>
 			<Div
-				className='scrollbar-track-accent/50 @container/1 relative! h-[calc(var(--detail-table-panel-height)-var(--bar-height))] w-full overflow-scroll'
+				className='scrollbar-track-accent/50 scrollbar-thin @container/1 relative! h-[calc(var(--detail-table-panel-height)-var(--bar-height))] w-full overflow-scroll'
 				style={
 					{
 						'--col-width': '160px'
