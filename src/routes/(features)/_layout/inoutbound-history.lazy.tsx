@@ -37,7 +37,7 @@ function RouteComponent() {
 					UserRole.FG_WAREHOUSE_STAFF,
 					UserRole.INDUSTRIAL_ENGINEERING_STAFF
 				]}>
-				<Div as='section' className='min-h-(--outlet-wrapper-height) place-content-center space-y-6'>
+				<Div as='section' className='bg-transparent min-h-(--outlet-wrapper-height) place-content-center space-y-6'>
 					<PageHeader />
 					<SearchForm />
 					{searchParams.order && Object.values(StockFlow).includes(searchParams.type) && <DataSection />}
