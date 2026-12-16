@@ -33,13 +33,14 @@ const DeploymentGlobe: React.FC = () => {
 						rootMargin='-100px'
 						splitType='chars'
 						staggerFrom='start'
-						tag='h1'
+						tag='span'
 						text='Available in 2 regions'
 						textAlign='left'
 						threshold={0.1}
 						trigger={inViewport ? 'load' : undefined}
 						className={typographyVariants({
-							className: 'relative z-20 text-foreground align-middle text-xs leading-relaxed sm:text-[10px]'
+							className:
+								'relative z-20 text-foreground align-middle text-xs leading-relaxed font-jetbrains! sm:text-[10px] tracking-wider'
 						})}
 					/>
 				</GradientBorderBox>

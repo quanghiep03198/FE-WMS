@@ -95,7 +95,7 @@ const FeaturesSection: React.FunctionComponent = () => {
 				<Suspense
 					fallback={
 						<div aria-hidden='true' className='@container w-full' data-slot='features-bento-placeholder'>
-							<div className='grid auto-rows-[200px] grid-flow-row-dense grid-cols-1 gap-[12px] @min-[412px]:grid-cols-2 @min-[636px]:grid-cols-4'>
+							<div className='grid auto-rows-50 grid-flow-row-dense grid-cols-1 gap-3 @min-[412px]:grid-cols-2 @min-[636px]:grid-cols-4'>
 								<div />
 								<div />
 								<div className='row-span-2 @min-[412px]:col-span-2' />

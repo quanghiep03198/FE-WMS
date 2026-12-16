@@ -6,7 +6,6 @@ import { Fragment, useLayoutEffect, useRef } from 'react'
 import generateAvatar from '@common/utils/generate-avatar'
 import ChatBubble from '@components/customs/chat-bubble'
 import { Div } from '@components/customs/div'
-import { Typewriter } from '@components/customs/type-writter'
 import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@components/ui/accordion'
@@ -162,10 +161,22 @@ const FAQsSection: React.FunctionComponent = () => {
 				</Div>
 				<Div className='h-40 p-3 select-none'>
 					<Div className='bg-accent/20 animate-in fade-in-0 zoom-in-75 slide-in-from-bottom-4 [&_svg[data-slot=icon-button]:hover]:stroke-foreground [&_svg[data-slot=icon-button]]:stroke-muted-foreground flex h-full w-full flex-1 flex-col items-stretch gap-x-3 rounded-md border p-3 text-sm backdrop-blur-sm delay-200 duration-700 [&_svg[data-slot=icon-button]]:duration-200'>
-						<Typewriter
+						<SplitText
 							className='text-foreground block h-full flex-1 basis-full'
-							playState={containerInViewPort ? 'running' : 'paused'}
+							delay={50}
+							duration={0.1}
+							effect='fade'
+							hoverEffect='none'
+							loop={false}
+							mask={false}
+							rootMargin='-100px'
+							splitType='chars'
+							staggerFrom='start'
+							tag='span'
 							text='I have some question, can you help me?'
+							textAlign='left'
+							threshold={0.1}
+							trigger={containerInViewPort ? 'load' : undefined}
 						/>
 						<Div className='mt-auto flex items-center gap-x-3'>
 							<Div
