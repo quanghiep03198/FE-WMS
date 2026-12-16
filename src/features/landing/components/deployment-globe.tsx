@@ -3,7 +3,8 @@ import { Globe, MapPin } from 'lucide-react'
 import React, { useRef } from 'react'
 import tw from 'tailwind-styled-components'
 
-import { Typewriter } from '@components/customs/type-writter'
+import { typographyVariants } from '@components/customs/typography'
+import SplitText from '@components/motions/split-text'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { usePageContext } from '../contexts/page-context'
 
@@ -21,11 +22,25 @@ const DeploymentGlobe: React.FC = () => {
 			ref={ref}>
 			<div className='group bg-card absolute top-[5%] left-[calc(50%+0.5rem)] z-20 flex min-w-56 -translate-x-1/2 whitespace-nowrap shadow-2xl transition-colors duration-200 sm:top-0'>
 				<GradientBorderBox>
-					<Globe className='relative z-20' size={18} stroke='var(--muted-foreground)' strokeWidth={1} />
-					<Typewriter
-						className='relative z-20 font-jetbrains text-foreground align-middle text-xs leading-relaxed sm:text-[10px]'
-						playState={inViewport ? 'running' : 'paused'}
+					<Globe className='relative z-20' size={18} stroke='var(--muted-foreground)' />
+					<SplitText
+						delay={50}
+						duration={0.1}
+						effect='fade'
+						hoverEffect='none'
+						loop={false}
+						mask={false}
+						rootMargin='-100px'
+						splitType='chars'
+						staggerFrom='start'
+						tag='h1'
 						text='Available in 2 regions'
+						textAlign='left'
+						threshold={0.1}
+						trigger={inViewport ? 'load' : undefined}
+						className={typographyVariants({
+							className: 'relative z-20 text-foreground align-middle text-xs leading-relaxed sm:text-[10px]'
+						})}
 					/>
 				</GradientBorderBox>
 			</div>
@@ -179,10 +194,10 @@ const GradientBorderBox: React.FC<React.ComponentProps<'div'>> = tw.div`
 	after:z-10
 	after:left-1/2 
 	after:top-1/2 
-	after:h-[calc(100%-3px)] 
+	after:h-[calc(100%-2.5px)] 
 	after:w-[calc(100%-2px)] 
 	after:-translate-x-1/2 
-	after:-translate-y-[calc(50%+1px)]
+	after:-translate-y-[calc(50%+0.5px)]
 	after:rounded-md 
 	after:bg-background 
 `

@@ -13,7 +13,7 @@ const ACTIVE_STANDALONE_CUBE_CLASS =
 const ACTIVE_CLUSTERED_CUBE_CLASS =
 	'translate-y-0 [&_path:nth-child(odd)]:fill-(--accent-alt) [&_path]:transition-colors [&_path]:delay-700 [&_path]:duration-1000'
 const INACTIVE_CUBE_CLASS = '-translate-y-10 [&_path:nth-child(odd)]:fill-muted'
-const ACTIVE_WMS_CARD_CLASS = '-translate-6 border-2 opacity-100 shadow-[24px_24px_16px_#0a0a0a98] running'
+const ACTIVE_WMS_CARD_CLASS = '-translate-1/3 border-2 opacity-100 shadow-[24px_24px_16px_#0a0a0a98] running'
 const INACTIVE_WMS_CARD_CLASS = '-translate-1 opacity-50 shadow-none paused'
 const VISIBLE_GLOW_CLASS = 'opacity-100'
 const HIDDEN_GLOW_CLASS = 'opacity-0'
@@ -272,7 +272,7 @@ const AnimatedChip: React.FC = () => {
 				className={cn(
 					'absolute top-1/2 z-20 flex aspect-square w-full items-center justify-center rounded-xl border-2 border-neutral-200 sm:rounded-md dark:border-neutral-700',
 					'from-background to-accent left-[calc(50%+2.5rem)] bg-linear-to-br to-30%',
-					'sm:left-[calc(50%+6px)] sm:zoom-[0.85] @xs:max-w-24 @sm:max-w-28!',
+					'sm:left-[calc(50%+6px)] sm:zoom-[0.85] @xs:max-w-24 @sm:max-w-24!',
 					'md:left-[calc(50%+0.5rem)] md:min-w-52! @[520px]:zoom-[0.85] @[620px]:zoom-[1]',
 					'lg:left-[calc(50%+1rem)] lg:min-w-52!',
 					'xxl:min-w-44! xl:left-[calc(50%+1rem)] xl:min-w-40!'
@@ -284,11 +284,11 @@ const AnimatedChip: React.FC = () => {
 				<div className='relative grid h-full w-full flex-1 place-content-center'>
 					<div
 						className={cn(
-							'bg-primary text-primary-foreground flex aspect-square size-18 flex-col items-center justify-center gap-y-6 xl:gap-y-4 rounded-lg p-4 xl:p-2 delay-1000 select-none sm:size-12 sm:gap-y-2 sm:rounded-sm sm:p-2 sm:text-lg md:p-4',
-							'animate-in slide-in-from-bottom-0 delay-[1350ms] duration-300 ease-[cubic-bezier(0.68,-0.6,0.32,1.6)] will-change-transform',
+							'bg-primary text-primary-foreground flex aspect-square size-18 flex-col items-center justify-center gap-y-6 xl:gap-y-4 rounded-lg p-4 xl:p-2 delay-1000 select-none sm:size-10 sm:gap-y-2 sm:rounded-sm sm:px-1 sm:py-2 sm:text-lg md:p-4',
+							'animate-in slide-in-from-bottom-0 delay-[1350ms] transition-transform will-change-transform duration-300 ease-[cubic-bezier(0.68,-0.6,0.32,1.6)]',
 							isAnimated ? ACTIVE_WMS_CARD_CLASS : INACTIVE_WMS_CARD_CLASS
 						)}>
-						<span className='font-jetbrains h-6 text-center text-xl font-semibold tracking-wider transition-none duration-0 sm:text-sm md:text-2xl xl:text-xl'>
+						<span className='font-jetbrains h-6 text-center text-xl font-semibold tracking-wider transition-none duration-0 sm:text-xs md:text-2xl xl:text-xl'>
 							WMS
 						</span>
 						<Separator className='bg-primary-foreground h-1 w-full sm:h-0.5 md:h-1 lg:h-1' />
