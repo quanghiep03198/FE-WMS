@@ -1,3 +1,13 @@
+import type {
+	ColumnFiltersState,
+	ColumnOrderState,
+	ExpandedState,
+	GlobalFilterTableState,
+	PaginationState,
+	RowSelectionState,
+	SortingState,
+	Table
+} from '@tanstack/react-table'
 import {
 	getCoreRowModel,
 	getExpandedRowModel,
@@ -9,22 +19,12 @@ import {
 	getSortedRowModel,
 	useReactTable
 } from '@tanstack/react-table'
-import type {
-	ColumnFiltersState,
-	ColumnOrderState,
-	ExpandedState,
-	GlobalFilterTableState,
-	PaginationState,
-	RowSelectionState,
-	SortingState,
-	Table
-} from '@tanstack/react-table'
 import { useDeepCompareEffect, useEventEmitter, useResetState } from 'ahooks'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import isEqual from 'react-fast-compare'
 import tw from 'tailwind-styled-components'
-import { create } from 'zustand'
 import type { StoreApi } from 'zustand'
+import { create } from 'zustand'
 
 import { Separator } from '../../ui/separator'
 import { MemoizedTableRowCount, TableRowCount } from './components/row-count'
