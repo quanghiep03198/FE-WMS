@@ -86,7 +86,7 @@ const DefectiveGoodsForm: React.FC = () => {
 	})
 
 	const editorRef = useRef<EditorHandle | null>(null)
-	const initialEditorContent = useRef('')
+	const initialEditorContent = useRef(useAvailableTemplate ? DefectDescriptionTemplate[i18n.language] : '')
 	const pendingEditorContent = useRef<string | null>(null)
 	const updateOrder = useRef<string | null | undefined>(undefined)
 	const [editorReady, setEditorReady] = useState(false)
@@ -133,7 +133,7 @@ const DefectiveGoodsForm: React.FC = () => {
 				pendingEditorContent.current = null
 			} else {
 				initialEditorContent.current = description
-				pendingEditorContent.current = editorRef.current ? description : null
+				pendingEditorContent.current = description
 			}
 			setFormAction(CommonActions.UPDATE)
 			form.reset(e.payload)
@@ -187,9 +187,11 @@ const DefectiveGoodsForm: React.FC = () => {
 	}, [formAction, currentStrategy])
 
 	useUpdateEffect(() => {
-		if (useAvailableTemplate) editorRef.current?.commands()?.setContent(DefectDescriptionTemplate[i18n.language])
-		else editorRef.current?.clearContent()
-	}, [i18n.language, useAvailableTemplate, editorReady])
+		const content = useAvailableTemplate ? DefectDescriptionTemplate[i18n.language] : ''
+		const commands = editorRef.current?.commands()
+		if (commands) commands.setContent(content)
+		else pendingEditorContent.current = content
+	}, [i18n.language, useAvailableTemplate])
 
 	const handleEpcChange: React.KeyboardEventHandler<HTMLInputElement> = useCallback((e) => {
 		if (e.key === 'Backspace') {
