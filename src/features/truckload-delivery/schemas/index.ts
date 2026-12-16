@@ -1,18 +1,17 @@
 import { format, isBefore } from 'date-fns'
 import { isEmpty, isNil, omitBy } from 'lodash-es'
-import { array, boolean, coerce, date, enum as enumeration, literal, number, object, string } from 'zod'
 import type { infer as Infer } from 'zod'
+import { array, boolean, coerce, date, enum as enumeration, literal, number, object, string } from 'zod'
 
 import type { TruckloadDeliveryDispatchOrder } from '../types'
 
 // BIC container code pattern: 3 letters (owner code), 1 letter (equipment category), 6 digits (serial), 1 digit (check)
 const BIC_CONTAINER_PATTERN = /^[A-Z]{4}\d{7}$/
-const ALPHANUMERIC_PATTERN = /^[A-Za-z0-9]+$/
+// const ALPHANUMERIC_PATTERN = /^[A-Za-z0-9]+$/
 
 export const createDeliverySchema = object({
 	license_plate: string({ error: 'ns_validation:required' })
 		.trim()
-		.regex(ALPHANUMERIC_PATTERN, { message: 'ns_validation:invalid_value' })
 		.transform((value) => value.toUpperCase())
 		.nullish(),
 	container_number: string({ error: 'ns_validation:required' })
@@ -74,7 +73,6 @@ export const updateDispatchOrderSchema = object({
 		}),
 	license_plate: string({ error: 'ns_validation:required' })
 		.trim()
-		.regex(ALPHANUMERIC_PATTERN, { message: 'ns_validation:invalid_value' })
 		.nullish()
 		.transform((value) => (isNil(value) ? null : value.toUpperCase())),
 	container_number: string({ error: 'ns_validation:required' })
