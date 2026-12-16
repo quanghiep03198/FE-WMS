@@ -63,7 +63,7 @@ function RouteComponent() {
 								<EpcTable />
 							) : (
 								<ResizablePanelGroup
-									className={cn('h-[calc(var(--outlet-wrapper-height)-var(--header-height))]')}
+									className={cn('bg-background h-[calc(var(--outlet-wrapper-height)-var(--header-height))]')}
 									direction={isSmallScreen ? 'vertical' : 'horizontal'}
 									style={
 										{
