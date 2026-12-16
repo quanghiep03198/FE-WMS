@@ -19,7 +19,7 @@ const InoutboundStrategySelect: React.FC = () => {
 			defaultValue={CombinationStrategy.MANUALLY}
 			value={inoutboundMethod}
 			onValueChange={(value) => {
-				setInoutboundMethod(value)
+				setInoutboundMethod(value as CombinationStrategy)
 				if (value !== CombinationStrategy.MANUALLY) removeParam('take')
 			}}>
 			<SelectTrigger className='flex w-40 items-center'>
