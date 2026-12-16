@@ -1,15 +1,15 @@
-import { BotMessageSquare, CheckIcon, Forklift, Truck } from 'lucide-react'
-import React from 'react'
-import { useFormContext } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import tw from 'tailwind-styled-components'
+import { BotMessageSquare, CheckIcon, Forklift, Truck } from 'lucide-react';
+import React from 'react';
+import { useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import tw from 'tailwind-styled-components';
 
-import { Div } from '@components/customs/div'
-import { Typewriter } from '@components/customs/type-writter'
-import { Typography } from '@components/customs/typography'
-import { FormControl, FormField, FormItem, FormLabel } from '@components/ui/form'
-import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
-import { StockFlow } from '@features/finished-goods/constants/enums'
+import { Div } from '@components/customs/div';
+import { Typography } from '@components/customs/typography';
+import SplitText from '@components/motions/split-text';
+import { FormControl, FormField, FormItem, FormLabel } from '@components/ui/form';
+import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group';
+import { StockFlow } from '@features/finished-goods/constants/enums';
 
 const WarehouseDataTypeFieldControl: React.FC = () => {
 	const { t } = useTranslation()
@@ -18,14 +18,25 @@ const WarehouseDataTypeFieldControl: React.FC = () => {
 	return (
 		<Div className='place-content-center place-items-center space-y-4 mt-6'>
 			<Div className='flex items-center justify-center'>
-				<BotMessageSquare
-					className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500'
+				<BotMessageSquare className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500' size={24} />
 
-					size={24}
+				<SplitText
+					className='italic'
+					delay={50}
+					duration={0.1}
+					effect='fade'
+					hoverEffect='none'
+					loop={false}
+					mask={false}
+					rootMargin='-100px'
+					splitType='chars'
+					staggerFrom='start'
+					tag='span'
+					text={t('ns_common:others.lookup_question')}
+					textAlign='left'
+					threshold={0.1}
+					trigger='load'
 				/>
-				&quot;
-				<Typewriter className='italic' delay={200} text={t('ns_common:others.lookup_question')} />
-				&quot;
 			</Div>
 			<FormField
 				name='type'
