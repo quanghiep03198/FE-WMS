@@ -150,7 +150,7 @@ const InoutboundForm: React.FC = () => {
 				<Form onSubmit={form.handleSubmit(handleFormSubmission)}>
 					<Div
 						className={cn(
-							'grid w-full max-w-full flex-1 grid-flow-col gap-x-1 @4xl:gap-x-2 @6xl:max-w-[calc(100cqw/3)]',
+							'grid w-full max-w-full flex-1 grid-flow-col items-center gap-x-1 @4xl:gap-x-2 @6xl:max-w-[calc(100cqw/3)]',
 							currentOutboundPurpose === DefectiveGoodsOutboundPurpose.SHIPPING
 								? 'auto-cols-[1fr_1.5fr_1.5fr] @4xl:auto-cols-fr'
 								: 'auto-cols-fr'
@@ -159,6 +159,7 @@ const InoutboundForm: React.FC = () => {
 						{searchParams.action === StockFlow.OUTBOUND ? (
 							<Fragment>
 								<SelectFieldControl
+									className='min-w-48'
 									errorMessageVariant='tooltip'
 									labelField='label'
 									name='outbound_purpose'
