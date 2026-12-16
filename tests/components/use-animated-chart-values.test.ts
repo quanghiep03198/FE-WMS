@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react'
 import React from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-import { useAnimatedChartValues } from '@hooks/use-animated-chart-values'
+import { useAnimatedChartValues } from '@hooks/addons/tanstack-chart/use-animated-chart-values'
 
 type Row = { id: string; value: number; label?: string }
 const accessors = {
