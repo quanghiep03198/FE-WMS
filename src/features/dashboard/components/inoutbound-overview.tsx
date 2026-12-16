@@ -14,7 +14,7 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { ChartContainer, ChartLegendContent, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { Skeleton } from '@components/ui/skeleton'
-import { useAnimatedChartValues } from '@hooks/use-animated-chart-values'
+import { useAnimatedChartValues } from '@hooks/addons/tanstack-chart/use-animated-chart-values'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { useGetAnnualInoutboundOverviewQuery } from '../hooks/use-statistic-request'
 
@@ -64,11 +64,36 @@ const InoutboundOverview: React.FC = () => {
 			}),
 		[data, dateLocale]
 	)
-	const {
-		values: animatedData,
-		visibility,
-		extent
-	} = useAnimatedChartValues(data ? chartData : undefined, valueAccessors)
+
+	const yMax = useMemo(() => {
+		const max = Math.max(1, ...chartData.map((item) => item.value))
+		return scaleLinear().domain([0, max]).nice(4).domain()[1]
+	}, [chartData])
+
+	// Nội suy ở không gian tỉ lệ 0..1 để cột giữ đúng chiều cao cũ khi trục đổi
+	const normalizedData = useMemo(
+		() => chartData.map((row) => ({ ...row, value: row.value / yMax })),
+		[chartData, yMax]
+	)
+	const { values: animatedData } = useAnimatedChartValues(data ? normalizedData : undefined, valueAccessors)
+
+	const yAxis = useMemo(
+		() =>
+			({
+				scale: scaleLinear().domain([0, 1]),
+				grid: true,
+				axis: {
+					line: true,
+					ticks: {
+						values: [0, 0.25, 0.5, 0.75, 1],
+						format: (value: unknown) => formatIntlNumber(Number(value) * yMax)
+					},
+					tickLabels: { thin: false }
+				}
+			}) as const,
+		[yMax]
+	)
+
 	const actualValues = useMemo(
 		() => new Map(chartData.map((row) => [valueAccessors.key(row), row.value])),
 		[chartData]
@@ -76,6 +101,7 @@ const InoutboundOverview: React.FC = () => {
 	const chartDefinition = useMemo(
 		() =>
 			defineChart({
+				margin: { top: 12, bottom: 32, left: 56 },
 				marks: [
 					barY(animatedData, {
 						id: 'inoutbound-bars',
@@ -96,31 +122,9 @@ const InoutboundOverview: React.FC = () => {
 				scales: {
 					x: {
 						scale: () => scaleBand<string>().padding(0.08),
-						axis: { line: false }
+						axis: { line: true }
 					},
-					y: {
-						scale:
-							visibility < 1 && chartData.length
-								? scaleLinear().domain(
-										extent ?? [
-											Math.min(
-												0,
-												...chartData.map((item) => item.value),
-												...animatedData.map((item) => item.value)
-											),
-											Math.max(
-												1,
-												...chartData.map((item) => item.value),
-												...animatedData.map((item) => item.value)
-											)
-										]
-									)
-								: scaleLinear,
-						nice: true,
-						grid: true,
-						line: false,
-						axis: { ticks: { format: formatIntlNumber } }
-					}
+					y: yAxis
 				},
 				svgAnimation: false,
 				focus: 'group-x',
@@ -137,7 +141,7 @@ const InoutboundOverview: React.FC = () => {
 					})
 				}
 			}),
-		[animatedData, actualValues, chartConfig, chartData, visibility, extent]
+		[animatedData, actualValues, chartConfig, yAxis]
 	)
 
 	const isEmpty = chartData.every((item) => item.value === 0) && animatedData.every((item) => item.value === 0)

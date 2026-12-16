@@ -12,7 +12,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 import { ChartContainer, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { Skeleton } from '@components/ui/skeleton'
-import { useAnimatedChartValues } from '@hooks/use-animated-chart-values'
+import { useAnimatedChartValues } from '@hooks/addons/tanstack-chart/use-animated-chart-values'
 import { DefectiveCategory } from '../../defective-goods/constants/enums'
 import { useDefectiveCategoryList } from '../../defective-goods/hooks/use-defective-category-list'
 import { clipPieSweep } from '../helpers/clip-pie-sweep'

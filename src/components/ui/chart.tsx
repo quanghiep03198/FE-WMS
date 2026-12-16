@@ -1,8 +1,8 @@
 import type { ChartValue } from '@tanstack/charts'
 import { canvasChartRenderer } from '@tanstack/charts/canvas'
 import { motion } from '@tanstack/charts/motion'
-import { Chart as TanStackChart } from '@tanstack/charts/react/core'
 import type { ChartProps } from '@tanstack/charts/react/core'
+import { Chart as TanStackChart } from '@tanstack/charts/react/core'
 import { svgChartRenderer } from '@tanstack/charts/svg/renderer'
 import * as React from 'react'
 

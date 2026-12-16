@@ -10,40 +10,91 @@ import { ChartSpline } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { cn } from '@common/utils/cn'
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
 import { ChartContainer, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
 import { Skeleton } from '@components/ui/skeleton'
+import { useAnimatedChartValues } from '@hooks/addons/tanstack-chart/use-animated-chart-values'
+import { useDrawProgress } from '@hooks/addons/tanstack-chart/use-draw-progress'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { getTrendingIcon, getTrendingPercentageChange } from '../helpers'
 import { useGetLastSixMonthsNetFlow } from '../hooks/use-statistic-request'
+
+type NetFlowChartDatum = {
+	month: string
+	net_flow: number
+}
+
+const valueAccessors = {
+	key: (row: NetFlowChartDatum) => row.month,
+	value: (row: NetFlowChartDatum) => row.net_flow,
+	withValue: (row: NetFlowChartDatum, value: number): NetFlowChartDatum => ({ ...row, net_flow: value })
+}
 
 const NetFlowOverview: React.FC = () => {
 	const { t, i18n } = useTranslation()
 	const { data, isLoading } = useGetLastSixMonthsNetFlow()
 	const dateLocale = useDateLocale()
 
-	const chartData = useMemo(
+	const chartData = useMemo<NetFlowChartDatum[]>(
 		() =>
 			(data ?? []).map((period) => ({
-				...period,
 				month: capitalize(
 					format(new Date(new Date().getFullYear(), period.month - 1), 'MMM', { locale: dateLocale })
-				)
+				),
+				net_flow: period.net_flow
 			})),
-		[data]
+		[data, dateLocale]
 	)
 	const chartConfig = useMemo(
 		() => ({ net_flow: { label: t('ns_dashboard:statistic.net_flow'), color: 'var(--chart-1)' } }),
 		[i18n.language]
 	)
+
+	// Giá trị đang được nội suy: đường line chạy mượt từ giá trị cũ sang giá trị mới
+	const { values: animatedData } = useAnimatedChartValues(data ? chartData : undefined, valueAccessors)
+
+	// Lần đầu: đường line hiện đúng hình dạng cuối và được clip dần từ trái sang phải.
+	// Hook nội suy vẫn chạy ngầm (500ms) nên khi vẽ xong (900ms) animatedData đã khớp chartData, chuyển qua không bị giật.
+	// Từ đó về sau, mọi thay đổi dữ liệu đều morph mượt qua animatedData.
+	const hasData = Array.isArray(data) && data.length > 0
+	const drawProgress = useDrawProgress(!isLoading && hasData)
+	const isDrawing = drawProgress < 1
+	const lineData = isDrawing ? chartData : animatedData
+
+	// Domain trục Y tính từ dữ liệu thật (không phải dữ liệu đang animate) nên trục đứng yên suốt animation
+	const yScale = useMemo(() => {
+		const values = chartData.map((row) => row.net_flow)
+		const min = Math.min(0, ...values)
+		const max = Math.max(0, ...values)
+
+		return scaleLinear()
+			.domain(min === max ? [0, 1] : [min, max])
+			.nice(4)
+	}, [chartData])
+
+	// Domain trục X cố định theo dữ liệu thật: animatedData ban đầu là mảng rỗng nên nếu để thư viện suy ra
+	// thì nhãn tháng chỉ xuất hiện sau frame đầu tiên
+	const xScale = useMemo(
+		() =>
+			scaleBand<string>()
+				.domain(chartData.map((row) => row.month))
+				.paddingInner(0.2)
+				.paddingOuter(0.1),
+		[chartData]
+	)
+
+	// Tooltip luôn hiện giá trị thật, không hiện giá trị trung gian của animation
+	const actualValues = useMemo(() => new Map(chartData.map((row) => [row.month, row.net_flow])), [chartData])
+
 	const chartDefinition = useMemo(
 		() =>
 			defineChart({
 				marks: [
-					lineY(chartData, {
+					lineY(lineData, {
 						id: 'net-flow-line',
 						renderer: chartMarkRenderer,
 						key: (row) => row.month,
@@ -59,28 +110,29 @@ const NetFlowOverview: React.FC = () => {
 				],
 				scales: {
 					x: {
-						scale: () => scaleBand<string>().paddingInner(0.2).paddingOuter(0.1),
+						scale: xScale,
 						axis: {
 							line: false
 						}
 					},
-					y: { scale: scaleLinear, nice: true, grid: true }
+					y: { scale: yScale, grid: true }
 				},
 				focus: 'nearest-y',
-				svgAnimation: { duration: 500, easing: 'ease-out', respectReducedMotion: true, resize: false },
+				// Marks là canvas và đã được nội suy ở trên, nên tắt animation SVG để trục không chuyển động
+				svgAnimation: false,
 				tooltip: {
 					use: tooltip,
 					content: (points) => ({
 						title: String(points[0]?.xValue ?? ''),
 						rows: points.map((point) => ({
 							label: chartConfig.net_flow.label,
-							value: formatIntlNumber(Number(point.yValue ?? 0)),
+							value: formatIntlNumber(actualValues.get(point.datum.month) ?? Number(point.yValue ?? 0)),
 							color: 'var(--color-net_flow)'
 						}))
 					})
 				}
 			}),
-		[chartData, chartConfig]
+		[lineData, actualValues, chartConfig, xScale, yScale]
 	)
 
 	const percentageChange = useMemo(() => {
@@ -111,9 +163,18 @@ const NetFlowOverview: React.FC = () => {
 					</Div>
 				) : (
 					<ChartContainer
-						className={isEmpty ? 'h-full max-w-full' : 'w-full @xs:h-72 @xl:h-80 @3xl:max-h-full @3xl:min-h-80'}
-						config={chartConfig}>
-						<ChartPlot reveal ariaLabel={t('ns_dashboard:statistic.net_flow')} definition={chartDefinition} />
+						config={chartConfig}
+						style={{ '--clip-right': `${(1 - drawProgress) * 100}%` } as React.CSSProperties}
+						className={cn(
+							isEmpty ? 'h-full max-w-full' : 'w-full @xs:h-72 @xl:h-80 @3xl:max-h-full @3xl:min-h-80',
+							// Chỉ clip lớp canvas (đường line); trục là SVG nên đứng yên
+							isDrawing && '[&_canvas]:[clip-path:inset(0_var(--clip-right)_0_0)]'
+						)}>
+						<ChartPlot
+							valueAnimation
+							ariaLabel={t('ns_dashboard:statistic.net_flow')}
+							definition={chartDefinition}
+						/>
 					</ChartContainer>
 				)}
 			</CardContent>

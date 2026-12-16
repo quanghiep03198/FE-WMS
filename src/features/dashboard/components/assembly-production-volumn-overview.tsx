@@ -15,12 +15,13 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@components/ui/card'
-import { ChartContainer, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
 import type { ChartConfig } from '@components/ui/chart'
+import { ChartContainer, chartMarkRenderer, ChartPlot } from '@components/ui/chart'
 import { Label } from '@components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select'
 import { Skeleton } from '@components/ui/skeleton'
+import { useDrawProgress } from '@hooks/addons/tanstack-chart/use-draw-progress'
 import { useGetDailyAssemblyProductivityQuery } from '../hooks/use-statistic-request'
 
 export const description = 'An interactive line chart'
@@ -83,6 +84,11 @@ const AssemblyProductivityOverview: React.FC = () => {
 		)
 	}, [chartData])
 
+	// Area được clip dần từ trái sang phải (chỉ lớp canvas), trục SVG đứng yên.
+	// Chạy lại mỗi khi đổi brand hoặc khoảng thời gian, vì lúc đó cả chuỗi dữ liệu và domain trục X đều khác.
+	const drawProgress = useDrawProgress(!isLoading && seriesData.length > 0, `${activeChart}|${activePeriod}`)
+	const isDrawing = drawProgress < 1
+
 	const chartDefinition = useMemo(
 		() =>
 			defineChart({
@@ -118,7 +124,8 @@ const AssemblyProductivityOverview: React.FC = () => {
 					},
 					y: { scale: scaleLinear, nice: true, grid: true }
 				},
-				svgAnimation: { duration: 500, easing: 'ease-out', respectReducedMotion: true, resize: false },
+				// Mark là canvas và đã được clip bằng CSS nên tắt animation SVG để trục không chuyển động
+				svgAnimation: false,
 				tooltip: {
 					use: tooltip,
 					content: (points) => ({
@@ -221,9 +228,16 @@ const AssemblyProductivityOverview: React.FC = () => {
 						{t('ns_common:table.no_data')}
 					</Div>
 				) : (
-					<ChartContainer className='xxl:h-80 aspect-auto h-72 w-full' config={chartConfig}>
+					<ChartContainer
+						config={chartConfig}
+						style={{ '--clip-right': `${(1 - drawProgress) * 100}%` } as React.CSSProperties}
+						className={cn(
+							'xxl:h-80 aspect-auto h-72 w-full',
+							// Chỉ clip lớp canvas (vùng area); trục là SVG nên đứng yên
+							isDrawing && '[&_canvas]:[clip-path:inset(0_var(--clip-right)_0_0)]'
+						)}>
 						<ChartPlot
-							reveal
+							valueAnimation
 							ariaLabel={t('ns_dashboard:assembly_productivity_overview')}
 							definition={chartDefinition}
 							height={280}
