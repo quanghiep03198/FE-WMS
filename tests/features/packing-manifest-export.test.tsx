@@ -1,7 +1,7 @@
 import DownloadExcelButton from '@features/packing-manifest/components/download-excel-button'
 import { fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
 	result: {
@@ -21,16 +21,20 @@ vi.mock('@features/packing-manifest/hooks/use-export-packing-manifest', () => ({
 	useExportPackingManifest: () => state.result
 }))
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }))
-vi.mock('@components/ui/icon', () => ({ Icon: ({ name }: { name: string }) => <span data-testid='icon'>{name}</span> }))
-
 describe('packing manifest export', () => {
+	beforeEach(() => {
+		state.result.status.status = 'processing'
+		state.result.isRunning = true
+		state.result.start.mockClear()
+	})
+
 	it('shows a loading icon without content below the button and prevents concurrent exports', () => {
 		render(
 			<React.StrictMode>
 				<DownloadExcelButton filters={{}} />
 			</React.StrictMode>
 		)
-		expect(screen.getByTestId('icon')).toHaveTextContent('LoaderCircle')
+		expect(screen.getByRole('button').querySelector('svg.lucide-loader-circle')).toHaveClass('animate-spin')
 		expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
 		expect(screen.queryByText('ns_packing:manifest.processing')).not.toBeInTheDocument()
 		expect(screen.getByRole('button')).toBeDisabled()
@@ -46,7 +50,10 @@ describe('packing manifest export', () => {
 				<DownloadExcelButton filters={{}} />
 			</React.StrictMode>
 		)
-		expect(screen.getByTestId('icon')).toHaveTextContent('Download')
+		expect(screen.getByRole('button').querySelector('svg.lucide-download')).toBeInTheDocument()
+		expect(screen.getByRole('button')).toBeEnabled()
+		fireEvent.click(screen.getByRole('button'))
+		expect(state.result.start).toHaveBeenCalledOnce()
 		expect(screen.queryByRole('link')).not.toBeInTheDocument()
 	})
 })

@@ -1,8 +1,9 @@
 import React from 'react'
+import '@components/addons/tiptap'
 import { CommonActions } from '@common/constants/enums'
 import { PageContextProvider, usePageContext } from '@features/defective-goods/contexts/page-context'
 import DefectiveGoodsForm from '@features/defective-goods/components/defective-goods-combination/form-playground'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -109,5 +110,20 @@ describe('Defective goods update', () => {
 		expect(container.querySelector('.tiptap')).toHaveTextContent('')
 		expect(container.querySelector('.tiptap')).not.toHaveTextContent('Second item')
 		expect(screen.getByTestId('brand')).toHaveTextContent('Empty brand')
+
+		fireEvent.click(screen.getByRole('checkbox', { name: 'ns_common:editor.use_available_template' }))
+		expect(container.querySelector('.tiptap')).toHaveTextContent('')
+		fireEvent.click(screen.getByRole('checkbox', { name: 'ns_common:editor.use_available_template' }))
+		await waitFor(() => expect(container.querySelector('.tiptap')).toHaveTextContent('Detected Defect Types'))
+	})
+
+	it('shows the default template when the editor loads', async () => {
+		const { container } = render(
+			<PageContextProvider>
+				<DefectiveGoodsForm />
+			</PageContextProvider>
+		)
+
+		await waitFor(() => expect(container.querySelector('.tiptap')).toHaveTextContent('Detected Defect Types'))
 	})
 })

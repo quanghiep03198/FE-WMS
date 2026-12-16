@@ -85,7 +85,7 @@ describe('login form mascot cues', () => {
 		await user.tab()
 
 		expect(onMascotFocusChange).toHaveBeenNthCalledWith(1, 'username')
-		expect(onUsernameProgressChange).toHaveBeenLastCalledWith(4 / 22)
+		expect(onUsernameProgressChange).toHaveBeenLastCalledWith(4 / 64)
 		expect(onMascotFocusChange).toHaveBeenNthCalledWith(2, 'none')
 		expect(onMascotFocusChange).toHaveBeenNthCalledWith(3, 'password')
 	})

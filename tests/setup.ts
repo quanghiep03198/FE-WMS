@@ -1,6 +1,19 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import '@testing-library/jest-dom/vitest'
+
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterEach, vi } from 'vitest'
+
+vi.stubEnv('VITE_API_BASE_URL', 'http://localhost:3000/api')
+vi.stubEnv('VITE_WEBSOCKET_URL', 'http://localhost:3000')
+
+if (!globalThis.ResizeObserver) {
+	globalThis.ResizeObserver = class ResizeObserver {
+		observe() {}
+		unobserve() {}
+		disconnect() {}
+	}
+}
 
 if (!window.matchMedia) {
 	window.matchMedia = (query: string) => {
@@ -19,13 +32,13 @@ if (!window.matchMedia) {
 
 // Mock browser APIs for image compression tests
 if (!globalThis.createImageBitmap) {
-	globalThis.createImageBitmap = async (blob: Blob): Promise<ImageBitmap> => {
+	globalThis.createImageBitmap = (async (_blob: Blob): Promise<ImageBitmap> => {
 		return {
 			width: 800,
 			height: 600,
 			close: () => undefined
 		} as ImageBitmap
-	}
+	}) as typeof createImageBitmap
 }
 
 if (!globalThis.OffscreenCanvas) {
@@ -69,7 +82,7 @@ if (!globalThis.OffscreenCanvas) {
 			}
 			return Promise.resolve(new Blob([bytes], { type: this._type }))
 		}
-	} as any
+	} as unknown as typeof globalThis.OffscreenCanvas
 }
 
 // Mock URL.createObjectURL and revokeObjectURL
@@ -104,7 +117,7 @@ class MockImage {
 }
 
 if (typeof globalThis.Image === 'undefined') {
-	globalThis.Image = MockImage as any
+	globalThis.Image = MockImage as unknown as typeof globalThis.Image
 }
 
 afterEach(() => {

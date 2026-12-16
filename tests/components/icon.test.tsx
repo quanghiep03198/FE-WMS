@@ -1,7 +1,8 @@
-import { Icon } from '@components/ui/icon'
 import { render } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it } from 'vitest'
+
+import { Icon } from '../../src/components/ui/icon'
 
 describe('Icon', () => {
 	it.each(['SmilePlus', 'TriangleAlert', 'Trash2'] as const)(
