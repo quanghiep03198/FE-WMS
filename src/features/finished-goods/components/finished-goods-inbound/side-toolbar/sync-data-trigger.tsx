@@ -1,6 +1,6 @@
 import { hasIn } from 'lodash-es'
-import { CircleCheckBig, CircleDot, CircleMinus, CircleX, LoaderCircle } from 'lucide'
 import type { IconNode } from 'lucide'
+import { CircleCheckBig, CircleDot, CircleMinus, CircleX, LoaderCircle } from 'lucide'
 import { ChevronDown } from 'lucide-react'
 import { MorphIcon } from 'morphicons/react'
 import React, { Fragment, useEffect, useState } from 'react'
@@ -9,11 +9,12 @@ import { toast } from 'sonner'
 import { v4 as uuid } from 'uuid'
 
 import { TRANSLATED_FACTORY } from '@common/constants/constants'
+import { cn } from '@common/utils/cn'
 import { Json } from '@common/utils/json'
 import { Div } from '@components/customs/div'
 import { StatusIndicator } from '@components/customs/status-indicator'
-import { Typewriter } from '@components/customs/type-writter'
-import { Typography } from '@components/customs/typography'
+import { Typography, typographyVariants } from '@components/customs/typography'
+import SplitText from '@components/motions/split-text'
 import { Button } from '@components/ui/button'
 import {
 	DropdownMenu,
@@ -138,6 +139,14 @@ const SyncDataTrigger: React.FC = () => {
 
 							return (
 								<Fragment key={item.id}>
+									<Separator
+										aria-hidden={index === 0 || item.status === 'waiting'}
+										className='min-h-0 transition-height aria-hidden:h-0 aria-hidden:hidden h-3 bg-border translate-x-2 data-[status=cancelled]:bg-muted-foreground data-[status=processing]:bg-muted-foreground data-[status=completed]:bg-success'
+										data-index={index}
+										// data-previous-status={index > 0 ? data.metadata[index - 1].status : undefined}
+										data-status={item.status}
+										orientation='vertical'
+									/>
 									<TraceLine aria-hidden={item.status === 'waiting'} className='aria-hidden:hidden'>
 										<TraceIcon
 											aria-current={item.status === 'processing'}
@@ -149,23 +158,32 @@ const SyncDataTrigger: React.FC = () => {
 												stroke={icon[item.status].color}
 											/>
 										</TraceIcon>
-										<Typewriter
-											className='min-w-0 truncate motion-reduce:shimmer-none leading-none data-[status=completed]:text-foreground data-[status=processing]:shimmer'
-											data-slot='trace-title'
-											data-status={item.status}
-											delay={index * 200}
+										<SplitText
+											delay={50}
+											duration={0.1}
+											effect='fade'
+											hoverEffect='none'
+											loop={false}
+											mask={false}
+											rootMargin='-100px'
+											splitType='chars'
+											staggerFrom='start'
+											tag='span'
 											text={t(item.name, { ns: 'ns_rfid', defaultValue: item.name })}
-											typeSpeed={25}
+											textAlign='left'
+											threshold={0.1}
+											trigger={item.status !== 'waiting' ? 'load' : undefined}
+											className={typographyVariants({
+												variant: 'small',
+												className: cn('relative z-20 align-middle leading-relaxed', {
+													'text-foreground!': item.status === 'completed',
+													'text-muted-foreground!': item.status === 'cancelled',
+													'text-destructive!': item.status === 'failed',
+													shimmer: item.status === 'processing'
+												})
+											})}
 										/>
 									</TraceLine>
-									{index < data.metadata.length - 1 && (
-										<Separator
-											aria-hidden={false}
-											className='min-h-0 transition-height w-px h-3 bg-border translate-x-2 data-[status=completed]:bg-success duration-50 ease-linear'
-											data-status={item.status}
-											orientation='vertical'
-										/>
-									)}
 								</Fragment>
 							)
 						})}

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
 import { Div } from '@components/customs/div'
-import { Typewriter } from '@components/customs/type-writter'
+import SplitText from '@components/motions/split-text'
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@components/ui/card'
 
 const PlaceholderSection: React.FC = () => {
@@ -18,9 +18,23 @@ const PlaceholderSection: React.FC = () => {
 
 					size={24}
 				/>
-				&quot;
-				<Typewriter className='italic' delay={200} text={t('ns_erp:descriptions.provide_po_info')} />
-				&quot;
+				<SplitText
+					className='italic'
+					delay={50}
+					duration={0.1}
+					effect='fade'
+					hoverEffect='none'
+					loop={false}
+					mask={false}
+					rootMargin='-100px'
+					splitType='chars'
+					staggerFrom='start'
+					tag='span'
+					text={t('ns_erp:descriptions.provide_po_info')}
+					textAlign='left'
+					threshold={0.1}
+					trigger='load'
+				/>
 			</Div>
 			<CardGroup>
 				<Card>

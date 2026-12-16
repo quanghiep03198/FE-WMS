@@ -2,17 +2,17 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useUpdateEffect } from 'ahooks'
 import { BotMessageSquare, Check, CircleFadingPlus, ListPlus, ListX, LoaderCircle, Plus, X } from 'lucide-react'
 import { Fragment, useRef, useState } from 'react'
-import { useFieldArray, useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
+import { useFieldArray, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
 
 import { CommonActions } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
-import { Typewriter } from '@components/customs/type-writter'
 import { Typography } from '@components/customs/typography'
 import { InputFieldControl } from '@components/forms/input'
+import SplitText from '@components/motions/split-text'
 import { Button, buttonVariants } from '@components/ui/button'
 import { ButtonGroup } from '@components/ui/button-group'
 import {
@@ -177,14 +177,23 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 
 														size={24}
 													/>
-													&quot;
-													<Typewriter
+													<SplitText
 														className='text-sm italic'
-														delay={350}
+														delay={100}
+														duration={0.1}
+														effect='fade'
+														hoverEffect='none'
+														loop={false}
+														mask={false}
+														rootMargin='-100px'
+														splitType='chars'
+														staggerFrom='start'
+														tag='span'
 														text={t('ns_inoutbound:description.duplicate_po_added')}
-														typeSpeed={20}
+														textAlign='left'
+														threshold={0.1}
+														trigger='load'
 													/>
-													&quot;
 												</Div>
 											</TableFooter>
 										</Table>

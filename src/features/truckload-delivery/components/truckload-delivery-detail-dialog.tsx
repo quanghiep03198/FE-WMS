@@ -21,8 +21,8 @@ import {
 import { MorphIcon } from 'morphicons/react'
 import React, { Fragment, memo, useEffect, useState } from 'react'
 import isEqual from 'react-fast-compare'
-import { FormProvider, useFieldArray, useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
+import { FormProvider, useFieldArray, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
@@ -31,9 +31,9 @@ import { CommonActions, PresetBreakPoints, UserRole } from '@common/constants/en
 import { cn } from '@common/utils/cn'
 import env from '@common/utils/env'
 import { Div } from '@components/customs/div'
-import { Typewriter } from '@components/customs/type-writter'
-import { Typography } from '@components/customs/typography'
+import { Typography, typographyVariants } from '@components/customs/typography'
 import RoleBaseAccessControl, { ACTION_RESTRICTED_TOAST_ID } from '@components/guards/role-base-access-control'
+import SplitText from '@components/motions/split-text'
 import { GhostButton } from '@components/shared/ghost-button'
 import { Button } from '@components/ui/button'
 import {
@@ -326,14 +326,25 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 
 							size={24}
 						/>
-						&quot;
-						<Typewriter
-							className='text-sm italic'
-							delay={0}
+						<SplitText
+							delay={50}
+							duration={0.1}
+							effect='fade'
+							hoverEffect='none'
+							loop={false}
+							mask={false}
+							rootMargin='-100px'
+							splitType='chars'
+							staggerFrom='start'
+							tag='span'
 							text={t('ns_inoutbound:description.duplicate_po_added')}
-							typeSpeed={18}
+							textAlign='left'
+							threshold={0.1}
+							trigger='load'
+							className={typographyVariants({
+								className: 'text-sm italic'
+							})}
 						/>
-						&quot;
 					</Div>
 					<Div className='flex items-center gap-x-2'>
 						<RoleBaseAccessControl
