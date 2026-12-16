@@ -1,8 +1,8 @@
 'use no memo'
 
 import React, { useId } from 'react'
-import { useFormContext } from 'react-hook-form'
 import type { FieldValues } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@common/utils/cn'
@@ -54,7 +54,7 @@ export function SelectFieldControl<T extends FieldValues, D extends Record<strin
 					<FormItem
 						aria-hidden={hidden}
 						aria-orientation={orientation}
-						className='space-y-2 aria-hidden:hidden aria-[orientation=horizontal]:grid aria-[orientation=horizontal]:grid-cols-[1fr_2fr] aria-[orientation=horizontal]:items-start aria-[orientation=horizontal]:gap-2 aria-[orientation=horizontal]:space-y-0'>
+						className='gap-y-2 aria-hidden:hidden aria-[orientation=horizontal]:grid aria-[orientation=horizontal]:grid-cols-[1fr_2fr] aria-[orientation=horizontal]:items-start aria-[orientation=horizontal]:gap-2 aria-[orientation=horizontal]:space-y-0'>
 						{label && (
 							<FormLabel
 								aria-orientation={orientation}
@@ -63,7 +63,7 @@ export function SelectFieldControl<T extends FieldValues, D extends Record<strin
 								{label}
 							</FormLabel>
 						)}
-						<Div className='space-y-2'>
+						<Div className='gap-y-2 flex flex-col'>
 							<Select
 								{...restProps}
 								defaultValue={field.value ?? ''}
