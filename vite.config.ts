@@ -10,6 +10,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, ProxyOptions } from 'vite'
 import { VitePWA as pwa, type VitePWAOptions } from 'vite-plugin-pwa'
 import { viteStaticCopy as staticCopy } from 'vite-plugin-static-copy'
+import tsconfigPaths from 'vite-tsconfig-paths'
 
 /**
  * @see https://vite.dev/config/
@@ -62,6 +63,7 @@ export default defineConfig(({ mode }) => {
 		plugins: [
 			tailwindcss(),
 			devtools({ removeDevtoolsOnBuild: true, consolePiping: { enabled: mode === 'development' } }),
+			tsconfigPaths(),
 			tanstackRouter({
 				target: 'react',
 				autoCodeSplitting: true,
