@@ -101,7 +101,7 @@ export default {
 		delete_and_unscannable: 'Delete and do not rescan',
 		exchange_all: 'Exchange all',
 		inoutbound_method: 'In/Outbound method',
-		io_archive_warehouse: 'Archived warehouse',
+		archived_warehouse: 'Archived warehouse',
 		io_storage_location: 'Storage location',
 		security_confirmation: 'Security guard confirmation',
 		signature: 'Signature'
@@ -179,7 +179,7 @@ export default {
 		combination_history: 'Combination history',
 		container_condition_assessment: 'Container condition assessment',
 		create_truckload_delivery: 'Create truckload delivery',
-		current_stock_transaction: 'Current stock transaction',
+		current_stock_transaction: 'Current transaction',
 		daily_inbound_report: 'Daily inbound report',
 		daily_outbound_report: 'Daily outbound report',
 		defective_goods_inventory_report: 'Defective goods inventory report',

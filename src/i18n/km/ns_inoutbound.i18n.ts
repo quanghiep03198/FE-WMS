@@ -87,7 +87,7 @@ export default {
 		delete_and_unscannable: 'លុប ហើយកុំស្កេនឡើងវិញ',
 		exchange_all: 'ប្តូរទាំងអស់',
 		inoutbound_method: 'វិធីសាស្ត្រទទួល/ចេញ',
-		io_archive_warehouse: 'ឃ្លាំងប័ណ្ណសារ',
+		archived_warehouse: 'ឃ្លាំងប័ណ្ណសារ',
 		io_storage_location: 'ទីតាំងផ្ទុក',
 		security_confirmation: 'ការបញ្ជាក់ពីសន្តិសុខ',
 		signature: 'ហត្ថលេខា'
