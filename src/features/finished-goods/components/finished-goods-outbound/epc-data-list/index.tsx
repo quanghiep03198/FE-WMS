@@ -33,13 +33,14 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
 import type { FactoryCode } from '@common/constants/enums'
-import { RequestHeaders, RequestMethod } from '@common/constants/enums'
+import { RequestHeaders, RequestMethod, UserRole } from '@common/constants/enums'
 import { FatalError, RetriableError } from '@common/errors'
 import { cn } from '@common/utils/cn'
 import env from '@common/utils/env'
 import { Json } from '@common/utils/json'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
+import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { Button, buttonVariants } from '@components/ui/button'
 import { Label } from '@components/ui/label'
 import { AppConfigs } from '@configs/app.config'
@@ -255,13 +256,13 @@ const ScannedEpcList: React.FC = () => {
 	return (
 		<Div className='relative bg-background flex flex-col items-stretch justify-between overflow-clip rounded-md rounded-t-none border border-t-0 @4xl:sticky @4xl:top-(--header-height) @4xl:h-(--outlet-wrapper-height) @4xl/playground:rounded-md @4xl/playground:border @7xl/layout-wrapper:rounded-t-none @7xl/layout-wrapper:border-t-0'>
 			{/* Datalist header */}
-			<Div className='@container/toolbar grid w-full grid-cols-4 border-b [&>*[role=button]]:rounded-none [&>button]:rounded-none'>
+			<Div className='@container/toolbar grid w-full auto-cols-fr grid-flow-col border-b [&>*[role=button]]:rounded-none [&>button]:rounded-none'>
 				<Label
 					htmlFor='stock-transaction-sheet-trigger'
 					role='button'
 					className={buttonVariants({
 						variant: 'ghost',
-						className: 'flex h-full w-full flex-col py-1 font-normal @xl/toolbar:flex-row'
+						className: 'flex h-full w-full flex-col md:flex-col! py-1 font-normal @xl/toolbar:flex-row'
 					})}>
 					<ClockFading size={18} />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
@@ -269,7 +270,7 @@ const ScannedEpcList: React.FC = () => {
 					</Typography>
 				</Label>
 				<Button
-					className='flex h-full w-full flex-col flex-wrap py-2 font-normal @xl/toolbar:flex-row'
+					className='flex h-full w-full flex-col md:flex-col! flex-wrap py-2 font-normal @xl/toolbar:flex-row'
 					variant='ghost'
 					onClick={() => fetchServerEvent()}>
 					<RefreshCcw />
@@ -277,26 +278,30 @@ const ScannedEpcList: React.FC = () => {
 						{t('ns_common:actions.reload')}
 					</Typography>
 				</Button>
-				<Label
-					htmlFor='data-restoration-sheet-trigger'
-					role='button'
-					className={buttonVariants({
-						variant: 'ghost',
-						className: 'flex h-full flex-col py-1 font-normal @xl/toolbar:flex-row'
-					})}>
-					<Archive size={18} />
-					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
-						{t('ns_common:actions.archived')}
-					</Typography>
-				</Label>
-				<DataRestorationSheet dataType={StockFlow.OUTBOUND} />
+				<RoleBaseAccessControl strict authorizedRoles={[UserRole.ADMIN]} mode='invisible'>
+					<Label
+						htmlFor='data-restoration-sheet-trigger'
+						role='button'
+						className={buttonVariants({
+							variant: 'ghost',
+							className: 'flex h-full flex-col py-1 font-normal @xl/toolbar:flex-row md:flex-col!'
+						})}>
+						<Archive size={18} />
+						<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
+							{t('ns_common:actions.archived')}
+						</Typography>
+					</Label>
+				</RoleBaseAccessControl>
+				<RoleBaseAccessControl strict authorizedRoles={[UserRole.ADMIN]} mode='invisible'>
+					<DataRestorationSheet dataType={StockFlow.OUTBOUND} />
+				</RoleBaseAccessControl>
 				<StockTransactionHistorySheet stockFlow={StockFlow.OUTBOUND} />
 				<Label
 					htmlFor='epc-data-upload-dialog-trigger'
 					role='button'
 					className={buttonVariants({
 						variant: 'ghost',
-						className: 'flex h-full flex-col py-1 font-normal @xl/toolbar:flex-row'
+						className: 'flex h-full flex-col py-1 font-normal @xl/toolbar:flex-row md:flex-col!'
 					})}>
 					<Upload size={18} />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
@@ -309,7 +314,7 @@ const ScannedEpcList: React.FC = () => {
 					className={buttonVariants({
 						variant: 'ghost',
 						className:
-							'flex h-full w-full flex-col flex-wrap font-normal @xl/toolbar:flex-row @4xl/playground:hidden @7xl/layout-wrapper:hidden'
+							'md:flex-col! flex h-full w-full flex-col flex-wrap font-normal @xl/toolbar:flex-row @4xl/playground:hidden @7xl/layout-wrapper:hidden'
 					})}>
 					<ArrowUpRight size={18} />
 					<Typography className='text-muted-foreground text-xs @xl/toolbar:text-sm' variant='small'>
