@@ -1,6 +1,4 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { UserService } from '@features/user/services/user.service'
 
@@ -17,55 +15,29 @@ export const useGetUsersQuery = () => {
 }
 
 export const useCreateUserMutation = () => {
-	const { t } = useTranslation()
-
 	return useMutation({
 		meta: { invalidates: [[UserQueryKeys.USERS]] },
-		mutationFn: UserService.createUser,
-		onSuccess: () => {
-			toast.success(t('ns_common:notification.success'))
-		},
-		onError: () => {
-			toast.error(t('ns_common:notification.error'))
-		}
+		mutationFn: UserService.createUser
 	})
 }
 
 export const useUpdateUserMutation = () => {
-	const { t } = useTranslation()
-
 	return useMutation({
 		meta: { invalidates: [[UserQueryKeys.USERS]] },
-		mutationFn: UserService.updateUser,
-		onSuccess: () => {
-			toast.success(t('ns_common:notification.success'))
-		},
-		onError: () => {
-			toast.error(t('ns_common:notification.error'))
-		}
+		mutationFn: UserService.updateUser
 	})
 }
 
 export const useUpdateUserStatusMutation = () => {
-	const { t } = useTranslation()
-
 	return useMutation({
 		meta: { invalidates: [[UserQueryKeys.USERS]] },
-		mutationFn: UserService.updateUserStatus,
-		onSuccess: () => {
-			toast.success(t('ns_common:notification.success'))
-		},
-		onError: () => {
-			toast.error(t('ns_common:notification.error'))
-		}
+		mutationFn: UserService.updateUserStatus
 	})
 }
 
 export const useDeleteUserMutation = () => {}
 
 export const useResetUserPasswordMutation = (onPasswordReset: (password: string) => void) => {
-	const { t } = useTranslation()
-
 	return useMutation({
 		gcTime: 0,
 		retry: false,
@@ -76,9 +48,6 @@ export const useResetUserPasswordMutation = (onPasswordReset: (password: string)
 			}
 			// Keep the password out of the mutation cache.
 			onPasswordReset(metadata.password)
-		},
-		onError: () => {
-			toast.error(t('ns_common:notification.error'))
 		}
 	})
 }

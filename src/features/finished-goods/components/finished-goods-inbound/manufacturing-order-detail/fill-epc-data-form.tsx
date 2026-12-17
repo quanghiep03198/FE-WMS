@@ -101,14 +101,10 @@ const FillEpcDataFormDialog: React.FC<any> = () => {
 	}, [orderDetail])
 
 	const handleCombineEpcInfo = async (data: UpsertEpcFormValues) => {
-		try {
-			await mutateAsync({ ...data, mo_no: FALLBACK_VALUE })
-			toast.success(t('ns_common:notification.success'))
-			setFillEpcDataDialogOpen(false)
-			form.reset(DEFAULT_FORM_VALUES)
-		} catch {
-			toast.error(t('ns_common:notification.error'))
-		}
+		await mutateAsync({ ...data, mo_no: FALLBACK_VALUE })
+		toast.success(t('ns_common:notification.success'))
+		setFillEpcDataDialogOpen(false)
+		form.reset(DEFAULT_FORM_VALUES)
 	}
 
 	const handleDialogOpenChange = (open: boolean) => {

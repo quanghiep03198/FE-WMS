@@ -1,14 +1,13 @@
-import { createColumnHelper } from '@tanstack/react-table'
 import type { Table } from '@tanstack/react-table'
+import { createColumnHelper } from '@tanstack/react-table'
 import { format, formatRelative } from 'date-fns'
 import { capitalize, isNil } from 'lodash-es'
 import { AlarmClockOff, CircleCheck, CircleMinus, RefreshCcw, Router, SmartphoneNfc, Trash2 } from 'lucide-react'
 import React, { Fragment, useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
-import { UserRole } from '@common/constants/enums'
 import type { RecordStatus } from '@common/constants/enums'
+import { UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import { default as DataTable } from '@components/addons/tanstack-table'
 import {
@@ -53,16 +52,10 @@ const DeviceDataTable: React.FC = () => {
 		return await updateAsync(payload)
 	}, [])
 
-	const handleDeleteDevices = useCallback(() => {
-		return toast.promise(deleteAsync(deleteItemsRef.current!), {
-			loading: t('ns_common:notification.processing_request'),
-			success: () => {
-				deleteItemsRef.current = []
-				return t('ns_common:notification.success')
-			},
-			error: t('ns_common:notification.error')
-		})
-	}, [deleteItemsRef.current])
+	const handleDeleteDevices = useCallback(
+		async () => await deleteAsync(deleteItemsRef.current!),
+		[deleteItemsRef.current]
+	)
 
 	const shouldDisableDelete = useMemo(
 		() => user && Array.isArray(user.roles) && !user.roles.some((role) => role === UserRole.ADMIN),

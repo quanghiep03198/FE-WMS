@@ -2,12 +2,11 @@ import { isEmpty, isNil, pickBy } from 'lodash-es'
 import { Trash2 } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import ConfirmDialog from '@components/customs/confirm-dialog'
 import { Tooltip } from '@components/customs/tooltip'
-import { Button } from '@components/ui/button'
 import type { ButtonProps } from '@components/ui/button'
+import { Button } from '@components/ui/button'
 import { useSearchDefectiveGoods } from '@features/defective-goods/hooks/use-search-defective-goods'
 import { useListPanelContext } from '../../../contexts/list-panel-context'
 import { useDeleteManyDefectiveGoodsMutation } from '../../../hooks/use-defective-goods-request'
@@ -38,6 +37,14 @@ const DeleteButton: React.FC<ButtonProps> = () => {
 		}
 	}
 
+	const handleDelete = async () => {
+		await deleteAsync({
+			...getDeletePayload(),
+			...pickBy(searchTerms, (item) => !isEmpty(item) && !isNil(item))
+		} as Parameter<typeof deleteAsync>)
+		clearSelection()
+	}
+
 	return (
 		<Fragment>
 			<Tooltip message={t('ns_common:actions.delete')} triggerProps={{ asChild: true }}>
@@ -57,27 +64,12 @@ const DeleteButton: React.FC<ButtonProps> = () => {
 				isPending={isPending}
 				open={confirmDialogOpen || isPending || isError}
 				title={t('ns_common:confirmation.delete_title')}
+				onConfirm={handleDelete}
 				onOpenChange={setConfirmDialogOpen}
 				onCancel={() => {
 					reset()
 					setConfirmDialogOpen(false)
 				}}
-				onConfirm={() =>
-					toast.promise(
-						deleteAsync({
-							...getDeletePayload(),
-							...pickBy(searchTerms, (item) => !isEmpty(item) && !isNil(item))
-						} as Parameter<typeof deleteAsync>),
-						{
-							loading: t('ns_common:notification.processing_request'),
-							success: () => {
-								clearSelection()
-								return t('ns_common:notification.success')
-							},
-							error: t('ns_common:notification.error')
-						}
-					)
-				}
 			/>
 		</Fragment>
 	)

@@ -3,7 +3,6 @@ import { useMemoizedFn } from 'ahooks'
 import { LoaderCircle, Trash2 } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
@@ -28,17 +27,12 @@ const DeleteOrderPopover: React.FC<{ data: OrderItem; shouldClosePopover?: boole
 	const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
 
 	const handleDeleteOrder = useMemoizedFn(async () => {
-		try {
-			await deleteOrderAsync({ commandNumber: data.mo_no, rescannable })
+		await deleteOrderAsync({ commandNumber: data.mo_no, rescannable })
 
-			// * If all order is deleted, reset all
-			const filteredOrders = scannedOrders.filter((item) => item?.mo_no !== data?.mo_no)
-			setScannedOrders(filteredOrders)
-			setPopoverOpen(false)
-			toast.success(t('ns_common:notification.success'), { id: 'DELETE_UNEXPECTED_ORDER' })
-		} catch {
-			toast.error(t('ns_common:notification.error'), { id: 'DELETE_UNEXPECTED_ORDER' })
-		}
+		// * If all order is deleted, reset all
+		const filteredOrders = scannedOrders.filter((item) => item?.mo_no !== data?.mo_no)
+		setScannedOrders(filteredOrders)
+		setPopoverOpen(false)
 	})
 
 	useEffect(() => {

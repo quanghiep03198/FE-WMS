@@ -6,9 +6,8 @@ import { Check, LoaderCircle, PackageArrowBendUpLeft, PackagePlus, TriangleAlert
 import React, { Activity, Fragment, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Resolver } from 'react-hook-form'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
 
 import { FALLBACK_VALUE } from '@common/constants/constants'
@@ -58,7 +57,7 @@ const InoutboundForm: React.FC = () => {
 		mode: 'onChange'
 	})
 
-	const warehouse = form.watch('warehouse')
+	const warehouse = useWatch({ name: 'warehouse', control: form.control })
 
 	const { data: warehouseOptions, isLoading } = useGetWarehouseQuery()
 
@@ -104,19 +103,14 @@ const InoutboundForm: React.FC = () => {
 	}, [action])
 
 	const handleSubmit = async (data: FormValues) => {
-		try {
-			await mutateAsync({
-				...data,
-				mo_no: selectedOrder === FALLBACK_VALUE ? null : selectedOrder.split('/')[0],
-				previous_status: selectedOrderStatus,
-				inbound_device_sn: selectedDevice
-			} as StockBalancesPayload)
-			// * Always select all scanned order after performing update stock
-			setScannedEpc(currentEpcData!)
-			toast.success(t('ns_common:notification.success'))
-		} catch {
-			toast.error(t('ns_common:notification.error'))
-		}
+		await mutateAsync({
+			...data,
+			mo_no: selectedOrder === FALLBACK_VALUE ? null : selectedOrder.split('/')[0],
+			previous_status: selectedOrderStatus,
+			inbound_device_sn: selectedDevice
+		} as StockBalancesPayload)
+		// * Always select all scanned order after performing update stock
+		setScannedEpc(currentEpcData!)
 	}
 
 	const canSubmit =
@@ -254,7 +248,7 @@ const InoutboundForm: React.FC = () => {
 								<SelectFieldControl
 									datalist={warehouseOptions ?? []}
 									disabled={isLoading}
-									label={t('ns_inoutbound:labels.io_archive_warehouse')}
+									label={t('ns_inoutbound:labels.archived_warehouse')}
 									labelField='name'
 									name='warehouse'
 									valueField='_id'

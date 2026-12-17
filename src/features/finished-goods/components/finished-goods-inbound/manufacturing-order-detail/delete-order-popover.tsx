@@ -25,17 +25,13 @@ const DeleteOrderPopover: React.FC<{ data: { mo_no: string } }> = ({ data }) => 
 	const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
 
 	const handleDeleteOrder = useMemoizedFn(async () => {
-		try {
-			await deleteOrderAsync({ commandNumber: data.mo_no, rescannable })
+		await deleteOrderAsync({ commandNumber: data.mo_no, rescannable })
 
-			// * If all order is deleted, reset all
-			const filteredOrders = scannedOrders.filter((item) => item?.mo_no !== data?.mo_no)
-			setScannedOrders(filteredOrders)
-			setPopoverOpen(false)
-			toast.success(t('ns_common:notification.success'), { id: 'DELETE_UNEXPECTED_ORDER' })
-		} catch {
-			toast.error(t('ns_common:notification.error'), { id: 'DELETE_UNEXPECTED_ORDER' })
-		}
+		// * If all order is deleted, reset all
+		const filteredOrders = scannedOrders.filter((item) => item?.mo_no !== data?.mo_no)
+		setScannedOrders(filteredOrders)
+		setPopoverOpen(false)
+		toast.success(t('ns_common:notification.success'), { id: 'DELETE_UNEXPECTED_ORDER' })
 	})
 
 	return (

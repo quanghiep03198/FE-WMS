@@ -1,7 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { format } from 'date-fns'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { InventoryService } from '@features/inventory/services/inventory.service'
 import useQueryParams from '@hooks/use-query-params'
@@ -37,7 +35,6 @@ export const useInventoryAuditMutation = (
 	queries: Omit<BaseUpdateUpdateQuery, 'size_numcode'>,
 	signal: AbortSignal
 ) => {
-	const { t } = useTranslation()
 	const queryClient = useQueryClient()
 	const { searchParams } = useQueryParams<{ 'month:eq': string }>({ 'month:eq': format(new Date(), 'yyyy-MM') })
 
@@ -65,11 +62,7 @@ export const useInventoryAuditMutation = (
 			queryClient.setQueryData([InventoryAuditQueryKeys.INVENTORY_AUDIT, searchParams], variable)
 			return { previousData }
 		},
-		onSuccess: () => {
-			toast.success(t('ns_common:notification.success'))
-		},
 		onError: (_error, _variable, context) => {
-			toast.error(t('ns_common:notification.error'))
 			queryClient.setQueryData([InventoryAuditQueryKeys.INVENTORY_AUDIT, searchParams], context!.previousData)
 		}
 	})

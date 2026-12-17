@@ -6,6 +6,7 @@ import { LoaderCircle, LogIn } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 import tw from 'tailwind-styled-components'
 
 import { TRANSLATED_FACTORY } from '@common/constants/constants'
@@ -55,12 +56,13 @@ const LoginForm: React.FC<LoginFormProps> = ({
 	})
 
 	const { mutateAsync: login, isPending } = useMutation({
-		meta: { invalidates: [[AuthQueryKeys.PROFILE]] },
+		meta: { invalidates: [[AuthQueryKeys.PROFILE]], suppressNotifications: true },
 		mutationFn: AuthService.login,
 		onSuccess: async (data) => {
 			if (typeof data.metadata?.accessToken !== 'string') return
 			setAccessToken(data.metadata.accessToken)
 			if (data.metadata?.user) setUserProfile(data.metadata.user)
+			toast.success(t('ns_auth:notification.login_success'))
 		}
 	})
 
