@@ -2,7 +2,17 @@ import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useUpdateEffect } from 'ahooks'
 import { formatRelative } from 'date-fns'
 import { capitalize, isNil, upperCase } from 'lodash-es'
-import { Copy, CopyCheck, Ellipsis, MousePointerClick, PencilLine, Trash2 } from 'lucide-react'
+import {
+	Bookmark,
+	Copy,
+	CopyCheck,
+	Ellipsis,
+	MousePointerClick,
+	PencilLine,
+	ShelvingUnit,
+	SportShoe,
+	Trash2
+} from 'lucide-react'
 import React, { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
@@ -134,14 +144,22 @@ const InfoCard: React.FC<{
 						/>
 						<Separator className='mx-2 h-5 w-0.5' orientation='vertical' />
 					</RoleBaseAccessControl>
-					<Badge>{data.brand_name}</Badge>
+					<Badge>
+						<Bookmark /> {data.brand_name}
+					</Badge>
 					<Badge className='w-fit' variant='outline'>
+						<SportShoe />
 						{t(TRANSLATED_DEFECTIVE_CATEGORY[data.defective_category], {
 							ns: 'ns_inoutbound',
 							defaultValue: null
 						})}
 					</Badge>
-					{data.storage_location && <Badge variant='secondary'>{data.storage_location}</Badge>}
+					{data.storage_location && (
+						<Badge variant='secondary'>
+							<ShelvingUnit />
+							{data.storage_location}
+						</Badge>
+					)}
 				</Div>
 				<CardTitle className='group/cart-title row-start-2 inline-flex items-center gap-x-1'>
 					ID: {data.epc}{' '}
