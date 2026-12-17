@@ -13,10 +13,13 @@ import { Button, buttonVariants } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
 import { Label } from '@components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
+import type { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'
 import { usePageContext } from '../../../contexts/finished-goods-inbound/page-context'
 import { useDeleteScanningMoMutation } from '../../../hooks/use-inbound-request'
 
-const DeleteOrderPopover: React.FC<{ data: { mo_no: string } }> = ({ data }) => {
+const DeleteOrderPopover: React.FC<{ data: { mo_no: string; previous_status: Nullish<FinishedGoodsEpcStatus> } }> = ({
+	data
+}) => {
 	const { t } = useTranslation()
 	const id = useId()
 	const [rescannable, setIsRescannable] = useState<boolean>(false)
@@ -25,7 +28,7 @@ const DeleteOrderPopover: React.FC<{ data: { mo_no: string } }> = ({ data }) => 
 	const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
 
 	const handleDeleteOrder = useMemoizedFn(async () => {
-		await deleteOrderAsync({ commandNumber: data.mo_no, rescannable })
+		await deleteOrderAsync({ manufacturingOrder: data.mo_no, rescannable, previousStatus: data.previous_status })
 
 		// * If all order is deleted, reset all
 		const filteredOrders = scannedOrders.filter((item) => item?.mo_no !== data?.mo_no)

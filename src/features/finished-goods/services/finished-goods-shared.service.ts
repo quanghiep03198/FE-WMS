@@ -3,7 +3,7 @@ import { omitBy } from 'lodash-es'
 
 import { RequestHeaders } from '@common/constants/enums'
 import axiosInstance from '@configs/axios.config'
-import type { StockFlow } from '../constants/enums'
+import type { FinishedGoodsEpcStatus, StockFlow } from '../constants/enums'
 import type {
 	FilterDeletedEpcParams,
 	IArchivedFilterFeature,
@@ -70,8 +70,16 @@ export class FinishedGoodsSharedService {
 		return await axiosInstance.post(`/rfid/scanning-epcs/delete`, data, { params })
 	}
 
-	static async deleteScanningMo(stockFlow: StockFlow, mo: string, params: { rescannable: boolean }) {
-		return await axiosInstance.delete(`/rfid/${stockFlow}/scanning-manufacturing-orders/delete/${mo}`, { params })
+	static async deleteScanningMo(
+		stockFlow: StockFlow,
+		mo: string,
+		headers: AxiosRequestConfig['headers'] = {},
+		params: Partial<{ rescannable: boolean; previous_status: Nullish<FinishedGoodsEpcStatus> }>
+	) {
+		return await axiosInstance.delete(`/rfid/${stockFlow}/scanning-manufacturing-orders/delete/${mo}`, {
+			headers,
+			params
+		})
 	}
 
 	static async getDeletedEpcSepcs() {

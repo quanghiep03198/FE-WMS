@@ -1,9 +1,11 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Register } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 
+import { RequestHeaders } from '@common/constants/enums'
 import type { DeleteScannedEpcsFormValues } from '@features/finished-goods/schemas/delete-epc.schema'
 import { FinishedGoodsStockService } from '@features/finished-goods/services/finished-goods-stock.service'
+import type { FinishedGoodsEpcStatus } from '../constants/enums'
 import { FinishedGoodsStockAction, StockFlow } from '../constants/enums'
 import { DEFAULT_PROPS, usePageContext } from '../contexts/finished-goods-inbound/page-context'
 import type { StockBalancesPayload } from '../schemas/inoutbound.schema'
@@ -91,7 +93,11 @@ export const useDeleteEpcMutation = () => {
 }
 
 export const useDeleteScanningMoMutation = () => {
-	const { setSelectedOrder, setCurrentPage } = usePageContext('setSelectedOrder', 'setCurrentPage')
+	const { selectedDevice, setSelectedOrder, setCurrentPage } = usePageContext(
+		'selectedDevice',
+		'setSelectedOrder',
+		'setCurrentPage'
+	)
 
 	const mutationMeta = useInboundMutationMeta(
 		[DeletedFinishedGoodsQueryKey.DELETED_EPCS],
@@ -100,10 +106,24 @@ export const useDeleteScanningMoMutation = () => {
 
 	return useMutation({
 		meta: mutationMeta,
-		mutationFn: async ({ commandNumber, rescannable }: { commandNumber: string; rescannable: boolean }) =>
-			await FinishedGoodsSharedService.deleteScanningMo(StockFlow.INBOUND, commandNumber, {
-				rescannable: !rescannable
-			}),
+		mutationFn: async ({
+			manufacturingOrder,
+			rescannable,
+			previousStatus
+		}: {
+			manufacturingOrder: string
+			rescannable?: boolean
+			previousStatus?: Nullish<FinishedGoodsEpcStatus>
+		}) =>
+			await FinishedGoodsSharedService.deleteScanningMo(
+				StockFlow.INBOUND,
+				manufacturingOrder,
+				{ [RequestHeaders.RFID_READER_ID]: selectedDevice! },
+				{
+					rescannable: !rescannable,
+					previous_status: previousStatus
+				}
+			),
 		onSuccess: () => {
 			setCurrentPage(null)
 			setSelectedOrder(DEFAULT_PROPS.selectedOrder)

@@ -1,6 +1,6 @@
 import type { CheckedState } from '@radix-ui/react-checkbox'
 import { sortBy } from 'lodash-es'
-import { ArrowLeftRight, Combine, LoaderCircle, PackageArrowBendUpLeft } from 'lucide-react'
+import { ArrowLeftRight, Combine, LoaderCircle, Trash2 } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -14,7 +14,8 @@ import RoleBaseAccessControl from '@components/guards/role-base-access-control'
 import { NestedCell, NestedColumn, NestedTable } from '@components/shared/horizontal-nested-table'
 import { Checkbox } from '@components/ui/checkbox'
 import { TableCell, TableRow } from '@components/ui/table'
-import { useResolveIneligibleRestockEpcs } from '@features/finished-goods/hooks/use-finished-goods-epc-request'
+import type { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'
+import { useDeleteScanningMoMutation } from '@features/finished-goods/hooks/use-inbound-request'
 import { type OrderItem } from '@features/finished-goods/types'
 import { useOrderDetailContext } from '../../../contexts/finished-goods-inbound/order-detail-context'
 import DeleteOrderPopover from './delete-order-popover'
@@ -159,7 +160,8 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 												<DeleteSizePopover
 													data={{
 														mo_no: data?.mo_no,
-														size_numcode: size?.size_numcode
+														size_numcode: size?.size_numcode,
+														previous_status: data?.previous_status
 													}}
 												/>
 											)}
@@ -176,26 +178,34 @@ const OrderDetailTableRow: React.FC<OrderDetailTableRowProps> = ({ data }) => {
 			</TableCell>
 			<TableCell align='center'>
 				{shouldRecallNeeded ? (
-					<ResolveIneligibleRestockEpcsButton manufacturingOrder={data?.mo_no} />
+					<ResolveIneligibleRestockEpcsButton
+						manufacturingOrder={data?.mo_no}
+						previousStatus={data?.previous_status}
+					/>
 				) : (
-					<DeleteOrderPopover data={{ mo_no: data?.mo_no }} />
+					<DeleteOrderPopover data={{ mo_no: data?.mo_no, previous_status: data?.previous_status }} />
 				)}
 			</TableCell>
 		</TableRow>
 	)
 }
 
-const ResolveIneligibleRestockEpcsButton: React.FC<{ manufacturingOrder: string }> = ({
-	manufacturingOrder
+const ResolveIneligibleRestockEpcsButton: React.FC<{
+	manufacturingOrder: string
+	previousStatus: FinishedGoodsEpcStatus
+}> = ({
+	manufacturingOrder,
+	previousStatus
 }: {
 	manufacturingOrder: string
+	previousStatus: FinishedGoodsEpcStatus
 }) => {
 	const { t } = useTranslation()
 
-	const { mutateAsync, isPending } = useResolveIneligibleRestockEpcs()
+	const { mutateAsync, isPending } = useDeleteScanningMoMutation()
 
 	const handleClick = async () => {
-		await mutateAsync(manufacturingOrder)
+		await mutateAsync({ manufacturingOrder, previousStatus })
 	}
 
 	return (
@@ -204,7 +214,7 @@ const ResolveIneligibleRestockEpcsButton: React.FC<{ manufacturingOrder: string 
 				{isPending ? (
 					<LoaderCircle className='stroke-foreground animate-spin' />
 				) : (
-					<PackageArrowBendUpLeft className='stroke-foreground' />
+					<Trash2 className='stroke-destructive' />
 				)}
 			</button>
 		</Tooltip>

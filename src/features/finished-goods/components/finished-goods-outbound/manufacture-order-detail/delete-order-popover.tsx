@@ -27,7 +27,7 @@ const DeleteOrderPopover: React.FC<{ data: OrderItem; shouldClosePopover?: boole
 	const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
 
 	const handleDeleteOrder = useMemoizedFn(async () => {
-		await deleteOrderAsync({ commandNumber: data.mo_no, rescannable })
+		await deleteOrderAsync({ manufacturingOrder: data.mo_no, rescannable })
 
 		// * If all order is deleted, reset all
 		const filteredOrders = scannedOrders.filter((item) => item?.mo_no !== data?.mo_no)

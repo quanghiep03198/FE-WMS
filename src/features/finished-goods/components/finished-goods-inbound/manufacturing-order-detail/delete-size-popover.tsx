@@ -18,6 +18,7 @@ import { Checkbox } from '@components/ui/checkbox'
 import { FormControl, FormField, FormItem, FormLabel, Form as FormProvider } from '@components/ui/form'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Separator } from '@components/ui/separator'
+import type { FinishedGoodsEpcStatus } from '@features/finished-goods/constants/enums'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import { useGetScanningEpcs } from '@features/finished-goods/hooks/use-finished-goods-epc-request'
 import { useDeleteEpcMutation } from '../../../hooks/use-inbound-request'
@@ -27,6 +28,7 @@ type DeleteSizePopoverProps = {
 	data: {
 		mo_no: string
 		size_numcode: string
+		previous_status: Nullish<FinishedGoodsEpcStatus>
 	}
 }
 

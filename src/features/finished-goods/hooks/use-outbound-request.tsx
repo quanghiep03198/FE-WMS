@@ -1,5 +1,5 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
 import type { Register } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
@@ -51,10 +51,13 @@ export const useDeleteScanningMoMutation = () => {
 
 	return useMutation({
 		meta: mutationMeta,
-		mutationFn: async ({ commandNumber, rescannable }: { commandNumber: string; rescannable: boolean }) =>
-			await FinishedGoodsSharedService.deleteScanningMo(StockFlow.OUTBOUND, commandNumber, {
-				rescannable: !rescannable
-			})
+		mutationFn: async ({ manufacturingOrder, rescannable }: { manufacturingOrder: string; rescannable: boolean }) =>
+			await FinishedGoodsSharedService.deleteScanningMo(
+				StockFlow.OUTBOUND,
+				manufacturingOrder,
+				{},
+				{ rescannable: !rescannable }
+			)
 	})
 }
 
