@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { format } from 'date-fns'
-import { Clock, Ellipsis, LogIn, LogOut } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { Clock, Ellipsis, LogIn, LogOut } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -102,7 +101,7 @@ const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ da
 			<TableCell align='left'>
 				<Typography className='inline-flex items-center gap-2' variant='small'>
 					<Clock stroke='var(--muted-foreground)' />
-					{format(new Date(data.tx_at), 'HH:mm:ss')}
+					{data.tx_at}
 				</Typography>
 			</TableCell>
 			<TableCell align='left'>
