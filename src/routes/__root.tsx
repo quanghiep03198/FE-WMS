@@ -19,7 +19,14 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
 		<Fragment>
 			<LucideProvider size={16}>
 				<Outlet />
-				<Toaster className='pointer-events-auto' duration={AppConfigs.TOAST_DURATION} position='bottom-right' />
+				<Toaster
+					className='pointer-events-auto'
+					duration={AppConfigs.TOAST_DURATION}
+					expand={true}
+					pauseWhenPageIsHidden={true}
+					position='bottom-right'
+					visibleToasts={3}
+				/>
 			</LucideProvider>
 			<TanStackDevtools
 				config={{
