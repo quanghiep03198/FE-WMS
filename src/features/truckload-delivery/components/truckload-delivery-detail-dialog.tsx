@@ -30,6 +30,7 @@ import tw from 'tailwind-styled-components'
 import { CommonActions, PresetBreakPoints, UserRole } from '@common/constants/enums'
 import { cn } from '@common/utils/cn'
 import env from '@common/utils/env'
+import { isIPv4 } from '@common/utils/ip'
 import { Div } from '@components/customs/div'
 import { Typography, typographyVariants } from '@components/customs/typography'
 import RoleBaseAccessControl, { ACTION_RESTRICTED_TOAST_ID } from '@components/guards/role-base-access-control'
@@ -452,7 +453,9 @@ const Signature: React.FC<{
 		})
 	}
 
-	const signature = env('VITE_API_BASE_URL') + data[type]
+	const baseURL = isIPv4(window.location.hostname) ? env('VITE_API_BASE_URL') : env('VITE_API_BASE_CLF_URL')
+
+	const signature = baseURL + data[type]
 
 	return (
 		<RoleBaseAccessControl
