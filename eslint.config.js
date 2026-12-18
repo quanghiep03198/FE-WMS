@@ -3,6 +3,7 @@ import pluginQuery from '@tanstack/eslint-plugin-query'
 import pluginRouter from '@tanstack/eslint-plugin-router'
 import noBarrelFiles from 'eslint-plugin-no-barrel-files'
 import pluginReact from 'eslint-plugin-react'
+import unusedImports from 'eslint-plugin-unused-imports'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
@@ -16,6 +17,9 @@ export default [
 	...tseslint.configs.recommended,
 	{
 		files: ['./src/**/*.{js,mjs,cjs,ts,jsx,tsx}'],
+		plugins: {
+			'unused-imports': unusedImports
+		},
 		settings: {
 			react: {
 				fragment: 'Fragment', // Fragment to use (may be a property of <pragma>), default to "Fragment"
@@ -23,9 +27,10 @@ export default [
 			}
 		},
 		rules: {
+			'no-unused-vars': 'off',
+			'@typescript-eslint/no-unused-vars': 'off',
 			'@typescript-eslint/no-explicit-any': 'off',
 			'react/react-in-jsx-scope': 'off',
-			'@typescript-eslint/no-unused-vars': 'warn',
 			'@typescript-eslint/no-non-null-asserted-optional-chain': 'warn',
 			'@typescript-eslint/no-empty-object-type': 'warn',
 			'@typescript-eslint/consistent-type-imports': 'warn',
@@ -48,7 +53,17 @@ export default [
 				}
 			],
 			'no-barrel-files/prefer-source-imports': ['error', { fixStyle: 'auto' }],
-			'no-barrel-files/no-barrel-files': 'warn'
+			'no-barrel-files/no-barrel-files': 'warn',
+			'unused-imports/no-unused-imports': 'warn',
+			'unused-imports/no-unused-vars': [
+				'warn',
+				{
+					vars: 'all',
+					varsIgnorePattern: '^_',
+					args: 'after-used',
+					argsIgnorePattern: '^_'
+				}
+			]
 		},
 		languageOptions: { globals: globals.browser },
 		ignores: ['dist', 'node_modules', '.agents', 'eslint.config.js']
