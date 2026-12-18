@@ -1,11 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
 import { Clock, Ellipsis, LogIn, LogOut } from 'lucide-react'
-import { memo, useMemo } from 'react'
+import { Fragment, memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Typography } from '@components/customs/typography'
+import { Badge } from '@components/ui/badge'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { StockFlow } from '../../constants/enums'
@@ -33,7 +34,7 @@ const TX_DIRECTION_COEFFICIENT: Map<StockTransactionType, number> = new Map([
 ])
 
 const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ data, stockFlow, size }) => {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 
 	const details = useMemo(() => {
 		if (typeof data.changes === 'undefined' || data.changes === null) return []
@@ -85,7 +86,7 @@ const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ da
 			style={{ height: size }}>
 			<TableCell
 				align='left'
-				className='group-aria-disabled/row:line-through font-jetbrains before:text-muted-foreground uppercase before:mr-1 before:content-["#"]'>
+				className='whitespace-nowrap group-aria-disabled/row:line-through font-jetbrains before:text-muted-foreground uppercase before:mr-1 before:content-["#"]'>
 				{data.id}
 			</TableCell>
 			<TableCell align='left'>
@@ -97,6 +98,18 @@ const StockTransactionRow: React.FC<StockTransactionRowProps<StockFlow>> = ({ da
 					{stockFlow === StockFlow.OUTBOUND ? data.po : data.mo_no}
 				</Link>
 			</TableCell>
+			{stockFlow === StockFlow.INBOUND && (
+				<Fragment>
+					<TableCell align='left' style={{ width: '20%' }}>
+						<Badge className='whitespace-nowrap' variant='outline'>
+							{data.assembly_line?.name[i18n.language]}
+						</Badge>
+					</TableCell>
+					<TableCell align='left' style={{ width: '20%' }}>
+						<Badge>{data.storage_location?.name}</Badge>
+					</TableCell>
+				</Fragment>
+			)}
 			<TableCell align='left'>{formatIntlNumber(data.qty * directionCoefficient)} </TableCell>
 			<TableCell align='left'>
 				<Typography className='inline-flex items-center gap-2' variant='small'>

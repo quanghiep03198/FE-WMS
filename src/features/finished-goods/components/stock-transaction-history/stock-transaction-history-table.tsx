@@ -98,7 +98,7 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 					container: 'table / size'
 				}}>
 				<Table
-					className='w-full table-fixed border-separate border-spacing-0 [&_td]:border-x-0 [&_th]:border-x-0'
+					className='w-auto table-auto border-separate border-spacing-0 [&_td]:border-x-0 [&_th]:border-x-0'
 					style={
 						{
 							'--header-height': '3rem',
@@ -106,23 +106,21 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 						} as React.CSSProperties
 					}>
 					<TableHeader className='[&_th]:bg-table-head [&_th]:text-table-head-foreground sticky top-0 z-10 border-b [&_th]:h-(--header-height)'>
-						<TableRow>
-							<TableHead align='left' style={{ width: '25%' }}>
-								ID
+						<TableRow className='[&_th]:whitespace-nowrap'>
+							<TableHead align='left'>ID</TableHead>
+							<TableHead align='left' title={t(`ns_erp:fields.${orderField}`)}>
+								{t(`ns_erp:fields.${orderField}`)}
 							</TableHead>
-							<TableHead align='left' style={{ width: '20%' }} title={t(`ns_erp:fields.${orderField}`)}>
-								<span className='line-clamp-1'>{t(`ns_erp:fields.${orderField}`)}</span>
-							</TableHead>
-							<TableHead align='left' style={{ width: '20%' }}>
-								{t('ns_common:common_fields.quantity')}
-							</TableHead>
-							<TableHead align='left' style={{ width: '20%' }}>
-								{t('ns_common:common_fields.created_at')}
-							</TableHead>
-							<TableHead align='left' style={{ width: '15%' }}>
-								<span className='line-clamp-1'>{t('ns_common:common_fields.actions')}</span>
-							</TableHead>
-							<TableHead align='right' style={{ width: '10%' }}>
+							{stockFlow === StockFlow.INBOUND && (
+								<Fragment>
+									<TableHead align='left'>{t('ns_erp:fields.assembly_line')}</TableHead>
+									<TableHead align='left'>{t('ns_inoutbound:labels.storage_location')}</TableHead>
+								</Fragment>
+							)}
+							<TableHead align='left'>{t('ns_common:common_fields.quantity')}</TableHead>
+							<TableHead align='left'>{t('ns_common:common_fields.created_time')}</TableHead>
+							<TableHead align='left'>{t('ns_common:common_fields.actions')}</TableHead>
+							<TableHead align='right'>
 								<Tooltip message={t('ns_common:actions.reload')} triggerProps={{ asChild: true }}>
 									<GhostButton onClick={() => refetch()}>
 										{isFetching ? (
@@ -187,7 +185,7 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 					</TableBody>
 					<TableFooter>
 						<TableRow className='[&_td]:bg-table-head sticky bottom-0 z-10 [&_td]:h-(--footer-height) [&_td]:border-x-0 [&_td]:border-t'>
-							<TableCell align='left' colSpan={6}>
+							<TableCell align='left' colSpan={stockFlow === StockFlow.INBOUND ? 8 : 6}>
 								{t('ns_common:table.total_rows', { totalRows: filteredData?.length ?? 0, defaultValue: null })}
 							</TableCell>
 						</TableRow>

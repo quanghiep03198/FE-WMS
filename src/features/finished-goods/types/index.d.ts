@@ -1,3 +1,5 @@
+import type { IDepartment } from '@features/department/types'
+import type { IStorageLocation } from '@features/warehouse/types'
 import type { StockFlow } from '../constants/enums'
 
 export interface IElectronicProductCode {
@@ -78,6 +80,8 @@ export interface IStockTransaction<T extends StockFlow> {
 	mo_no: string
 	po: T extends Extract<StockFlow, 'outbound'> ? string : never
 	qty: number
+	assembly_line?: IDepartment
+	storage_location?: IStorageLocation
 	reversible: boolean
 	voided: boolean
 	tx_at: string

@@ -15,7 +15,9 @@ const StockTransactionHistorySheet: React.FC<StockTransactionHistoryProps> = ({ 
 	return (
 		<Sheet>
 			<SheetTrigger className='hidden' id='stock-transaction-sheet-trigger' />
-			<SheetContent className='max-w-3xl md:w-screen'>
+			<SheetContent
+				className='@container-size data-[category=inbound]:max-w-240 max-w-3xl md:w-screen'
+				data-category={stockFlow}>
 				<SheetHeader>
 					<SheetTitle>{t('ns_inoutbound:titles.current_stock_transaction')}</SheetTitle>
 					<SheetDescription>{t('ns_inoutbound:description.current_stock_transaction')}</SheetDescription>
