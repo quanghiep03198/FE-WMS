@@ -83,7 +83,7 @@ export default defineConfig(({ mode }) => {
 				registerType: 'autoUpdate',
 				disable: mode === 'development',
 				mode: mode as VitePWAOptions['mode'],
-				injectRegister: 'script-defer',
+				injectRegister: false,
 				includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
 				manifest: false,
 				workbox: {
