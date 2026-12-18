@@ -1,18 +1,15 @@
-import { Separator } from '@radix-ui/react-context-menu'
+import { Link } from '@tanstack/react-router'
 
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { ThemeSwitcher } from '@components/shared/theme-switcher'
-import { Button } from '@components/ui/button'
-import { Input } from '@components/ui/input'
-import { Label } from '@components/ui/label'
 
 const Footer: React.FC = () => {
 	return (
-		<Div as='footer' className='bg-background/90 bg-opacity-90 relative border-t px-6 mix-blend-screen'>
+		<Div as='footer' className='bg-background relative border-t px-6 z-20'>
 			<Div className='xxl:max-w-8xl mx-auto max-w-7xl divide-y'>
 				<Div className='flex flex-wrap items-start gap-y-10 py-12'>
-					<Div className='basis-1/5 space-y-4 sm:basis-full md:basis-1/3'>
+					<Div className='basis-1/4 space-y-4 sm:basis-full md:basis-1/3'>
 						<Typography className='text-lg font-semibold'>Solutions</Typography>
 						<ul className='space-y-2'>
 							<li>Analytics</li>
@@ -21,7 +18,7 @@ const Footer: React.FC = () => {
 							<li>Insight</li>
 						</ul>
 					</Div>
-					<Div className='basis-1/5 space-y-4 sm:basis-full md:basis-1/3'>
+					<Div className='basis-1/4 space-y-4 sm:basis-full md:basis-1/3'>
 						<Typography className='text-lg font-semibold'>Support</Typography>
 						<ul className='space-y-2'>
 							<li>Technical</li>
@@ -30,7 +27,7 @@ const Footer: React.FC = () => {
 							<li>Accessibility</li>
 						</ul>
 					</Div>
-					<Div className='basis-1/5 space-y-4 sm:basis-full md:basis-1/3'>
+					<Div className='basis-1/4 space-y-4 sm:basis-full md:basis-1/3'>
 						<Typography className='text-lg font-semibold'>Legal</Typography>
 						<ul className='space-y-2'>
 							<li>Terms of service</li>
@@ -38,18 +35,25 @@ const Footer: React.FC = () => {
 							<li>License</li>
 						</ul>
 					</Div>
-					<Separator className='hidden sm:block' />
-					<Div className='basis-2/5 space-y-1.5 sm:basis-full md:basis-full'>
-						<Label className='text-lg' htmlFor='subscribe'>
-							Subscribe to our updates
-						</Label>
-						<Typography className='mb-6! block w-full max-w-96' color='muted' variant='small'>
-							The latest updates, release, and resources from developer team, sent to your inbox weekly.
-						</Typography>
-						<form className='flex items-center gap-x-2'>
-							<Input className='w-full max-w-80' placeholder='Enter your email' />
-							<Button>Subscribe</Button>
-						</form>
+					<Div className='basis-1/4 space-y-4 sm:basis-full md:basis-1/3'>
+						<Typography className='text-lg font-semibold'>RFID Agent</Typography>
+						<ul className='space-y-2'>
+							<li>
+								<Link hash='rfid-agent-introduction' to='/rfid-agent-documentation'>
+									About
+								</Link>
+							</li>
+							<li>
+								<Link hash='rfid-agent-installation' to='/rfid-agent-documentation'>
+									Installation
+								</Link>
+							</li>
+							<li>
+								<Link hash='faq-common-question' to='/rfid-agent-documentation'>
+									Common issues
+								</Link>
+							</li>
+						</ul>
 					</Div>
 				</Div>
 

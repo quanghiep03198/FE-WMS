@@ -7,6 +7,7 @@ import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import FeedbackFormTrigger from '@components/shared/feedback-form-trigger'
 import GridBackground from '@components/shared/grid-background'
+import { Dialog, DialogContent, DialogTrigger } from '@components/ui/dialog'
 import { usePageContext } from '../contexts/page-context'
 
 const SupportSection: React.FunctionComponent = () => {
@@ -58,7 +59,6 @@ const SupportSection: React.FunctionComponent = () => {
 						<MessagesSquare
 							aria-hidden='true'
 							className='group-hover/support:stroke-active transition-colors duration-200'
-
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -69,11 +69,7 @@ const SupportSection: React.FunctionComponent = () => {
 							Experiencing connectivity issues? Our support team is ready to assist you with any network-related
 							problems you may encounter.
 						</Typography>
-						<a
-							className='text-primary inline-flex items-center gap-x-2 text-sm font-medium underline-offset-4 hover:underline'
-							href='#chat'>
-							{`Let's talk`} <ArrowRight size={12} />
-						</a>
+						<WechatQrDialog name={`Let's talk`} />
 					</Div>
 				</Div>
 				<Div className='group/support flex gap-x-6'>
@@ -81,7 +77,6 @@ const SupportSection: React.FunctionComponent = () => {
 						<Bug
 							aria-hidden='true'
 							className='group-hover/support:stroke-destructive transition-colors duration-200'
-
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -103,7 +98,6 @@ const SupportSection: React.FunctionComponent = () => {
 						<Computer
 							aria-hidden='true'
 							className='transition-colors duration-200 group-hover/support:stroke-(--primary-alt)'
-
 							size={24}
 							strokeWidth={1.5}
 						/>
@@ -114,15 +108,24 @@ const SupportSection: React.FunctionComponent = () => {
 							For additional technical assistance, our support team is here to help. Contact us for any technical
 							issues or questions.
 						</Typography>
-						<a
-							className='text-primary inline-flex items-center gap-x-2 text-sm font-medium underline-offset-4 hover:underline'
-							href='#wechat'>
-							Join our WeChat <ArrowRight size={12} />
-						</a>
+						<WechatQrDialog name='Join our WeChat' />
 					</Div>
 				</Div>
 			</Div>
 		</Div>
+	)
+}
+
+const WechatQrDialog: React.FC<{ name: string }> = ({ name }) => {
+	return (
+		<Dialog>
+			<DialogTrigger className='text-primary inline-flex items-center gap-x-2 text-sm font-medium underline-offset-4 hover:underline'>
+				{name} <ArrowRight size={12} />
+			</DialogTrigger>
+			<DialogContent className='p-0' showCloseButton={false}>
+				<img alt='Wechat Group QR' className='invert dark:invert-0' src='/wechat-qr.png' />
+			</DialogContent>
+		</Dialog>
 	)
 }
 
