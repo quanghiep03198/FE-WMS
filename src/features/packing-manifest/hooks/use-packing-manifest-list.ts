@@ -2,13 +2,11 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import type { ColumnFiltersState, PaginationState, SortingState, Updater } from '@tanstack/react-table'
 import { functionalUpdate } from '@tanstack/react-table'
 import { useEffect, useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 
 import { PackingService } from '@features/packing-manifest/services/packing.service'
 import { toManifestFilters } from '@features/packing-manifest/utils/manifest-query'
 
 export function usePackingManifestList() {
-	const { t } = useTranslation()
 	const queryClient = useQueryClient()
 	const [pagination, setPagination] = useState({ page: 1, pageSize: 20 })
 	const [sorting, setSorting] = useState<SortingState>([])

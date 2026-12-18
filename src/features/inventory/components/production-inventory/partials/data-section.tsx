@@ -42,10 +42,10 @@ const DataSection: React.FC = () => {
 		return (
 			<Div className='animate-in fade-in-0 grid grid-cols-1 gap-6 transition-opacity duration-300 ease-out @7xl:grid-cols-2'>
 				<Div className='col-span-1'>
-					<InboundOrderTable data={data?.inbound!} />
+					<InboundOrderTable data={data?.inbound ?? []} />
 				</Div>
 				<Div className='col-span-1'>
-					<OutboundEstimationTable data={data?.outbound!} />
+					<OutboundEstimationTable data={data?.outbound ?? []} />
 				</Div>
 				<Div className='relative col-span-full space-y-4 rounded-md border p-4 shadow-sm overflow-hidden'>
 					<SizeTable data={sizeData.data!} total={sizeData.total} />
