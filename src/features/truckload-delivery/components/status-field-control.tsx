@@ -1,8 +1,8 @@
 'use no memo'
 
 import type { ResourceKey } from 'i18next'
-import { CircleCheckBig, Loader, Undo2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { CircleCheckBig, Loader, Undo2 } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -63,7 +63,7 @@ const StatusFieldControl: React.FC<StatusFieldControlProps> = ({ name, disabled 
 							value={field.value ?? ''}
 							onValueChange={field.onChange}>
 							<Tooltip
-								message={t(error?.message as ResourceKey) || ''}
+								message={t(error?.message as ResourceKey) as string}
 								triggerProps={{ type: 'button', className: 'w-full' }}
 								contentProps={{
 									hidden: !error,
@@ -104,7 +104,7 @@ const StatusFieldControl: React.FC<StatusFieldControlProps> = ({ name, disabled 
 									<SelectItem
 										disabled
 										className='flex items-center justify-center text-center text-xs font-medium'
-										value={null}>
+										value=''>
 										No option
 									</SelectItem>
 								)}
