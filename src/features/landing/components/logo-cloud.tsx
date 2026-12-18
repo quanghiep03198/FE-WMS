@@ -135,10 +135,10 @@ const LogoCloud: React.FC = () => {
 					gap={56}
 					hoverSpeed={0}
 					labels='hover'
-					logoHeight={48}
+					logoHeight={44}
 					logos={logos}
 					scaleOnHover={true}
-					speed={100}
+					speed={60}
 				/>
 			</Div>
 		</Section>
