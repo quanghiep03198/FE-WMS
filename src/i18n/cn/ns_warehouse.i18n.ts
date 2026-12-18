@@ -26,13 +26,11 @@ export default {
 		add_storage_location_title: '添加新库位',
 		add_warehouse_title: '创建新仓库',
 		storage_location_note: '库位名称必须唯一, 不能与其他库位重复.',
-
 		update_storage_location_title: '更新库位',
 		update_warehouse_title: '更新仓库'
 	},
 	headings: {
 		storage_list_description: '管理存储位置信息',
-
 		storage_list_title: '存储位置列表',
 		warehouse_list_description: '管理仓库信息',
 		warehouse_list_title: '仓库列表'
@@ -45,7 +43,6 @@ export default {
 	storage_types: {
 		finished_production_area: '產品倉庫',
 		inbound_staging_area: '待入庫區',
-
 		inspection_holding_area: '待檢庫區',
 		main_area: '正式庫區',
 		outbound_staging_area: '待出庫區'
@@ -53,7 +50,6 @@ export default {
 	tenancy_warehouse: {
 		'201.202': '聯舜二成品倉',
 		'5.1': '柬埔寨成品倉',
-
 		'80.2': '聯盈成品倉 '
 	},
 

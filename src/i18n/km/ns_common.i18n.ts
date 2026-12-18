@@ -77,6 +77,7 @@ export default {
 		approver_time: 'ពេលវេលាអនុម័ត',
 		created_at: 'បានបង្កើតនៅ',
 		created_by: 'បង្កើតដោយ',
+		created_time: 'បានបង្កើតនៅ',
 		factory_code: 'លេខកូដរោងចក្រ',
 		quantity: 'បរិមាណ',
 		quantity_with_limit: 'បរិមាណ (អតិបរមា {{limit}})',

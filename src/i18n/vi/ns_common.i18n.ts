@@ -78,6 +78,7 @@ export default {
 		approver_time: 'Thời gian phê duyệt',
 		created_at: 'Ngày tạo',
 		created_by: 'Người tạo',
+		created_time: 'Thời gian tạo',
 		factory_code: 'Xưởng',
 		quantity: 'Số lượng',
 		quantity_with_limit: 'Số lượng (tối đa {{limit}})',
@@ -336,7 +337,6 @@ export default {
 		auto_refresh: 'Tự động làm mới',
 		clear_sort: 'Xóa sắp xếp',
 		column_settings: 'Thiết lập cột',
-
 		filter: 'Bộ lọc',
 		hide_column: 'Ẩn cột này',
 		no_data: 'Không có dữ liệu',
@@ -359,7 +359,6 @@ export default {
 	timestamps: {
 		created_at: 'Đã tạo {{timestamp}}',
 		last_updated: 'Cập nhật lần cuối: {{timestamp}}',
-
 		updated_at: 'Đã cập nhật {{timestamp}}'
 	},
 	titles: {
@@ -369,7 +368,6 @@ export default {
 		general_settings: 'Cài đặt chung',
 		import_data: 'Tải lên dữ liệu',
 		manually: 'Thủ công',
-
 		no_recently_search_yet: 'Chưa có tìm kiếm gần đây',
 		original_data: 'Dữ liệu gốc',
 		overall: 'Tổng quan',
@@ -380,7 +378,6 @@ export default {
 	},
 	unit: {
 		pcs: 'chiếc',
-
 		prs: 'đôi',
 		times: 'lần'
 	}

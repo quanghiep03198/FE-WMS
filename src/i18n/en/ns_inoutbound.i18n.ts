@@ -102,7 +102,7 @@ export default {
 		exchange_all: 'Exchange all',
 		inoutbound_method: 'In/Outbound method',
 		archived_warehouse: 'Archived warehouse',
-		io_storage_location: 'Storage location',
+		storage_location: 'Storage location',
 		security_confirmation: 'Security guard confirmation',
 		signature: 'Signature'
 	},

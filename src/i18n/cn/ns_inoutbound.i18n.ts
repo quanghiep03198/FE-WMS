@@ -89,7 +89,7 @@ export default {
 		exchange_all: '全部交换',
 		inoutbound_method: '入/出库方法',
 		archived_warehouse: '仓库别',
-		io_storage_location: '储位',
+		storage_location: '储位',
 		security_confirmation: '保安确认',
 		signature: '签名'
 	},

@@ -94,7 +94,7 @@ export default {
 		exchange_all: 'Hoán đổi tất cả',
 		inoutbound_method: 'Phương thức nhập/xuất',
 		archived_warehouse: 'Kho lưu trữ',
-		io_storage_location: 'Vị trí lưu kho',
+		storage_location: 'Vị trí lưu kho',
 		security_confirmation: 'Xác nhận của bảo vệ',
 		signature: 'Chữ ký'
 	},

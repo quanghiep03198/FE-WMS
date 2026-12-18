@@ -88,7 +88,7 @@ export default {
 		exchange_all: 'ប្តូរទាំងអស់',
 		inoutbound_method: 'វិធីសាស្ត្រទទួល/ចេញ',
 		archived_warehouse: 'ឃ្លាំងប័ណ្ណសារ',
-		io_storage_location: 'ទីតាំងផ្ទុក',
+		storage_location: 'ទីតាំងផ្ទុក',
 		security_confirmation: 'ការបញ្ជាក់ពីសន្តិសុខ',
 		signature: 'ហត្ថលេខា'
 	},

@@ -79,6 +79,7 @@ export default {
 		approver_time: '審核時間',
 		created_at: '创建日期',
 		created_by: '创建人',
+		created_time: '创建时间',
 		factory_code: '工厂',
 		quantity: '數量',
 		quantity_with_limit: '數量 (最大 {{limit}})',
@@ -87,7 +88,6 @@ export default {
 		status: '狀態',
 		total: '全部的',
 		unit: '单位',
-
 		updated_at: '编辑日期',
 		updated_by: '更新人員'
 	},

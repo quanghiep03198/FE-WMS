@@ -78,6 +78,7 @@ export default {
 		approver_time: 'Approval time',
 		created_at: 'Created at',
 		created_by: 'Created by',
+		created_time: 'Created time',
 		factory_code: 'Factory code',
 		quantity: 'Quantity',
 		quantity_with_limit: 'Quantity (max {{limit}})',
@@ -86,7 +87,6 @@ export default {
 		status: 'Status',
 		total: 'Total',
 		unit: 'Unit',
-
 		updated_at: 'Updated at',
 		updated_by: 'Last updated by'
 	},
