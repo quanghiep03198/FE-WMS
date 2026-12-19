@@ -334,8 +334,8 @@ const TruckloadDeliveryMasterTable: React.FC = () => {
 			virtualizerOptions={virtualizerOptions}
 			containerProps={{
 				'aria-busy': isPlaceholderData,
-				style: { height: 'calc(var(--outlet-wrapper-height) - 11rem)' },
-				className: 'aria-busy:opacity-80 aria-busy:pointer-events-none ease-in-out transition-opacity duration-200'
+				className:
+					'aria-busy:opacity-80 aria-busy:pointer-events-none ease-in-out transition-opacity duration-200 xxl:h-[calc(var(--outlet-wrapper-height)-10.5rem)] h-[calc(var(--outlet-wrapper-height)-9.5rem)]'
 			}}
 			onPaginationChange={changePagination as OnChangeFn<PaginationState>}
 			onSortingChange={setSorting}
