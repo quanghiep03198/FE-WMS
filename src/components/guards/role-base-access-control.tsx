@@ -40,7 +40,13 @@ const RoleBaseAccessControl: React.FC<RoleBaseAccessControlProps> = ({
 
 	const isAccessible = useMemo(() => {
 		if (!user) return false
-		if (!strict && user.is_system_user && user.roles.every((role) => role === UserRole.ADMIN)) return true
+		if (
+			!strict &&
+			Array.isArray(user.roles) &&
+			user.is_system_user &&
+			user.roles.every((role) => role === UserRole.ADMIN)
+		)
+			return true
 
 		const roles = user.roles
 		if (!Array.isArray(roles) || roles.length === 0) return false
