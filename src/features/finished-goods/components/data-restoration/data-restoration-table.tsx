@@ -9,11 +9,11 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@common/utils/cn'
 import { VirtualPlaceholderRow } from '@components/addons/tanstack-table/components/table-row'
 import { Div } from '@components/customs/div'
-import Skeleton from '@components/customs/skeleton'
 import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
 import { Checkbox } from '@components/ui/checkbox'
+import { Skeleton } from '@components/ui/skeleton'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
@@ -154,7 +154,7 @@ const DataRestorationTable: React.FC<DataRestorationTableProps> = ({ dataType })
 							<TableRow key={i.toString()}>
 								{Array.from({ length: 4 }, (_, j) => (
 									<TableCell className='h-9' key={`${i}.${j}`}>
-										<Skeleton />
+										<Skeleton variant='shimmer' />
 									</TableCell>
 								))}
 							</TableRow>

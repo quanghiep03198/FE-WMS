@@ -2,7 +2,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 import React from 'react'
 
 import { PresetBreakPoints } from '@common/constants/enums'
-import Skeleton from '@components/customs/skeleton'
+import { Skeleton } from '@components/ui/skeleton'
 import { TableBody, TableCell, TableRow } from '@components/ui/table'
 import type { IDefectiveGoods } from '@features/defective-goods/types'
 import useMediaQuery from '@hooks/use-media-query'
@@ -18,7 +18,7 @@ const DataTableLoading: React.FC<{ columns: ColumnDef<IDefectiveGoods>[] }> = ({
 						{columns.map((column) => {
 							return (
 								<TableCell key={`${rowId}.${String(column.id)}`} style={{ width: column.size }}>
-									<Skeleton />
+									<Skeleton variant='shimmer' />
 								</TableCell>
 							)
 						})}

@@ -139,7 +139,7 @@ const MonthCalendar: React.FC<MonthCalendarProps> = ({
 								{monthRow.map((m) => {
 									return (
 										<td
-											className='has-aria-[selected]:bg-accent [&:has([aria-selected].day-outside)]:bg-accent/50 relative h-8 w-1/4 p-0 text-center text-sm focus-within:relative focus-within:z-20 first:has-aria-[selected]:rounded-l-md last:has-aria-[selected]:rounded-r-md [&:has([aria-selected].day-range-end)]:rounded-r-md'
+											className='has-aria-[selected]:bg-accent [&:has([aria-selected].day-outside)]:bg-accent/50 relative h-8 w-1/4 p-0.5 text-center text-sm focus-within:relative focus-within:z-20 first:has-aria-[selected]:rounded-l-md last:has-aria-[selected]:rounded-r-md [&:has([aria-selected].day-range-end)]:rounded-r-md'
 											key={m.number}>
 											<button
 												className={cn(

@@ -45,7 +45,7 @@ const TableToolbar: React.FC<ToolbarProps> = (props) => {
 	const { slotLeft: SlotLeft, slotRight: SlotRight, rtl } = props
 
 	return (
-		<Div className={cn('flex items-center justify-between py-0.5', rtl && 'flex-row-reverse')} role='toolbar'>
+		<Div className={cn('flex items-end justify-between py-0.5', rtl && 'flex-row-reverse')} role='toolbar'>
 			{SlotLeft && <SlotLeft table={table} />}
 			<Div className='ml-auto grid auto-cols-fr grid-flow-col items-center gap-x-1'>
 				<Tooltip message={t('ns_common:actions.unpin_all_columns')} triggerProps={{ asChild: true }}>

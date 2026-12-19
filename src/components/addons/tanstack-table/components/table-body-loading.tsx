@@ -1,4 +1,4 @@
-import Skeleton from '../../../customs/skeleton'
+import { Skeleton } from '@components/ui/skeleton'
 import { TableCell, TableRow } from '../../../ui/table'
 import { useTableContext } from '../context/table.context'
 import { getStickyOffsetPosition } from '../utils/table.util'
@@ -20,7 +20,7 @@ const DataTableBodyLoading: React.FC = () => {
 							width: `var(--column-${column?.id}-size)`,
 							height: 'var(--row-height)'
 						}}>
-						<Skeleton className='h-[calc(var(--row-height)/4)]' />
+						<Skeleton className='h-[calc(var(--row-height)/4)]' variant='shimmer' />
 					</TableCell>
 				)
 			})}

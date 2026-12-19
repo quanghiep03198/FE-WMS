@@ -10,9 +10,9 @@ import { cn } from '@common/utils/cn'
 import { VirtualPlaceholderRow } from '@components/addons/tanstack-table/components/table-row'
 import AutoComplete from '@components/customs/auto-complete'
 import { Div } from '@components/customs/div'
-import Skeleton from '@components/customs/skeleton'
 import { Tooltip } from '@components/customs/tooltip'
 import { Typography } from '@components/customs/typography'
+import { Skeleton } from '@components/ui/skeleton'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import { useGetCurrentStockTransactionQuery } from '@features/finished-goods/hooks/use-stock-transaction-request'
 import useScrollToFn from '@hooks/use-scroll-fn'
@@ -139,7 +139,7 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 								<TableRow key={i.toString()}>
 									{Array.from({ length: 6 }, (_, j) => (
 										<TableCell className='h-9' key={`${i}.${j}`}>
-											<Skeleton />
+											<Skeleton variant='shimmer' />
 										</TableCell>
 									))}
 								</TableRow>
