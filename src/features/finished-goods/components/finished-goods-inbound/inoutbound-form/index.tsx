@@ -258,7 +258,7 @@ const InoutboundForm: React.FC = () => {
 								<ComboboxFieldControl
 									datalist={storageLocations}
 									disabled={warehouseOptions?.length === 0}
-									label={t('ns_inoutbound:labels.io_storage_location')}
+									label={t('ns_inoutbound:labels.storage_location')}
 									labelField='name'
 									name='storage_location'
 									shouldFilter={true}
