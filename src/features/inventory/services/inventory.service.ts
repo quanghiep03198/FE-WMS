@@ -10,12 +10,17 @@ import type {
 
 export class InventoryService {
 	static async getInventoryAuditReport(params: { 'month:eq': string }) {
-		return await axiosInstance.get<void, ResponseBody<{ values: IMonthlyInventoryAudit[]; isPlaceholder: boolean }>>(
-			'/inventory/audit',
-			{
-				params: params
-			}
-		)
+		return await axiosInstance.get<
+			void,
+			ResponseBody<{
+				values: IMonthlyInventoryAudit[]
+				isClosed: boolean
+				isPlaceholder: boolean
+				isRollbackEligible: boolean
+			}>
+		>('/inventory/audit', {
+			params: params
+		})
 	}
 
 	static async downloadInventoryAuditReport(filter: { 'month:eq': string; 'mo_no:in': string }) {
@@ -34,6 +39,10 @@ export class InventoryService {
 
 	public static async checkoutMonthlyInventory(month: string) {
 		return await axiosInstance.put<void, ResponseBody<void>>(`/inventory/audit/checkout/${month}`)
+	}
+
+	public static async rollbackMonthlyInventory(month: string) {
+		return await axiosInstance.put<void, ResponseBody<void>>(`/inventory/audit/checkout/${month}/rollback`)
 	}
 
 	static async getProductionInventoryReport(

@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { createColumnHelper } from '@tanstack/react-table'
 import type { ExpandedState, Table } from '@tanstack/react-table'
+import { createColumnHelper } from '@tanstack/react-table'
 import { useResetState } from 'ahooks'
 import { format } from 'date-fns'
 import { saveAs } from 'file-saver'
@@ -264,19 +264,16 @@ export const InventoryReportMasterTable: React.FC = () => {
 				renderSubComponent={renderSubComponents}
 				virtualizerOptions={{ enabled: false }}
 				containerProps={{
-					style: {
-						height:
-							'calc(var(--outlet-wrapper-height) -  2 * var(--row-height) - 2 * var(--outlet-padding) - 9.5rem)'
-					}
+					className:
+						'xxl:h-[calc(var(--outlet-wrapper-height)-2*var(--row-height)-2*var(--outlet-padding)-10.5rem)] h-[calc(var(--outlet-wrapper-height)-2*var(--row-height)-2*var(--outlet-padding)-9rem)]'
 				}}
 				toolbarProps={{
 					slotLeft: () => (
 						<CheckoutInventoryAuditConfirmDialog
+							isClosed={Boolean(data?.isClosed)}
+							isLoading={isLoading}
 							isPlaceholder={isPlaceholder}
-							isClosed={
-								Array.isArray(data?.values) &&
-								data.values.every((item) => item.inventory_closure_status === 'completed')
-							}
+							isRollbackEligible={Boolean(data?.isRollbackEligible)}
 						/>
 					),
 					slotRight: () => (

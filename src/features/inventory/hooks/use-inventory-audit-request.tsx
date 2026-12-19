@@ -31,6 +31,17 @@ export const useCheckoutInventoryAuditMutation = () => {
 	})
 }
 
+export const useRollbackInventoryAuditMutation = () => {
+	const { searchParams } = useQueryParams<{ 'month:eq': string }>({ 'month:eq': format(new Date(), 'yyyy-MM') })
+
+	return useMutation({
+		meta: {
+			invalidates: [[InventoryAuditQueryKeys.INVENTORY_AUDIT, searchParams]]
+		},
+		mutationFn: async () => await InventoryService.rollbackMonthlyInventory(searchParams['month:eq'])
+	})
+}
+
 export const useInventoryAuditMutation = (
 	queries: Omit<BaseUpdateUpdateQuery, 'size_numcode'>,
 	signal: AbortSignal

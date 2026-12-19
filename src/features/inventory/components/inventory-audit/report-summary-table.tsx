@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import formatIntlNumber from '@common/utils/format-intl-number'
-import Skeleton from '@components/customs/skeleton'
+import { Skeleton } from '@components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { IMonthlyInventoryAudit } from '@features/inventory/types'
 import { useGetWarehouseStorageSummaryQuery } from '@features/warehouse/hooks/use-warehouse-request'
@@ -54,20 +54,30 @@ const DataTableSummary: React.FC<{ data: IMonthlyInventoryAudit[]; isLoading: bo
 			</TableHeader>
 			<TableBody>
 				<TableRow className='divide-x *:font-medium'>
-					<TableCell align='right'>{isLoading ? <Skeleton /> : formatIntlNumber(totalInitialQuantity)}</TableCell>
-					<TableCell align='right'>{isLoading ? <Skeleton /> : formatIntlNumber(totalInboundQuantity)}</TableCell>
-					<TableCell align='right'>{isLoading ? <Skeleton /> : formatIntlNumber(totalOutboundQuantity)}</TableCell>
 					<TableCell align='right'>
-						{isLoading ? <Skeleton /> : formatIntlNumber(actualInventoryQuantity)}
+						{isLoading ? <Skeleton variant='shimmer' /> : formatIntlNumber(totalInitialQuantity)}
 					</TableCell>
 					<TableCell align='right'>
-						{isLoading ? <Skeleton /> : formatIntlNumber(finalInventoryQuantity)}
+						{isLoading ? <Skeleton variant='shimmer' /> : formatIntlNumber(totalInboundQuantity)}
 					</TableCell>
 					<TableCell align='right'>
-						{isLoading ? <Skeleton /> : formatIntlNumber(storageSummary?.total_storage_locations ?? 0)}
+						{isLoading ? <Skeleton variant='shimmer' /> : formatIntlNumber(totalOutboundQuantity)}
 					</TableCell>
 					<TableCell align='right'>
-						{isLoading ? <Skeleton /> : formatIntlNumber(storageSummary?.total_capacity ?? 0)}
+						{isLoading ? <Skeleton variant='shimmer' /> : formatIntlNumber(actualInventoryQuantity)}
+					</TableCell>
+					<TableCell align='right'>
+						{isLoading ? <Skeleton variant='shimmer' /> : formatIntlNumber(finalInventoryQuantity)}
+					</TableCell>
+					<TableCell align='right'>
+						{isLoading ? (
+							<Skeleton variant='shimmer' />
+						) : (
+							formatIntlNumber(storageSummary?.total_storage_locations ?? 0)
+						)}
+					</TableCell>
+					<TableCell align='right'>
+						{isLoading ? <Skeleton variant='shimmer' /> : formatIntlNumber(storageSummary?.total_capacity ?? 0)}
 					</TableCell>
 				</TableRow>
 			</TableBody>

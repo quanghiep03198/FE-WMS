@@ -1,9 +1,8 @@
-import { Lock, LockOpen } from 'lucide'
-import { TriangleAlert } from 'lucide-react'
-import { MorphIcon } from 'morphicons/react'
+import { BadgeCheck, LoaderCircle, LockOpen, TriangleAlert, Undo2 } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Alert, AlertDescription, AlertTitle } from '@components/ui/alert'
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -17,27 +16,59 @@ import {
 	AlertDialogTrigger
 } from '@components/ui/alert-dialog'
 import { Button } from '@components/ui/button'
-import { useCheckoutInventoryAuditMutation } from '@features/inventory/hooks/use-inventory-audit-request'
+import { Skeleton } from '@components/ui/skeleton'
+import {
+	useCheckoutInventoryAuditMutation,
+	useRollbackInventoryAuditMutation
+} from '@features/inventory/hooks/use-inventory-audit-request'
+import useQueryParams from '@hooks/use-query-params'
 
-const CheckoutInventoryAuditConfirmDialog: React.FC<{ isClosed: boolean; isPlaceholder: boolean }> = ({
+type CheckoutInventoryAuditConfirmDialogProps = {
+	isClosed: boolean
+	isPlaceholder: boolean
+	isLoading
+	isRollbackEligible
+}
+
+const CheckoutInventoryAuditConfirmDialog: React.FC<CheckoutInventoryAuditConfirmDialogProps> = ({
+	isLoading,
 	isClosed,
-	isPlaceholder
+	isPlaceholder,
+	isRollbackEligible
 }) => {
 	const { t } = useTranslation()
-	const { isPending, mutateAsync } = useCheckoutInventoryAuditMutation()
+	const { isPending: isCheckingOut, mutateAsync: checkout } = useCheckoutInventoryAuditMutation()
+	const { isPending: isRollingBack, mutateAsync: rollback } = useRollbackInventoryAuditMutation()
+	const { searchParams } = useQueryParams<{ 'month:eq': string }>()
+
+	if (isLoading) return <Skeleton className='w-40 h-9' variant='shimmer' />
+
+	if (isPlaceholder) return null
+
+	if (isClosed && !isRollbackEligible) return <ClosedInventoryAuditAlert />
+
+	if (isClosed && isRollbackEligible)
+		return (
+			<Button variant='destructive' onClick={() => rollback()}>
+				{isRollingBack ? <LoaderCircle className='animate-spin' /> : <Undo2 />}
+				{isRollingBack ? t('ns_common:status.processing') : t('ns_common:actions.rollback')}
+			</Button>
+		)
 
 	return (
 		<AlertDialog>
 			<AlertDialogTrigger asChild>
-				<Button disabled={isPending || isClosed || isPlaceholder}>
-					<span aria-busy={isPending} className='aria-busy:animate-spin'>
-						<MorphIcon icon={!isClosed ? LockOpen : Lock} size={16} speed={2} spring='smooth' />
-					</span>
-					{isPlaceholder
-						? t('ns_inoutbound:inoutbound_actions.close_monthly_inventory', 'Close inventory')
-						: isClosed
-							? t('ns_common:status.confirmed')
-							: t('ns_inoutbound:inoutbound_actions.close_monthly_inventory', 'Close inventory')}
+				<Button disabled={isCheckingOut || isClosed || isPlaceholder}>
+					{isCheckingOut ? <LoaderCircle className='animate-spin' /> : !isClosed ? <LockOpen /> : null}
+					{isCheckingOut
+						? t('ns_common:status.processing')
+						: isPlaceholder
+							? t('ns_inoutbound:inoutbound_actions.close_monthly_inventory')
+							: isClosed
+								? t('ns_common:status.confirmed')
+								: t('ns_inoutbound:inoutbound_actions.close_monthly_inventory', {
+										month: searchParams['month:eq']
+									})}
 				</Button>
 			</AlertDialogTrigger>
 			<AlertDialogContent>
@@ -54,10 +85,27 @@ const CheckoutInventoryAuditConfirmDialog: React.FC<{ isClosed: boolean; isPlace
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel>{t('ns_common:actions.cancel')}</AlertDialogCancel>
-					<AlertDialogAction onClick={() => mutateAsync()}>{t('ns_common:actions.confirm')}</AlertDialogAction>
+					<AlertDialogAction onClick={() => checkout()}>{t('ns_common:actions.confirm')}</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>
 		</AlertDialog>
+	)
+}
+
+const ClosedInventoryAuditAlert: React.FC = () => {
+	const { t } = useTranslation()
+	const { searchParams } = useQueryParams<{ 'month:eq': string }>()
+
+	return (
+		<Alert className='w-auto'>
+			<BadgeCheck className='stroke-active' />
+			<AlertTitle>{t('ns_common:status.confirmed')}</AlertTitle>
+			<AlertDescription>
+				{t('ns_inoutbound:description.monthly_inventory_already_closed', {
+					year_month: searchParams['month:eq']
+				})}
+			</AlertDescription>
+		</Alert>
 	)
 }
 
