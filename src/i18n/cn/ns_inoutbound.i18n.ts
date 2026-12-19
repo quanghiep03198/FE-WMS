@@ -44,6 +44,7 @@ export default {
 		inventory_estimation: '根据当前生产和出货状态估算库存水平.',
 		license_plate_field: '与集装箱编号对应的车牌号.',
 		list_of_already_scanned_epcs: '以前扫描入库的EPC列表.',
+		monthly_inventory_already_closed: '{{year_month}}月的库存已关闭.',
 		monthly_inventory_report: '管理和跟踪成品仓库的每月库存',
 		no_added_size: '没有添加尺码',
 		no_dispatch_order_item_added: '没有添加采购订单',
@@ -138,7 +139,6 @@ export default {
 		data_restoration_note: '恢复数据将覆盖当前数据库中的所有数据',
 		decker_data_synchronization: 'Deckers 数据同步',
 		decker_data_synchronization_description: '选择没有生产数据的工厂以进行同步',
-
 		network_status: '网络状态',
 		restore_deleted_epcs: '恢复已删除的EPC',
 		server_connection: '服务器连接',
@@ -157,7 +157,6 @@ export default {
 		[DefectiveGoodsSource.REPACKING]: '翻箱',
 		[DefectiveGoodsSource.OVERRUN]: '多生产'
 	},
-
 	titles: {
 		archived_restoration: '已存档数据恢复',
 		close_monthly_inventory: '确认关闭月度库存吗?',
@@ -187,7 +186,6 @@ export default {
 		outbound_history: '出库历史',
 		production_inventory_summary: '成品库存总表',
 		rollback_stock_transaction: '回滚库存交易',
-
 		update_truckload_delivery: '更新卡车装运.'
 	}
 }

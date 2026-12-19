@@ -53,6 +53,8 @@ export default {
 		license_plate_field:
 			'License plate that coresponding to container number. Also skip entering license plate if container number is unknown.',
 		list_of_already_scanned_epcs: 'List of EPCs that have been previously scanned for inbound.',
+		monthly_inventory_already_closed:
+			'The monthly inventory for the period of {{year_month}} has already been closed.',
 		monthly_inventory_report: 'Manage and track the monthly inventory of finished goods in the warehouse.',
 		no_added_size: 'No size added',
 		no_dispatch_order_item_added: 'No dispatch order item added',

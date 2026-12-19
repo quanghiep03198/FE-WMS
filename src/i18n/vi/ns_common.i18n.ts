@@ -327,7 +327,7 @@ export default {
 		idle: 'Không hoạt động',
 		loading: 'Đang tải ...',
 		pending: 'Chờ xử lý',
-		processing: 'Đang xử lý',
+		processing: 'Đang xử lý ...',
 		request_change: 'Yêu cầu thay đổi',
 		running: 'Đang hoạt động',
 		voided: 'Đã hủy'

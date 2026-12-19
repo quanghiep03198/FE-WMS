@@ -47,6 +47,7 @@ export default {
 		inventory_estimation: 'Ước tính mức tồn kho dựa trên tiến độ sản xuất và xuất hàng hiện tại',
 		license_plate_field: 'Biển số xe tương ứng với số container.',
 		list_of_already_scanned_epcs: 'Danh sách các EPC đã quét nhập kho trước đây.',
+		monthly_inventory_already_closed: 'Kết đơn tồn kho giai đoạn {{year_month}} đã hoàn tất.',
 		monthly_inventory_report: 'Quản lý và theo dõi tồn kho hàng kho thành phẩm hàng tháng',
 		no_added_size: 'Chưa có size nào được thêm',
 		no_dispatch_order_item_added: 'Chưa có mục đơn hàng nào được thêm',
@@ -63,7 +64,6 @@ export default {
 			'Phát hiện sự sai lệch trong thông tin xuất hàng; XNK và nhân viên kho cần cập nhật lại dữ liệu.',
 		rollback_stock_transaction:
 			'Sau khi hoàn tác, các giao dịch nhập/xuất kho sẽ được khôi phục về trạng thái trước đó. Bạn có chắc chắn muốn thực hiện thao tác này không?',
-
 		seal_number_field: 'Số chì niêm phong gắn trên container.',
 		select_order: 'Chọn chỉ lệnh sản xuất để xem dữ liệu EPC đã quét được và thao tác nhập hoặc thu hồi',
 		size_qty_caption: 'Tổng quan số lượng theo từng cỡ',
