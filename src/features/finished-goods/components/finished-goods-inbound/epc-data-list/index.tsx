@@ -29,7 +29,6 @@ const ListBoxWrapper: React.FC<React.ComponentProps<'div'>> = tw.div`
 	[--list-header-height:44px]
 	[--list-footer-height:52px]
 	relative flex flex-1 divide-y divide-border justify-between h-full flex-col items-stretch max-h-full bg-background
-	group-has-[#toggle-fullscreen[data-state=checked]]:relative group-has-[#toggle-fullscreen[data-state=checked]]:top-auto group-has-[#toggle-fullscreen[data-state=checked]]:h-full!
 	rounded-lg border md:order-2 
 	`
 

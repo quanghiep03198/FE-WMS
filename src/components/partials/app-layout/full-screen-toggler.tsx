@@ -2,23 +2,17 @@ import { useFullscreen } from 'ahooks'
 import { Fullscreen } from 'lucide-react'
 import React from 'react'
 
-import { Button } from '@components/ui/button'
-import type { ButtonProps } from '@components/ui/button'
+import { Toggle } from '@components/ui/toggle'
 
-const FullScreenToggler: React.FC<ButtonProps> = (props) => {
-	const [isFullScreen, { enterFullscreen, exitFullscreen }] = useFullscreen(document.body, {})
+const FullScreenToggler: React.FC = () => {
+	const [isFullScreen, { enterFullscreen, exitFullscreen }] = useFullscreen(document.body)
 
 	return (
-		<Button
-			size='icon'
-			variant={isFullScreen ? 'secondary' : 'ghost'}
-			onClick={() => {
-				if (isFullScreen) exitFullscreen()
-				enterFullscreen()
-			}}
-			{...props}>
+		<Toggle
+			className='size-9 aspect-square p-0'
+			onClick={() => (isFullScreen ? exitFullscreen() : enterFullscreen())}>
 			<Fullscreen />
-		</Button>
+		</Toggle>
 	)
 }
 

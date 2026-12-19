@@ -5,7 +5,6 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Sheet, SheetContent, SheetTrigger } from '@components/ui/sheet'
 import DataRestoration from './data-restoration'
-import FullscreenToggleBox from './fullscreen-toggle-box'
 import StockTransactionHistory from './stock-transaction-history'
 import SyncDataTrigger from './sync-data-trigger'
 
@@ -25,8 +24,6 @@ const SideToolbar: React.FC = () => {
 							<Typography className='text-lg font-semibold sm:text-base md:text-base'>
 								{t('ns_common:titles.general_settings')}
 							</Typography>
-							{/* <EpcDeduplicationToggleBox /> */}
-							<FullscreenToggleBox />
 						</Div>
 						<StockTransactionHistory />
 						<DataRestoration />
@@ -40,8 +37,6 @@ const SideToolbar: React.FC = () => {
 						<Typography className='text-lg font-semibold sm:text-base md:text-base'>
 							{t('ns_common:titles.general_settings')}
 						</Typography>
-						{/* <EpcDeduplicationToggleBox /> */}
-						<FullscreenToggleBox />
 					</Div>
 					<StockTransactionHistory />
 					<DataRestoration />
@@ -58,8 +53,6 @@ const ScrollArea = tw.div`
 	@container flex flex-col grow basis-full sticky group h-full
 	max-h-(--outlet-wrapper-height) scrollbar-none overflow-y-auto scroll-fade-y
 	sm:rounded-none sm:border-none items-stretch gap-x-4 gap-y-6 p-4
-	group-has-[#toggle-fullscreen[data-state=checked]]:relative group-has-[#toggle-fullscreen[data-state=checked]]:top-auto 
-	
 `
 
 export default SideToolbar

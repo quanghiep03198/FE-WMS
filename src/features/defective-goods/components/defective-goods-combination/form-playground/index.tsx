@@ -59,7 +59,6 @@ import ManufacturingOrderFieldControl from './manufacturing-order-field-control'
 import SewingLineFieldControl from './sewing-line-field-control'
 import { ShoeSourceFieldControl } from './shoe-source-field-control'
 import SizeFieldControl from './size-field-control'
-import ToggleFullscreen from './toggle-fullscreen'
 import UserActivityInfo from './user-activity-info'
 
 const Editor = lazy(() => import('@components/addons/tiptap'))
@@ -545,7 +544,6 @@ const DefectiveGoodsForm: React.FC = () => {
 				{/* Footer bar */}
 				<Div className='bg-background flex min-h-(--bar-height) max-h-(--bar-height) basis-(--bar-height) items-center justify-between gap-x-2 px-4'>
 					<MobileReaderPlaygroundTrigger />
-					<ToggleFullscreen />
 					<CombinationStrategySelect disabled={formAction === CommonActions.UPDATE} />
 				</Div>
 			</Form>

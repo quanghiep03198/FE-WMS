@@ -1,14 +1,18 @@
-import React from 'react'
-import '@components/addons/tiptap'
 import { CommonActions } from '@common/constants/enums'
-import { PageContextProvider, usePageContext } from '@features/defective-goods/contexts/page-context'
-import DefectiveGoodsForm from '@features/defective-goods/components/defective-goods-combination/form-playground'
+
+import '@components/addons/tiptap'
+
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import React from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { describe, expect, it, vi } from 'vitest'
 
+import DefectiveGoodsForm from '@features/defective-goods/components/defective-goods-combination/form-playground'
+import { PageContextProvider, usePageContext } from '@features/defective-goods/contexts/page-context'
+
 const state = vi.hoisted(() => ({
-	orderDetail: undefined as { cust_shoes_style: string; factory_shoes_style: string; brand_name: string; color_sn: string } | undefined
+	orderDetail: undefined as
+		{ cust_shoes_style: string; factory_shoes_style: string; brand_name: string; color_sn: string } | undefined
 }))
 
 vi.mock('@tanstack/react-router', () => ({
@@ -38,30 +42,63 @@ vi.mock('@components/guards/role-base-access-control', () => ({
 }))
 vi.mock('@components/forms/input', () => ({ InputFieldControl: () => null }))
 vi.mock('@components/forms/select', () => ({ SelectFieldControl: () => null }))
-vi.mock('@features/rfid-agent/components/playground/mobile-playground', () => ({ MobileReaderPlaygroundTrigger: () => null }))
+vi.mock('@features/rfid-agent/components/playground/mobile-playground', () => ({
+	MobileReaderPlaygroundTrigger: () => null
+}))
 vi.mock('@features/rfid-agent/components/playground/purchase-order-field-control', () => ({ default: () => null }))
 vi.mock('@features/defective-goods/components/defective-goods-combination/data-list-panel', () => ({
 	DataListPanelSheetTrigger: () => null
 }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/assembly-line-field-control', () => ({ default: () => null }))
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/assembly-line-field-control',
+	() => ({ default: () => null })
+)
 vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/brand-field-control', () => ({
 	default: () => {
 		const { control } = useFormContext()
 		return <span data-testid='brand'>{useWatch({ control, name: 'brand_name' })}</span>
 	}
 }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/category-field-control', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/color-field-control', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/combination-strategy-select', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/cust-shoe-style-field-control', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/factory-shoe-style-field-control', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/list-panel-toggle', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/manufacturing-order-field-control', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/sewing-line-field-control', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/shoe-source-field-control', () => ({ ShoeSourceFieldControl: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/size-field-control', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/toggle-fullscreen', () => ({ default: () => null }))
-vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/user-activity-info', () => ({ default: () => null }))
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/category-field-control',
+	() => ({ default: () => null })
+)
+vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/color-field-control', () => ({
+	default: () => null
+}))
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/combination-strategy-select',
+	() => ({ default: () => null })
+)
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/cust-shoe-style-field-control',
+	() => ({ default: () => null })
+)
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/factory-shoe-style-field-control',
+	() => ({ default: () => null })
+)
+vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/list-panel-toggle', () => ({
+	default: () => null
+}))
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/manufacturing-order-field-control',
+	() => ({ default: () => null })
+)
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/sewing-line-field-control',
+	() => ({ default: () => null })
+)
+vi.mock(
+	'@features/defective-goods/components/defective-goods-combination/form-playground/shoe-source-field-control',
+	() => ({ ShoeSourceFieldControl: () => null })
+)
+vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/size-field-control', () => ({
+	default: () => null
+}))
+vi.mock('@features/defective-goods/components/defective-goods-combination/form-playground/user-activity-info', () => ({
+	default: () => null
+}))
 vi.mock('@components/addons/tiptap/extensions', async () => {
 	const { default: StarterKit } = await import('@tiptap/starter-kit')
 	return { editorExtensions: [StarterKit] }
@@ -76,9 +113,33 @@ function UpdateButtons() {
 	const { event$ } = usePageContext()
 	return (
 		<>
-			<button onClick={() => event$.emit({ action: CommonActions.UPDATE, payload: { mo_no: 'MO-1', brand_name: 'Item brand', defective_description: '<p>First item</p>' } })}>First</button>
-			<button onClick={() => event$.emit({ action: CommonActions.UPDATE, payload: { mo_no: 'MO-1', brand_name: 'Second brand', defective_description: '<p>Second item</p>' } })}>Second</button>
-			<button onClick={() => event$.emit({ action: CommonActions.UPDATE, payload: { mo_no: 'MO-1', brand_name: 'Empty brand', defective_description: '' } })}>Empty</button>
+			<button
+				onClick={() =>
+					event$.emit({
+						action: CommonActions.UPDATE,
+						payload: { mo_no: 'MO-1', brand_name: 'Item brand', defective_description: '<p>First item</p>' }
+					})
+				}>
+				First
+			</button>
+			<button
+				onClick={() =>
+					event$.emit({
+						action: CommonActions.UPDATE,
+						payload: { mo_no: 'MO-1', brand_name: 'Second brand', defective_description: '<p>Second item</p>' }
+					})
+				}>
+				Second
+			</button>
+			<button
+				onClick={() =>
+					event$.emit({
+						action: CommonActions.UPDATE,
+						payload: { mo_no: 'MO-1', brand_name: 'Empty brand', defective_description: '' }
+					})
+				}>
+				Empty
+			</button>
 		</>
 	)
 }

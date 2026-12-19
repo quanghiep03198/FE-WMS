@@ -338,8 +338,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 					ref={containerRef}
 					className={cn(
 						'scroll-fade-y group/scrollable divide-border bg-background z-10 flex h-0 w-full flex-col items-stretch justify-start divide-y overflow-y-auto contain-size',
-						'transition-height aria-expanded:h-72 aria-expanded:p-2 @[920px]/page-container:aria-expanded:h-[calc(var(--outlet-wrapper-height)-var(--list-header-height)-var(--list-footer-height)-var(--outlet-padding))]',
-						'group-has-[#toggle-fullscreen[data-state=checked]]:aria-expanded:h-[calc(100dvh-var(--list-header-height)-var(--list-footer-height)-4*var(--outlet-padding)-4px)]'
+						'transition-height aria-expanded:h-72 aria-expanded:p-2 @[920px]/page-container:aria-expanded:h-[calc(var(--outlet-wrapper-height)-var(--list-header-height)-var(--list-footer-height)-var(--outlet-padding))]'
 					)}>
 					<Div
 						className='group-aria-expanded/scrollable:animate-in group-aria-expanded/scrollable:fade-in-0 group-aria-[expanded=false]/scrollable:animate-out group-aria-[expanded=false]/scrollable:fade-out-0 relative w-full duration-200 ease-in'
@@ -399,7 +398,7 @@ const EpcDataList: React.FC<{ listBoxFooterRef: RefObject<Nullish<HTMLDivElement
 			) : (
 				<Div
 					aria-expanded={isExpanded}
-					className='transition-height grid h-0 place-items-center overflow-clip duration-200 group-has-[#toggle-fullscreen[data-state=checked]]:h-[calc(100dvh-var(--list-header-height)-var(--list-footer-height)-4*var(--outlet-padding)-4px)] aria-expanded:h-64 @[920px]/page-container:aria-expanded:h-[calc(var(--outlet-wrapper-height)-var(--list-header-height)-var(--list-footer-height)-var(--outlet-padding))]'>
+					className='transition-height grid h-0 place-items-center overflow-clip duration-200 aria-expanded:h-64 @[920px]/page-container:aria-expanded:h-[calc(var(--outlet-wrapper-height)-var(--list-header-height)-var(--list-footer-height)-var(--outlet-padding))]'>
 					<Div className='inline-flex items-center gap-x-4'>
 						<Inbox size={32} stroke='var(--muted-foreground)' strokeWidth={1} />
 						<Typography color='muted'> {t('ns_common:table.no_data')}</Typography>

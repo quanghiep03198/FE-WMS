@@ -105,14 +105,4 @@ function RouteComponent() {
 
 const Container = tw.div`
 	relative group/container bg-background h-(--outlet-wrapper-height) @container/playground-wrapper overflow-hidden
-	has-[#toggle-fullscreen[data-state=checked]]:fixed
-	has-[#toggle-fullscreen[data-state=checked]]:p-6
-	has-[#toggle-fullscreen[data-state=checked]]:z-50
-	has-[#toggle-fullscreen[data-state=checked]]:inset-0
-   has-[#toggle-fullscreen[data-state=checked]]:w-screen
-   has-[#toggle-fullscreen[data-state=checked]]:h-screen
-   has-[#toggle-fullscreen[data-state=checked]]:overflow-y-auto
-   has-[#toggle-fullscreen[data-state=checked]]:flex
-   has-[#toggle-fullscreen[data-state=checked]]:justify-center
-   has-[#toggle-fullscreen[data-state=checked]]:items-center
 `
