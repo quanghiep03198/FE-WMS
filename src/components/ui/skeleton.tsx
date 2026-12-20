@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@common/utils/cn'
 
-const skeletonVariants = cva('rounded-md min-h-3 w-full', {
+const skeletonVariants = cva('rounded min-h-3.5 w-full', {
 	variants: {
 		variant: {
 			default: 'bg-primary/10 animate-pulse',
