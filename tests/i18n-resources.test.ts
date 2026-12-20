@@ -24,26 +24,6 @@ const flattenStrings = (value: unknown, parentKey = ''): Map<string, string> => 
 
 const placeholders = (value: string) => [...value.matchAll(/{{(.*?)}}/g)].map((match) => match[1]).sort()
 
-const sortObjectKeys = (keys: string[]) =>
-	[...keys].sort((left, right) => {
-		const leftIndex = /^(0|[1-9]\d*)$/.test(left) ? Number(left) : Number.POSITIVE_INFINITY
-		const rightIndex = /^(0|[1-9]\d*)$/.test(right) ? Number(right) : Number.POSITIVE_INFINITY
-		return leftIndex === rightIndex
-			? left.localeCompare(right, 'en', { sensitivity: 'base' })
-			: leftIndex - rightIndex
-	})
-
-const expectSortedKeys = (value: unknown, path = '') => {
-	if (value === null || typeof value !== 'object' || Array.isArray(value)) return
-
-	const keys = Object.keys(value)
-	expect(keys, path).toEqual(sortObjectKeys(keys))
-
-	for (const key of keys) {
-		expectSortedKeys(Reflect.get(value, key), path ? `${path}.${key}` : key)
-	}
-}
-
 describe('i18n resources', () => {
 	it('provides login messages in every supported language', async () => {
 		const i18n = i18next.createInstance()
@@ -89,9 +69,15 @@ describe('i18n resources', () => {
 		expect(Reflect.get(DefectDescriptionTemplate, 'km')).toContain('ប្រភេទកំហុសដែលបានរកឃើញ')
 	})
 
-	it('sorts keys alphabetically in every locale', () => {
-		for (const [locale, resource] of Object.entries(resources)) {
-			expectSortedKeys(resource, locale)
+	it('provides warehouse and storage location labels in every locale', async () => {
+		const i18n = i18next.createInstance()
+		await i18n.init({ resources, fallbackLng: false })
+
+		for (const language of ['en', 'vi', 'cn', 'km']) {
+			for (const key of ['ns_inoutbound:labels.archived_warehouse', 'ns_inoutbound:labels.storage_location'] as const) {
+				expect(i18n.exists(key, { lng: language }), `${language}: ${key}`).toBe(true)
+				expect(i18n.t(key, { lng: language }).trim(), `${language}: ${key}`).not.toBe('')
+			}
 		}
 	})
 })

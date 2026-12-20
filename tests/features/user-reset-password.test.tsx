@@ -6,17 +6,21 @@ import UserActionDropdown from '@features/user/components/user-action-dropdown'
 import { PageContextProvider } from '@features/user/contexts'
 import authTranslations from '@i18n/en/ns_auth.i18n'
 import commonTranslations from '@i18n/en/ns_common.i18n'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { queryClient } from '@integrations/tanstack-query'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import copy from 'copy-to-clipboard'
 import { createInstance } from 'i18next'
+import React from 'react'
 import { I18nextProvider } from 'react-i18next'
 import { toast } from 'sonner'
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@configs/axios.config', () => ({ default: { patch: vi.fn() } }))
+vi.mock('@i18n/index', () => ({ i18n: { t: (key: string) => key } }))
+vi.mock('@tanstack/query-broadcast-client-experimental', () => ({ broadcastQueryClient: vi.fn() }))
 vi.mock('copy-to-clipboard', () => ({ default: vi.fn(() => true) }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 
@@ -51,18 +55,17 @@ function Actions() {
 }
 
 function setup() {
-	const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } })
 	const user = userEvent.setup()
 	render(
 		<I18nextProvider i18n={i18n}>
-			<QueryClientProvider client={client}>
+			<QueryClientProvider client={queryClient}>
 				<PageContextProvider>
 					<Actions />
 				</PageContextProvider>
 			</QueryClientProvider>
 		</I18nextProvider>
 	)
-	return { user, client }
+	return { user, client: queryClient }
 }
 
 async function openConfirmation() {
@@ -82,9 +85,14 @@ beforeAll(async () => {
 })
 
 beforeEach(() => {
+	queryClient.clear()
 	vi.clearAllMocks()
 	vi.mocked(copy).mockReturnValue(true)
 	vi.mocked(axiosInstance.patch).mockResolvedValue(response())
+})
+
+afterEach(() => {
+	queryClient.clear()
 })
 
 describe('user password reset', () => {
@@ -147,7 +155,7 @@ describe('user password reset', () => {
 		const dialog = await openConfirmation()
 		await user.click(within(dialog).getByRole('button', { name: 'Confirm' }))
 		const retry = await within(dialog).findByRole('button', { name: 'Retry' })
-		expect(toast.error).toHaveBeenCalled()
+		expect(toast.error).toHaveBeenCalledWith('ns_common:notification.error')
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 		await user.click(retry)
 		expect(await screen.findByRole('dialog', { name: 'Password reset' })).toHaveTextContent('new-password-42')
@@ -159,7 +167,7 @@ describe('user password reset', () => {
 		const dialog = await openConfirmation()
 		await user.click(within(dialog).getByRole('button', { name: 'Confirm' }))
 		await within(dialog).findByRole('button', { name: 'Retry' })
-		expect(toast.error).toHaveBeenCalled()
+		expect(toast.error).toHaveBeenCalledWith('ns_common:notification.error')
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 	})
 
