@@ -11,7 +11,7 @@ export default {
 		device_name: 'ឈ្មោះឧបករណ៍',
 		device_sn: 'លេខស៊េរីឧបករណ៍',
 		device_type: 'ប្រភេទឧបករណ៍',
-		last_used_time: 'ពេលវេលាប្រើប្រាស់ចុងក្រោយ',
+		last_used_at: 'ពេលវេលាប្រើប្រាស់ចុងក្រោយ',
 		station_no: 'លេខស្ថានីយ'
 	},
 	labels: {

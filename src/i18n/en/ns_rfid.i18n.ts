@@ -11,7 +11,7 @@ export default {
 		device_name: 'Device name',
 		device_sn: 'Device serial number',
 		device_type: 'Device type',
-		last_used_time: 'Last used time',
+		last_used_at: 'Last used time',
 		station_no: 'Station NO'
 	},
 	labels: {

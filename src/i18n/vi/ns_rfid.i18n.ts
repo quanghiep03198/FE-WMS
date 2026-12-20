@@ -11,7 +11,7 @@ export default {
 		device_name: 'Tên thiết bị',
 		device_sn: 'Số serial thiết bị',
 		device_type: 'Loại thiết bị',
-		last_used_time: 'Thời gian sử dụng gần nhất',
+		last_used_at: 'Thời gian sử dụng gần nhất',
 
 		station_no: 'Số hiệu trạm sử dụng'
 	},

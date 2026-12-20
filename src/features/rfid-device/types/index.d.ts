@@ -8,6 +8,6 @@ export interface IRFIDReaderDevice extends IBaseEntity {
 	tcp_ip: string
 	tcp_port: string
 	device_type: 'handhold' | 'antenna'
-	last_used_time: string | Date | null
+	last_used_at: string | Date | null
 	deleted?: boolean
 }

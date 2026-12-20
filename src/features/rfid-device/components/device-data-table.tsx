@@ -137,9 +137,9 @@ const DeviceDataTable: React.FC = () => {
 				enableResizing: true,
 				cell: (info) => info.getValue()
 			}),
-			columnHelper.accessor('last_used_time', {
-				id: 'last_used_time',
-				header: t('ns_rfid:fields.last_used_time'),
+			columnHelper.accessor('last_used_at', {
+				id: 'last_used_at',
+				header: t('ns_rfid:fields.last_used_at'),
 				enableHiding: false,
 				enableResizing: true,
 				enableColumnFilter: true,

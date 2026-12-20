@@ -11,7 +11,7 @@ export default {
 		device_name: '设备名称',
 		device_sn: '设备序列号',
 		device_type: '设备类型',
-		last_used_time: '最后使用时间',
+		last_used_at: '最后使用时间',
 
 		station_no: '站点编号'
 	},
