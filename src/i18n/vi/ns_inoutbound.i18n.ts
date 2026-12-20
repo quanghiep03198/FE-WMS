@@ -32,7 +32,6 @@ export default {
 		empty_defect_item_caption: 'Chưa có dữ liệu. Hãy thêm bản ghi mới với biểu mẫu bên.',
 		exchange_all: 'Bạn có thể hoán đổi toàn bộ EPC thuộc mã thành phẩm kích cỡ đã chọn',
 		exchange_epc_dialog_desc: 'Cho phép người dùng thay thế hoặc cập nhật tem EPC hiện tại sang chỉ lệnh mới.',
-		inbound_directive: 'Chỉ thị nhập kho',
 		inbound_history_lookup:
 			'Kiểm tra lịch sử nhập hàng, thông tin lệnh sản xuất và số lượng nhập chi tiết từng ngày.',
 		inoutbound_form_note: 'Dừng thiết bị RFID trước khi thao tác nhập/xuất',
@@ -40,6 +39,7 @@ export default {
 		inoutbound_history_not_found:
 			'Không tìm thấy lịch sử nhập/xuất kho cho đơn hàng này. Vui lòng kiểm tra lại mã đơn hàng bạn đã nhập.',
 		inoutbound_table_caption: 'Bảng trên thống kê dữ liệu các chi tiết các tem đã quét',
+		instock_manufacturing_orders: 'Tồn kho theo chỉ lệnh sản xuất',
 		inventory_audit: 'Kiểm kê hàng nhập kho',
 		inventory_audit_desc: 'Danh sách chỉ lệnh đã nhập kho dựa trên từng loại sản phẩm',
 		inventory_by_size: 'Tồn kho theo kích cỡ',
@@ -56,7 +56,7 @@ export default {
 		order_size_detail:
 			'Xem thông tin chi tiết số lượng của từng size theo chỉ lệnh sản xuất. Bạn có thể bù tem nếu cần thiết.',
 		order_sizing_list: 'Bảng dưới đây biểu thị danh sách chi tiết số lượng của từng Size theo chỉ lệnh',
-		outbound_estimation: 'Số lượng đơn hàng xuất dự kiến',
+		outbound_estimation: 'Đơn hàng xuất dự kiến',
 		outbound_history_lookup: 'Xem chi tiết lịch sử xuất kho, thông tin đơn hàng và số lượng xuất từng ngày.',
 		outbound_order_estimation: 'Đánh giá tiến độ xuất hàng',
 		outbound_order_estimation_desc: 'Đánh giá tiến độ xuất hàng của từng PO dựa trên số lượng tem đã quét.',

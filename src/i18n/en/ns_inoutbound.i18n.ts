@@ -38,13 +38,13 @@ export default {
 		exchange_all: 'You can exchange the entire EPC belonging to the selected size.',
 		exchange_epc_dialog_desc:
 			'Allows users to replace or update EPC tags on a product with a new manufacturing order.',
-		inbound_directive: 'Inbound directive',
 		inbound_history_lookup: 'View inbound history, production order details, and daily received quantities.',
 		inoutbound_form_note: 'Stop reading from RFID device before updating stock moves.',
 		inoutbound_history_lookup: 'Check information and history of inbound/outbound quantities by order',
 		inoutbound_history_not_found:
 			'No inbound/outbound history found for this order. Please check the order code you entered again.',
 		inoutbound_table_caption: 'The table above summarizes the scanned EPC data.',
+		instock_manufacturing_orders: 'Inventory by manufacturing order',
 		inventory_audit: 'Warehouse inventory audit',
 		inventory_audit_desc: 'List of inbound directives based on each product type',
 		inventory_by_size: 'Inventory by size',
@@ -63,7 +63,7 @@ export default {
 		order_size_detail:
 			'View detailed quantity information for each size according to the production order. You can exchange EPC if necessary.',
 		order_sizing_list: 'The table below shows the sizing information of the scanned orders.',
-		outbound_estimation: 'Estimated outbound quantity for the order',
+		outbound_estimation: 'Estimated outbound quantity by purchase order',
 		outbound_history_lookup: 'Review outbound history, order information, and daily shipped quantities.',
 		outbound_order_estimation: 'Outbound progress evaluation',
 		outbound_order_estimation_desc: 'Evaluate the outbound progress of each PO based on the number of scanned tags.',

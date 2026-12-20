@@ -130,10 +130,10 @@ const DataTableFooter: React.FC<{ rows: Row<IOutboundEstimation>[] }> = memo(({ 
 				<TableCell align='left' className='sticky left-0 z-10 bg-transparent! font-semibold' colSpan={3}>
 					{t('ns_common:common_fields.total')}
 				</TableCell>
-				<TableCell align='right' className='font-semibold'>
+				<TableCell align='right' className='font-semibold' colSpan={2}>
 					{formatIntlNumber(rows?.reduce((acc, curr) => acc + curr.original.order_qty, 0) ?? 0)}
 				</TableCell>
-				<TableCell align='right' className='font-semibold' colSpan={2}>
+				<TableCell align='right' className='font-semibold'>
 					{formatIntlNumber(rows?.reduce((acc, curr) => acc + curr.original.shipped_out_qty, 0) ?? 0)}
 				</TableCell>
 			</TableRow>

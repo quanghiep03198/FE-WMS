@@ -47,7 +47,7 @@ const DataSection: React.FC = () => {
 				<Div className='col-span-1'>
 					<OutboundEstimationTable data={data?.outbound ?? []} />
 				</Div>
-				<Div className='relative col-span-full space-y-4 rounded-md border p-4 shadow-sm overflow-hidden'>
+				<Div className='relative col-span-full space-y-4 rounded-md border p-4 shadow-sm overflow-hidden bg-card'>
 					<SizeTable data={sizeData.data!} total={sizeData.total} />
 					<Typography className='block text-center' color='muted' variant='small'>
 						{t('ns_inoutbound:description.size_qty_caption')}

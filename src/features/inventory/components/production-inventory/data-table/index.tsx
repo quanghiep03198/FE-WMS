@@ -134,7 +134,7 @@ function DataTable<T extends TableRowData>({
 	)
 }
 
-const Container = tw.div`space-y-4 rounded-md border p-5 shadow-sm`
+const Container = tw.div`space-y-4 rounded-md border p-5 shadow-sm bg-card`
 const ScrollArea = tw.div`@container-size relative h-72 scrollbar-thin overflow-auto rounded-sm scrollbar-track-accent/20 contain-paint will-change-transform`
 
 export default DataTable

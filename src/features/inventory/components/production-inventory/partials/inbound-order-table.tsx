@@ -1,5 +1,5 @@
-import { createColumnHelper } from '@tanstack/react-table'
 import type { ColumnDef, Row } from '@tanstack/react-table'
+import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
 import React, { memo, useMemo } from 'react'
@@ -105,7 +105,7 @@ const InboundOrderTable: React.FC<InboundOrderTableProps> = ({ data }) => {
 
 	return (
 		<DataTable
-			caption={t('ns_inoutbound:description.inbound_directive')}
+			caption={t('ns_inoutbound:description.instock_manufacturing_orders')}
 			columns={columns}
 			data={data ?? []}
 			dataType={StockFlow.INBOUND}
@@ -128,9 +128,6 @@ const DataTableFooter = memo(({ rows }: { rows: Row<IInboundInventory>[] }) => {
 				<TableCell align='right' className='font-semibold'>
 					{formatIntlNumber(rows?.reduce((total, item) => total + item.original.instock_qty, 0) ?? 0)}
 				</TableCell>
-				{/* <TableCell align='right' className='font-semibold'>
-					{formatIntlNumber(rows?.reduce((total, item) => total + item.original?.inspected_qty, 0) ?? 0)}
-				</TableCell> */}
 			</TableRow>
 		</TableFooter>
 	)
