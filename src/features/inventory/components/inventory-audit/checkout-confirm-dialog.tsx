@@ -98,7 +98,7 @@ const ClosedInventoryAuditAlert: React.FC = () => {
 
 	return (
 		<Alert className='w-auto'>
-			<BadgeCheck className='stroke-active' />
+			<BadgeCheck className='stroke-success' />
 			<AlertTitle>{t('ns_common:status.confirmed')}</AlertTitle>
 			<AlertDescription>
 				{t('ns_inoutbound:description.monthly_inventory_already_closed', {

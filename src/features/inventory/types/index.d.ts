@@ -17,14 +17,12 @@ export interface IMonthlyInventoryAudit {
 	total_shipped_out_qty: number
 	total_supplemental_qty: number
 	final_inventory_qty: number
-	inv_type: 'FG' | 'IH' // Finished goods | Insole house
 	year_month: string
 	total_number_of_storage: number
 	total_storage_capacity: number
-	// prettier-ignore
 	size_ledger: Array<{
 		size_numcode: string // * Size code
-		order_qty: number // * Order quantity by size 
+		order_qty: number // * Order quantity by size
 		beginning_inventory_qty: number // * Initial stock quantity
 		stocked_in_qty: number // * Instock quantity
 		shipped_out_qty: number // * Outstock quantity
@@ -46,11 +44,11 @@ interface IBaseInventory {
 	// shoes_style: string
 	// color: string
 	size_ledger: SizeQuantity
+	order_qty: number
 }
 
 export interface IOutboundEstimation extends IBaseInventory {
 	po: string
-	order_qty: number
 	xf_date: Date | string
 	last_outbound_date: Date | string
 	shipped_out_qty: number
@@ -59,11 +57,11 @@ export interface IOutboundEstimation extends IBaseInventory {
 
 export interface IInboundInventory extends IBaseInventory {
 	mo_no: string
-	order_qty: number
 	instock_qty: number
 	inspected_qty: number
 	last_inbound_date: Date
 }
+
 export interface IProductionInventoryFeature {
 	brand_name: string
 	product_variants: Array<{
