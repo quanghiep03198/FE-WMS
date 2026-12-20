@@ -9,6 +9,7 @@ import { AxiosError, HttpStatusCode, isAxiosError } from 'axios'
 import { del, get, set } from 'idb-keyval'
 import { toast } from 'sonner'
 
+import { UnauthorizedError } from '@common/errors'
 import { i18n } from '@i18n/index'
 
 declare module '@tanstack/react-query' {
@@ -68,11 +69,20 @@ export const queryClient = new QueryClient({
 			if (!mutation.meta?.suppressNotifications) toast.success(i18n.t('ns_common:notification.success'))
 		},
 		onError: (error, _variables, _context, mutation) => {
-			if (mutation.meta?.suppressNotifications) return
-			if (isAxiosError(error) && error.response?.status !== HttpStatusCode.InternalServerError) {
+			const isUnauthorized = error instanceof UnauthorizedError
+			const isNotInternalServerError =
+				isAxiosError(error) && error.response?.status !== HttpStatusCode.InternalServerError
+			const isNotificationSuppressed = mutation.meta?.suppressNotifications === true
+
+			const shouldNotify = isNotInternalServerError && !isUnauthorized
+			if (shouldNotify) {
 				const response = error.response as AxiosResponse<ResponseBody<any>>
 				toast.error(response.data.message)
-			} else toast.error(i18n.t('ns_common:notification.error'))
+			}
+			if (!isNotificationSuppressed && !shouldNotify) {
+				toast.error(i18n.t('ns_common:notification.error'))
+				return
+			}
 		}
 	})
 })
