@@ -1,7 +1,7 @@
 import { useResetState } from 'ahooks'
 import { format } from 'date-fns'
 import { capitalize, isNil, sortBy } from 'lodash-es'
-import { CircleCheckBig, LoaderCircle, SquareArrowOutUpRight, X } from 'lucide-react'
+import { CircleCheckBig, SquareArrowOutUpRight, X } from 'lucide-react'
 import { Fragment, useId, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +16,7 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 import type { IInboundHistory } from '@features/report/types'
 import { useDateLocale } from '@hooks/use-date-locale'
 import { useGetInboundHistoryQuery } from '../../hooks/inoutbound-history/use-inoutbound-history-request'
+import DataLoading from './data-loading'
 import EmptyHistory from './empty-history'
 
 const InboundHistoryTable: React.FC = () => {
@@ -94,12 +95,7 @@ const InboundHistoryTable: React.FC = () => {
 		!isNil(selectedRow) &&
 		data.daily_inbound_history.some((history) => history.date === selectedRow.date)
 
-	if (isLoading)
-		return (
-			<Div className='text-muted-foreground grid h-20 w-full place-items-center text-center'>
-				<LoaderCircle className='animate-spin' />
-			</Div>
-		)
+	if (isLoading) return <DataLoading />
 
 	if (!data) return <EmptyHistory />
 

@@ -30,9 +30,9 @@ const DataSection: React.FC = () => {
 
 	if (isLoading)
 		return (
-			<Div className='flex h-48 items-center justify-center gap-x-2'>
+			<Div className='flex h-40 items-center justify-center gap-x-2'>
 				<LoaderCircle className='inline-block animate-spin' size={20} />
-				<Typography color='muted' variant='small'>
+				<Typography className='shimmer' color='muted' variant='small'>
 					{t('ns_common:status.loading')}
 				</Typography>
 			</Div>

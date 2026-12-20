@@ -67,9 +67,9 @@ const DataSection: React.FC = () => {
 
 	if (isLoading)
 		return (
-			<Div className='mx-auto flex h-80 max-w-4xl items-center justify-center gap-x-2'>
-				<LoaderCircle className='animate-spin' />
-				<Typography variant='small'>{t('ns_common:status.loading')}</Typography>
+			<Div className='mx-auto flex h-40 max-w-4xl items-center justify-center gap-x-2'>
+				<LoaderCircle className='animate-spin' size={20} />
+				<Typography className='shimmer text-muted-foreground'>{t('ns_common:status.loading')}</Typography>
 			</Div>
 		)
 

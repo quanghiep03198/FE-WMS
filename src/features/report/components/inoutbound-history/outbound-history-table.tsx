@@ -1,5 +1,4 @@
 import { isNil, sortBy } from 'lodash-es'
-import { LoaderCircle } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -9,6 +8,7 @@ import { NestedCell, NestedCellHead, NestedColumn, NestedTable } from '@componen
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import type { IOutboundHistory } from '@features/report/types'
 import { useGetOutboundHistoryQuery } from '../../hooks/inoutbound-history/use-inoutbound-history-request'
+import DataLoading from './data-loading'
 import EmptyHistory from './empty-history'
 
 type ColumnDef<K extends keyof IOutboundHistory> = {
@@ -81,12 +81,7 @@ const OutboundHistoryTable: React.FC = () => {
 		[i18n.language]
 	)
 
-	if (isLoading)
-		return (
-			<Div className='text-muted-foreground grid h-20 w-full place-items-center text-center'>
-				<LoaderCircle className='animate-spin' />
-			</Div>
-		)
+	if (isLoading) return <DataLoading />
 
 	if (isNil(data)) return <EmptyHistory />
 
