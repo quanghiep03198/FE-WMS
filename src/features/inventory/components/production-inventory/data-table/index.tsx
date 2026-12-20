@@ -1,3 +1,4 @@
+import type { ColumnDef, ColumnFiltersState, ExpandedState, Row, SortingState } from '@tanstack/react-table'
 import {
 	getCoreRowModel,
 	getFacetedRowModel,
@@ -6,7 +7,6 @@ import {
 	getSortedRowModel,
 	useReactTable
 } from '@tanstack/react-table'
-import type { ColumnDef, ColumnFiltersState, ExpandedState, Row, RowData, SortingState } from '@tanstack/react-table'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useMemoizedFn, useSize } from 'ahooks'
 import React, { useId, useRef, useState } from 'react'
@@ -23,7 +23,7 @@ import { DataTableBody } from './data-table-body'
 import DataTableGlobalFilter from './data-table-filter'
 import { DataTableHeader, MemoizedDataTableHeader } from './data-table-header'
 
-export type TableRowData = RowData & { size_ledger: SizeQuantity }
+export type TableRowData = { size_ledger: SizeQuantity; [key: string]: any }
 
 type DataTableProps<T extends TableRowData> = {
 	data: Array<T>
@@ -135,6 +135,6 @@ function DataTable<T extends TableRowData>({
 }
 
 const Container = tw.div`space-y-4 rounded-md border p-5 shadow-sm`
-const ScrollArea = tw.div`@container-size relative h-72 overflow-auto rounded-sm scrollbar-track-accent/20 contain-paint will-change-transform`
+const ScrollArea = tw.div`@container-size relative h-72 scrollbar-thin overflow-auto rounded-sm scrollbar-track-accent/20 contain-paint will-change-transform`
 
 export default DataTable

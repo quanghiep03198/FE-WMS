@@ -1,5 +1,5 @@
-import { flexRender } from '@tanstack/react-table'
 import type { Row } from '@tanstack/react-table'
+import { flexRender } from '@tanstack/react-table'
 import { Fragment, memo } from 'react'
 
 import { cn } from '@common/utils/cn'
@@ -10,12 +10,12 @@ import { TableCell, TableRow } from '@components/ui/table'
 import type { TableRowData } from '.'
 import { getCanSticky } from '../../../utils/get-can-sticky'
 
-type DataTableRowProps = {
+type DataTableRowProps<T extends TableRowData> = {
 	size: number
-	row: Row<TableRowData>
+	row: Row<T>
 }
 
-const DataTableRow: React.FC<DataTableRowProps> = ({ row, size }) => {
+function DataTableRow<T extends TableRowData>({ row, size }: DataTableRowProps<T>) {
 	'use no memo'
 
 	const isExpanded = row.getIsExpanded()
@@ -72,6 +72,6 @@ const DataTableRow: React.FC<DataTableRowProps> = ({ row, size }) => {
 
 DataTableRow.displayName = 'DataTableRow'
 
-const MemoizedDataTableRow = memo(DataTableRow)
+const MemoizedDataTableRow = memo<DataTableRowProps<any>>(DataTableRow)
 
 export { DataTableRow, MemoizedDataTableRow }

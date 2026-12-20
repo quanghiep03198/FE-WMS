@@ -1,5 +1,5 @@
-import { createColumnHelper } from '@tanstack/react-table'
 import type { Row } from '@tanstack/react-table'
+import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { CalendarOff, ChevronDown, ChevronRight, ListCollapse } from 'lucide-react'
 import { memo, useMemo } from 'react'
@@ -133,7 +133,7 @@ const DataTableFooter: React.FC<{ rows: Row<IOutboundEstimation>[] }> = memo(({ 
 				<TableCell align='right' className='font-semibold'>
 					{formatIntlNumber(rows?.reduce((acc, curr) => acc + curr.original.order_qty, 0) ?? 0)}
 				</TableCell>
-				<TableCell align='right' className='font-semibold'>
+				<TableCell align='right' className='font-semibold' colSpan={2}>
 					{formatIntlNumber(rows?.reduce((acc, curr) => acc + curr.original.shipped_out_qty, 0) ?? 0)}
 				</TableCell>
 			</TableRow>

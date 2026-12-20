@@ -9,14 +9,19 @@ import type { TableRowData } from '.'
 import DataTableEmptyState from './data-table-empty-state'
 import { DataTableRow, MemoizedDataTableRow } from './data-table-row'
 
-type DataTableBodyProps = {
+type DataTableBodyProps<T extends TableRowData> = {
 	virtualizer: Virtualizer<any, any>
-	rows: Row<TableRowData>[]
+	rows: Row<T>[]
 	columnCount: number
 	isSomeRowsExpanded: boolean
 }
 
-const DataTableBody: React.FC<DataTableBodyProps> = ({ virtualizer, rows, columnCount, isSomeRowsExpanded }) => {
+function DataTableBody<T extends TableRowData>({
+	virtualizer,
+	rows,
+	columnCount,
+	isSomeRowsExpanded
+}: DataTableBodyProps<T>) {
 	'use no memo'
 
 	const virtualItems = virtualizer.getVirtualItems()
