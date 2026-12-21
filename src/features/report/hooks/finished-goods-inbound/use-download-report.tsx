@@ -13,29 +13,21 @@ export const useDownloadReport = () => {
 	const { searchParams } = useQueryParams<UrlQueryParams>()
 	const { t } = useTranslation()
 
-	return useMemoizedFn(async (reportType: 'daily-productivity' | 'assembly-productivity') => {
+	return useMemoizedFn(async () => {
 		const id = toast.loading(t('ns_common:notification.downloading'))
 		const factory = env<FactoryCode>('VITE_APP_TENANT')
 		const translatedFactory = t(TRANSLATED_FACTORY[factory], { ns: 'ns_common', defaultValue: factory })
-		const fallbackFileTitle =
-			reportType === 'daily-productivity'
-				? `Daily Inbound Report ${translatedFactory} - ${searchParams['date:eq']}`
-				: `Shaping Department Productivity Report ${translatedFactory} - ${searchParams['date:eq']}`
+		const fallbackFileTitle = `Daily Inbound Report ${translatedFactory} - ${searchParams['date:eq']}`
 
 		try {
-			const blob = await ReportService.downloadInboundReport(reportType, searchParams)
+			const blob = await ReportService.downloadInboundReport(searchParams)
 			saveAs(
 				blob,
-				t(
-					reportType === 'daily-productivity'
-						? 'ns_inoutbound:titles.file_daily_inbound_report'
-						: 'ns_inoutbound:titles.file_shaping_department_productivity_report',
-					{
-						factory: translatedFactory,
-						date: searchParams['date:eq'],
-						defaultValue: fallbackFileTitle
-					}
-				) + '.xlsx'
+				t('ns_inoutbound:titles.file_daily_inbound_report', {
+					factory: translatedFactory,
+					date: searchParams['date:eq'],
+					defaultValue: fallbackFileTitle
+				}) + '.xlsx'
 			)
 			toast.success(t('ns_common:notification.success'), { id })
 		} catch {

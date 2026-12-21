@@ -1,5 +1,5 @@
-import { createColumnHelper } from '@tanstack/react-table'
 import type { Table, Table as TTable } from '@tanstack/react-table'
+import { createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { isNil } from 'lodash-es'
 import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-react'
@@ -119,22 +119,17 @@ const InboundReportMasterTable: React.FC = () => {
 				filterFn: 'fuzzy',
 				cell: TableCellText
 			}),
-			columnHelper.accessor('assembly_lines', {
+			columnHelper.accessor('assembly_line', {
 				header: t('ns_erp:fields.assembly_dept_name'),
 				enableColumnFilter: true,
 				enableSorting: true,
 				filterFn: 'includesString',
 				cell: ({ getValue }) => {
+					const value = getValue()
 					return (
-						<EllipsisList
-							data={getValue().map((name) => name[i18n.language])}
-							threshhold={2}
-							template={({ data }) => (
-								<Badge className='max-h-fit font-normal whitespace-nowrap' variant='outline'>
-									{data}
-								</Badge>
-							)}
-						/>
+						<Badge className='max-h-fit font-normal whitespace-nowrap' variant='outline'>
+							{value.name?.[i18n.language]}
+						</Badge>
 					)
 				}
 			}),
@@ -209,7 +204,7 @@ const InboundReportMasterTable: React.FC = () => {
 			data={data ?? []}
 			enableColumnResizing={true}
 			enableExpanding={true}
-			getRowId={(originalRow: IInboundReport) => originalRow.mo_no}
+			getRowId={(originalRow: IInboundReport) => originalRow.mo_no + '/' + originalRow.assembly_line?.id}
 			loading={isLoading}
 			ref={dataTableRef as React.RefObject<Table<IInboundReport>>}
 			containerProps={{

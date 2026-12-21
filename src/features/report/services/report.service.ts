@@ -24,11 +24,8 @@ export class ReportService {
 		})
 	}
 
-	static async downloadInboundReport(
-		reportType: 'daily-productivity' | 'assembly-productivity',
-		filter: { 'date:eq': string }
-	) {
-		return await axiosInstance.get<void, Blob>(`/report/daily-inbound/export/${reportType}`, {
+	static async downloadInboundReport(filter: { 'date:eq': string }) {
+		return await axiosInstance.get<void, Blob>(`/report/daily-inbound/export`, {
 			params: filter,
 			responseType: 'blob'
 		})

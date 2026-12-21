@@ -17,7 +17,7 @@ export interface IInOutBoundReport {
 }
 
 export interface IInboundReport extends IInOutBoundReport {
-	assembly_lines: Array<IDepartment>
+	assembly_line: IDepartment
 	storage_locations: Array<string>
 	daily_inbound_qty: number
 }
