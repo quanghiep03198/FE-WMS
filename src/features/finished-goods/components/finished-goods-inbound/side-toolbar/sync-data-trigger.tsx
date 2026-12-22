@@ -1,36 +1,23 @@
 import { hasIn } from 'lodash-es'
 import type { IconNode } from 'lucide'
 import { CircleCheckBig, CircleDot, CircleMinus, CircleX, LoaderCircle } from 'lucide'
-import { ChevronDown } from 'lucide-react'
 import { MorphIcon } from 'morphicons/react'
 import React, { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { v4 as uuid } from 'uuid'
 
-import { TRANSLATED_FACTORY } from '@common/constants/constants'
 import { cn } from '@common/utils/cn'
+import env from '@common/utils/env'
 import { Json } from '@common/utils/json'
 import { Div } from '@components/customs/div'
 import { StatusIndicator } from '@components/customs/status-indicator'
 import { Typography, typographyVariants } from '@components/customs/typography'
 import SplitText from '@components/motions/split-text'
 import { Button } from '@components/ui/button'
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuLabel,
-	DropdownMenuRadioGroup,
-	DropdownMenuRadioItem,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger
-} from '@components/ui/dropdown-menu'
-import { Separator } from '@components/ui/separator'
 import { Trace, TraceIcon, TraceLine } from '@components/ui/trace'
 import { useEffectOnce } from '@hooks/use-effect-once'
 import { useSocketContext } from '@stores/socket.store'
-
-type Factory = keyof typeof TRANSLATED_FACTORY
 
 type SyncProcessState = {
 	id: number
@@ -47,8 +34,6 @@ const SyncDataTrigger: React.FC = () => {
 	const { t } = useTranslation()
 	const [data, setData] = useState<WsResponseBody<SyncProcessState[]>>(null!)
 	const { io, isConnected } = useSocketContext('io', 'isConnected')
-
-	const [factory, setFactory] = useState<Nullish<Factory>>(null)
 
 	const handleSetData = (data: string) => setData(Json.parse(data))
 
@@ -79,49 +64,31 @@ const SyncDataTrigger: React.FC = () => {
 							{t('ns_inoutbound:scanner_setting.decker_data_synchronization_description')}
 						</Typography>
 					</Div>
-					<Div className='group/trigger relative inline-flex h-8 w-full max-w-44 items-center divide-x justify-self-end rounded-md border'>
+					<Div className='relative'>
 						<StatusIndicator
-							aria-disabled={!factory}
 							className='absolute top-0 right-0 translate-x-1/2 -translate-y-1/2'
-							label={undefined}
 							size='sm'
 							state={isConnected ? 'active' : 'down'}
 						/>
 						<Button
-							className='flex-1 rounded-none'
-							disabled={!factory}
+							className='w-full'
 							size='sm'
-							variant='ghost'
+							variant='outline'
+							disabled={
+								Array.isArray(data?.metadata) && data.metadata.some((item) => item.status === 'processing')
+							}
 							onClick={() => {
-								if (!factory) return
-								io.emit('sync_decker_data', { id: uuid(), factory } satisfies SyncMessagePayload)
+								io.emit('sync_decker_data', {
+									id: uuid(),
+									factory: env('VITE_APP_TENANT')
+								} satisfies SyncMessagePayload)
 							}}>
 							{t('ns_common:actions.trigger')}
 						</Button>
-						<DropdownMenu>
-							<DropdownMenuTrigger asChild>
-								<Button className='size-8 rounded-none' size='icon' variant='ghost'>
-									<ChevronDown />
-								</Button>
-							</DropdownMenuTrigger>
-							<DropdownMenuContent align='end' className='w-56'>
-								<DropdownMenuLabel>{t('ns_common:common_fields.factory_code')}</DropdownMenuLabel>
-								<DropdownMenuSeparator />
-								<DropdownMenuRadioGroup
-									value={factory ?? ''}
-									onValueChange={(value) => setFactory(value as Factory)}>
-									{Object.entries(TRANSLATED_FACTORY).map(([value, label]) => (
-										<DropdownMenuRadioItem key={value} value={value}>
-											{t(`ns_common:${label}`)}
-										</DropdownMenuRadioItem>
-									))}
-								</DropdownMenuRadioGroup>
-							</DropdownMenuContent>
-						</DropdownMenu>
 					</Div>
 				</Div>
 				{hasIn(data, 'metadata') && Array.isArray(data.metadata) && data.metadata.length > 0 ? (
-					<Trace className='bg-secondary p-4 @7xl/page-container:h-full @7xl/page-container:p-6 gap-0.5 overflow-y-auto rounded-lg'>
+					<Trace className='bg-muted p-4 @7xl/page-container:h-full @7xl/page-container:p-6 gap-0.5 overflow-y-auto rounded-lg'>
 						{data.metadata.map((item, index) => {
 							const icon: Record<
 								SyncProcessState['status'],
@@ -139,14 +106,23 @@ const SyncDataTrigger: React.FC = () => {
 
 							return (
 								<Fragment key={item.id}>
-									<Separator
-										aria-hidden={index === 0 || item.status === 'waiting'}
-										className='min-h-0 transition-height aria-hidden:h-0 aria-hidden:hidden h-3 bg-border translate-x-2 data-[status=cancelled]:bg-muted-foreground data-[status=processing]:bg-muted-foreground data-[status=completed]:bg-success'
-										data-index={index}
-										// data-previous-status={index > 0 ? data.metadata[index - 1].status : undefined}
-										data-status={item.status}
-										orientation='vertical'
-									/>
+									{index > 0 && item.status !== 'waiting' && (
+										<svg
+											aria-hidden='true'
+											className='h-3.5 w-px min-h-0 translate-x-2 text-border data-[status=cancelled]:text-muted-foreground data-[status=processing]:text-muted-foreground data-[status=completed]:text-success'
+											data-index={index}
+											data-status={item.status}
+											viewBox='0 0 1 14'>
+											<line
+												className='origin-top animate-[sync-line-draw_0.4s_ease-out_both] motion-reduce:animate-none'
+												stroke='currentColor'
+												x1='0.5'
+												x2='0.5'
+												y1='0'
+												y2='14'
+											/>
+										</svg>
+									)}
 									<TraceLine aria-hidden={item.status === 'waiting'} className='aria-hidden:hidden'>
 										<TraceIcon
 											aria-current={item.status === 'processing'}
@@ -179,7 +155,7 @@ const SyncDataTrigger: React.FC = () => {
 													'text-foreground!': item.status === 'completed',
 													'text-muted-foreground!': item.status === 'cancelled',
 													'text-destructive!': item.status === 'failed',
-													shimmer: item.status === 'processing'
+													'shimmer text-muted-foreground': item.status === 'processing'
 												})
 											})}
 										/>
