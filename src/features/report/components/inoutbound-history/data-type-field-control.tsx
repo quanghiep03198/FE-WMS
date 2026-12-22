@@ -19,11 +19,10 @@ const WarehouseDataTypeFieldControl: React.FC = () => {
 		<Div className='place-content-center place-items-center space-y-4 mt-6'>
 			<Div className='flex items-center justify-center'>
 				<BotMessageSquare className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500' size={24} />
-
 				<SplitText
 					className='italic'
-					delay={50}
-					duration={0.1}
+					delay={25}
+					duration={0.25}
 					effect='fade'
 					hoverEffect='none'
 					loop={false}

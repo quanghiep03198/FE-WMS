@@ -135,8 +135,8 @@ const SyncDataTrigger: React.FC = () => {
 											/>
 										</TraceIcon>
 										<SplitText
-											delay={50}
-											duration={0.1}
+											delay={25}
+											duration={0.25}
 											effect='fade'
 											hoverEffect='none'
 											loop={false}

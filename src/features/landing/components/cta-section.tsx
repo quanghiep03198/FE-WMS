@@ -52,7 +52,6 @@ const CTASection: React.FC = () => {
 				</Button>
 			</Div>
 			<SplitText
-				delay={50}
 				duration={0.5}
 				effect='blur'
 				hoverEffect='none'

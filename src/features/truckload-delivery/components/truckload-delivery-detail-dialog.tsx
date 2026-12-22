@@ -324,12 +324,11 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 					<Div className='col-span-full inline-flex items-stretch'>
 						<BotMessageSquare
 							className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500'
-
 							size={24}
 						/>
 						<SplitText
-							delay={50}
-							duration={0.1}
+							delay={25}
+							duration={0.25}
 							effect='fade'
 							hoverEffect='none'
 							loop={false}

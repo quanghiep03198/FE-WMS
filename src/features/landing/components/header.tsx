@@ -19,10 +19,7 @@ import { navigationConfig, usePageContext } from '../contexts/page-context'
 
 const Header: React.FunctionComponent = () => {
 	return (
-		<Div
-			className={cn(
-				'peer bg-background/90 sticky top-10 z-40 h-20 border-b p-6 bg-blend-screen backdrop-blur-2xl sm:top-16 sm:p-4'
-			)}>
+		<Div className='peer bg-background/90 sticky top-9 z-40 h-20 border-b p-6 bg-blend-screen backdrop-blur-2xl sm:p-4'>
 			<Div
 				aria-label='Global'
 				as='nav'
@@ -51,7 +48,7 @@ const NavHeaderMenu: React.FC = () => {
 					variant='link'
 					className={cn(
 						'text-muted-foreground text-sm transition-[colors,opacity] duration-500 hover:no-underline hover:opacity-80',
-						pageContext?.activeMenu === item.href && 'text-(--primary-alt)'
+						pageContext?.activeMenu === item.href && 'text-(--primary-alt) hover:opacity-100'
 					)}
 					onClick={() => {
 						if (typeof pageContext?.handleMenuClick === 'function') pageContext.handleMenuClick(index)

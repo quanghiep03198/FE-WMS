@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 
 import { Div } from '@components/customs/div'
-import { Typography } from '@components/customs/typography'
 import { useGetLatestRelease } from '../../rfid-agent/hooks/use-get-latest-release'
 
 export function ExploreRfidAgentBanner() {
@@ -11,17 +10,21 @@ export function ExploreRfidAgentBanner() {
 	return (
 		<Div
 			className={
-				'bg-accent text-accent-foreground animate-in fade-in-20 slide-in-from-top-full sticky top-0 z-50 p-2 shadow-lg duration-500 transition-transform sm:h-20 md:h-10 lg:h-10 xl:h-10'
+				'bg-accent text-accent-foreground animate-in fade-in-20 slide-in-from-top-full sticky top-0 z-50 p-2 shadow-lg duration-500 transition-transform h-9'
 			}>
 			<Div className='xxl:max-w-8xl mx-auto flex h-full max-w-7xl items-center justify-center'>
-				<Typography className='inline-flex flex-wrap items-center gap-x-2 sm:flex-col'>
-					<Typography as='span'>🚀 RFID Agent {!!data && data?.tag_name} has been released !!!</Typography>
+				<Div className='inline-flex flex-wrap items-center gap-x-2 sm:flex-col'>
 					<Link
-						className='text-success relative inline-flex items-center gap-x-1 text-base underline-offset-4 hover:underline'
+						className='group/link relative inline-flex font-jetbrains text-sm items-center gap-x-1 underline-offset-4'
 						to='/rfid-agent'>
-						Explore now <ArrowRight className='translate-y-0.5' size={14} strokeWidth={2} />
+						Explore RFID Agent {!!data && data?.tag_name}
+						<ArrowRight
+							className='translate-x-0 group-hover/link:translate-x-0.5 transition-[transform_colors] duration-200 ease-in-out'
+							size={14}
+							strokeWidth={2}
+						/>
 					</Link>
-				</Typography>
+				</Div>
 			</Div>
 		</Div>
 	)

@@ -24,7 +24,6 @@ const DeploymentGlobe: React.FC = () => {
 				<GradientBorderBox>
 					<Globe className='relative z-20' size={18} stroke='var(--muted-foreground)' />
 					<SplitText
-						delay={50}
 						duration={0.1}
 						effect='fade'
 						hoverEffect='none'

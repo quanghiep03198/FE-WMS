@@ -179,8 +179,8 @@ const CreatePurchaseOrdersFormDialog: React.FC = () => {
 													/>
 													<SplitText
 														className='text-sm italic'
-														delay={100}
-														duration={0.1}
+														delay={25}
+														duration={0.25}
 														effect='fade'
 														hoverEffect='none'
 														loop={false}

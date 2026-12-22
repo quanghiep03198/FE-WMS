@@ -16,7 +16,8 @@ const RemindMessage: React.FC = () => {
 			/>
 			<SplitText
 				className='relative z-20 text-foreground align-middle text-sm leading-relaxed sm:text-[10px]'
-				duration={0.1}
+				delay={25}
+				duration={0.25}
 				effect='fade'
 				hoverEffect='none'
 				loop={false}

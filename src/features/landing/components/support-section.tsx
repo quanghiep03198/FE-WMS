@@ -33,7 +33,6 @@ const SupportSection: React.FunctionComponent = () => {
 				<Div className='relative space-y-3 overflow-hidden text-center'>
 					<SplitText
 						className={typographyVariants({ variant: 'h1' })}
-						delay={50}
 						duration={0.5}
 						effect='blur'
 						hoverEffect='none'

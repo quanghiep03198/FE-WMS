@@ -37,7 +37,6 @@ const CTA2Section: React.FC = () => {
 					</Typography>
 					<SplitText
 						className={typographyVariants({ variant: 'h1' })}
-						delay={50}
 						duration={0.5}
 						effect='blur'
 						hoverEffect='none'

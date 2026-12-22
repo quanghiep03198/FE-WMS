@@ -39,7 +39,6 @@ const FeaturesSection: React.FunctionComponent = () => {
 				</Typography>
 				<SplitText
 					className={typographyVariants({ variant: 'h1' })}
-					delay={50}
 					duration={0.5}
 					effect='blur'
 					hoverEffect='none'

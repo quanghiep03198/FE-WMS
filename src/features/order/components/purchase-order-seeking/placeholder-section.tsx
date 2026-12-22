@@ -13,14 +13,10 @@ const PlaceholderSection: React.FC = () => {
 	return (
 		<Fragment>
 			<Div className='mx-auto mt-4 flex items-center'>
-				<BotMessageSquare
-					className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500'
-
-					size={24}
-				/>
+				<BotMessageSquare className='animate-in zoom-in-0 slide-in-from-bottom-2 mr-2 duration-500' size={24} />
 				<SplitText
 					className='italic'
-					delay={50}
+					delay={25}
 					duration={0.1}
 					effect='fade'
 					hoverEffect='none'

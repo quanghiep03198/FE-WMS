@@ -110,7 +110,6 @@ const LogoCloud: React.FC = () => {
 			<Div className='xxl:max-w-8xl relative z-10 mx-auto flex justify-center w-full max-w-7xl flex-col flex-wrap items-center text-center'>
 				<SplitText
 					className={typographyVariants({ variant: 'h1', className: 'mt-4 mb-6' })}
-					delay={50}
 					duration={0.5}
 					effect='blur'
 					hoverEffect='none'
