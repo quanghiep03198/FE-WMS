@@ -103,7 +103,7 @@ export const editorExtensions = [
 			cellMinWidth: 80,
 			HTMLAttributes: {
 				style: 'width: 100%',
-				class: 'm-0 w-full table-fixed overflow-hidden border rounded border-collapse [&.resize-cursor]:cursor-col-resize'
+				class: 'm-0 w-full table-fixed overflow-hidden border border-collapse [&.resize-cursor]:cursor-col-resize'
 			}
 		},
 		tableHeader: {
@@ -114,7 +114,7 @@ export const editorExtensions = [
 		tableRow: {},
 		tableCell: {
 			HTMLAttributes: {
-				class: 'px-3 py-1 border [&.selectedCell]:bg-secondary/50 dark:[&.selectedCell]:bg-secondary/25 before:hidden align-top'
+				class: 'border px-3 py-1 [&.selectedCell]:bg-secondary/50 dark:[&.selectedCell]:bg-secondary/25 before:hidden align-top'
 			}
 		}
 	}),
