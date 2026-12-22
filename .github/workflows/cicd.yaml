@@ -1,153 +1,154 @@
 name: Deploy app to Windows Server (Self-hosted)
 
 on:
-   push:
-      branches:
-         - develop
-   pull_request:
-      branches:
-         - develop
-   workflow_dispatch:
+  push:
+    branches:
+      - staging
+  pull_request:
+    branches:
+      - staging
+  workflow_dispatch:
 
 jobs:
-   sonarcloud:
-      name: SonarCloud
-      runs-on: ubuntu-latest
-      steps:
-         - uses: actions/checkout@v4
-           with:
-              fetch-depth: 0 # Shallow clones should be disabled for a better relevancy of analysis
-         - name: Analyze with SonarCloud
-           uses: SonarSource/sonarcloud-github-action@master
-           env:
-              GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
-              SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  sonarcloud:
+    name: SonarCloud
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Shallow clones should be disabled for a better relevancy of analysis
+      - name: Analyze with SonarCloud
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-   test:
-      name: Test
-      runs-on: ubuntu-latest
-      steps:
-         - name: Checkout code
-           uses: actions/checkout@v4
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-         - name: Install pnpm
-           uses: pnpm/action-setup@v4
-           with:
-              version: 10
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
 
-         - name: Set up Node.js
-           uses: actions/setup-node@v4
-           with:
-              node-version: '23.x'
-              cache: pnpm
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "23.x"
+          cache: pnpm
 
-         - name: Install dependencies
-           run: pnpm install
+      - name: Install dependencies
+        run: pnpm install
 
-         - name: Unit testing
-           run: pnpm test
+      - name: Unit testing
+        run: pnpm test
 
-   deploy-server-19:
-      if: ${{github.ref == 'refs/heads/develop'}}
-      name: Deploy to server 0.19
-      runs-on: [self-hosted, Server-19]
-      needs: test
-      steps:
-         - name: Checkout code
-           uses: actions/checkout@v4
-           with:
-              clean: false
+  deploy-server-19:
+    if: ${{github.ref == 'refs/heads/staging'}}
+    name: Deploy to server 0.19
+    runs-on: [self-hosted, Server-19]
+    needs: test
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          clean: false
 
-         - name: Load environment variables
-           shell: powershell
-           env:
-              ENV_CONTENT: ${{ secrets.ENV_VARIABLE_SVR19 }}
-           run: |
-              $utf8NoBom = New-Object System.Text.UTF8Encoding $false
-              [System.IO.File]::WriteAllText("$PWD\.env.production", $env:ENV_CONTENT, $utf8NoBom)
+      - name: Load environment variables
+        shell: powershell
+        env:
+          ENV_CONTENT: ${{ secrets.ENV_VARIABLE_SVR19 }}
+        run: |
+          $utf8NoBom = New-Object System.Text.UTF8Encoding $false
+          [System.IO.File]::WriteAllText("$PWD\.env.production", $env:ENV_CONTENT, $utf8NoBom)
 
-         - name: Install dependencies
-           run: pnpm install --frozen-lockfile
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-         - name: Build the React app
-           run: pnpm build
+      - name: Build the React app
+        run: pnpm build
 
-         - name: Generate PWA assets
-           run: pnpm generate-pwa-assets
+      - name: Generate PWA assets
+        run: pnpm generate-pwa-assets
 
-         - name: Deploy to IIS
-           shell: powershell
-           run: |
-              robocopy dist "C:\inetpub\wwwroot\FE-WMS" /MIR /R:3 /W:2 /NFL /NDL /NP
-              if ($LASTEXITCODE -ge 8) { exit 1 }
-              $global:LASTEXITCODE = 0
+      - name: Deploy to IIS
+        shell: powershell
+        run: |
+          robocopy dist "C:\inetpub\wwwroot\FE-WMS" /MIR /R:3 /W:2 /NFL /NDL /NP
+          if ($LASTEXITCODE -ge 8) { exit 1 }
+          $global:LASTEXITCODE = 0
 
-   deploy-server-201:
-      if: ${{github.ref == 'refs/heads/develop'}}
-      name: Deploy to server 201.201
-      runs-on: [self-hosted, Server-201201]
-      needs: test
-      steps:
-         - name: Checkout code
-           uses: actions/checkout@v4
-           with:
-              clean: false
+  deploy-server-201:
+    if: ${{github.ref == 'refs/heads/staging'}}
+    name: Deploy to server 201.201
+    runs-on: [self-hosted, Server-201201]
+    needs: test
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          clean: false
 
-         - name: Load environment variables
-           shell: powershell
-           env:
-              ENV_CONTENT: ${{ secrets.ENV_VARIABLE_SVR201201 }}
-           run: |
-              $utf8NoBom = New-Object System.Text.UTF8Encoding $false
-              [System.IO.File]::WriteAllText("$PWD\.env.production", $env:ENV_CONTENT, $utf8NoBom)
+      - name: Load environment variables
+        shell: powershell
+        env:
+          ENV_CONTENT: ${{ secrets.ENV_VARIABLE_SVR201201 }}
+        run: |
+          $utf8NoBom = New-Object System.Text.UTF8Encoding $false
+          [System.IO.File]::WriteAllText("$PWD\.env.production", $env:ENV_CONTENT, $utf8NoBom)
 
-         - name: Install dependencies
-           run: pnpm install --frozen-lockfile
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-         - name: Build the React app
-           run: pnpm build
+      - name: Build the React app
+        run: pnpm build
 
-         - name: Generate PWA assets
-           run: pnpm generate-pwa-assets
+      - name: Generate PWA assets
+        run: pnpm generate-pwa-assets
 
-         - name: Deploy to IIS
-           shell: powershell
-           run: |
-              robocopy dist "C:\inetpub\wwwroot\FE-WMS" /MIR /R:3 /W:2 /NFL /NDL /NP
-              if ($LASTEXITCODE -ge 8) { exit 1 }
-              $global:LASTEXITCODE = 0
+      - name: Deploy to IIS
+        shell: powershell
+        run: |
+          robocopy dist "C:\inetpub\wwwroot\FE-WMS" /MIR /R:3 /W:2 /NFL /NDL /NP
+          if ($LASTEXITCODE -ge 8) { exit 1 }
+          $global:LASTEXITCODE = 0
 
-   deploy-server-5251:
-      if: ${{github.ref == 'refs/heads/develop'}}
-      name: Deploy to server 5.251
-      runs-on: [self-hosted, Server-5251]
-      needs: test
-      steps:
-         - name: Checkout code
-           uses: actions/checkout@v4
-           with:
-              clean: false
+  deploy-server-5251:
+    if: false # Temporarily disable deployment to server 5.251
+    # if: ${{github.ref == 'refs/heads/develop'}}
+    name: Deploy to server 5.251
+    runs-on: [self-hosted, Server-5251]
+    needs: test
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          clean: false
 
-         - name: Load environment variables
-           shell: powershell
-           env:
-              ENV_CONTENT: ${{ secrets.ENV_VARIABLE_SVR5251 }}
-           run: |
-              $utf8NoBom = New-Object System.Text.UTF8Encoding $false
-              [System.IO.File]::WriteAllText("$PWD\.env.production", $env:ENV_CONTENT, $utf8NoBom)
+      - name: Load environment variables
+        shell: powershell
+        env:
+          ENV_CONTENT: ${{ secrets.ENV_VARIABLE_SVR5251 }}
+        run: |
+          $utf8NoBom = New-Object System.Text.UTF8Encoding $false
+          [System.IO.File]::WriteAllText("$PWD\.env.production", $env:ENV_CONTENT, $utf8NoBom)
 
-         - name: Install dependencies
-           run: pnpm install --frozen-lockfile
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-         - name: Build the React app
-           run: pnpm build
+      - name: Build the React app
+        run: pnpm build
 
-         - name: Generate PWA assets
-           run: pnpm generate-pwa-assets
+      - name: Generate PWA assets
+        run: pnpm generate-pwa-assets
 
-         - name: Deploy to IIS
-           shell: powershell
-           run: |
-              robocopy dist "C:\inetpub\wwwroot\FE-WMS" /MIR /R:3 /W:2 /NFL /NDL /NP
-              if ($LASTEXITCODE -ge 8) { exit 1 }
-              $global:LASTEXITCODE = 0
+      - name: Deploy to IIS
+        shell: powershell
+        run: |
+          robocopy dist "C:\inetpub\wwwroot\FE-WMS" /MIR /R:3 /W:2 /NFL /NDL /NP
+          if ($LASTEXITCODE -ge 8) { exit 1 }
+          $global:LASTEXITCODE = 0
