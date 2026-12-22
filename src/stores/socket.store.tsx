@@ -17,7 +17,7 @@ type TSocketContextStore = {
 	io: Socket
 }
 
-export const SocketContext = createContext<StoreApi<TSocketContextStore>>({} as StoreApi<TSocketContextStore>)
+const SocketContext = createContext<StoreApi<TSocketContextStore>>({} as StoreApi<TSocketContextStore>)
 
 export const SocketProvider: React.FC<React.PropsWithChildren & { namespace?: string }> = ({
 	children,
