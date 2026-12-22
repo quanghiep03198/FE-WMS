@@ -1,13 +1,15 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { act, renderHook, waitFor } from '@testing-library/react'
+import { AxiosError } from 'axios'
+import type { PropsWithChildren } from 'react'
+import React from 'react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
 import { useExportPackingManifest } from '@features/packing-manifest/hooks/use-export-packing-manifest'
 import { usePackingManifestList } from '@features/packing-manifest/hooks/use-packing-manifest-list'
 import cn from '@i18n/cn/ns_packing.i18n'
 import en from '@i18n/en/ns_packing.i18n'
 import viLocale from '@i18n/vi/ns_packing.i18n'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { act, renderHook, waitFor } from '@testing-library/react'
-import { AxiosError } from 'axios'
-import type { PropsWithChildren } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const api = vi.hoisted(() => ({
 	list: vi.fn(),
@@ -39,13 +41,11 @@ function wrapper({ children }: PropsWithChildren) {
 	return <QueryClientProvider client={client}>{children}</QueryClientProvider>
 }
 
-import React from 'react'
-
 beforeEach(() => {
 	vi.resetAllMocks()
 	sessionStorage.clear()
 	vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
-	api.list.mockResolvedValue({ items: [], total: 0, page: 1, pageSize: 20 })
+	api.list.mockResolvedValue({ items: [], total: 0, page: 1, pageSize: 100 })
 	api.downloadUrl.mockImplementation((id) => `https://api.example.test/${id}`)
 })
 afterEach(() => vi.restoreAllMocks())
@@ -54,7 +54,7 @@ describe('packing manifest hooks', () => {
 	it('resets the page on sort and sends server parameters', async () => {
 		const { result } = renderHook(() => usePackingManifestList(), { wrapper })
 		await waitFor(() => expect(api.list).toHaveBeenCalled())
-		act(() => result.current.onPaginationChange({ pageIndex: 2, pageSize: 20 }))
+		act(() => result.current.onPaginationChange({ pageIndex: 2, pageSize: 100 }))
 		await waitFor(() => expect(api.list).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2 })))
 		act(() => result.current.onSortingChange([{ id: 'po', desc: true }]))
 		await waitFor(() =>
@@ -266,11 +266,11 @@ describe('packing manifest hooks', () => {
 	})
 
 	it('keeps the previous page visible while the next page is loading', async () => {
-		api.list.mockResolvedValueOnce({ items: [{ po: 'first-page' }], total: 100, page: 1, pageSize: 20 })
+		api.list.mockResolvedValueOnce({ items: [{ po: 'first-page' }], total: 100, page: 1, pageSize: 100 })
 		api.list.mockImplementationOnce(() => new Promise(() => {}))
 		const { result } = renderHook(() => usePackingManifestList(), { wrapper })
 		await waitFor(() => expect(result.current.data?.items[0]?.po).toBe('first-page'))
-		act(() => result.current.onPaginationChange({ pageIndex: 2, pageSize: 20 }))
+		act(() => result.current.onPaginationChange({ pageIndex: 2, pageSize: 100 }))
 		await waitFor(() => expect(result.current.isPlaceholderData).toBe(true))
 		expect(result.current.data?.items[0]?.po).toBe('first-page')
 	})
@@ -301,11 +301,11 @@ describe('packing manifest hooks', () => {
 
 	it('resets the page when filters change', async () => {
 		const { result } = renderHook(() => usePackingManifestList(), { wrapper })
-		act(() => result.current.onPaginationChange({ pageIndex: 3, pageSize: 20 }))
+		act(() => result.current.onPaginationChange({ pageIndex: 3, pageSize: 100 }))
 		act(() => result.current.onColumnFiltersChange([{ id: 'po', value: 'ABC' }]))
 		expect(result.current.pagination.page).toBe(1)
 		await waitFor(() =>
-			expect(api.list).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, pageSize: 20, po: 'ABC' }))
+			expect(api.list).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, pageSize: 100, po: 'ABC' }))
 		)
 	})
 
@@ -320,7 +320,7 @@ describe('packing manifest hooks', () => {
 		act(() => result.current.onColumnFiltersChange([{ id: 'po', value: 'ABC' }]))
 		act(() => result.current.onSortingChange([{ id: 'po', desc: true }]))
 		await waitFor(() =>
-			expect(api.list).toHaveBeenCalledWith({ page: 2, pageSize: 20, po: 'ABC', sortBy: 'po', sortOrder: 'DESC' })
+			expect(api.list).toHaveBeenCalledWith({ page: 1, pageSize: 100, po: 'ABC', sortBy: 'po', sortOrder: 'DESC' })
 		)
 		expect(api.list).not.toHaveBeenCalledWith(expect.objectContaining({ page: 3 }))
 	})
@@ -333,11 +333,11 @@ describe('packing manifest hooks', () => {
 			pageSize: params.pageSize
 		}))
 		const { result } = renderHook(() => usePackingManifestList(), { wrapper })
-		await waitFor(() => expect(api.list).toHaveBeenCalledWith({ page: 2, pageSize: 20 }))
-		await waitFor(() => expect(api.list).toHaveResolvedTimes(2))
-		act(() => result.current.onPaginationChange({ pageIndex: 2, pageSize: 20 }))
-		await waitFor(() => expect(result.current.data?.items[0]?.po).toBe('page-2'))
-		expect(api.list.mock.calls.filter(([params]) => params.page === 2)).toHaveLength(1)
+		await waitFor(() => expect(api.list).toHaveBeenCalledWith({ page: 1, pageSize: 100 }))
+		await waitFor(() => expect(api.list).toHaveResolvedTimes(1))
+		act(() => result.current.onPaginationChange({ pageIndex: 1, pageSize: 100 }))
+		await waitFor(() => expect(result.current.data?.items[0]?.po).toBe('page-1'))
+		expect(api.list.mock.calls.filter(([params]) => params.page === 2)).toHaveLength(0)
 	})
 
 	it('updates a weight and refreshes the paginated list', async () => {

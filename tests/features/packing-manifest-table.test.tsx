@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
-import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
+
 import ReportMasterTable from '@features/packing-manifest/components/data-table'
 import { usePackingManifestList } from '@features/packing-manifest/hooks/use-packing-manifest-list'
 
@@ -26,7 +26,7 @@ function TableWithList() {
 
 describe('packing manifest table', () => {
 	it('uses server-side table modes with no page-size selector or additional column', async () => {
-		mocks.list.mockResolvedValue({ items: [], total: 0, page: 1, pageSize: 20 })
+		mocks.list.mockResolvedValue({ items: [], total: 0, page: 1, pageSize: 100 })
 		const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
 		render(
 			<QueryClientProvider client={client}>
@@ -45,7 +45,9 @@ describe('packing manifest table', () => {
 		)
 		expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
 		const props = mocks.table.mock.lastCall?.[0]
-		expect(props.paginationProps.limit).toBe(20)
-		expect(props.columns.map((column: { accessorKey: string }) => column.accessorKey)).not.toContain('cust_shoes_style')
+		expect(props.paginationProps.limit).toBe(100)
+		expect(props.columns.map((column: { accessorKey: string }) => column.accessorKey)).not.toContain(
+			'cust_shoes_style'
+		)
 	})
 })
