@@ -8,7 +8,7 @@ import { toManifestFilters } from '@features/packing-manifest/utils/manifest-que
 
 export function usePackingManifestList() {
 	const queryClient = useQueryClient()
-	const [pagination, setPagination] = useState({ page: 1, pageSize: 20 })
+	const [pagination, setPagination] = useState({ page: 1, pageSize: 100 })
 	const [sorting, setSorting] = useState<SortingState>([])
 	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
 	const filters = useMemo(() => toManifestFilters(columnFilters, sorting), [columnFilters, sorting])
