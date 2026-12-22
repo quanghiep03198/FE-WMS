@@ -10,7 +10,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, ProxyOptions } from 'vite'
 import { VitePWA as pwa, type VitePWAOptions } from 'vite-plugin-pwa'
 import { viteStaticCopy as staticCopy } from 'vite-plugin-static-copy'
-import tsconfigPaths from 'vite-tsconfig-paths'
+import { fileURLToPath } from 'node:url'
 
 /**
  * @see https://vite.dev/config/
@@ -48,6 +48,22 @@ export default defineConfig(({ mode }) => {
 		}
 	}
 
+	const aliases = [
+		'assets',
+		'configs',
+		'common',
+		'components',
+		'contexts',
+		'features',
+		'hooks',
+		'i18n',
+		'integrations',
+		'providers',
+		'routes',
+		'stores',
+		'styles'
+	]
+
 	return {
 		define: { __SENTRY_DEBUG__: false },
 		devtools: {
@@ -58,12 +74,14 @@ export default defineConfig(({ mode }) => {
 			}
 		},
 		resolve: {
-			tsconfigPaths: true
+			tsconfigPaths: true,
+			alias: Object.fromEntries(
+				aliases.map((name) => [`@${name}`, fileURLToPath(new URL(`./src/${name}`, import.meta.url))])
+			)
 		},
 		plugins: [
 			tailwindcss(),
 			devtools({ removeDevtoolsOnBuild: true, consolePiping: { enabled: mode === 'development' } }),
-			tsconfigPaths(),
 			tanstackRouter({
 				target: 'react',
 				autoCodeSplitting: true,
@@ -201,6 +219,7 @@ export default defineConfig(({ mode }) => {
 			sourcemap: true,
 			rolldownOptions: {
 				logLevel: mode === 'production' ? 'silent' : 'debug',
+				devtools: mode === 'analyze' ? { mode: 'report' } : undefined,
 				output: {
 					codeSplitting: {
 						groups: [
