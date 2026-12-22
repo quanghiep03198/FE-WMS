@@ -1,15 +1,17 @@
+nodeLinker: hoisted
+
 packages:
   - packages/*
   - .
 
 allowBuilds:
-  '@sentry/cli': true
+  "@sentry/cli": true
   esbuild: true
   msw: true
   sharp: true
 
 onlyBuiltDependencies:
-  - '@sentry/cli'
+  - "@sentry/cli"
   - esbuild
   - msw
   - sharp
