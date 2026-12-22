@@ -1,11 +1,26 @@
 // components/install-pwa-dialog.tsx
 import { useState } from 'react'
 
-import { Button } from '@components/ui/button'
-import { Dialog, DialogContent } from '@components/ui/dialog'
+import { Button, buttonVariants } from '@components/ui/button'
+import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle
+} from '@components/ui/dialog'
+import { Separator } from '@components/ui/separator'
 import { usePwaInstall } from '@hooks/use-pwa-install'
 
-const FEATURES = ['Realtime RFID tracking', 'Low latency sync', 'Fast', 'Cross platform']
+const FEATURES = [
+	'Realtime RFID tracking',
+	'IoT integration',
+	'Smart workflow',
+	'Data analytics',
+	'Multi-language Support'
+]
 
 export function InstallPwaDialog() {
 	const { isInstallable, isInstalled, promptInstall } = usePwaInstall()
@@ -26,32 +41,28 @@ export function InstallPwaDialog() {
 				onClick={() => setOpen(true)}>
 				Install
 			</Button>
-
 			<Dialog open={open} onOpenChange={setOpen}>
-				<DialogContent className='max-w-2xl overflow-hidden p-0'>
-					<div className='p-8'>
-						<div className='flex items-start gap-4'>
-							<img alt='logo' className='size-16' src='/pwa-192x192.png' />
-							<div>
-								<h1 className='text-xl font-bold'>Warehouse Management System</h1>
-								<p className='text-muted-foreground text-sm'>Production warehouse management system</p>
-							</div>
-						</div>
-
-						<div className='mt-6 grid grid-cols-2 gap-6'>
-							<div>
-								<h3 className='mb-2 font-semibold'>Key Features</h3>
-								<ul className='text-muted-foreground list-inside list-disc space-y-1 text-sm'>
-									{FEATURES.map((f) => (
-										<li key={f}>{f}</li>
-									))}
-								</ul>
-							</div>
-							<img className='rounded-lg border' src='/screenshot.png' />
-						</div>
-
-						<div className='mt-6'>
-							<h3 className='mb-2 font-semibold'>Description</h3>
+				<DialogContent className='max-w-xl overflow-hidden'>
+					<DialogHeader>
+						<DialogTitle>Installation</DialogTitle>
+						<DialogDescription>
+							Install the i-WMS Progressive Web App to enhance your warehouse management experience with
+							real-time tracking, IoT integration, and smart workflow features.
+						</DialogDescription>
+					</DialogHeader>
+					<Separator />
+					<article className='prose-img:m-0 prose prose-h4:first:m-0'>
+						<img alt='logo' className='float-right clear-both m-0! size-44' src='/pwa-192x192.png' />
+						<section>
+							<h4>Key Features</h4>
+							<ul className='text-muted-foreground list-inside list-disc space-y-1 text-sm'>
+								{FEATURES.map((f) => (
+									<li key={f}>{f}</li>
+								))}
+							</ul>
+						</section>
+						<section>
+							<h4 className='font-semibold'>Description</h4>
 							<p className='text-muted-foreground text-sm'>
 								Warehouse Management System (WMS) is a comprehensive software solution designed to optimize and
 								streamline warehouse operations. It provides real-time tracking of inventory, efficient order
@@ -59,14 +70,13 @@ export function InstallPwaDialog() {
 								low latency synchronization and cross-platform compatibility, WMS enhances productivity and
 								ensures smooth workflow in warehouse environments.
 							</p>
-						</div>
-					</div>
-
-					<div className='bg-muted flex justify-end px-8 py-4'>
-						<Button className='rounded-full' onClick={handleInstall}>
-							Install pwa
-						</Button>
-					</div>
+						</section>
+					</article>
+					<Separator />
+					<DialogFooter>
+						<DialogClose className={buttonVariants({ variant: 'secondary' })}>Maybe later</DialogClose>
+						<Button onClick={handleInstall}>Install</Button>
+					</DialogFooter>
 				</DialogContent>
 			</Dialog>
 		</>
