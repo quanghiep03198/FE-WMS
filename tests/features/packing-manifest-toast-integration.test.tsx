@@ -88,7 +88,7 @@ describe('export toast integration', () => {
 		)
 	})
 
-	it('shows one specific error rather than a global mutation error for export failures', async () => {
+	it('shows backend and export-specific errors without the global fallback for export failures', async () => {
 		api.create.mockRejectedValue(
 			new AxiosError('busy', undefined, undefined, undefined, {
 				status: 429,
@@ -108,7 +108,8 @@ describe('export toast integration', () => {
 				expect.objectContaining({ id: 'packing-manifest-export:VA1:test-user' })
 			)
 		)
-		expect(notifications.error).not.toHaveBeenCalledWith('Backend busy')
+		expect(notifications.error).toHaveBeenCalledWith('Backend busy')
+		expect(notifications.error).not.toHaveBeenCalledWith('ns_common:notification.error')
 	})
 
 	it('shows only the export-specific error when status polling times out', async () => {
