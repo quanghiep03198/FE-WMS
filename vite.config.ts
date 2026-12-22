@@ -83,7 +83,6 @@ export default defineConfig(({ mode }) => {
 				registerType: 'autoUpdate',
 				disable: mode === 'development',
 				mode: mode as VitePWAOptions['mode'],
-				injectRegister: false,
 				includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
 				manifest: false,
 				workbox: {
@@ -198,7 +197,8 @@ export default defineConfig(({ mode }) => {
 		},
 		build: {
 			emptyOutDir: true,
-			reportCompressedSize: false,
+			reportCompressedSize: true,
+			sourcemap: true,
 			rolldownOptions: {
 				logLevel: mode === 'production' ? 'silent' : 'debug',
 				output: {
