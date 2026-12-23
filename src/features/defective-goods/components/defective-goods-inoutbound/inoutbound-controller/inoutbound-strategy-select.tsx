@@ -33,7 +33,7 @@ const InoutboundStrategySelect: React.FC = () => {
 				/>
 			</SelectTrigger>
 			<SelectContent>
-				<SelectItem value='rfid'>
+				<SelectItem value={CombinationStrategy.UHF}>
 					<Div className='flex items-center gap-x-2'>
 						<Router /> RFID
 					</Div>
