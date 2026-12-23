@@ -91,13 +91,13 @@ const InoutboundForm: React.FC = () => {
 			...(searchParams.action === StockFlow.OUTBOUND && { po: data.po })
 		})
 		event$.emit({ action: CommonActions.SAVE, payload: [] })
-		quantityFieldRef.current?.reset()
 		form.reset({
 			epcs: [],
 			combination_strategy: combinationStrategy,
 			...(searchParams.action === StockFlow.INBOUND && { storage_location: '' }),
 			...(searchParams.action === StockFlow.OUTBOUND && { outbound_purpose: '' })
 		})
+		if (quantityFieldRef.current) quantityFieldRef.current?.reset()
 	}
 
 	const disabled =
@@ -155,7 +155,9 @@ const InoutboundForm: React.FC = () => {
 								? 'auto-cols-[1fr_1.5fr_1.5fr] @4xl:auto-cols-fr'
 								: 'auto-cols-fr'
 						)}>
-						<QuantityFiledControl ref={quantityFieldRef} />
+						{combinationStrategy === CombinationStrategy.MANUALLY && (
+							<QuantityFiledControl ref={quantityFieldRef} />
+						)}
 						{searchParams.action === StockFlow.OUTBOUND ? (
 							<Fragment>
 								<SelectFieldControl
