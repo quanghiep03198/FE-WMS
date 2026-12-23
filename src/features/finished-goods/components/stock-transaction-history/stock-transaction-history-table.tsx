@@ -31,6 +31,11 @@ const ORDER_FIELD_MAP: Map<StockFlow, 'mo_no' | 'po'> = new Map([
 	[StockFlow.OUTBOUND, 'po']
 ])
 
+const COLUMN_COUNT_MAP: Map<StockFlow, number> = new Map([
+	[StockFlow.INBOUND, 8],
+	[StockFlow.OUTBOUND, 6]
+])
+
 const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> = ({ stockFlow }) => {
 	const { t } = useTranslation()
 
@@ -137,7 +142,7 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 						{isLoading ? (
 							Array.from({ length: 10 }, (_, i) => (
 								<TableRow key={i.toString()}>
-									{Array.from({ length: 6 }, (_, j) => (
+									{Array.from({ length: COLUMN_COUNT_MAP.get(stockFlow)! }, (_, j) => (
 										<TableCell className='h-9' key={`${i}.${j}`}>
 											<Skeleton variant='shimmer' />
 										</TableCell>
