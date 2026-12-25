@@ -70,6 +70,7 @@ const ReportDatalist: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableHiding: false,
+				meta: { filterVariant: 'autocomplete' },
 				filterFn: 'includesString'
 			}),
 			columnHelper.accessor('factory_shoes_style', {
@@ -79,6 +80,7 @@ const ReportDatalist: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableHiding: false,
+				meta: { filterVariant: 'autocomplete' },
 				filterFn: 'includesString',
 				cell: TableCellText
 			}),
@@ -89,6 +91,7 @@ const ReportDatalist: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableHiding: false,
+				meta: { filterVariant: 'autocomplete' },
 				filterFn: 'includesString',
 				cell: TableCellText
 			}),
@@ -99,7 +102,8 @@ const ReportDatalist: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableHiding: false,
-				filterFn: 'fuzzy',
+				meta: { filterVariant: 'autocomplete' },
+				filterFn: 'includesString',
 				cell: TableCellText
 			}),
 			columnHelper.accessor('order_qty', {

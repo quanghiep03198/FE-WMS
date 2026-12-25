@@ -6,7 +6,6 @@ import { ChevronDown, ChevronRight, ListCollapse, RefreshCcw } from 'lucide-reac
 import { Fragment, useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { TRANSLATED_FACTORY } from '@common/constants/constants'
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { default as DataTable } from '@components/addons/tanstack-table'
 import TableCellText from '@components/addons/tanstack-table/components/table-cell-text'
@@ -30,6 +29,8 @@ export type UrlQueryParams = {
 	'auto-refresh': number | false
 }
 
+type TranslatedInboundReport = Omit<IInboundReport, 'assembly_line'> & { assembly_line: Nullish<string> }
+
 const InboundReportMasterTable: React.FC = () => {
 	const { searchParams } = useQueryParams<UrlQueryParams>({
 		'date:eq': format(new Date(), 'yyyy-MM-dd'),
@@ -39,11 +40,39 @@ const InboundReportMasterTable: React.FC = () => {
 	const { data, isLoading, refetch } = useGetInboundReport(searchParams)
 	const { t, i18n } = useTranslation()
 	const dataTableRef = useRef<TTable<IInboundReport>>(null)
-	const columnHelper = createColumnHelper<IInboundReport>()
+	const columnHelper = createColumnHelper<TranslatedInboundReport>()
+
+	const translatedData: Array<TranslatedInboundReport> = useMemo(() => {
+		if (!data) return []
+
+		return data?.map<TranslatedInboundReport>((item) => ({
+			...item,
+			assembly_line: item.assembly_line?.name?.[i18n.language]
+		}))
+	}, [data, i18n.language])
+
+	const facetedUniqueAssemblyLines = useMemo(() => {
+		return Array.from(new Set(translatedData.map((item) => item.assembly_line))).map((value) => ({
+			value,
+			label: value
+		}))
+	}, [translatedData])
+
+	const facetedUniqStorageLocations = useMemo(() => {
+		return Array.from(new Set(translatedData.flatMap((item) => item.storage_locations ?? []))).map((location) => ({
+			value: location,
+			label: location
+		}))
+	}, [translatedData])
+
+	useEffect(() => {
+		if (dataTableRef.current)
+			dataTableRef.current.setColumnFilters((values) => values.filter((col) => col.id !== 'assembly_line'))
+	}, [translatedData, i18n.language])
 
 	useEffect(() => {
 		if (dataTableRef.current) dataTableRef.current.toggleAllRowsExpanded(false)
-	}, [data])
+	}, [translatedData])
 
 	const columns = useMemo(
 		() => [
@@ -72,33 +101,13 @@ const InboundReportMasterTable: React.FC = () => {
 					</button>
 				)
 			}),
-			columnHelper.accessor('factory_code_produce', {
-				header: t('ns_common:common_fields.factory_code'),
-				enableColumnFilter: true,
-				enableSorting: true,
-				enablePinning: true,
-				size: 120,
-				meta: {
-					filterVariant: 'select',
-					facetedUniqueValues: Object.entries(TRANSLATED_FACTORY).map(([key, val]) => ({
-						label: t(val, { ns: 'ns_common', defaultValue: val }),
-						value: key
-					}))
-				},
-				cell: ({ getValue }) => {
-					const factoryCode = getValue()
-					return t(TRANSLATED_FACTORY[factoryCode], {
-						ns: 'ns_common',
-						defaultValue: t('ns_common:titles.unknown')
-					})
-				}
-			}),
 			columnHelper.accessor('mo_no', {
 				header: t('ns_erp:fields.mo_no'),
 				enableColumnFilter: true,
 				enableSorting: true,
 				enablePinning: true,
 				enableHiding: false,
+				meta: { filterVariant: 'autocomplete' },
 				filterFn: 'includesString'
 			}),
 			columnHelper.accessor('factory_shoes_style', {
@@ -107,6 +116,7 @@ const InboundReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enableHiding: false,
 				enablePinning: true,
+				meta: { filterVariant: 'autocomplete' },
 				filterFn: 'includesString',
 				cell: TableCellText
 			}),
@@ -116,19 +126,22 @@ const InboundReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableHiding: false,
-				filterFn: 'fuzzy',
+				meta: { filterVariant: 'autocomplete' },
+				filterFn: 'includesString',
 				cell: TableCellText
 			}),
 			columnHelper.accessor('assembly_line', {
 				header: t('ns_erp:fields.assembly_dept_name'),
 				enableColumnFilter: true,
 				enableSorting: true,
-				filterFn: 'includesString',
+				sortingFn: 'locale',
+				sortUndefined: 'last',
+				meta: { filterVariant: 'select', facetedUniqueValues: facetedUniqueAssemblyLines },
 				cell: ({ getValue }) => {
 					const value = getValue()
 					return (
 						<Badge className='max-h-fit font-normal whitespace-nowrap' variant='outline'>
-							{value.name?.[i18n.language]}
+							{value}
 						</Badge>
 					)
 				}
@@ -137,7 +150,10 @@ const InboundReportMasterTable: React.FC = () => {
 				header: t('ns_warehouse:fields.storage_name'),
 				enableColumnFilter: true,
 				enableSorting: true,
-				filterFn: 'fuzzy',
+				sortingFn: 'array',
+				sortUndefined: 'last',
+				meta: { filterVariant: 'multi-select', facetedUniqueValues: facetedUniqStorageLocations },
+				filterFn: 'subset',
 				cell: ({ getValue }) => {
 					return (
 						<EllipsisList
@@ -195,16 +211,16 @@ const InboundReportMasterTable: React.FC = () => {
 				}
 			})
 		],
-		[i18n.language]
+		[i18n.language, facetedUniqStorageLocations, facetedUniqueAssemblyLines]
 	)
 
 	return (
 		<DataTable
 			columns={columns}
-			data={data ?? []}
+			data={translatedData}
 			enableColumnResizing={true}
 			enableExpanding={true}
-			getRowId={(originalRow: IInboundReport) => originalRow.mo_no + '/' + originalRow.assembly_line?.id}
+			getRowId={(originalRow: IInboundReport) => originalRow.mo_no + '/' + originalRow.assembly_line}
 			loading={isLoading}
 			ref={dataTableRef as React.RefObject<Table<IInboundReport>>}
 			containerProps={{

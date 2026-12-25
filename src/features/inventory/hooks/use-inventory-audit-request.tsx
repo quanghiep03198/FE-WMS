@@ -4,17 +4,39 @@ import { format } from 'date-fns'
 import { InventoryService } from '@features/inventory/services/inventory.service'
 import useQueryParams from '@hooks/use-query-params'
 import type { InventoryAuditFormValues } from '../schemas/inventory-audit.schema'
-import type { BaseUpdateUpdateQuery } from '../types'
+import type { BaseUpdateUpdateQuery, IMonthlyInventoryAudit } from '../types'
 
 export enum InventoryAuditQueryKeys {
 	INVENTORY_AUDIT = 'INVENTORY_AUDIT'
+}
+
+export type MonthlyInventoryAuditData = Omit<IMonthlyInventoryAudit, 'storage_locations'> & {
+	storage_locations: Array<string>
 }
 
 export const useGetInventoryAuditReport = (params: { 'month:eq': string }) => {
 	return useQuery({
 		queryKey: [InventoryAuditQueryKeys.INVENTORY_AUDIT, params],
 		queryFn: async () => await InventoryService.getInventoryAuditReport(params),
-		select: (response) => response.metadata
+		select: (response) =>
+			response.metadata
+				? {
+						...response.metadata,
+						values: (Array.isArray(response.metadata?.values)
+							? response.metadata.values.map((item) => ({
+									...item,
+									storage_locations: Array.isArray(item.storage_locations)
+										? item.storage_locations.map((location) => location.name)
+										: []
+								}))
+							: []) as MonthlyInventoryAuditData[]
+					}
+				: {
+						values: [],
+						isPlaceholder: true,
+						isClosed: false,
+						isRollbackEligible: false
+					}
 	})
 }
 

@@ -3,10 +3,13 @@ import { useTranslation } from 'react-i18next'
 import formatIntlNumber from '@common/utils/format-intl-number'
 import { Skeleton } from '@components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@components/ui/table'
-import type { IMonthlyInventoryAudit } from '@features/inventory/types'
+import type { MonthlyInventoryAuditData } from '@features/inventory/hooks/use-inventory-audit-request'
 import { useGetWarehouseStorageSummaryQuery } from '@features/warehouse/hooks/use-warehouse-request'
 
-const DataTableSummary: React.FC<{ data: IMonthlyInventoryAudit[]; isLoading: boolean }> = ({ data, isLoading }) => {
+const DataTableSummary: React.FC<{
+	data: Array<MonthlyInventoryAuditData>
+	isLoading: boolean
+}> = ({ data, isLoading }) => {
 	const { t } = useTranslation()
 
 	const { data: storageSummary } = useGetWarehouseStorageSummaryQuery()

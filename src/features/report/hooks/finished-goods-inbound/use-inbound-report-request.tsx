@@ -15,6 +15,6 @@ export const useGetInboundReport = (params?: { 'auto-refresh': false | number; '
 		queryKey: [InboundReportQueryKeys.DAILY_INBOUND, queryParams],
 		queryFn: async () => await ReportService.getInboundReport(queryParams),
 		refetchInterval: params && 'auto-refresh' in params ? params['auto-refresh'] : false,
-		select: (response) => response.metadata ?? []
+		select: (response) => (Array.isArray(response.metadata) ? response.metadata : [])
 	})
 }

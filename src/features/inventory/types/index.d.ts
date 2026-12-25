@@ -8,7 +8,7 @@ export interface IMonthlyInventoryAudit {
 	mo_no: string
 	order_qty: number
 	color_sn: string
-	factory_shoes_style: string | null
+	factory_shoes_style: string
 	storage_locations: Array<IStorageLocation>
 	inventory_closure_status: 'pending' | 'completed'
 	cust_shoes_style: string

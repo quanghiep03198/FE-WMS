@@ -32,6 +32,7 @@ import { Button } from '@components/ui/button'
 import { InventoryService } from '@features/inventory/services/inventory.service'
 import type { IMonthlyInventoryAudit } from '@features/inventory/types'
 import useQueryParams from '@hooks/use-query-params'
+import type { MonthlyInventoryAuditData } from '../../hooks/use-inventory-audit-request'
 import { InventoryAuditQueryKeys, useGetInventoryAuditReport } from '../../hooks/use-inventory-audit-request'
 import CheckoutInventoryAuditConfirmDialog from './checkout-confirm-dialog'
 import { InventoryReportDetailTable } from './report-detail-table'
@@ -42,12 +43,25 @@ export const InventoryReportMasterTable: React.FC = () => {
 
 	const { data, isLoading } = useGetInventoryAuditReport(searchParams)
 	const { t, i18n } = useTranslation()
-	const dataTableRef = useRef<Table<IMonthlyInventoryAudit>>(null)
-	const columnHelper = createColumnHelper<IMonthlyInventoryAudit>()
+	const dataTableRef = useRef<Table<MonthlyInventoryAuditData>>(null)
+	const columnHelper = createColumnHelper<MonthlyInventoryAuditData>()
 	const [expanded, setExpanded, resetExpanded] = useResetState<ExpandedState>({})
 
 	const isPlaceholder = data?.isPlaceholder ?? false
-	const inventoryData = Array.isArray(data?.values) ? data.values : []
+	const inventoryData: Array<MonthlyInventoryAuditData> = Array.isArray(data?.values) ? data.values : []
+
+	const facetedUniqStorageLocations = useMemo(() => {
+		return Array.from(
+			new Set(
+				inventoryData
+					.filter((item) => Array.isArray(item.storage_locations) && item.storage_locations.length > 0)
+					.flatMap((item) => item.storage_locations ?? [])
+			)
+		).map((location) => ({
+			value: location,
+			label: location
+		}))
+	}, [inventoryData])
 
 	useEffect(() => {
 		if (dataTableRef.current) dataTableRef.current.toggleAllRowsExpanded(false)
@@ -110,8 +124,8 @@ export const InventoryReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableResizing: true,
-				filterFn: 'fuzzy',
-				meta: { align: 'left' },
+				meta: { filterVariant: 'select' },
+				filterFn: 'equals',
 				cell: TableCellText
 			}),
 			columnHelper.accessor('mo_no', {
@@ -120,7 +134,7 @@ export const InventoryReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableResizing: true,
-				meta: { align: 'left' },
+				meta: { filterVariant: 'autocomplete' },
 				filterFn: 'includesString',
 				cell: TableCellText
 			}),
@@ -130,8 +144,8 @@ export const InventoryReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableResizing: true,
-				filterFn: 'fuzzy',
-				meta: { align: 'left' },
+				meta: { filterVariant: 'autocomplete' },
+				filterFn: 'includesString',
 				cell: TableCellText
 			}),
 			columnHelper.accessor('cust_shoes_style', {
@@ -140,8 +154,9 @@ export const InventoryReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableResizing: true,
-				filterFn: 'fuzzy',
-				meta: { align: 'left' },
+				minSize: 250,
+				meta: { filterVariant: 'autocomplete' },
+				filterFn: 'includesString',
 				cell: TableCellText
 			}),
 			columnHelper.accessor('color_sn', {
@@ -150,7 +165,8 @@ export const InventoryReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enablePinning: true,
 				enableResizing: true,
-				filterFn: 'fuzzy',
+				meta: { filterVariant: 'autocomplete' },
+				filterFn: 'includesString',
 				cell: TableCellText
 			}),
 			columnHelper.accessor('storage_locations', {
@@ -159,7 +175,9 @@ export const InventoryReportMasterTable: React.FC = () => {
 				enableSorting: true,
 				enableResizing: false,
 				size: 260,
-				filterFn: 'fuzzy',
+				sortingFn: 'array',
+				filterFn: 'subset',
+				meta: { filterVariant: 'multi-select', facetedUniqueValues: facetedUniqStorageLocations },
 				cell: ({ getValue }) => {
 					const value = getValue()
 					if (!Array.isArray(value))
@@ -170,11 +188,11 @@ export const InventoryReportMasterTable: React.FC = () => {
 						)
 					return (
 						<EllipsisList
-							data={value.filter((item) => !!item).sort((a, b) => a.name?.localeCompare?.(b.name))}
+							data={value.filter((item) => !!item).sort((a, b) => a?.localeCompare?.(b))}
 							threshhold={2}
 							template={({ data }) => (
 								<Badge className='whitespace-nowrap' variant='secondary'>
-									{data.name?.trim?.()}
+									{data?.trim?.()}
 								</Badge>
 							)}
 						/>
@@ -243,7 +261,7 @@ export const InventoryReportMasterTable: React.FC = () => {
 				cell: ({ getValue }) => formatIntlNumber(getValue())
 			})
 		],
-		[data, i18n.language]
+		[data, facetedUniqStorageLocations, i18n.language]
 	)
 
 	return (
@@ -257,10 +275,10 @@ export const InventoryReportMasterTable: React.FC = () => {
 				expanded={expanded}
 				footerProps={{ slot: () => <DataTableSummary data={inventoryData} isLoading={isLoading} /> }}
 				getRowCanExpand={() => true}
-				getRowId={(originalRow: IMonthlyInventoryAudit) => originalRow.mo_no}
+				getRowId={(originalRow: MonthlyInventoryAuditData) => originalRow.mo_no}
 				loading={isLoading}
 				manualExpanding={true}
-				ref={dataTableRef as React.RefObject<Table<IMonthlyInventoryAudit>>}
+				ref={dataTableRef as React.RefObject<Table<MonthlyInventoryAuditData>>}
 				renderSubComponent={renderSubComponents}
 				virtualizerOptions={{ enabled: false }}
 				containerProps={{
