@@ -54,7 +54,15 @@ declare module '@tanstack/react-table' {
 	interface FilterFns {
 		fuzzy?: FilterFn<unknown>
 		inDateRange?: FilterFn<any>
+		subset?: FilterFn<any>
 	}
+
+	interface SortingFns {
+		fuzzy: SortingFn<unknown>
+		locale: SortingFn<Unknown>
+		array: SortingFn<unknown>
+	}
+
 	interface FilterMeta {
 		itemRank: RankingInfo
 	}
