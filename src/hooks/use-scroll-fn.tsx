@@ -1,7 +1,7 @@
-import { elementScroll } from '@tanstack/react-virtual'
 import type { VirtualizerOptions } from '@tanstack/react-virtual'
-import { useCallback, useRef } from 'react'
+import { elementScroll } from '@tanstack/react-virtual'
 import type { RefObject } from 'react'
+import { useCallback, useRef } from 'react'
 
 type ScrollToFnArgs = Parameters<VirtualizerOptions<any, any>['scrollToFn']>
 
@@ -9,7 +9,7 @@ const easeInOutQuint = (t: number) => {
 	return t <= 0.5 ? 16 * t ** 5 : 1 + 16 * (--t) ** 5
 }
 
-export default function useScrollToFn(containerRef: RefObject<HTMLElement | null>) {
+export default function useScrollToFn(containerRef: RefObject<Nullish<HTMLElement>>) {
 	const scrollingRef = useRef<number>(0)
 
 	return useCallback<VirtualizerOptions<any, any>['scrollToFn']>((...args: ScrollToFnArgs) => {
