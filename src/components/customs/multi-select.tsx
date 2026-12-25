@@ -114,6 +114,7 @@ export type MultiSelectProps<T extends SelectItem> = React.ButtonHTMLAttributes<
 		 * Optional, can be used to add custom styles.
 		 */
 		classNames?: {
+			placeholder?: string
 			popoverTrigger?: string
 			popoverContent?: string
 			selectedItem?: string
@@ -333,7 +334,7 @@ export function MultiSelect<D extends SelectItem>({
 					</>
 				) : (
 					<Fragment>
-						<Typography className='text-muted-foreground block text-left text-sm font-normal' variant='small'>
+						<Typography className={cn('block text-left', classNames?.placeholder)} color='muted' variant='small'>
 							{placeholder}
 						</Typography>
 						<CaretSortIcon className='text-muted-foreground ml-auto size-4 cursor-pointer' />
