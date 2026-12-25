@@ -1,5 +1,6 @@
 import { sortBy, uniqBy } from 'lodash-es'
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import type { MultiSelectProps } from '../../../customs/multi-select'
 import { MultiSelect } from '../../../customs/multi-select'
@@ -9,6 +10,7 @@ function MultiSelectColumnFilter<TData extends Record<'label' | 'value', string>
 	value,
 	onValueChange
 }: Pick<MultiSelectProps<TData>, 'datalist' | 'value' | 'onValueChange'>) {
+	const { t } = useTranslation()
 	const [searchTerm, setSearchTerm] = useState<string>('')
 
 	const filteredDataList = useMemo(() => {
@@ -26,10 +28,12 @@ function MultiSelectColumnFilter<TData extends Record<'label' | 'value', string>
 		<MultiSelect
 			datalist={filteredDataList as TData[]}
 			labelField='label'
+			placeholder={t('ns_common:table.search_in_column')}
 			shouldFilter={false}
 			value={value}
 			valueField='value'
 			classNames={{
+				placeholder: 'text-xs font-medium',
 				popoverTrigger: 'h-10 border-none shadow-none',
 				popoverContent: 'w-[calc(var(--radix-popover-trigger-width)+4px)]!'
 			}}

@@ -1,3 +1,4 @@
+import type { IdentifiedColumnDef } from '@tanstack/react-table'
 import {
 	type ColumnFiltersState,
 	type ExpandedState,
@@ -8,7 +9,6 @@ import {
 	type TableOptions,
 	type TableState
 } from '@tanstack/react-table'
-import type { IdentifiedColumnDef } from '@tanstack/react-table'
 import type { VirtualizerOptions } from '@tanstack/react-virtual'
 import type { EventEmitter } from 'ahooks/lib/useEventEmitter'
 import type React from 'react'

@@ -22,6 +22,7 @@ import {
 import { useDeepCompareEffect, useEventEmitter, useResetState } from 'ahooks'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import isEqual from 'react-fast-compare'
+import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 import type { StoreApi } from 'zustand'
 import { create } from 'zustand'
@@ -35,9 +36,12 @@ import { ROW_ACTIONS_COLUMN_ID, ROW_EXPANSION_COLUMN_ID, ROW_SELECTION_COLUMN_ID
 import type { TableContextStore } from './context/table.context'
 import { TableContext } from './context/table.context'
 import { type DataTableProps, type TableFooterProps } from './types'
+import { createArraySortingFn } from './utils/array-sort.util'
+import { arraySubsetFilter } from './utils/array-subset-filter.util'
 import { fuzzyFilter } from './utils/fuzzy-filter.util'
 import { fuzzySort } from './utils/fuzzy-sort.util'
 import { dateRangeFilter } from './utils/in-date-range-filter.util'
+import { createLocaleSortingFn } from './utils/locale-sort.util'
 
 /**
  * @author quanghiep03198
@@ -88,6 +92,7 @@ const DataGrid: React.FC<DataTableProps> = ({
 	...props
 }) => {
 	paginationProps.variant ??= 'default'
+	const { i18n } = useTranslation()
 
 	const originalData = useMemo(() => data ?? [], [data])
 
@@ -162,10 +167,15 @@ const DataGrid: React.FC<DataTableProps> = ({
 		enableHiding,
 		filterFromLeafRows: false,
 		columnResizeMode: 'onChange',
-		sortingFns: { fuzzy: fuzzySort },
+		sortingFns: {
+			fuzzy: fuzzySort,
+			array: createArraySortingFn(i18n.language),
+			locale: createLocaleSortingFn(i18n.language)
+		},
 		filterFns: {
 			fuzzy: fuzzyFilter,
-			inDateRange: dateRangeFilter
+			inDateRange: dateRangeFilter,
+			subset: arraySubsetFilter
 		},
 		globalFilterFn: globalFilterFn,
 		onPaginationChange: manualPagination ? onPaginationChange : setPagination,

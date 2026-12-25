@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import type { DateRange } from 'react-day-picker'
 import { useTranslation } from 'react-i18next'
 
+import AutoComplete from '@components/customs/auto-complete'
 import { Combobox } from '@components/ui/combobox'
 import type { DebouncedInputProps } from '../../../customs/debounced-input'
 import { DebouncedInput } from '../../../customs/debounced-input'
@@ -70,7 +71,6 @@ export function TableColumnFilter<TData, TValue>({ column }: ColumnFilterProps<T
 		}
 		case 'date': {
 			const date = columnFilterValue as DateRange | undefined
-
 			return (
 				<DateRangePicker
 					calendarProps={{
@@ -104,6 +104,10 @@ export function TableColumnFilter<TData, TValue>({ column }: ColumnFilterProps<T
 										value: value
 									}))
 					}
+					selectContentProps={{
+						align: 'center',
+						className: 'w-[calc(var(--radix-select-trigger-width)+4px)]'
+					}}
 					selectProps={{
 						defaultValue: '',
 						value: isAllFiltersCleared ? '' : (column.getFilterValue() as string),
@@ -113,14 +117,13 @@ export function TableColumnFilter<TData, TValue>({ column }: ColumnFilterProps<T
 					}}
 					selectTriggerProps={{
 						className:
-							'min-w-32 px-4 rounded-none border-none text-xs font-medium text-muted-foreground ring-0 focus:ring-0 outline-none shadow-none hover:text-foreground focus:border-none ring-0',
+							'min-w-32 px-4 rounded-none border-none text-xs font-medium text-muted-foreground ring-0 focus:ring-0 outline-none shadow-none hover:text-foreground focus:border-none',
 						tabIndex: 0,
 						style: { height: DEFAULT_ESTIMATE_SIZE }
 					}}
 				/>
 			)
 		}
-
 		case 'combobox': {
 			return (
 				<Combobox
@@ -128,6 +131,11 @@ export function TableColumnFilter<TData, TValue>({ column }: ColumnFilterProps<T
 					triggerProps={{ className: 'border-none shadow-none' }}
 					value={(columnFilterValue ?? '') as string}
 					valueField='value'
+					contentProps={{
+						align: 'center',
+						sideOffset: 8,
+						className: 'p-0 w-[calc(var(--radix-popover-trigger-width)+4px)]'
+					}}
 					datalist={
 						Array.isArray(metaUniqueValues)
 							? metaUniqueValues
@@ -144,7 +152,6 @@ export function TableColumnFilter<TData, TValue>({ column }: ColumnFilterProps<T
 				/>
 			)
 		}
-
 		case 'multi-select': {
 			return (
 				<MultiSelectColumnFilter
@@ -165,7 +172,38 @@ export function TableColumnFilter<TData, TValue>({ column }: ColumnFilterProps<T
 				/>
 			)
 		}
-
+		case 'autocomplete': {
+			return (
+				<AutoComplete
+					className='border-none! shadow-none! placeholder:text-xs'
+					labelField='label'
+					placeholder={t('ns_common:table.search_in_column')}
+					value={(columnFilterValue ?? '') as string}
+					valueField='value'
+					contentProps={{
+						align: 'center',
+						sideOffset: 8,
+						className: 'p-0 w-[calc(var(--radix-popover-trigger-width)+4px)]'
+					}}
+					datalist={
+						Array.isArray(metaUniqueValues)
+							? metaUniqueValues
+							: getSortedUniqueValues()
+									.filter((value) => Boolean(value))
+									.map((value: any) => ({
+										label: value,
+										value: value
+									}))
+					}
+					onInput={(value) => {
+						column.setFilterValue(value)
+					}}
+					onSelect={(value) => {
+						column.setFilterValue(value)
+					}}
+				/>
+			)
+		}
 		default: {
 			return (
 				<DebouncedInput
