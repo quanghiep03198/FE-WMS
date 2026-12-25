@@ -209,7 +209,7 @@ export function MultiSelect<D extends SelectItem>({
 	}
 
 	// TODO: Implement virtual scroll for better performance with large list
-	const [scrollElement, setScrollElement] = useState<HTMLDivElement>(null)
+	const [scrollElement, setScrollElement] = useState<Nullish<HTMLDivElement>>(undefined)
 	const refCallback = useCallback((node: HTMLDivElement) => {
 		if (node) {
 			setScrollElement(node)
@@ -224,6 +224,7 @@ export function MultiSelect<D extends SelectItem>({
 		count: datalist?.length,
 		overscan: PRERENDER_COUNT,
 		useAnimationFrameWithResizeObserver: true,
+		useFlushSync: true,
 		estimateSize,
 		getScrollElement,
 		scrollToFn
@@ -238,6 +239,17 @@ export function MultiSelect<D extends SelectItem>({
 	}, [value])
 
 	useClickAway(() => setIsPopoverOpen(false), [popoverTriggerRef, popoverContentRef])
+
+	const filterFn = (value, search, keywords) => {
+		const normalizedSearchTerm = normalizeString(search)
+		const normalizedValue = normalizeString(value)
+		return normalizedValue.includes(normalizedSearchTerm) ||
+			(Array.isArray(keywords) &&
+				(keywords.some((kw) => normalizeString(kw).includes(normalizedSearchTerm)) ||
+					keywords.some((kw) => kw === 'all')))
+			? 1
+			: 0
+	}
 
 	return (
 		<Popover modal={modalPopover} open={isPopoverOpen}>
@@ -320,31 +332,21 @@ export function MultiSelect<D extends SelectItem>({
 						</Div>
 					</>
 				) : (
-					<>
+					<Fragment>
 						<Typography className='text-muted-foreground block text-left text-sm font-normal' variant='small'>
 							{placeholder}
 						</Typography>
 						<CaretSortIcon className='text-muted-foreground ml-auto size-4 cursor-pointer' />
-					</>
+					</Fragment>
 				)}
 			</PopoverTrigger>
 			<PopoverContent
-				align='start'
+				align='center'
 				className={cn('w-radix-popover p-0', classNames?.popoverContent)}
 				ref={popoverContentRef}
 				onEscapeKeyDown={() => setIsPopoverOpen(false)}
 				onOpenAutoFocus={(e) => e.preventDefault()}>
-				<Command
-					shouldFilter={shouldFilter}
-					filter={(value, search, keywords) => {
-						const normalizedSearchTerm = normalizeString(search)
-						const normalizedValue = normalizeString(value)
-						return normalizedValue.includes(normalizedSearchTerm) ||
-							keywords.some((kw) => normalizeString(kw).includes(normalizedSearchTerm)) ||
-							keywords.some((kw) => kw === 'all')
-							? 1
-							: 0
-					}}>
+				<Command filter={filterFn} shouldFilter={shouldFilter}>
 					<CommandInput
 						placeholder={`${t('ns_common:actions.search')}...`}
 						value={search ?? searchTerm}
@@ -355,7 +357,9 @@ export function MultiSelect<D extends SelectItem>({
 							if (typeof onInput === 'function') onInput(String(e.currentTarget.value))
 						}}
 					/>
-					<CommandList className='scroll-fade-y' ref={refCallback}>
+					<CommandList
+						className={cn('scroll-fade-y scroll-auto', !loading && datalist.length > 0 && 'min-h-8')}
+						ref={refCallback}>
 						{loading ? (
 							<CommandLoading className='flex items-center justify-center p-6'>
 								<LoaderCircle className='animate-spin' />

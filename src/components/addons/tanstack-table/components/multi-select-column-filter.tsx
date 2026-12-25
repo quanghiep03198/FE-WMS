@@ -16,7 +16,7 @@ function MultiSelectColumnFilter<TData extends Record<'label' | 'value', string>
 		const normalizedSearchTerm = searchTerm.trim().toLowerCase()
 		const result = datalist.filter(({ value }) => value.trim().toLowerCase().includes(normalizedSearchTerm))
 		const uniqueValues = uniqBy(
-			[...result, Array.isArray(value) ? [...value.map((val) => ({ label: val, value: val }))] : []],
+			[...result, ...(Array.isArray(value) ? value.map((val) => ({ label: val, value: val })) : [])],
 			'value'
 		)
 		return sortBy(uniqueValues, 'value')
@@ -30,7 +30,8 @@ function MultiSelectColumnFilter<TData extends Record<'label' | 'value', string>
 			value={value}
 			valueField='value'
 			classNames={{
-				popoverTrigger: 'h-10 border-none shadow-none'
+				popoverTrigger: 'h-10 border-none shadow-none',
+				popoverContent: 'w-[calc(var(--radix-popover-trigger-width)+4px)]!'
 			}}
 			onInput={(search) => setSearchTerm(search)}
 			onValueChange={(value) => onValueChange(value)}
