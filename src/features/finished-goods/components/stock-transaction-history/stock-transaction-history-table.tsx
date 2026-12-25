@@ -97,7 +97,7 @@ const StockTransactionHistoryTable: React.FC<StockTransactionHistoryTableProps> 
 				/>
 			</Div>
 			<Div
-				className='scrollbar-track-accent/10 flex-1 space-y-1 overflow-y-auto'
+				className='scrollbar-track-accent/10 flex-1 space-y-1 overflow-y-auto scrollbar-thin'
 				ref={refCallback}
 				style={{
 					container: 'table / size'
