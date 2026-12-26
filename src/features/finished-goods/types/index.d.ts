@@ -56,7 +56,6 @@ export type FilterDeletedEpcParams = {
 	'color_sn:eq': string
 	'mo_no:eq': string
 	'size_numcode:eq': string
-	'scanned:eq'?: boolean
 	'scannable:eq'?: boolean
 }
 export interface IArchivedFilterFeature {

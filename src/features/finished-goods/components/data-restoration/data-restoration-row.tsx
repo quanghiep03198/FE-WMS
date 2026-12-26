@@ -1,4 +1,4 @@
-import { Check, CircleDashed, Ellipsis, X } from 'lucide-react'
+import { Check, Ellipsis, X } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -8,19 +8,17 @@ import { Checkbox } from '@components/ui/checkbox'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@components/ui/hover-card'
 import { Label } from '@components/ui/label'
 import { TableCell, TableRow } from '@components/ui/table'
-import { StockFlow } from '../../constants/enums'
 import { useDataRestorationContext } from '../../contexts/data-restoration-context'
 import type { IElectronicProductCode } from '../../types'
 import { GhostButton, ListDetail, ListDetailItem } from '../styled'
 
 type DataRestorationRowProps = {
 	data: IElectronicProductCode & { scanned: boolean }
-	dataType: StockFlow
 	size: number
 	// virtualItem: VirtualItem
 }
 
-const DataRestorationRow: React.FC<DataRestorationRowProps> = ({ data, dataType, size }) => {
+const DataRestorationRow: React.FC<DataRestorationRowProps> = ({ data, size }) => {
 	const { t } = useTranslation()
 	const { selectedItems, addItemToSet, removeItemFromSet } = useDataRestorationContext(
 		'addItemToSet',
@@ -54,41 +52,14 @@ const DataRestorationRow: React.FC<DataRestorationRowProps> = ({ data, dataType,
 				</Label>
 			</TableCell>
 			<TableCell align='center' className='group-aria-selected/row:bg-table-row-selected'>
-				{dataType === StockFlow.OUTBOUND ? (
-					<Badge className='justify-center gap-x-2' variant='outline'>
-						{data.scanned ? (
-							<Check
-								className={data.scanned ? 'stroke-success' : 'stroke-muted-foreground'}
-
-								size={14}
-							/>
-						) : (
-							<CircleDashed
-								className={data.scanned ? 'stroke-success' : 'stroke-muted-foreground'}
-
-								size={14}
-							/>
-						)}
-						{data.scanned ? t('ns_rfid:status.scanned') : t('ns_rfid:status.unscanned')}
-					</Badge>
-				) : (
-					<Badge className='justify-center gap-x-2' variant='outline'>
-						{data.scannable ? (
-							<Check
-								className={data.scannable ? 'stroke-success' : 'stroke-destructive'}
-
-								size={14}
-							/>
-						) : (
-							<X
-								className={data.scannable ? 'stroke-success' : 'stroke-destructive'}
-
-								size={14}
-							/>
-						)}
-						{data.scannable ? t('ns_rfid:status.scannable') : t('ns_rfid:status.unscannable')}
-					</Badge>
-				)}
+				<Badge className='justify-center gap-x-2' variant='outline'>
+					{data.scannable ? (
+						<Check className={data.scannable ? 'stroke-success' : 'stroke-destructive'} size={14} />
+					) : (
+						<X className={data.scannable ? 'stroke-success' : 'stroke-destructive'} size={14} />
+					)}
+					{data.scannable ? t('ns_rfid:status.scannable') : t('ns_rfid:status.unscannable')}
+				</Badge>
 			</TableCell>
 			<TableCell className='group-aria-selected/row:bg-table-row-selected'>
 				<HoverCard closeDelay={100} openDelay={100}>

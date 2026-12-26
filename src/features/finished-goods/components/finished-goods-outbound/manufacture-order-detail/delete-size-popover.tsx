@@ -11,8 +11,7 @@ import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { MultiSelectFieldControl } from '@components/forms/multi-select'
 import { Button, buttonVariants } from '@components/ui/button'
-import { Checkbox } from '@components/ui/checkbox'
-import { FormControl, FormField, FormItem, FormLabel, Form as FormProvider } from '@components/ui/form'
+import { Form as FormProvider } from '@components/ui/form'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { StockFlow } from '@features/finished-goods/constants/enums'
 import { useGetScanningEpcs } from '@features/finished-goods/hooks/use-finished-goods-epc-request'
@@ -82,22 +81,6 @@ const DeleteSizePopover: React.FC<DeleteSizePopoverProps> = ({ data }) => {
 							name='epcs'
 							valueField='epc'
 						/>
-
-						<FormField
-							control={form.control}
-							name='rescannable'
-							render={({ field }) => (
-								<FormItem className='flex flex-row items-start space-y-0 space-x-3'>
-									<FormControl>
-										<Checkbox checked={field.value} onCheckedChange={field.onChange} />
-									</FormControl>
-									<Div className='space-y-1.5 leading-none'>
-										<FormLabel>{t('ns_inoutbound:labels.delete_and_unscannable')}</FormLabel>
-									</Div>
-								</FormItem>
-							)}
-						/>
-
 						<Div className='flex items-center justify-end gap-x-2'>
 							<Div className='flex items-stretch justify-end gap-x-1'>
 								<PopoverClose

@@ -1,15 +1,13 @@
 import { PopoverClose } from '@radix-ui/react-popover'
 import { useMemoizedFn } from 'ahooks'
 import { LoaderCircle, Trash2 } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Button, buttonVariants } from '@components/ui/button'
-import { Checkbox } from '@components/ui/checkbox'
-import { Label } from '@components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import type { OrderItem } from '@features/finished-goods/types'
 import { usePageContext } from '../../../contexts/finished-goods-outbound/page-context'
@@ -20,14 +18,12 @@ const DeleteOrderPopover: React.FC<{ data: OrderItem; shouldClosePopover?: boole
 	shouldClosePopover
 }) => {
 	const { t } = useTranslation()
-	const id = useId()
-	const [rescannable, setIsRescannable] = useState<boolean>(false)
 	const { scannedOrders, setScannedOrders } = usePageContext('scannedOrders', 'setScannedOrders')
 	const { mutateAsync: deleteOrderAsync, isPending: isDeleting } = useDeleteScanningMoMutation()
 	const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
 
 	const handleDeleteOrder = useMemoizedFn(async () => {
-		await deleteOrderAsync({ manufacturingOrder: data.mo_no, rescannable })
+		await deleteOrderAsync({ manufacturingOrder: data.mo_no, rescannable: true })
 
 		// * If all order is deleted, reset all
 		const filteredOrders = scannedOrders.filter((item) => item?.mo_no !== data?.mo_no)
@@ -54,14 +50,6 @@ const DeleteOrderPopover: React.FC<{ data: OrderItem; shouldClosePopover?: boole
 					<Typography variant='small'>
 						{t('ns_inoutbound:notification.confirm_delete_all_mono.description')}
 					</Typography>
-				</Div>
-				<Div className='flex items-center gap-x-2'>
-					<Checkbox
-						checked={rescannable}
-						id={id}
-						onCheckedChange={(checked) => setIsRescannable(Boolean(checked))}
-					/>
-					<Label htmlFor={id}>{t('ns_inoutbound:labels.delete_and_unscannable')}</Label>
 				</Div>
 				<Div className='flex items-stretch justify-end gap-x-1 *:basis-20'>
 					<PopoverClose className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))} disabled={isDeleting}>

@@ -1,7 +1,7 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { omitBy, uniqBy } from 'lodash-es'
 
-import { ScanCapability, ScannedStatus, StockFlow } from '../constants/enums'
+import { ScanCapability, StockFlow } from '../constants/enums'
 import { FinishedGoodsSharedService } from '../services/finished-goods-shared.service'
 import type { SearchFormValues } from './use-persistent-filter-state'
 import { usePersistentFilterState } from './use-persistent-filter-state'
@@ -24,8 +24,7 @@ export const useGetDeletedEpcQuery = (type: StockFlow, params: SearchFormValues 
 					'color_sn:eq': params.color_sn,
 					'mo_no:eq': params.mo_no,
 					'size_numcode:eq': params.size_numcode,
-					'scanned:eq': params.scanned,
-					'scannable:eq': params.scannable
+					'scannable:eq': type === StockFlow.INBOUND ? params.scannable === ScanCapability.SCANNABLE : true
 				},
 				(value) => value === undefined || value === null || (typeof value === 'string' && value === '')
 			)
@@ -61,12 +60,7 @@ export const useRestoreDeletedEpcsMutation = (stockFlow: StockFlow) => {
 
 	const mutationParamsKey = {
 		...persistentFormValues,
-		...(stockFlow === StockFlow.INBOUND && {
-			scannable: persistentFormValues.scannable === ScanCapability.SCANNABLE
-		}),
-		...(stockFlow === StockFlow.OUTBOUND && {
-			scanned: persistentFormValues.scanned === ScannedStatus.SCANNED
-		})
+		scannable: persistentFormValues.scannable === ScanCapability.SCANNABLE
 	}
 
 	return useMutation({

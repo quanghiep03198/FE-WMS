@@ -17,10 +17,9 @@ import { Skeleton } from '@components/ui/skeleton'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@components/ui/table'
 import useScrollToFn from '@hooks/use-scroll-fn'
 import useVirtualScrollPadding from '@hooks/use-virtual-scroll-padding'
-import { ScanCapability, ScannedStatus, StockFlow } from '../../constants/enums'
+import type { StockFlow } from '../../constants/enums'
 import { useDataRestorationContext } from '../../contexts/data-restoration-context'
 import { useGetDeletedEpcQuery, useGetDeletedEpcSpecsQuery } from '../../hooks/use-deleted-epc-request'
-import type { SearchFormValues } from '../../hooks/use-persistent-filter-state'
 import { usePersistentFilterState } from '../../hooks/use-persistent-filter-state'
 import { GhostButton } from '../styled'
 import { DataRestorationRow, MemoizedDataRestorationRow } from './data-restoration-row'
@@ -48,19 +47,7 @@ const DataRestorationTable: React.FC<DataRestorationTableProps> = ({ dataType })
 		hasNextPage,
 		refetch: refetchArchivedEpc,
 		fetchNextPage
-	} = useGetDeletedEpcQuery(dataType, {
-		...persistentFormValues,
-		...(dataType === StockFlow.INBOUND && {
-			scannable: persistentFormValues.scannable === ScanCapability.SCANNABLE
-		}),
-		...(dataType === StockFlow.OUTBOUND && {
-			scanned: persistentFormValues.scanned === ScannedStatus.SCANNED
-		})
-	} as SearchFormValues & {
-		limit: number
-		scanned?: boolean | null
-		scannable?: boolean | null
-	})
+	} = useGetDeletedEpcQuery(dataType, persistentFormValues)
 
 	const datalist = useMemo(() => (Array.isArray(data) ? data : []), [data])
 
@@ -178,14 +165,9 @@ const DataRestorationTable: React.FC<DataRestorationTableProps> = ({ dataType })
 							{virtualItems.map((virtualItem) => {
 								const item = datalist[virtualItem.index]
 								return virtualizer.isScrolling ? (
-									<MemoizedDataRestorationRow
-										data={item}
-										dataType={dataType}
-										key={item.epc}
-										size={virtualItem.size}
-									/>
+									<MemoizedDataRestorationRow data={item} key={item.epc} size={virtualItem.size} />
 								) : (
-									<DataRestorationRow data={item} dataType={dataType} key={item.epc} size={virtualItem.size} />
+									<DataRestorationRow data={item} key={item.epc} size={virtualItem.size} />
 								)
 							})}
 							{hasNextPage && (

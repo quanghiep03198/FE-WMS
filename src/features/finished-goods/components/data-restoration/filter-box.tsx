@@ -17,7 +17,7 @@ import { Input } from '@components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { RadioGroup, RadioGroupItem } from '@components/ui/radio-group'
 import { Separator } from '@components/ui/separator'
-import { ScanCapability, ScannedStatus, StockFlow } from '../../constants/enums'
+import { ScanCapability, StockFlow } from '../../constants/enums'
 import { useGetDeletedEpcSpecsQuery } from '../../hooks/use-deleted-epc-request'
 import type { SearchFormValues } from '../../hooks/use-persistent-filter-state'
 import { usePersistentFilterState } from '../../hooks/use-persistent-filter-state'
@@ -35,20 +35,11 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 
 	const defaultFormValues = useMemo(() => {
 		const values: Partial<SearchFormValues> = {
-			shoes_style: null,
-			color_sn: null,
-			mo_no: null,
-			size_numcode: null
-		}
-		switch (stockFlow) {
-			case StockFlow.INBOUND:
-				values['scannable'] = ScanCapability.SCANNABLE
-				break
-			case StockFlow.OUTBOUND:
-				values['scanned'] = ScannedStatus.SCANNED
-				break
-			default:
-				break
+			shoes_style: '',
+			color_sn: '',
+			mo_no: '',
+			size_numcode: '',
+			scannable: ScanCapability.SCANNABLE
 		}
 
 		return values
@@ -208,39 +199,15 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 		{ wait: 300 }
 	)
 
-	const handleSearch = (data: SearchFormValues) => {
-		switch (stockFlow) {
-			case StockFlow.INBOUND:
-				setPersistentFormValues({
-					...data,
-					scanned: null
-					// scannable: data.scannable === 'all' ? null : data.scannable === ScanCapability.SCANNABLE ? true : false
-				})
-				break
-
-			case StockFlow.OUTBOUND:
-				setPersistentFormValues({
-					...data,
-					scannable: null
-					// scanned: data.scanned === 'all' ? null : data.scanned === ScannedStatus.SCANNED ? true : false
-				})
-				break
-
-			default:
-				break
-		}
-	}
-
 	const handleReset = () => {
-		const defaultValues: Partial<SearchFormValues> = {
+		const defaultValues: SearchFormValues = {
 			limit: 100,
 			epc: '',
 			shoes_style: '',
 			color_sn: '',
 			mo_no: '',
 			size_numcode: '',
-			...(stockFlow === StockFlow.INBOUND && { scannable: ScanCapability.SCANNABLE }),
-			...(stockFlow === StockFlow.OUTBOUND && { scanned: ScannedStatus.SCANNED })
+			scannable: ScanCapability.SCANNABLE
 		}
 		form.reset(defaultValues)
 		setPersistentFormValues(defaultValues)
@@ -249,12 +216,7 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 	return (
 		<Popover open={filterOpen} onOpenChange={setFilterOpen}>
 			<PopoverTrigger className='group bg-background relative flex h-10 items-center justify-between gap-x-3 rounded-md border px-3 py-1'>
-				<Search
-					className='absolute top-1/2 left-3 -translate-y-1/2'
-
-					size={20}
-					stroke='var(--muted-foreground)'
-				/>
+				<Search className='absolute top-1/2 left-3 -translate-y-1/2' size={20} stroke='var(--muted-foreground)' />
 				<Input
 					className='static z-10 h-max border-none bg-transparent px-0 pl-8 shadow-none focus:border-none focus:outline-none'
 					value={search}
@@ -299,7 +261,7 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 					<X />
 				</PopoverClose>
 				<Form {...form}>
-					<FilterForm className='space-y-1.5' onSubmit={form.handleSubmit(handleSearch)}>
+					<FilterForm className='space-y-1.5' onSubmit={form.handleSubmit(setPersistentFormValues)}>
 						<Div as='fieldset' className='space-y-6'>
 							<Typography as='legend' className='font-medium'>
 								{t('ns_erp:titles.product_info')}
@@ -360,58 +322,46 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 								/>
 							</Div>
 						</Div>
-						<Separator />
-						<Div as='fieldset' className='space-y-6'>
-							<Typography as='legend' className='font-medium'>
-								{t('ns_common:common_fields.status')}
-							</Typography>
-							<FormField
-								control={form.control}
-								name={stockFlow === StockFlow.INBOUND ? 'scannable' : 'scanned'}
-								render={({ field }) => (
-									<FormItem>
-										<RadioGroup
-											className='flex items-center gap-x-10'
-											value={field.value}
-											onValueChange={field.onChange}>
-											<FormItem className='flex items-center space-y-0 gap-x-3'>
-												<FormControl>
-													<RadioGroupItem
-														value={
-															stockFlow === StockFlow.INBOUND
-																? ScanCapability.SCANNABLE
-																: ScannedStatus.SCANNED
-														}
-													/>
-												</FormControl>
-												<FormLabel className='cursor-pointer'>
-													{stockFlow === StockFlow.INBOUND
-														? t('ns_rfid:status.scannable')
-														: t('ns_rfid:status.scanned')}
-												</FormLabel>
+						{stockFlow === StockFlow.INBOUND && (
+							<Fragment>
+								<Separator />
+								<Div as='fieldset' className='space-y-6'>
+									<Typography as='legend' className='font-medium'>
+										{t('ns_common:common_fields.status')}
+									</Typography>
+									<FormField
+										control={form.control}
+										name='scannable'
+										render={({ field }) => (
+											<FormItem>
+												<RadioGroup
+													className='flex items-center gap-x-10'
+													value={field.value}
+													onValueChange={field.onChange}>
+													<FormItem className='flex items-center space-y-0 gap-x-3'>
+														<FormControl>
+															<RadioGroupItem value={ScanCapability.SCANNABLE} />
+														</FormControl>
+														<FormLabel className='cursor-pointer'>
+															{t('ns_rfid:status.scannable')}
+														</FormLabel>
+													</FormItem>
+													<FormItem className='flex items-center space-y-0 gap-x-3'>
+														<FormControl>
+															<RadioGroupItem value={ScanCapability.UNSCANNABLE} />
+														</FormControl>
+														<FormLabel className='cursor-pointer'>
+															{t('ns_rfid:status.unscannable')}
+														</FormLabel>
+													</FormItem>
+												</RadioGroup>
 											</FormItem>
-											<FormItem className='flex items-center space-y-0 gap-x-3'>
-												<FormControl>
-													<RadioGroupItem
-														value={
-															stockFlow === StockFlow.INBOUND
-																? ScanCapability.UNSCANNABLE
-																: ScannedStatus.UNSCANNED
-														}
-													/>
-												</FormControl>
-												<FormLabel className='cursor-pointer'>
-													{stockFlow === StockFlow.INBOUND
-														? t('ns_rfid:status.unscannable')
-														: t('ns_rfid:status.unscanned')}
-												</FormLabel>
-											</FormItem>
-										</RadioGroup>
-									</FormItem>
-								)}
-							/>
-						</Div>
-						<Separator />
+										)}
+									/>
+								</Div>
+								<Separator />
+							</Fragment>
+						)}
 						<Div className='mt-6 flex items-center justify-end gap-x-2'>
 							<PopoverClose asChild>
 								<Button type='submit'>
