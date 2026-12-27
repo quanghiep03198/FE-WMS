@@ -25,7 +25,7 @@ const ActionButtonsGroup: React.FC = () => {
 				message={isAllCardsExpanded ? t('ns_common:actions.fold') : t('ns_common:actions.unfold')}
 				triggerProps={{ asChild: true }}>
 				<Toggle
-					pressed={!isAllCardsExpanded}
+					pressed={isAllCardsExpanded}
 					variant='default'
 					className={cn(
 						'aspect-square size-8 p-0',
