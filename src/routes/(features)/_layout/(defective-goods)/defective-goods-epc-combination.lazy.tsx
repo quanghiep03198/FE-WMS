@@ -9,17 +9,17 @@ import { cn } from '@common/utils/cn'
 import IpPolicyGuard from '@components/guards/ip-policy-guard'
 import { RoleGuard } from '@components/guards/role-guard'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@components/ui/resizable'
+import { useBreadcrumbContext } from '@contexts/breadcrumb-context'
 import DatalistPanel from '@features/defective-goods/components/defective-goods-combination/data-list-panel'
 import DetailDialog from '@features/defective-goods/components/defective-goods-combination/data-list-panel/detail-dialog'
 import DefectiveGoodsForm from '@features/defective-goods/components/defective-goods-combination/form-playground'
 import { PageContextProvider } from '@features/defective-goods/contexts/page-context'
+import { useSwitchCombinationStrategy } from '@features/defective-goods/hooks/use-switch-combination-strategy'
+import { useToggleListPanel } from '@features/defective-goods/hooks/use-toggle-list-panel'
 import { MobileReaderPlayground } from '@features/rfid-agent/components/playground/mobile-playground'
 import RFIDReaderPlayground from '@features/rfid-agent/components/playground/playground'
 import { ReaderPlaygroundProvider } from '@features/rfid-agent/contexts/rfid-reader-playground-context'
 import useMediaQuery from '@hooks/use-media-query'
-import { useBreadcrumbContext } from '../../../../contexts/breadcrumb-context'
-import { useSwitchCombinationStrategy } from '../../../../features/defective-goods/hooks/use-switch-combination-strategy'
-import { useToggleListPanel } from '../../../../features/defective-goods/hooks/use-toggle-list-panel'
 
 export const Route = createLazyFileRoute('/(features)/_layout/(defective-goods)/defective-goods-epc-combination')({
 	component: RouteComponent
@@ -51,7 +51,7 @@ function RouteComponent() {
 					<Container>
 						<PageContextProvider>
 							<ResizablePanelGroup
-								className='relative rounded-md border'
+								className='relative'
 								direction={isMobile ? 'vertical' : 'horizontal'}
 								style={
 									{
@@ -104,5 +104,5 @@ function RouteComponent() {
 }
 
 const Container = tw.div`
-	relative group/container bg-background h-(--outlet-wrapper-height) @container/playground-wrapper overflow-hidden
+	relative group/container bg-background h-(--outlet-wrapper-height) @container/playground-wrapper overflow-clip border rounded-md
 `
