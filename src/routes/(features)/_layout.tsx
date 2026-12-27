@@ -59,8 +59,10 @@ function Layout() {
 }
 
 const LayoutWrapper: React.FC<React.ComponentProps<'div'>> = tw.div`
-	relative h-full flex-1 overflow-y-auto scrollbar-none @container/layout-wrapper dark:bg-neutral-900 bg-neutral-50
+	relative h-full flex-1 overflow-y-auto scrollbar-none @container/layout-wrapper bg-(--background-alt)
 	[counter-reset:h_var(--screen-height)_w_var(--screen-width)]
+	[--background-alt:hsl(0_0%_97.1%)]
+	dark:[--background-alt:hsl(0_0%_6.1%)]
 	[--scrollbar-thickness:10px] 
 	[--outlet-padding:12px] 
 	[--header-height:56px] 
