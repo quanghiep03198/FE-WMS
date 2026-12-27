@@ -29,6 +29,7 @@ function RouteComponent() {
 	const { t, i18n } = useTranslation()
 	const { setBreadcrumb } = useBreadcrumbContext()
 	const isMobile = useMediaQuery('(max-width: 1023px)')
+	const isLaptop = useMediaQuery('(max-width: 1365px)')
 
 	useEffect(() => {
 		setBreadcrumb([
@@ -80,9 +81,9 @@ function RouteComponent() {
 								</ResizablePanel>
 								{isUsingUHFReader && !isMobile && <ResizableHandle disabled />}
 								<ResizablePanel
-									defaultSize={!isUsingUHFReader ? 0 : isMobile ? 0 : 25}
-									maxSize={!isUsingUHFReader ? 0 : isMobile ? 0 : 25}
-									minSize={!isUsingUHFReader ? 0 : isMobile ? 0 : 25}
+									defaultSize={!isUsingUHFReader ? 0 : isMobile ? 0 : isLaptop ? 30 : 25}
+									maxSize={!isUsingUHFReader ? 0 : isMobile ? 0 : isLaptop ? 30 : 25}
+									minSize={!isUsingUHFReader ? 0 : isMobile ? 0 : isLaptop ? 30 : 25}
 									className={cn(
 										'transtion-max-width linear h-full duration-200 will-change-transform',
 										'group-has-[div[data-resize-handle-state=drag]]/container:transition-none',
