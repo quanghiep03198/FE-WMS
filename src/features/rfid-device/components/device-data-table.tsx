@@ -1,7 +1,8 @@
 import type { Table } from '@tanstack/react-table'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format, formatRelative } from 'date-fns'
-import { capitalize, isNil } from 'lodash-es'
+import { capitalize } from 'lodash-es'
+import type { LucideIcon } from 'lucide-react'
 import { AlarmClockOff, CircleCheck, CircleMinus, RefreshCcw, Router, SmartphoneNfc, Trash2 } from 'lucide-react'
 import React, { Fragment, useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -33,6 +34,11 @@ import {
 	useUpdateRFIDDeviceMutation
 } from '../hooks/use-rfid-device-request'
 import ActionDropdown from './action-dropdown'
+
+const deviceTypeMap: Map<'handhold' | 'antenna', { icon: LucideIcon; name: string }> = new Map([
+	['handhold', { icon: SmartphoneNfc, name: 'Handhold' }],
+	['antenna', { icon: Router, name: 'Antenna' }]
+])
 
 const DeviceDataTable: React.FC = () => {
 	const { t, i18n } = useTranslation()
@@ -106,22 +112,23 @@ const DeviceDataTable: React.FC = () => {
 					return value.split('_').at(-1)
 				}
 			}),
-			columnHelper.display({
+			columnHelper.accessor('device_type', {
 				id: 'device_type',
 				header: t('ns_rfid:fields.device_type'),
 				enableResizing: true,
 				enableColumnFilter: false,
 				minSize: 200,
-				cell: ({ row }) =>
-					isNil(row.original.device_ant) || row.original.device_ant === '0' ? (
+				cell: ({ getValue }) => {
+					const value = getValue()
+					if (!deviceTypeMap.has(value)) return null
+					const device = deviceTypeMap.get(value)!
+
+					return (
 						<Badge className='gap-x-2' variant='secondary'>
-							<SmartphoneNfc /> Handhold
-						</Badge>
-					) : (
-						<Badge className='gap-x-2' variant='secondary'>
-							<Router /> Attenna
+							<device.icon /> {device.name}
 						</Badge>
 					)
+				}
 			}),
 			columnHelper.accessor('tcp_ip', {
 				id: 'tcp_ip',
