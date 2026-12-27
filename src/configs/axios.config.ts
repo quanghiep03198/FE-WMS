@@ -1,15 +1,12 @@
-import axios, { HttpStatusCode } from 'axios'
 import type { AxiosError, AxiosInstance } from 'axios'
+import axios, { HttpStatusCode } from 'axios'
 import qs from 'qs'
-import { toast } from 'sonner'
 
-import { Languages, RequestHeaders } from '@common/constants/enums'
 import type { FactoryCode } from '@common/constants/enums'
-import { UnauthorizedError } from '@common/errors'
+import { Languages, RequestHeaders } from '@common/constants/enums'
 import env from '@common/utils/env'
 import { Json } from '@common/utils/json'
 import { AuthService } from '@features/auth/services/auth.service'
-import { i18n } from '@i18n/index'
 import { AppConfigs } from './app.config'
 
 type PromiseExecutor<T = unknown> = {
@@ -77,16 +74,7 @@ export class AxiosClient {
 					// * Marking the request is refreshing token
 					this.isRefreshingToken = true
 
-					const credentials = AuthService.getCredentials()
-					if (!credentials?.username) {
-						AuthService.logout()
-						abortController.abort()
-						toast.error(i18n.t('ns_auth:notification.authenticate_failed'))
-					}
-
 					try {
-						if (!credentials?.username)
-							throw new UnauthorizedError(i18n.t('ns_auth:notification.authenticate_failed'))
 						const { metadata } = await AuthService.refreshToken(abortController.signal)
 						if (metadata && 'newAccessToken' in metadata) this.processQueue(null, metadata.newAccessToken)
 						const response = await this.instance(originalRequest)
