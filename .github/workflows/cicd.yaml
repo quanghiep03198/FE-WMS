@@ -33,12 +33,12 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 12
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "23.x"
+          node-version: "26.x"
           cache: pnpm
 
       - name: Install dependencies
