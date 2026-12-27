@@ -4,8 +4,8 @@ import { isNil } from 'lodash-es'
 import axiosInstance from '@configs/axios.config'
 import type { LoginFormValues } from '@features/auth/schemas/login.schema'
 import { asyncStoragePersister, queryClient } from '@integrations/tanstack-query'
-import { useAuthStore } from '@stores/auth.store'
 import type { IAuthState } from '@stores/auth.store'
+import { useAuthStore } from '@stores/auth.store'
 
 export type RefreshTokenResponse = ResponseBody<{ newAccessToken: string; newRefreshToken: string }>
 
@@ -26,8 +26,8 @@ export class AuthService {
 	}
 
 	static logout() {
+		if (AuthService.getCredentials()) useAuthStore.getState().resetCredentials() // * reset auth state
 		asyncStoragePersister.removeClient() // * remove persisted client
-		useAuthStore.getState().resetCredentials() // * reset auth state
 		queryClient.removeQueries({ type: 'all', exact: false }) // * remove all triggered queries
 		queryClient.cancelQueries({ fetchStatus: 'fetching' }) // * cancel all running queries
 		queryClient.clear() // * clear cached queries
