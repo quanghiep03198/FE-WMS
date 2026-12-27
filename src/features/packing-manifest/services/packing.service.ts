@@ -2,7 +2,6 @@ import { AppConfigs } from '@configs/app.config'
 import axiosInstance from '@configs/axios.config'
 import type { ManifestExportStatus, PackingManifestPage, PackingManifestRow } from '@features/packing-manifest/types'
 import type { ManifestFilters } from '@features/packing-manifest/utils/manifest-query'
-import { i18n } from '@i18n/index'
 
 export class PackingService {
 	static async getPackingManifestPage(params: ManifestFilters & { page: number; pageSize: number }) {
@@ -18,10 +17,7 @@ export class PackingService {
 		const result = await axiosInstance.get<
 			void,
 			{ data: PackingManifestRow[]; totalDocs: number; page: number; limit: number }
-		>('/packing-manifest', {
-			params: query,
-			headers: { 'X-Api-Version': '2' }
-		})
+		>('/packing-manifest', { params: query })
 		return {
 			items: result.data,
 			total: result.totalDocs,
@@ -31,17 +27,12 @@ export class PackingService {
 	}
 
 	static async createManifestExport(filters: ManifestFilters) {
-		return await axiosInstance.post<ManifestFilters, { jobId: string }>('/packing-manifest/exports', filters, {
-			headers: { 'X-Api-Version': '2', 'X-Language': i18n.resolvedLanguage ?? 'en' }
-		})
+		return await axiosInstance.post<ManifestFilters, { jobId: string }>('/packing-manifest/exports', filters, {})
 	}
 
 	static async getManifestExportStatus(jobId: string) {
 		return await axiosInstance.get<void, ManifestExportStatus>(
-			`/packing-manifest/exports/${encodeURIComponent(jobId)}`,
-			{
-				headers: { 'X-Api-Version': '2' }
-			}
+			`/packing-manifest/exports/${encodeURIComponent(jobId)}`
 		)
 	}
 
