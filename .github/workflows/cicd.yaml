@@ -46,8 +46,6 @@ jobs:
 
       - name: Unit testing
         run: pnpm test
-        env:
-          NODE_OPTIONS: --no-webstorage
 
   deploy-server-19:
     if: ${{github.ref == 'refs/heads/staging'}}
