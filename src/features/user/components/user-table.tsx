@@ -35,6 +35,7 @@ const UserTable: React.FC = () => {
 				enableHiding: false,
 				enableSorting: true,
 				enableResizing: true,
+				filterFn: 'fuzzy',
 				cell: ({ row, getValue }) => (
 					<Div className='inline-flex items-center gap-x-2'>
 						<Avatar className='size-7'>
@@ -60,7 +61,8 @@ const UserTable: React.FC = () => {
 				enableGlobalFilter: true,
 				enableResizing: true,
 				enableHiding: true,
-				cell: TableCellText
+				cell: TableCellText,
+				filterFn: 'fuzzy'
 			}),
 			columnHelper.accessor('email', {
 				header: t('ns_auth:fields.email'),
@@ -69,7 +71,8 @@ const UserTable: React.FC = () => {
 				enableColumnFilter: true,
 				enableGlobalFilter: true,
 				enableResizing: true,
-				enableHiding: false
+				enableHiding: false,
+				filterFn: 'fuzzy'
 			}),
 
 			columnHelper.accessor('roles', {
@@ -84,10 +87,10 @@ const UserTable: React.FC = () => {
 						<EllipsisList data={roles} template={RoleBadge} threshhold={1} />
 					)
 				},
-				filterFn: 'arrIncludesSome',
+				filterFn: 'subset',
 				enableSorting: true,
 				enableColumnFilter: true,
-				enableGlobalFilter: true,
+				enableGlobalFilter: false,
 				enableResizing: true,
 				enableHiding: true
 			}),
@@ -96,6 +99,7 @@ const UserTable: React.FC = () => {
 				enableSorting: true,
 				enableResizing: true,
 				enableHiding: true,
+				enableGlobalFilter: false,
 				cell: ({ getValue }) => {
 					const value = getValue()
 					if (!value)
@@ -111,6 +115,10 @@ const UserTable: React.FC = () => {
 				id: 'deleted',
 				header: t('ns_common:common_fields.status'),
 				enableHiding: true,
+				enableSorting: true,
+				enableColumnFilter: true,
+				enableGlobalFilter: true,
+				enableResizing: true,
 				cell: ({ getValue }) => {
 					const deleted = getValue()
 					return (
@@ -131,11 +139,7 @@ const UserTable: React.FC = () => {
 							{t(!deleted ? 'ns_common:status.active' : 'ns_common:status.deactivated')}
 						</Badge>
 					)
-				},
-				enableSorting: true,
-				enableColumnFilter: true,
-				enableGlobalFilter: true,
-				enableResizing: true
+				}
 			}),
 			columnHelper.display({
 				id: ROW_ACTIONS_COLUMN_ID,
