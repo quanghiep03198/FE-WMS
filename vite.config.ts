@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
  * @see https://vite.dev/config/
  */
 export default defineConfig(({ mode }) => {
-	process.env = { ...process.env, ...loadEnv(mode, process.cwd()) }
+	process.env = { ...process.env, ...loadEnv(mode, process.cwd(), '') }
 	const apiOrigin = process.env.VITE_API_BASE_URL ? new URL(process.env.VITE_API_BASE_URL).origin : undefined
 	const flag = '--no-experimental-webstorage'
 
