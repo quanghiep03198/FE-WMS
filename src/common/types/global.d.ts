@@ -3,19 +3,14 @@ import type { HttpStatusCode } from 'axios'
 export declare global {
 	interface InternalImportMetaEnv {
 		// * Application
+		readonly VITE_APP_VERSION: string
 		readonly VITE_NODE_ENV: RuntimeEnvironment
+		readonly VITE_APP_IP: string
+		readonly VITE_API_DOMAIN: string
 		readonly VITE_APP_PORT: string
 		readonly VITE_APP_DOMAIN: string
-		readonly VITE_APP_IP: string
-		readonly VITE_APP_VERSION: string
 		readonly VITE_APP_TENANT: 'VA1' | 'VB1' | 'VB2' | 'CA1'
 
-		readonly VITE_LIANYING_APP_DOMAIN: string
-		readonly VITE_LIANSHUN_APP_DOMAIN: string
-		readonly VITE_KHRU_APP_DOMAIN: string
-		readonly VITE_LIANYING_APP_IP: string
-		readonly VITE_LIANSHUN_APP_IP: string
-		readonly VITE_KHRU_APP_IP: string
 		// * Backend
 		readonly VITE_MES_URL: string
 		readonly VITE_GRAFANA_URL: string
@@ -31,7 +26,6 @@ export declare global {
 		readonly VITE_SENTRY_PROJECT: string
 		readonly VITE_SENTRY_ORG: string
 		readonly VITE_SENTRY_DSN: string
-		readonly SENTRY_AUTH_TOKEN: string
 	}
 
 	interface Navigator {

@@ -8,17 +8,13 @@ import { isIPv4 } from '@common/utils/ip'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Separator } from '@components/ui/separator'
-import { __hostRegistry } from '@configs/host-registry.config'
 
 const IpPolicyGuard: React.FC<React.PropsWithChildren> = ({ children }) => {
 	const { t } = useTranslation()
-	const currentHostRegistry = __hostRegistry.get(env<FactoryCode>('VITE_APP_TENANT'))
 
 	const shouldCheck = env('VITE_NODE_ENV') === 'production'
-	const isNotCompatible = shouldCheck && !isIPv4(window.location.hostname)
-	const movedPermanentlyURL = currentHostRegistry
-		? `http://${currentHostRegistry.ip}:${env('VITE_APP_PORT')}${window.location.pathname}`
-		: ''
+	const isNotCompatible = shouldCheck && !isIPv4(window.location.hostname) && window.location.hostname !== 'localhost'
+	const movedPermanentlyURL = `http://${env('VITE_APP_IP')}:${env('VITE_APP_PORT')}${window.location.pathname}`
 
 	if (isNotCompatible)
 		return (
