@@ -157,4 +157,5 @@ We welcome any contributions. If you have an idea, find a bug, or want to improv
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+This project is proprietary and confidential.
+Copyright (c) 2026 GreenLand International. All Rights Reserved.

@@ -1,8 +1,10 @@
 {
 	"name": "wms-frontend",
-	"private": true,
-	"version": "0.0.0",
+	"version": "2.0.0",
 	"type": "module",
+	"author": "quanghiep03198",
+	"private": true,
+	"license": "UNLICENSED",
 	"scripts": {
 		"dev": "vite",
 		"build": "npm run rolldown:clean && vite build && pnpm sentry:sourcemaps",
