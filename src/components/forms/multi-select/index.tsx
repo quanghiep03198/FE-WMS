@@ -33,7 +33,7 @@ export function MultiSelectFieldControl<T extends FieldValues, D extends Record<
 		defaultValue = [],
 		orientation,
 		hidden,
-		classNames,
+		classNames = {},
 		onValueChange,
 		onInput
 	} = props
@@ -62,7 +62,7 @@ export function MultiSelectFieldControl<T extends FieldValues, D extends Record<
 							<MultiSelect
 								{...props}
 								aria-invalid={isInvalid}
-								classNames={classNames}
+								classNames={{ ...classNames, placeholder: 'font-normal', popoverTrigger: 'shadow-xs' }}
 								datalist={datalist!}
 								defaultValue={defaultValue}
 								id={id}
