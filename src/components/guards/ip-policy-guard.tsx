@@ -9,6 +9,9 @@ import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import { Separator } from '@components/ui/separator'
 
+/**
+ * @deprecated This component is deprecated and should not be used in new implementations.
+ */
 const IpPolicyGuard: React.FC<React.PropsWithChildren> = ({ children }) => {
 	const { t } = useTranslation()
 
