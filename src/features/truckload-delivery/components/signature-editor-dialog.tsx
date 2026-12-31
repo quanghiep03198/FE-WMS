@@ -7,8 +7,8 @@ import tw from 'tailwind-styled-components'
 import compressBase64 from '@common/libs/compress-base64'
 import { cn } from '@common/utils/cn'
 import { Div } from '@components/customs/div'
-import { SignatureCanvas } from '@components/customs/signature'
 import type { SignatureCanvasInstance } from '@components/customs/signature'
+import { SignatureCanvas } from '@components/customs/signature'
 import { Typography } from '@components/customs/typography'
 import { Button } from '@components/ui/button'
 import {
@@ -133,7 +133,7 @@ const SignatureEditorDialog: React.FC = () => {
 					</DialogDescription>
 				</DialogHeader>
 				<DialogBody>
-					{['security_1_signature', 'security_2_signature'].includes(dialogData.current.signature_type) && (
+					{dialogData.current.signature_type === 'security_2_signature' && (
 						<Div className='flex flex-col gap-y-3'>
 							<Label htmlFor='confirmation'>{t('ns_inoutbound:labels.security_confirmation')}</Label>
 							<RadioGroup
