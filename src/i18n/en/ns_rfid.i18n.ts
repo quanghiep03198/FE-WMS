@@ -46,7 +46,7 @@ export default {
 	recently_use: 'Recently use',
 	rfid_agent_connection_failure: {
 		description:
-			'Please ensure that your computer has the RFID Agent installed and running, and that all RFID device settings are correct.',
+			'Please ensure that your computer has the RFID Agent installed and running, and that all RFID device settings are correct. Also make sure you already installed WMS as desktop application to be able to access to local network ',
 		title: 'Cannot connect to RFID Agent'
 	},
 	status: {

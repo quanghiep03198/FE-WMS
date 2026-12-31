@@ -3,11 +3,10 @@ import mqtt from 'mqtt'
 import { createContext, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { create } from 'zustand'
 import type { StoreApi } from 'zustand'
+import { create } from 'zustand'
 
 import { Json } from '@common/utils/json'
-import { useGetAgentIPv4 } from '@features/ip/hooks/use-ipv4-request'
 import { createStoreSelector } from '@hooks/use-store-selector'
 import { ReaderAntenna } from '../constants/rfid-reader'
 import type { ReaderSettingsFormValues } from '../schemas/reader-settings.schema'
@@ -75,7 +74,6 @@ const buildMqttUrl = (host: string, port: number): `ws://${string}:${number}` =>
 
 export const ReaderPlaygroundProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
 	const { t } = useTranslation()
-	const { data: agent } = useGetAgentIPv4()
 
 	// Refs
 	const clientRef = useRef<mqtt.MqttClient | null>(null)
@@ -237,10 +235,10 @@ export const ReaderPlaygroundProvider: React.FC<React.PropsWithChildren> = ({ ch
 
 	// ── MQTT lifecycle: connect when agent is available, cleanup on unmount ─
 	useEffect(() => {
-		if (!agent?.ip) return
+		// if (!agent?.ip) return
 
 		// Create MQTT connection inside effect (not in render phase)
-		const client = mqtt.connect(buildMqttUrl(agent.ip, MQTT_PORT))
+		const client = mqtt.connect(buildMqttUrl('localhost', MQTT_PORT))
 		clientRef.current = client
 
 		client.on('connect', handleConnect)
@@ -264,7 +262,7 @@ export const ReaderPlaygroundProvider: React.FC<React.PropsWithChildren> = ({ ch
 			// Clear data buffer
 			dataBufferRef.current.clear()
 		}
-	}, [agent?.ip])
+	}, [])
 
 	// Cleanup safety net on unmount
 	useUnmount(() => {
