@@ -536,36 +536,33 @@ const SignatureTable: React.FC<{
 				<TableBody>
 					<TableRow>
 						<TableCell>
-							<Signature
-								data={data}
-								type='ie_signature'
-								disabled={
-									!!data?.security_2_signature && data?.approval_status === TruckloadDeliveryStatus.CONFIRMED
-								}
-							/>
+							<Signature data={data} disabled={!!data?.ie_signature} type='ie_signature' />
 						</TableCell>
 						<TableCell>
 							<Signature
 								data={data}
+								disabled={!data.license_plate || !data.ie_signature}
 								type='warehouse_officer_signature'
-								disabled={
-									!data.license_plate ||
-									(!!data.security_2_signature && data.approval_status === TruckloadDeliveryStatus.CONFIRMED)
-								}
 							/>
 						</TableCell>
 						<TableCell>
 							<Signature
 								data={data}
+								disabled={!data.license_plate || !data.ie_signature || !data.warehouse_officer_signature}
 								type='security_1_signature'
-								disabled={
-									!data.license_plate ||
-									(!!data.security_2_signature && data.approval_status === TruckloadDeliveryStatus.CONFIRMED)
-								}
 							/>
 						</TableCell>
 						<TableCell>
-							<Signature data={data} disabled={!data.license_plate} type='security_2_signature' />
+							<Signature
+								data={data}
+								type='security_2_signature'
+								disabled={
+									!data.license_plate ||
+									!data.ie_signature ||
+									!data.warehouse_officer_signature ||
+									!data.security_1_signature
+								}
+							/>
 						</TableCell>
 					</TableRow>
 				</TableBody>
