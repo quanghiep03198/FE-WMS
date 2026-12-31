@@ -2,7 +2,6 @@ export default {
 	descriptions: {
 		daily_weighing_report:
 			'Information on inspected and weighed shipments recorded in the electronic weighing system',
-
 		packing_manifest: 'Details of shipments packed and ready for dispatch'
 	},
 
@@ -13,7 +12,6 @@ export default {
 		expired: 'This export has expired. Please create another.',
 		failed: 'Export failed',
 		list_error: 'Could not load the packing manifest.',
-
 		pending: 'Queued for export',
 		processing: 'Preparing Excel',
 		progress: 'Export progress',
@@ -27,7 +25,6 @@ export default {
 		daily_weighing_report: 'Daily Weighing Report',
 		file_daily_weighing_report: 'Packing Weight Report {{factory}} - {{date}}',
 		file_packing_manifest: 'Packing Manifest {{factory}}',
-
 		packing_manifest: 'Packing Manifest'
 	}
 }

@@ -6,7 +6,6 @@ export default {
 			'Đơn đặt hàng có thể không tồn tại hoặc không có dữ liệu chạy size liên quan hoặc đã hoàn tất.',
 		order_detail: 'Xem chi tiết đơn hàng bao gồm thông tin sản phẩm, số lượng một cách nhanh chóng.',
 		provide_po_info: 'Truy cập nhanh mọi thông tin liên quan đến đơn đặt hàng của khách hàng.',
-
 		purchase_order_seeking: 'Tìm kiếm thông tin, số lượng đơn đặt hàng theo mã PO.',
 		quick_po_search: 'Tìm kiếm nhanh đơn đặt hàng đang xử lý bằng cách nhập mã PO.',
 		shipping_detail: 'Truy cập thông tin vận chuyển chung cho từng đơn hàng.'
@@ -134,7 +133,6 @@ export default {
 
 		upper: 'Mũ giày'
 	},
-
 	titles: {
 		order_detail: 'Chi tiết đơn hàng',
 		product_info: 'Thông tin sản phẩm',

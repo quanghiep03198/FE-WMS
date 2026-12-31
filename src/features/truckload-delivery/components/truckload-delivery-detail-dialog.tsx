@@ -436,13 +436,17 @@ const PurchaseOrdersTableForm: React.FC<{ data: ITruckloadDelivery; open: boolea
 const Signature: React.FC<{
 	data: Pick<ITruckloadDelivery, 'dispatch_order' | 'license_plate' | 'approval_status' | SignatureType>
 	type: SignatureType
+	requirementMessage: Nullish<string>
 	disabled?: boolean
-}> = ({ data, type, disabled }) => {
+}> = ({ data, type, disabled, requirementMessage }) => {
 	const { event$ } = usePageContext()
 
 	function handleUpdateSignature<Element extends HTMLElement>(e: React.MouseEvent<Element, MouseEvent>) {
 		e.stopPropagation()
-		if (disabled) return
+		if (disabled) {
+			if (typeof requirementMessage === 'string') toast.warning(requirementMessage, { id: type })
+			return
+		}
 		event$.emit({
 			action: 'UPDATE_DISPATCH_ORDER_SIGNATURE',
 			payload: {
@@ -471,12 +475,7 @@ const Signature: React.FC<{
 						onClick={handleUpdateSignature}
 					/>
 				) : (
-					<Button
-						disabled={disabled}
-						size='icon'
-						type='button'
-						variant='secondary'
-						onClick={handleUpdateSignature}>
+					<Button size='icon' type='button' variant='secondary' onClick={handleUpdateSignature}>
 						<PenTool className='-rotate-90' />
 					</Button>
 				)}
@@ -536,13 +535,25 @@ const SignatureTable: React.FC<{
 				<TableBody>
 					<TableRow>
 						<TableCell>
-							<Signature data={data} disabled={!!data?.ie_signature} type='ie_signature' />
+							<Signature
+								data={data}
+								disabled={!!data?.ie_signature}
+								requirementMessage={undefined}
+								type='ie_signature'
+							/>
 						</TableCell>
 						<TableCell>
 							<Signature
 								data={data}
 								disabled={!data.license_plate || !data.ie_signature}
 								type='warehouse_officer_signature'
+								requirementMessage={
+									!data.license_plate
+										? t('ns_delivery:notifications.missing_license_plate')
+										: !data.ie_signature
+											? t('ns_delivery:notifications.missing_ie_signature')
+											: undefined
+								}
 							/>
 						</TableCell>
 						<TableCell>
@@ -550,6 +561,15 @@ const SignatureTable: React.FC<{
 								data={data}
 								disabled={!data.license_plate || !data.ie_signature || !data.warehouse_officer_signature}
 								type='security_1_signature'
+								requirementMessage={
+									!data.license_plate
+										? t('ns_delivery:notifications.missing_license_plate')
+										: !data.ie_signature
+											? t('ns_delivery:notifications.missing_ie_signature')
+											: !data.warehouse_officer_signature
+												? t('ns_delivery:notifications.missing_warehouse_signature')
+												: undefined
+								}
 							/>
 						</TableCell>
 						<TableCell>
@@ -561,6 +581,17 @@ const SignatureTable: React.FC<{
 									!data.ie_signature ||
 									!data.warehouse_officer_signature ||
 									!data.security_1_signature
+								}
+								requirementMessage={
+									!data.license_plate
+										? t('ns_delivery:notifications.missing_license_plate')
+										: !data.ie_signature
+											? t('ns_delivery:notifications.missing_ie_signature')
+											: !data.warehouse_officer_signature
+												? t('ns_delivery:notifications.missing_warehouse_signature')
+												: !data.security_1_signature
+													? t('ns_delivery:notifications.missing_security_1_signature')
+													: undefined
 								}
 							/>
 						</TableCell>

@@ -26,12 +26,10 @@ export default {
 		description: '可以指定读写器的网络详细信息, 例如其IP地址, 以确保连接和功能的正常运行',
 		reader_ant: {
 			description: '请选择用于读取RFID标签的天线数量.',
-
 			label: 'Antenna'
 		},
 		reader_ip: {
 			description: '请输入RFID读写器的IP地址. 该地址应为有效的IPv4地址 (A类).',
-
 			label: '读写器IP地址'
 		},
 		reader_power: {
@@ -41,16 +39,14 @@ export default {
 		},
 		sync_settings: {
 			description: '点击"同步设置"按钮, 将从RFID读写器获取最新的设置',
-
 			title: '同步设置'
 		},
-
 		title: '设置 RFID'
 	},
 
 	rfid_agent_connection_failure: {
-		description: '请确保您的电脑已安装并正在运行RFID Agent, 并且RFID设备的各项参数设置均正确.',
-
+		description:
+			'请确保您的电脑已安装并正在运行RFID Agent, 并且RFID设备的各项参数设置均正确. 此外, 请确保您已将WMS安装为桌面应用程序以便能够访问本地网络.',
 		title: '不能链接 RFID Agent'
 	},
 	status: {

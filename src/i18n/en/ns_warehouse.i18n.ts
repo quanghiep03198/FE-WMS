@@ -24,7 +24,6 @@ export default {
 		add_storage_location_title: 'Add new storage locations',
 		add_warehouse_title: 'Add new warehouse',
 		storage_location_note: 'The storage location name must be unique and cannot duplicate other locations.',
-
 		update_storage_location_title: 'Update storage location',
 		update_warehouse_title: 'Update warehouse'
 	},
@@ -48,7 +47,6 @@ export default {
 	tenancy_warehouse: {
 		'201.202': 'LianShun 2 Finished Product Warehouse',
 		'5.1': 'Cambodia Finished Product Warehouse',
-
 		'80.2': 'LianYing Finished Product Warehouse'
 	},
 

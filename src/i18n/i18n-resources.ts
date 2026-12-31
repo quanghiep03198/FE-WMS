@@ -7,6 +7,7 @@ import cn_ns_auth from './cn/ns_auth.i18n'
 import cn_ns_common from './cn/ns_common.i18n'
 import cn_ns_company from './cn/ns_company.i18n'
 import cn_ns_dashboard from './cn/ns_dashboard.i18n'
+import cn_ns_delivery from './cn/ns_delivery.i18n'
 import cn_ns_erp from './cn/ns_erp.i18n'
 import cn_ns_inoutbound from './cn/ns_inoutbound.i18n'
 import cn_ns_packing from './cn/ns_packing.i18n'
@@ -21,6 +22,7 @@ import en_ns_auth from './en/ns_auth.i18n'
 import en_ns_common from './en/ns_common.i18n'
 import en_ns_company from './en/ns_company.i18n'
 import en_ns_dashboard from './en/ns_dashboard.i18n'
+import en_ns_delivery from './en/ns_delivery.i18n'
 import en_ns_erp from './en/ns_erp.i18n'
 import en_ns_inoutbound from './en/ns_inoutbound.i18n'
 import en_ns_packing from './en/ns_packing.i18n'
@@ -35,6 +37,7 @@ import km_ns_auth from './km/ns_auth.i18n'
 import km_ns_common from './km/ns_common.i18n'
 import km_ns_company from './km/ns_company.i18n'
 import km_ns_dashboard from './km/ns_dashboard.i18n'
+import km_ns_delivery from './km/ns_delivery.i18n'
 import km_ns_erp from './km/ns_erp.i18n'
 import km_ns_inoutbound from './km/ns_inoutbound.i18n'
 import km_ns_packing from './km/ns_packing.i18n'
@@ -42,13 +45,15 @@ import km_ns_preference from './km/ns_preference.i18n'
 import km_ns_rfid from './km/ns_rfid.i18n'
 import km_ns_validation from './km/ns_validation.i18n'
 import km_ns_warehouse from './km/ns_warehouse.i18n'
+// #region Vietnamese dictionary
 import vi_ns_auth from './vi/ns_auth.i18n'
 import vi_ns_common from './vi/ns_common.i18n'
 import vi_ns_company from './vi/ns_company.i18n'
 import vi_ns_dashboard from './vi/ns_dashboard.i18n'
+import vi_ns_delivery from './vi/ns_delivery.i18n'
 import vi_ns_erp from './vi/ns_erp.i18n'
 import vi_ns_inoutbound from './vi/ns_inoutbound.i18n'
-import { default as vi_ns_import_order, default as vi_ns_packing } from './vi/ns_packing.i18n'
+import vi_ns_packing from './vi/ns_packing.i18n'
 import vi_ns_preference from './vi/ns_preference.i18n'
 import vi_ns_rfid from './vi/ns_rfid.i18n'
 import vi_ns_validation from './vi/ns_validation.i18n'
@@ -62,8 +67,8 @@ export const resources = {
 		ns_common: vi_ns_common,
 		ns_company: vi_ns_company,
 		ns_dashboard: vi_ns_dashboard,
+		ns_delivery: vi_ns_delivery,
 		ns_erp: vi_ns_erp,
-		ns_import_order: vi_ns_import_order,
 		ns_inoutbound: vi_ns_inoutbound,
 		ns_packing: vi_ns_packing,
 		ns_preference: vi_ns_preference,
@@ -76,6 +81,7 @@ export const resources = {
 		ns_common: en_ns_common,
 		ns_company: en_ns_company,
 		ns_dashboard: en_ns_dashboard,
+		ns_delivery: en_ns_delivery,
 		ns_erp: en_ns_erp,
 		ns_inoutbound: en_ns_inoutbound,
 		ns_packing: en_ns_packing,
@@ -89,6 +95,7 @@ export const resources = {
 		ns_common: cn_ns_common,
 		ns_company: cn_ns_company,
 		ns_dashboard: cn_ns_dashboard,
+		ns_delivery: cn_ns_delivery,
 		ns_erp: cn_ns_erp,
 		ns_inoutbound: cn_ns_inoutbound,
 		ns_packing: cn_ns_packing,
@@ -102,6 +109,7 @@ export const resources = {
 		ns_common: km_ns_common,
 		ns_company: km_ns_company,
 		ns_dashboard: km_ns_dashboard,
+		ns_delivery: km_ns_delivery,
 		ns_erp: km_ns_erp,
 		ns_inoutbound: km_ns_inoutbound,
 		ns_packing: km_ns_packing,

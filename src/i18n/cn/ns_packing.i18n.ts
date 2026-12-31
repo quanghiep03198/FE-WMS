@@ -1,7 +1,6 @@
 export default {
 	descriptions: {
 		daily_weighing_report: '已在电子称重系统中检查和称重的货物信息',
-
 		packing_manifest: '已打包并准备发货的货件详情'
 	},
 
@@ -12,7 +11,6 @@ export default {
 		expired: '导出文件已过期, 请重新生成. ',
 		failed: '导出失败',
 		list_error: '无法加载包装清单. ',
-
 		pending: '等待导出',
 		processing: '正在生成 Excel',
 		progress: '导出进度',
@@ -26,7 +24,6 @@ export default {
 		daily_weighing_report: '每日称重报告',
 		file_daily_weighing_report: '称重报告 {{factory}} - {{date}}',
 		file_packing_manifest: '包装清单 {{factory}}',
-
 		packing_manifest: '包装清单'
 	}
 }
