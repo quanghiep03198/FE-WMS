@@ -71,17 +71,27 @@ const RowActions: ColumnDefBase<ITruckloadDelivery, any>['cell'] = ({ row }) => 
 							<PencilLine className='hidden lg:inline-block xl:inline-block' />
 							{t('ns_common:actions.update')}
 						</DropdownMenuItem>
-						<DropdownMenuItem
-							className='text-destructive hover:text-destructive!'
-							onClick={() =>
-								event$.emit({
-									action: CommonActions.DELETE_MANY,
-									payload: { dispatch_order: data.dispatch_order! }
-								})
+						<RoleBaseAccessControl
+							authorizedRoles={[UserRole.MANAGER, UserRole.FG_WAREHOUSE_STAFF, UserRole.IE_STAFF]}
+							mode='fallback'
+							fallbackComponent={
+								<DropdownMenuItem disabled className='text-destructive hover:text-destructive!'>
+									<Trash2 className='hidden lg:inline-block xl:inline-block' />
+									{t('ns_common:actions.delete')}
+								</DropdownMenuItem>
 							}>
-							<Trash2 className='hidden lg:inline-block xl:inline-block' />
-							{t('ns_common:actions.delete')}
-						</DropdownMenuItem>
+							<DropdownMenuItem
+								className='text-destructive hover:text-destructive!'
+								onClick={() =>
+									event$.emit({
+										action: CommonActions.DELETE_MANY,
+										payload: { dispatch_order: data.dispatch_order! }
+									})
+								}>
+								<Trash2 className='hidden lg:inline-block xl:inline-block' />
+								{t('ns_common:actions.delete')}
+							</DropdownMenuItem>
+						</RoleBaseAccessControl>
 					</DropdownMenuGroup>
 				</DropdownMenuContent>
 			</DropdownMenu>
