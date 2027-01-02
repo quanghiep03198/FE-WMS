@@ -62,7 +62,7 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
 	return (
 		<div
 			className={cn(
-				'bg-background ring-border relative isolate grid h-8 grid-cols-3 rounded-full p-1 ring-1',
+				'bg-background ring-border relative isolate grid h-8 grid-cols-3 rounded-full p-1 ring-1 w-fit',
 				className
 			)}>
 			<div className='absolute inset-x-1 top-1/2 z-[-1] w-full -translate-y-1/2'>
