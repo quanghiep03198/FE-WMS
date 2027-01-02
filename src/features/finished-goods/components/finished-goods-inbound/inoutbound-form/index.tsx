@@ -60,7 +60,6 @@ const InoutboundForm: React.FC = () => {
 	const warehouse = useWatch({ name: 'warehouse', control: form.control })
 
 	const { data: warehouseOptions, isLoading } = useGetWarehouseQuery()
-
 	const { data: assemblyLines } = useGetAssemblyLineQuery()
 	const { data: currentEpcData } = useGetScanningInboundEpcQuery()
 	const { data: storageLocations } = useGetStorageLocationByWarehouseQuery(warehouse)
@@ -105,7 +104,7 @@ const InoutboundForm: React.FC = () => {
 	const handleSubmit = async (data: FormValues) => {
 		await mutateAsync({
 			...data,
-			mo_no: selectedOrder === FALLBACK_VALUE ? null : selectedOrder.split('/')[0],
+			mo_no: selectedOrder,
 			previous_status: selectedOrderStatus,
 			inbound_device_sn: selectedDevice
 		} as StockBalancesPayload)
@@ -113,9 +112,10 @@ const InoutboundForm: React.FC = () => {
 		setScannedEpc(currentEpcData!)
 	}
 
-	const canSubmit =
+	const shouldDisallowSubmit =
 		selectedOrder === 'all' ||
 		isPending ||
+		selectedOrder === FALLBACK_VALUE ||
 		(action === FinishedGoodsStockAction.STOCK_IN && selectedOrderStatus === 'instock')
 
 	return (
@@ -269,7 +269,7 @@ const InoutboundForm: React.FC = () => {
 						<Div className='col-span-full grid grid-cols-2 gap-x-2'>
 							<Button
 								className='w-full'
-								disabled={canSubmit}
+								disabled={shouldDisallowSubmit}
 								size={isMobileScreen ? 'lg' : 'default'}
 								type='submit'>
 								{isPending ? (
