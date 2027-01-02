@@ -1,4 +1,5 @@
 import { useLocalStorageState, useUpdateEffect } from 'ahooks'
+import { Ligature } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Div } from '@components/customs/div'
@@ -29,11 +30,12 @@ const FontSelect = () => {
 				value={font ?? ''}
 				onValueChange={(value) => {
 					setFont((prev) => {
-						document.body.classList.remove(prev)
+						if (prev) document.body.classList.remove(prev)
 						return value
 					})
 				}}>
-				<SelectTrigger id='font'>
+				<SelectTrigger className='gap-x-2' id='font'>
+					<Ligature />
 					<SelectValue placeholder='Select font' />
 				</SelectTrigger>
 				<SelectContent>
