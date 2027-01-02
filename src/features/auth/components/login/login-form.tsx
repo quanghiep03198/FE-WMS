@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
 import { useLocalStorageState } from 'ahooks'
 import { LoaderCircle, LogIn } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -127,7 +126,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 				/>
 
 				<FormItem>
-					<FormLabel>{t('ns_common:common_fields.factory_code')}</FormLabel>
+					<FormLabel>{t('ns_common:common_fields.factory')}</FormLabel>
 					<Input
 						readOnly
 						className='cursor-auto shadow-xs'
@@ -145,9 +144,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
 						/>
 						<Label htmlFor='persist-account-checkbox'>{t('ns_auth:labels.remember_account')}</Label>
 					</Div>
-					<Button asChild className='px-0' variant='link'>
-						<Link to='/'>{t('ns_auth:labels.forgot_password')}</Link>
-					</Button>
 				</Div>
 				<Button className='w-full gap-x-2' disabled={isPending} size='lg' type='submit'>
 					{isPending ? (

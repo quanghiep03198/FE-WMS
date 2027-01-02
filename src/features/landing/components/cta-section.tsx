@@ -36,7 +36,7 @@ const CTASection: React.FC = () => {
 		<Div
 			aria-current={inViewport}
 			as='section'
-			className='group/cta animate-in fade-in-0 slide-in-from-bottom-4 paused aria-current:running xxl:mt-32 xxl:max-w-8xl xxl:p-0 @container/cta relative mx-auto grid w-full max-w-7xl grid-flow-col auto-rows-auto grid-cols-1 items-center gap-y-0 px-6 py-10 sm:px-4 sm:py-4 md:grid-cols-1 xl:grid-cols-2 xl:px-0'
+			className='group/cta animate-in fade-in-0 slide-in-from-bottom-4 paused aria-current:running xxl:mt-32 xxl:max-w-8xl xxl:p-0 @container/cta relative mx-auto grid w-full max-w-7xl grid-flow-col auto-rows-auto grid-cols-1 items-center gap-y-0 px-6 py-10 sm:px-4 sm:py-4 xl:grid-cols-2 xl:px-0'
 			id='cta'
 			ref={ref}>
 			<Div className='col-span-2 col-start-1 row-span-1 row-start-1 mb-4 flex justify-center @7xl/cta:col-span-1 @7xl/cta:justify-start'>
@@ -67,21 +67,17 @@ const CTASection: React.FC = () => {
 				className={typographyVariants({
 					variant: 'h1',
 					className:
-						'col-start-1 row-span-1 row-start-2 mb-4 max-w-full text-center text-pretty lg:col-span-2 lg:max-w-full @7xl/cta:max-w-xl @7xl/cta:text-left'
+						'col-start-1 row-span-1 row-start-2 mb-4 max-w-full text-center text-pretty lg:col-span-2 lg:max-w-xl lg:mx-auto @7xl/cta:max-w-xl @7xl/cta:text-left'
 				})}
 			/>
-			{/* <Typography
-				className='col-start-1 row-span-1 row-start-2 mb-4 max-w-full text-center text-pretty duration-700 lg:col-span-2 lg:max-w-full @7xl/cta:max-w-xl @7xl/cta:text-left'
-				variant='h1'>
-				Simplify Warehouse Management with <span className='text-(--primary-alt)'>i-WMS</span>
-			</Typography> */}
 			<Typography
-				className='col-start-1 row-span-1 row-start-3 mx-auto mb-6 max-w-4xl text-center leading-relaxed tracking-wide text-pretty lg:col-span-2 lg:max-w-full lg:self-start xl:max-w-6xl xl:text-lg @7xl/cta:text-left'
+				className='col-start-1 row-span-1 row-start-3 mx-auto mb-6 max-w-full text-center leading-relaxed tracking-wide text-pretty lg:col-span-2 lg:max-w-4xl lg:self-start xl:max-w-6xl lg:text-lg xl:text-lg @7xl/cta:text-left'
 				variant='p'>
-				Improve inventory visibility, automate warehouse processes, and boost productivity with i-WMS. Our
-				comprehensive system provides the tools you need to manage your warehouse effortlessly.
+				Improve inventory visibility, automate warehouse processes, and boost productivity with i-WMS.
+				<br className='hidden lg:block' /> Our comprehensive system provides the tools you need to manage your
+				warehouse effortlessly.
 			</Typography>
-			<List className='col-start-1 row-start-4 mx-auto grid w-full max-w-3xl gap-x-10 lg:col-start-1 lg:mt-10'>
+			<List className='col-start-1 row-start-4 mx-auto xl:mx-0 grid w-full max-w-sm gap-x-10 lg:col-start-1 lg:mt-10'>
 				{outstandingFeatures.map((feature, index) => (
 					<ListItem key={index.toString()}>
 						<Check size={18} />{' '}
@@ -91,7 +87,7 @@ const CTASection: React.FC = () => {
 					</ListItem>
 				))}
 			</List>
-			<Div className='animate-in fade-in-0 slide-in-from-bottom-4 z-10 col-start-1 row-span-1 row-start-5 flex items-center justify-center gap-x-1 duration-700 lg:col-start-1 lg:row-start-5 lg:justify-start xl:justify-start'>
+			<Div className='animate-in fade-in-0 slide-in-from-bottom-4 z-10 col-start-1 row-span-1 row-start-5 flex items-center justify-center gap-x-1 duration-700 lg:col-start-1 lg:row-start-5 lg:justify-center xl:justify-start'>
 				<Link className={cn(buttonVariants())} to='/login'>
 					Get started
 				</Link>
@@ -103,14 +99,14 @@ const CTASection: React.FC = () => {
 					Learn more <ArrowRight size={12} />
 				</Button>
 			</Div>
-			<Div className='z-[-1] col-start-2 row-span-6 row-start-1 animate-none sm:inset-0 sm:col-start-1 sm:row-start-6 md:col-span-2 md:col-start-1 md:row-start-6 lg:z-[-1] lg:col-start-2 lg:row-start-4'>
+			<Div className='z-[-1] col-start-2 row-span-6 row-start-1 animate-none sm:inset-0 sm:col-start-1 sm:row-start-6 md:col-span-2 md:col-start-1 md:row-start-6 lg:z-[-1] lg:col-span-2 lg:col-start-1 lg:row-start-6'>
 				<AnimatedScreen />
 			</Div>
 		</Div>
 	)
 }
 
-const List = tw.ul`grid gap-y-2 mb-8 sm:gap-y-2`
+const List = tw.ul`grid gap-y-2 mb-8 sm:gap-y-2 max-w-md mx-auto w-full`
 const ListItem = tw.li`flex w-full gap-x-2 text-base text-pretty text-muted-foreground [&>svg]:text-foreground [&>svg]:min-w-6 [&>svg]:translate-y-1.5 text-left`
 
 export default CTASection

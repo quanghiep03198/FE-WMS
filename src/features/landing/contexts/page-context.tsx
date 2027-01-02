@@ -1,11 +1,12 @@
 import { useInViewport, useMemoizedFn } from 'ahooks'
-import { createContext, use, useRef, useState } from 'react'
 import type { RefObject } from 'react'
+import { createContext, use, useRef, useState } from 'react'
 
 import CTASection from '../components/cta-section'
 import CTA2Section from '../components/cta2-section'
 import FAQsSection from '../components/faq-section'
 import FeaturesSection from '../components/features-section'
+import LogoCloud from '../components/logo-cloud'
 import SupportSection from '../components/support-section'
 
 type TNavigationLink = {
@@ -47,6 +48,11 @@ export const navigationConfig: TNavigationLink[] = [
 		title: 'Support',
 		href: 'support',
 		SectionComponent: SupportSection
+	},
+	{
+		title: 'Technologies',
+		href: 'technologies',
+		SectionComponent: LogoCloud
 	}
 ]
 

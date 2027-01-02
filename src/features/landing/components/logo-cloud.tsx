@@ -9,6 +9,7 @@ import LogoLoop from '@components/motions/logo-loop'
 import SplitText from '@components/motions/split-text'
 import useTheme from '@hooks/use-theme'
 import { usePageContext } from '../contexts/page-context'
+import AnimatedChip from './animated-chip'
 
 const LogoCloud: React.FC = () => {
 	const ref = useRef<HTMLDivElement>(null)
@@ -99,15 +100,16 @@ const LogoCloud: React.FC = () => {
 
 	return (
 		<Section
-			// as='section'
-			// className='from-accent/40 animate-in fade-in-0 slide-in-from-bottom-4 relative w-full bg-linear-to-t to-transparent to-30% duration-700 sm:px-2 py-10'
-			id='logo-cloud'
+			id='technologies'
 			ref={ref}
 			style={{
 				animationFillMode: 'both',
 				animationPlayState: inViewport ? 'running' : 'paused'
 			}}>
-			<Div className='xxl:max-w-8xl relative z-10 mx-auto flex justify-center w-full max-w-7xl flex-col flex-wrap items-center text-center'>
+			<Div className='xxl:max-w-8xl py-10 relative z-10 mx-auto w-full max-w-7xl flex items-center flex-col justify-center text-center'>
+				<Div className='w-full mt-10'>
+					<AnimatedChip />
+				</Div>
 				<SplitText
 					className={typographyVariants({ variant: 'h1', className: 'mt-4 mb-6' })}
 					duration={0.5}
@@ -145,7 +147,7 @@ const LogoCloud: React.FC = () => {
 }
 
 const Section: React.FC<React.ComponentProps<'section'>> = tw.section`
-	relative animate-in fade-in-0 z-20 slide-in-from-bottom-4 w-full duration-700 sm:px-2 py-10 place-content-center
+	relative animate-in fade-in-0 z-20 slide-in-from-bottom-4 w-full duration-700 sm:px-2 py-10
 
 	before:absolute 
 	before:inset-0 

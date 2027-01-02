@@ -5,7 +5,6 @@ import React, { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@common/utils/cn'
 import { Separator } from '@components/ui/separator'
-import useTheme from '@hooks/use-theme'
 import { usePageContext } from '../contexts/page-context'
 
 const ACTIVE_STANDALONE_CUBE_CLASS =
@@ -13,8 +12,8 @@ const ACTIVE_STANDALONE_CUBE_CLASS =
 const ACTIVE_CLUSTERED_CUBE_CLASS =
 	'translate-y-0 [&_path:nth-child(odd)]:fill-(--accent-alt) [&_path]:transition-colors [&_path]:delay-700 [&_path]:duration-1000'
 const INACTIVE_CUBE_CLASS = '-translate-y-10 [&_path:nth-child(odd)]:fill-muted'
-const ACTIVE_WMS_CARD_CLASS = '-translate-1/3 border-2 opacity-100 shadow-[24px_24px_16px_#0a0a0a98] running'
-const INACTIVE_WMS_CARD_CLASS = '-translate-1 opacity-50 shadow-none paused'
+const ACTIVE_WMS_CARD_CLASS = '-translate-1/3 opacity-100 shadow-[24px_24px_16px_#0a0a0a98] running'
+const INACTIVE_WMS_CARD_CLASS = '-translate-1 opacity-80 shadow-none paused'
 const VISIBLE_GLOW_CLASS = 'opacity-100'
 const HIDDEN_GLOW_CLASS = 'opacity-0'
 
@@ -33,8 +32,6 @@ const getStandaloneConnectionColor = (renderCount: number) => {
 const AnimatedChip: React.FC = () => {
 	const containerRef = useRef<HTMLDivElement>(null)
 	const svgRef = useRef<SVGSVGElement>(null)
-	const { theme } = useTheme()
-
 	const pageContext = usePageContext()
 	const [renderCount, setRenderCount] = useState<number>(0)
 	const isAnimated = renderCount > 0
@@ -42,7 +39,7 @@ const AnimatedChip: React.FC = () => {
 	const standaloneConnectionColor = getStandaloneConnectionColor(renderCount)
 	const [inViewport] = useInViewport(containerRef, {
 		root: () => pageContext?.contentScrollRef?.current,
-		threshold: 1
+		threshold: 0.5
 	})
 
 	useEffect(() => {
@@ -54,16 +51,16 @@ const AnimatedChip: React.FC = () => {
 
 	return (
 		<div
-			className='group/chip relative container mx-auto w-full sm:w-full sm:max-w-xs sm:zoom-[1.1] md:max-w-162.5 lg:max-w-3xl xl:max-w-3xl'
+			className='group/chip relative mx-auto w-full sm:zoom-[1.1] max-w-3xl'
 			ref={containerRef}
 			style={
 				{
-					'--primary-alt': theme === 'dark' ? '#3b82f6' : '#22c55e',
-					'--accent-alt': theme === 'dark' ? '#a855f7' : '#ef4444'
+					'--primary-alt': '#22c55e',
+					'--accent-alt': '#eab308'
 				} as React.CSSProperties
 			}>
 			<svg
-				className='w-[inherit]'
+				className='w-full'
 				fill='none'
 				height='200'
 				ref={svgRef}
@@ -270,12 +267,12 @@ const AnimatedChip: React.FC = () => {
 			</svg>
 			<div
 				className={cn(
-					'absolute top-1/2 z-20 flex aspect-square w-full items-center justify-center rounded-xl border-2 border-neutral-200 sm:rounded-md dark:border-neutral-700',
+					'absolute top-1/2 z-20 flex aspect-square w-full items-center justify-center rounded-lg border-2 border-neutral-200 dark:border-neutral-700',
 					'from-background to-accent left-[calc(50%+2.5rem)] bg-linear-to-br to-30%',
-					'sm:left-[calc(50%+6px)] sm:zoom-[0.85] @xs:max-w-24 @sm:max-w-24!',
-					'md:left-[calc(50%+0.5rem)] md:min-w-52! @[520px]:zoom-[0.85] @[620px]:zoom-[1]',
-					'lg:left-[calc(50%+1rem)] lg:min-w-52!',
-					'xxl:min-w-44! xl:left-[calc(50%+1rem)] xl:min-w-40!'
+					'sm:left-[calc(50%+6px)] sm:zoom-[0.85] sm:w-44',
+					'md:left-[calc(50%+0.5rem)] md:w-54',
+					'lg:left-[calc(50%+1rem)] lg:w-52',
+					'xl:left-[calc(50%+1rem)] xl:w-52'
 				)}
 				style={{
 					transform: 'translate(-50%,-50%) rotateX(50deg) rotateY(-5deg) rotateZ(44deg)',
@@ -284,27 +281,27 @@ const AnimatedChip: React.FC = () => {
 				<div className='relative grid h-full w-full flex-1 place-content-center'>
 					<div
 						className={cn(
-							'bg-primary text-primary-foreground flex aspect-square size-18 flex-col items-center justify-center gap-y-6 xl:gap-y-4 rounded-lg p-4 xl:p-2 delay-1000 select-none sm:size-10 sm:gap-y-2 sm:rounded-sm sm:px-1 sm:py-2 sm:text-lg md:p-4',
-							'animate-in slide-in-from-bottom-0 delay-[1350ms] transition-transform will-change-transform duration-300 ease-[cubic-bezier(0.68,-0.6,0.32,1.6)]',
+							'bg-primary text-primary-foreground flex aspect-square size-20 sm:size-18 flex-col p-3 items-center justify-center gap-y-4 rounded-lg delay-1000 select-none',
+							'delay-[1350ms] transition-[transform_opacity_shadow] duration-300 ease-[cubic-bezier(0.68,-0.8,0.32,1.6)]',
 							isAnimated ? ACTIVE_WMS_CARD_CLASS : INACTIVE_WMS_CARD_CLASS
 						)}>
-						<span className='font-jetbrains h-6 text-center text-xl font-semibold tracking-wider transition-none duration-0 sm:text-xs md:text-2xl xl:text-xl'>
+						<span className='font-jetbrains h-6 text-center font-semibold tracking-wider transition-none duration-0 text-xl sm:text-lg'>
 							WMS
 						</span>
-						<Separator className='bg-primary-foreground h-1 w-full sm:h-0.5 md:h-1 lg:h-1' />
+						<Separator className='bg-primary-foreground h-1 w-full' />
 					</div>
 				</div>
 			</div>
 			<div
 				className={cn(
-					'xxl:size-32 xxl:blur-[80px] absolute top-1/2 left-[7%] z-[-1] size-20 -translate-y-1/2 rounded-full bg-(--accent-alt) opacity-0 blur-3xl will-change-[opacity] sm:size-18 sm:blur-2xl md:size-28 lg:size-32 lg:blur-[80px] xl:size-24',
+					'xxl:size-32 xxl:blur-[80px] absolute top-1/2 left-[8%] z-[-1] size-20 -translate-y-1/2 rounded-full bg-(--accent-alt) opacity-0 blur-3xl will-change-[opacity] sm:size-18 sm:blur-2xl md:size-28 lg:size-32 lg:blur-[80px] xl:size-24',
 					'transition-opacity delay-700 duration-500 ease-out',
 					isAnimated ? VISIBLE_GLOW_CLASS : HIDDEN_GLOW_CLASS
 				)}
 			/>
 			<div
 				className={cn(
-					'xxl:size-32 xxl:blur-[80px] absolute top-1/2 right-[7%] z-[-1] size-20 -translate-y-1/2 rounded-full bg-(--primary-alt) opacity-0 blur-3xl will-change-[opacity] sm:size-18 sm:blur-2xl md:size-28 lg:size-32 lg:blur-[80px] xl:size-24',
+					'xxl:size-32 xxl:blur-[80px] absolute top-1/2 right-[8%] z-[-1] size-20 -translate-y-1/2 rounded-full bg-(--primary-alt) opacity-0 blur-3xl will-change-[opacity] sm:size-18 sm:blur-2xl md:size-28 lg:size-32 lg:blur-[80px] xl:size-24',
 					'transition-opacity delay-700 duration-500 ease-out',
 					isAnimated ? VISIBLE_GLOW_CLASS : HIDDEN_GLOW_CLASS
 				)}

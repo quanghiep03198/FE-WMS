@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { LOCALES } from '@common/constants/constants'
 import { Tooltip } from '@components/customs/tooltip'
-import { Button } from '@components/ui/button'
 import type { ButtonProps } from '@components/ui/button'
+import { Button } from '@components/ui/button'
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -21,7 +21,8 @@ export const LanguageSelect: React.FC = () => {
 
 	return (
 		<Select value={i18n.language} onValueChange={(value) => i18n.changeLanguage(value)}>
-			<SelectTrigger aria-label='Languages' className='bg-background' id='language'>
+			<SelectTrigger aria-label='Languages' className='bg-background gap-x-2' id='language'>
+				<Languages />
 				<SelectValue placeholder='Choose language' />
 			</SelectTrigger>
 			<SelectContent>

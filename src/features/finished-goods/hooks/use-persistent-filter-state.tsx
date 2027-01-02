@@ -31,7 +31,7 @@ export const usePersistentFilterState = (dataType: StockFlow) => {
 		return values
 	}, [dataType])
 
-	return useSessionStorageState<SearchFormValues>(persistentKey, {
+	return useSessionStorageState<Partial<SearchFormValues>>(persistentKey, {
 		listenStorageChange: true,
 		defaultValue: defaultFormValues
 	})

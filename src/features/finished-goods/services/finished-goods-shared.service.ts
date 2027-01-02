@@ -86,7 +86,10 @@ export class FinishedGoodsSharedService {
 		return await axiosInstance.get<unknown, ResponseBody<IArchivedFilterFeature[]>>(`/rfid/archived-epc-specs`)
 	}
 
-	static async restoreDeletedEpcs(payload: Array<string>) {
-		return await axiosInstance.patch<Array<string>, ResponseBody<unknown>>(`/rfid/restore-archived-epcs`, payload)
+	static async restoreDeletedEpcs(stockFlow: StockFlow, epcs: Array<string>) {
+		return await axiosInstance.patch<Array<string>, ResponseBody<unknown>>(
+			`/rfid/restore-archived-epcs/${stockFlow}`,
+			epcs
+		)
 	}
 }
