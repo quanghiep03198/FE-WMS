@@ -34,7 +34,9 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 	const [search, setSearch, resetSearch] = useResetState<string>('')
 
 	const defaultFormValues = useMemo(() => {
-		const values: Partial<SearchFormValues> = {
+		const values: SearchFormValues = {
+			limit: 100,
+			epc: '',
 			shoes_style: '',
 			color_sn: '',
 			mo_no: '',
@@ -235,6 +237,7 @@ const ArchivedEpcFilter: React.FC<ArchivedEpcFilterProps> = ({ stockFlow }) => {
 								onClick={(e) => {
 									e.stopPropagation()
 									form.reset(defaultFormValues)
+									setPersistentFormValues({})
 									resetSearch()
 								}}>
 								<X />

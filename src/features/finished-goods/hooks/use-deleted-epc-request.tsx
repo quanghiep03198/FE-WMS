@@ -71,6 +71,6 @@ export const useRestoreDeletedEpcsMutation = (stockFlow: StockFlow) => {
 				[DeletedFinishedGoodsQueryKey.DELETED_EPCS_SPECS]
 			]
 		},
-		mutationFn: async (epcs: Array<string>) => await FinishedGoodsSharedService.restoreDeletedEpcs(epcs)
+		mutationFn: async (epcs: Array<string>) => await FinishedGoodsSharedService.restoreDeletedEpcs(stockFlow, epcs)
 	})
 }

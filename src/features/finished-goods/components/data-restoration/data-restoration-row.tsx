@@ -13,7 +13,7 @@ import type { IElectronicProductCode } from '../../types'
 import { GhostButton, ListDetail, ListDetailItem } from '../styled'
 
 type DataRestorationRowProps = {
-	data: IElectronicProductCode & { scanned: boolean }
+	data: IElectronicProductCode & { outbound_scanned: boolean }
 	size: number
 	// virtualItem: VirtualItem
 }
