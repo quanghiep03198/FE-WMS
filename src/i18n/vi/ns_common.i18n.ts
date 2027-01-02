@@ -79,7 +79,7 @@ export default {
 		created_at: 'Ngày tạo',
 		created_by: 'Người tạo',
 		created_time: 'Thời gian tạo',
-		factory_code: 'Xưởng',
+		factory: 'Nhà máy',
 		quantity: 'Số lượng',
 		quantity_with_limit: 'Số lượng (tối đa {{limit}})',
 		remark: 'Ghi chú',
@@ -87,7 +87,6 @@ export default {
 		status: 'Trạng thái',
 		total: 'Tổng cộng',
 		unit: 'Đơn vị',
-
 		updated_at: 'Ngày cập nhật',
 		updated_by: 'Người cập nhật gần nhất'
 	},
@@ -206,7 +205,6 @@ export default {
 	},
 	factory: {
 		CA1: 'KHRU',
-
 		VA1: 'Liên Dinh',
 		VB1: 'Liên Thuấn 1',
 		VB2: 'Liên Thuấn 2'

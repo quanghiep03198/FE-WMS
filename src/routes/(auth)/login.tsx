@@ -1,9 +1,8 @@
 import { createFileRoute, Link, Navigate, redirect } from '@tanstack/react-router'
-import { Globe } from 'lucide-react'
 import { Fragment, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { UserRole } from '@common/constants/enums'
+import { Theme, UserRole } from '@common/constants/enums'
 import { Div } from '@components/customs/div'
 import { Typography } from '@components/customs/typography'
 import ShapeGrid from '@components/motions/shape-grid'
@@ -11,10 +10,9 @@ import AppLogo from '@components/shared/app-logo'
 import GridBackground from '@components/shared/grid-background'
 import { LanguageSelect } from '@components/shared/language-selector'
 import Loading from '@components/shared/loading'
-import ThemeToggle from '@components/shared/theme-toggle'
+import { ThemeSwitcher } from '@components/shared/theme-switcher'
 import { Badge } from '@components/ui/badge'
-import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
-import { Label } from '@components/ui/label'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@components/ui/card'
 import LoginForm from '@features/auth/components/login/login-form'
 import type { MascotAction, MascotActionType, MascotFocusTarget } from '@features/auth/components/login/login-mascot'
 import LoginMascot from '@features/auth/components/login/login-mascot'
@@ -43,6 +41,9 @@ function LoginPage() {
 	const nextMascotActionId = useRef(0)
 	const { theme } = useTheme()
 
+	const isDark =
+		theme === Theme.SYSTEM ? window.matchMedia('(prefers-color-scheme: dark)').matches : theme === Theme.DARK
+
 	const handleMascotAction = (type: MascotActionType) => {
 		setMascotAction({ type, id: ++nextMascotActionId.current })
 	}
@@ -62,15 +63,17 @@ function LoginPage() {
 			<title>Login</title>
 			<meta content='Warehouse management system authentication' name='description' />
 
-			<Div className='relative flex justify-center items-center min-h-screen overflow-y-auto text-foreground scrollbar-none scrollbar'>
-				<Card className=' z-10 mx-auto grid gap-0 w-full max-w-6xl auto-rows-max gap-y-0 overflow-clip rounded-lg border p-0 shadow-2xl md:max-w-xl lg:max-w-lg xl:grid-cols-[1.5fr_1fr]'>
+			<Div className='z-10 relative flex justify-center items-center min-h-screen overflow-y-auto text-foreground scrollbar-none scrollbar'>
+				<Div className='mx-auto relative z-20 grid gap-0 w-full max-w-6xl auto-rows-max gap-y-0 border-none bg-transparent! rounded-lg p-0 shadow-none xl:grid-cols-[1.5fr_1fr]'>
 					<Div
-						className='relative row-span-3 h-full hidden overflow-clip xl:flex xl:flex-col xl:justify-between xl:items-start p-6'
+						className='relative bg-background row-span-3 h-full hidden overflow-clip xl:flex xl:flex-col xl:justify-between xl:items-start'
 						onContextMenu={(e) => e.preventDefault()}>
-						<Link className='z-10 left-6 group mb-6 sm:zoom-[0.8]' data-state='expanded' to='/'>
-							<AppLogo />
-						</Link>
-						<Div className='flex flex-col item-start gap-3 mt-auto relative z-10'>
+						<Div className='z-20 flex justify-between items-start w-full'>
+							<Link className='group sm:zoom-[0.8]' data-state='expanded' to='/'>
+								<AppLogo />
+							</Link>
+						</Div>
+						<Div className='flex flex-col item-start gap-3 mt-auto relative z-20'>
 							<Div className='prose bg-accent/50 text-accent-foreground p-4 rounded-md max-w-md text-pretty'>
 								<Div className='flex items-center gap-2'>
 									<Badge>{t('ns_auth:texts.full_digitization')}</Badge>
@@ -79,15 +82,15 @@ function LoginPage() {
 								<Typography variant='blockquote'>{t('ns_auth:texts.supply_chain_description')}</Typography>
 							</Div>
 						</Div>
-						<Div className='absolute inset-0 z-0'>
+						<Div className='absolute inset-0 z-10'>
 							<ShapeGrid
 								cellSize={96}
 								clickCascade={false}
 								fade={0.75}
 								fillOpacity={0.25}
-								hoverFillColor={theme === 'dark' ? '#fafafa' : '#171717'}
+								hoverFillColor={isDark ? '#fafafa' : '#171717'}
 								intro={false}
-								lineColor={theme === 'dark' ? '#262626' : '#e5e5e5'}
+								lineColor={isDark ? '#262626' : '#e5e5e5'}
 								radius={0.1}
 								speed={0.25}
 								tiltX={45}
@@ -97,40 +100,36 @@ function LoginPage() {
 							/>
 						</Div>
 					</Div>
-					<CardHeader className='py-6 xl:col-start-2'>
-						<LoginMascot
-							action={mascotAction}
-							focusTarget={mascotFocusTarget}
-							passwordVisible={passwordVisible}
-							usernameProgress={usernameProgress}
-						/>
-						<CardTitle className=' mt-6 text-center text-2xl whitespace-nowrap'>
-							{t('ns_auth:texts.title')}
-						</CardTitle>
-						<CardAction>
-							<ThemeToggle />
-						</CardAction>
-					</CardHeader>
-					<CardContent className='xl:col-start-2 xl:basis-2/5 bg-card/50 backdrop-blur-sm'>
-						<LoginForm
-							onMascotAction={handleMascotAction}
-							onMascotFocusChange={setMascotFocusTarget}
-							onMascotPasswordVisibilityChange={setPasswordVisible}
-							onUsernameProgressChange={setUsernameProgress}
-						/>
-					</CardContent>
-					<CardFooter className='py-10 xl:col-start-2 xl:basis-2/5 flex flex-col gap-4'>
-						<Div className='flex w-full items-center justify-center gap-x-2'>
-							<Label className='inline-flex items-center gap-x-2'>
-								<Globe strokeWidth={1} />
-								{t('ns_common:settings.language')}
-							</Label>
-							<Div className='basis-32'>
+					<Card className='sm:border-none sm:shadow-none md:border-none md:shadow-none max-w-lg w-full mx-auto'>
+						<CardHeader>
+							<LoginMascot
+								action={mascotAction}
+								focusTarget={mascotFocusTarget}
+								passwordVisible={passwordVisible}
+								usernameProgress={usernameProgress}
+							/>
+							<CardTitle className=' mt-6 text-center text-2xl whitespace-nowrap'>
+								{t('ns_auth:texts.title')}
+							</CardTitle>
+						</CardHeader>
+						<CardContent>
+							<LoginForm
+								onMascotAction={handleMascotAction}
+								onMascotFocusChange={setMascotFocusTarget}
+								onMascotPasswordVisibilityChange={setPasswordVisible}
+								onUsernameProgressChange={setUsernameProgress}
+							/>
+						</CardContent>
+						<CardFooter className='flex justify-center items-center gap-4 pt-6'>
+							<Div className='col-span-2 place-content-center place-items-start'>
 								<LanguageSelect />
 							</Div>
-						</Div>
-					</CardFooter>
-				</Card>
+							<Div className='col-span-3 place-content-center place-items-end'>
+								<ThemeSwitcher />
+							</Div>
+						</CardFooter>
+					</Card>
+				</Div>
 			</Div>
 			<GridBackground className='mask-[radial-gradient(75%_100%_at_top_left,white,transparent)]' />
 		</Fragment>

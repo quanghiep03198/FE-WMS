@@ -78,7 +78,7 @@ export default {
 		created_at: 'បានបង្កើតនៅ',
 		created_by: 'បង្កើតដោយ',
 		created_time: 'បានបង្កើតនៅ',
-		factory_code: 'លេខកូដរោងចក្រ',
+		factory: 'រោងចក្រ',
 		quantity: 'បរិមាណ',
 		quantity_with_limit: 'បរិមាណ (អតិបរមា {{limit}})',
 		remark: 'កំណត់សម្គាល់',

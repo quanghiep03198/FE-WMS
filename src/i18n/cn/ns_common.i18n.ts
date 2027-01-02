@@ -80,7 +80,7 @@ export default {
 		created_at: '创建日期',
 		created_by: '创建人',
 		created_time: '创建时间',
-		factory_code: '工厂',
+		factory: '工厂',
 		quantity: '數量',
 		quantity_with_limit: '數量 (最大 {{limit}})',
 		remark: '管理人',

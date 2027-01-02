@@ -79,7 +79,7 @@ export default {
 		created_at: 'Created at',
 		created_by: 'Created by',
 		created_time: 'Created time',
-		factory_code: 'Factory code',
+		factory: 'Factory',
 		quantity: 'Quantity',
 		quantity_with_limit: 'Quantity (max {{limit}})',
 		remark: 'Remark',
@@ -102,7 +102,6 @@ export default {
 	},
 	descriptions: {
 		chosen_files: 'Chose {{qty}} files',
-
 		import_data: 'Upload a CSV files to import data. The uploaded files must be in the correct format.'
 	},
 	editor: {
@@ -182,7 +181,6 @@ export default {
 			column_num_min: 'Number of columns must be greater than or equal to 1',
 			column_num_required: 'Number of columns is required',
 			invalid_url: 'Invalid URL',
-
 			row_num_min: 'Number of rows must be greater than or equal to 1',
 			row_num_required: 'Number of rows is required'
 		},
@@ -211,7 +209,6 @@ export default {
 	},
 	factory: {
 		CA1: 'KHRU',
-
 		VA1: 'Lian Ying',
 		VB1: 'Lian Shun 1',
 		VB2: 'Lian Shun 2'
@@ -234,7 +231,6 @@ export default {
 	},
 	languages: {
 		cn: 'Chinese',
-
 		en: 'English',
 		vi: 'Vietnamese'
 	},
@@ -267,7 +263,6 @@ export default {
 		monthly_inventory_audit: 'Monthly inventory audit',
 		packing_manifest: 'Packing manifest',
 		preference_menu_label: 'Preference',
-
 		profile: 'Profile',
 		purchase_order_search: 'Purchase order search',
 		report_management: 'Report',
