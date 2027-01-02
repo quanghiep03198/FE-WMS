@@ -2,8 +2,8 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useDebounce, useResetState } from 'ahooks'
-import { HttpStatusCode } from 'axios'
 import type { AxiosError } from 'axios'
+import { HttpStatusCode } from 'axios'
 import { sortedUniqBy } from 'lodash-es'
 import { TriangleAlert, X } from 'lucide-react'
 import { Fragment, useMemo, useState } from 'react'
@@ -12,6 +12,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
+import { FALLBACK_VALUE } from '@common/constants/constants'
 import { Alert, AlertClose, AlertContent, AlertDescription, AlertTitle } from '@components/customs/alert'
 import ConfirmDialog from '@components/customs/confirm-dialog'
 import { Tooltip } from '@components/customs/tooltip'
@@ -48,8 +49,8 @@ const CentralizedPoOutboundForm: React.FC = () => {
 
 	const filteredOrders = useMemo(() => {
 		if (!Array.isArray(scannedOrders)) return []
-		const result = scannedOrders.filter(({ mo_no }) =>
-			mo_no.trim().toLowerCase().includes(searchTerm.trim().toLowerCase())
+		const result = scannedOrders.filter(
+			({ mo_no }) => mo_no.trim().toLowerCase().includes(searchTerm.trim().toLowerCase()) && mo_no !== FALLBACK_VALUE
 		)
 		const selectedOrders = form.watch('mo_no').map((value) => ({ mo_no: value }))
 		return sortedUniqBy([...result, ...selectedOrders], (item) => item.mo_no)

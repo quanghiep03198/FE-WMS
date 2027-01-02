@@ -1,5 +1,6 @@
 'use no memo'
 
+import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import {
 	closestCenter,
 	DndContext,
@@ -10,22 +11,22 @@ import {
 	useSensor,
 	useSensors
 } from '@dnd-kit/core'
-import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import { restrictToVerticalAxis } from '@dnd-kit/modifiers'
 import { SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useSize } from 'ahooks'
-import { HttpStatusCode } from 'axios'
 import type { AxiosError } from 'axios'
+import { HttpStatusCode } from 'axios'
 import { sortBy, sortedUniqBy } from 'lodash-es'
 import { CircleFadingPlus, Plus, TriangleAlert, X } from 'lucide-react'
 import React, { Fragment, use, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useFieldArray, useForm, useFormContext, useWatch } from 'react-hook-form'
 import type { FieldArrayWithId, UseFieldArrayAppend } from 'react-hook-form'
+import { useFieldArray, useForm, useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import tw from 'tailwind-styled-components'
 
+import { FALLBACK_VALUE } from '@common/constants/constants'
 import { cn } from '@common/utils/cn'
 import { Alert, AlertClose, AlertContent, AlertDescription, AlertTitle } from '@components/customs/alert'
 import ConfirmDialog from '@components/customs/confirm-dialog'
@@ -310,7 +311,9 @@ const CommandNumberFieldControl: React.FC = () => {
 
 	const filteredOrders = useMemo(() => {
 		if (!Array.isArray(scannedOrders)) return []
-		const result = scannedOrders.filter((order) => order.mo_no.toLowerCase().includes(searchTerm.toLowerCase()))
+		const result = scannedOrders.filter(
+			(order) => order.mo_no.toLowerCase().includes(searchTerm.toLowerCase()) && order.mo_no !== FALLBACK_VALUE
+		)
 		return sortedUniqBy(result, (item) => item.mo_no)
 	}, [searchTerm, scannedOrders])
 
