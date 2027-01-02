@@ -74,16 +74,16 @@ const AnimatedScreen: React.FC = () => {
 					'bg-background pointer-events-none relative grid aspect-square h-auto max-h-240 rotate-45 grid-cols-[18rem_auto] grid-rows-[80px_auto] gap-y-4 overflow-visible rounded-xl border antialiased select-none *:pointer-events-none *:select-none',
 					'xxl:zoom-[1] w-full -translate-1/12',
 					'xl:transform-[perspective(1920px)_translateX(5%)_translateY(-15%)_rotateX(45deg)_rotateY(-10deg)_rotateZ(-45deg)] xl:zoom-[0.8]',
-					'lg:transform-[perspective(1920px)_translateX(-5%)_translateY(-10%)_rotateX(45deg)_rotateY(-15deg)_rotateZ(-45deg)] lg:zoom-[0.6]',
-					'md:transform-[perspective(1920px)_translateX(-10%)_translateY(-30%)_rotateX(45deg)_rotateY(-35deg)_rotateZ(-60deg)] md:zoom-[0.8]',
-					'sm:transform-[perspective(1920px)_translateX(-10%)_translateY(-30%)_rotateX(45deg)_rotateY(-35deg)_rotateZ(-60deg)] sm:zoom-[0.5]',
-					'after:from-background after:via-background/90 md:after:to-background/75 lg:after:via-background via-25% to-50% after:absolute after:inset-0 after:z-10 after:h-[calc(100%+4px)] after:w-[200%] after:-translate-y-px after:bg-linear-to-l after:to-transparent md:via-65% lg:after:via-60% lg:after:to-80%'
+					'lg:transform-[perspective(1920px)_translateX(15%)_translateY(-30%)_rotateX(45deg)_rotateY(-35deg)_rotateZ(-60deg)] lg:zoom-[0.9]',
+					'md:transform-[perspective(1920px)_translateX(0%)_translateY(-30%)_rotateX(45deg)_rotateY(-35deg)_rotateZ(-60deg)] md:zoom-[0.8]',
+					'sm:transform-[perspective(1920px)_translateX(0%)_translateY(-25%)_rotateX(45deg)_rotateY(-35deg)_rotateZ(-60deg)] sm:zoom-[0.5]',
+					'after:from-background after:via-background/95 lg:after:via-background via-25% to-50% after:absolute after:inset-0 after:z-10 after:h-[calc(100%+4px)] after:w-[200%] after:-translate-y-px after:bg-linear-to-l after:to-transparent'
 				)}
 				style={{
 					overflow: 'visible',
 					transformStyle: 'preserve-3d'
 				}}>
-				<aside className='paused group-aria-current/cta:running z-0 col-start-1 row-span-full animate-[fly-down_0.7s_ease_forwards] space-y-10 border-r p-4 text-sm'>
+				<aside className='paused group-aria-current/cta:running z-0 col-start-1 row-span-full animate-[fly-down_0.7s_ease_forwards] space-y-10 border-r p-6 text-sm'>
 					<div data-slot='sidebar-header'>
 						<AppLogo />
 					</div>
@@ -148,7 +148,7 @@ const AnimatedScreen: React.FC = () => {
 						</div>
 					</div>
 				</aside>
-				<header className='paused group-aria-current/cta:running z-0 col-start-2 mb-4 animate-[fly-down_0.7s_ease_forwards] p-4'>
+				<header className='paused group-aria-current/cta:running z-0 col-start-2 mb-4 animate-[fly-down_0.7s_ease_forwards] p-6'>
 					<nav className='flex items-center gap-x-2 rounded-md border px-4 py-3'>
 						<button>
 							<Menu />
@@ -165,7 +165,7 @@ const AnimatedScreen: React.FC = () => {
 						</Breadcrumb>
 					</nav>
 				</header>
-				<main className='z-0 col-start-2 h-fit space-y-6 p-4 pt-0'>
+				<main className='z-0 col-start-2 h-fit space-y-6 p-6 pt-0'>
 					<div className='paused group-aria-current/cta:running animate-[fly-down_0.7s_ease_forwards] space-y-1'>
 						<h1 className='text-xl font-semibold'>Dashboard</h1>
 						<small className='text-muted-foreground line-clamp-1 leading-none'>

@@ -8,7 +8,7 @@ import SplitText from '@components/motions/split-text'
 import { Badge } from '@components/ui/badge'
 import useMediaQuery from '@hooks/use-media-query'
 import { usePageContext } from '../contexts/page-context'
-import AnimatedChip from './animated-chip'
+import Illustration from './illustration'
 
 const FeaturesBento = lazy(() => import('./features-bento'))
 
@@ -56,8 +56,8 @@ const FeaturesSection: React.FunctionComponent = () => {
 			</Div>
 			<Div className='grid items-center gap-10 xl:grid-cols-[1fr_1.25fr]'>
 				<Div className='space-y-8 sm:space-y-6 xl:space-y-10'>
-					<Div className='xl:-translate-x-12'>
-						<AnimatedChip />
+					<Div className='max-w-lg w-full mx-auto'>
+						<Illustration />
 					</Div>
 					<Div className='flex flex-col space-y-3 text-center xl:text-left'>
 						<Typography variant='h4'>Outstanding Features</Typography>
