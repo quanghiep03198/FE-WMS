@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from '@tanstack/react-router'
 import { isNil } from 'lodash-es'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -13,6 +14,7 @@ export default function useAuth() {
 	const { t } = useTranslation()
 	const authStore = useAuthStore()
 	const queryClient = useQueryClient()
+	const navigate = useNavigate()
 
 	const { mutateAsync: logout } = useMutation({
 		meta: {
@@ -24,6 +26,7 @@ export default function useAuth() {
 			await queryClient.cancelQueries() // * cancel all running queries
 			queryClient.clear() // * clear cached queries
 			authStore.resetCredentials() // * reset auth state
+			navigate({ to: '/login' }) // * redirect to login page
 			toast.success(t('ns_auth:notification.logout_success'))
 		}
 	})
